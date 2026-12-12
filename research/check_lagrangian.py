@@ -1,4 +1,4 @@
-"""Finite checks for lg:transport, lg:cohomology, lg:relative, lg:profile, lg:radial, lg:inc and lg:thin."""
+"""Finite checks for lg:transport, lg:cohomology, lg:relative, lg:profile, lg:radial, lg:inc, lg:thin, and lg:star-leaves."""
 from itertools import combinations
 from math import comb, exp, log, pi, sqrt
 from fractions import Fraction
@@ -232,6 +232,37 @@ def check_sparse_projection(n, h):
     assert det == n+2
 
 
+def check_flag_periods(size):
+    # Write a chain J < I < K as (J,E,D,outside). Test each generator
+    # of H_1 of the residual angular torus, including both infinity shifts.
+    from itertools import product
+
+    count = 0
+    for labels in product(range(4), repeat=size):
+        groups = [[i for i, label in enumerate(labels) if label == k]
+                  for k in range(4)]
+        j, e, d, outside = groups
+        if not (j and e and d and outside):
+            continue
+        hj, hi = min(e+d+outside), min(d+outside)
+        q = [Fraction((i+1)**2, 10000) for i in range(size)]
+        q[j[0]] = 0
+        qj = sum(q[i] for i in j)
+        qi = qj + sum(q[i] for i in e)
+        nu = {a: q[a] + (hj == a)*qj for a in e+d}
+        for axis in e+d:
+            base = nu[axis]
+            through = sum(nu[a]*((a == axis)-int(hi == axis and axis in d))
+                          for a in e)
+            through += sum((q[a] + (hi == a)*qi)*(a == axis) for a in d)
+            assert base == through
+            normal = -int(hi == axis and axis in d)
+            normal -= sum((hj == a)*((a == axis)+normal) for a in e)
+            assert normal == -int(hj == axis)
+            count += 1
+    return count
+
+
 if __name__ == "__main__":
     for k in range(1, 33):
         check_weights(k)
@@ -264,3 +295,6 @@ if __name__ == "__main__":
     for case in cases:
         check_sparse_projection(*case)
     print(f"PASS: {len(cases)} rational skeleton retractions and affine ranks")
+
+    tests = sum(check_flag_periods(d) for d in range(5, 8))
+    print(f"PASS: {tests} three-stage angular and moment period identities")

@@ -1,10 +1,10 @@
 # 研究ノート：一般型超曲面のKE退化
 
-更新：2026-12-12 / v1.44（Part IV本文はv1.17、Part V本文はv1.10）
+更新：2026-12-12 / v1.45（Part IV本文はv1.17、Part V本文はv1.10）
 
 ## 任意次元 actual KE–Lagrangian–GH 同時実現：部分結果と未解決点
 
-[同時実現稿 v0.7](../papers/ke-lagrangian-realization.tex) の `lg:goal` は未解決。距離稿の定性版を並行して検証する。
+[同時実現稿 v0.8](../papers/ke-lagrangian-realization.tex) の `lg:goal` は未解決。距離稿の定性版を並行して検証する。
 
 | 論点 | 結果と制限 |
 | --- | --- |
@@ -29,8 +29,10 @@
 | 法線の移行 | `lg:inc`・`lg:unit-change`。I=J∪E、x_j=u_j∏v_e^{B_je} で列和一。新しい円の周期1の moment は ν_e=q_e−∑B_je q_j。全位相を保つ移送は還元上で G^J(G^I)⁻¹ になり開襟で全葉が一致する。単元の変更後は追加の円作用を共役する。 |
 | 全葉の次元 | `lg:thin`・`lg:thin-mass`。第16節の全域の結論に加えて全葉の Hausdorff 次元が n 以下。各球は境界も含めて標準 moment の全葉を保ち、成分ごとの d 個の開単体で漸近全体積を得る。連結成分商を取る前の像が重なっても各球を分離できる。 |
 | 残余葉の障害 | `lg:residual-dimension`。閉球を全葉の合併とし、球の像が可縮で球の径が零に行くなら、球の外で被覆次元 n 以上の葉が必要。相対 Vietoris–Begle と Hurewicz の次元不等式を適用する。`lg:no-arc` は球の特定の選び方で残余から非定数の滑らかな弧を排除する。従って全葉の次元上界と正則部全測度性を同時に要求しても、特異葉の有限等方的層状化は従わない。 |
+| 曲率のある法線 | `lg:twisted`。V_j=e^{ψ_j}∣x_j∣²、ρ²=e^{Σψ_j}∣f∣²。還元は ω_q=ω_b+Σq_jF_j に d(ηθ) を加える。ω_q+d(vθ) の核を時刻 v=η まで辿って C を各点で固定し、移動距離 O(1/√L)。曲率の補正 U_q は C を集合として保つ。 |
+| 共通形式と周期 | `lg:star`・`lg:star-leaves`。上位 I の互いに素な管を先に保護し、一つの J の任意の固定残余で座標変更の法線因子を残して補間する。固定環帯で上位の全葉を下位へ移すとき、最小番号の残余超平面 h_J だけ初期 moment を Σq_j 増やす。`lg:star-period` の残余曲線では固定切断の面積差が −Σq_j。`lg:twisted-chain` は接続が整合する開領域に限って、角の整数変換と半径移送の推移性を扱う。 |
 
-次は一つの下位交叉 J で、上位 I の各開襟の全葉を保って内部まで延長する。まず全端の座標変換を第19節の単項式・単元と、零切断に沿って恒等に近い残余変換に分ける。開襟の残余形式を同じ類の大域形式から同時に誘導し、複数の端が交わるときの位相と周期の整合を点検する。第18節の指定は互いに素な部分だけであり、接着の量化を入れ替えられない。第20節の球配置は強い目標に使えない。別の配置でも球外の全ての葉を n 次元測度零にすることはできず、正次元の等方的な部分を設計する必要がある。全域の基底に多面体性を課していない点に注意。曲面の [依存表](https://github.com/uedakazushi/surface-lagrangian-torus-fibration/blob/main/research/ke-dependencies.md) と三次元の [相対問題](https://github.com/uedakazushi/threefold-lagrangian-torus-fibration/blob/main/00_research_plan.md) を参照。強い目標には高次残余と成分の相対充填、全域被覆、特異葉の有限 isotropic stratification と Hausdorff 性を同時に要する。固定段階→小さい t→遅い対角選択の順を守る。
+次は上位の管を残余次元の小さい順に選び、三段以上の重なる管で `lg:twisted-chain` の入力を作る。滑らかな切断の後は接続が正則枠の d^c で得られるとは限らない。法線の角接続と source の近くの面積流を滑らかな座標で定義し直す。残余曲面では、直線管の各法線 moment を固定し、底の曲線上だけで source 点を保つ同位変形を行えば、円周と曲線葉の持上げは等方的になる。各直線の角での一致と内部の錐への延長を点検する。第20節の球配置は強い目標に使えない。別の配置でも球外の全ての葉を n 次元測度零にすることはできず、正次元の等方的な部分を設計する必要がある。全域の基底に多面体性を課していない点に注意。曲面の [依存表](https://github.com/uedakazushi/surface-lagrangian-torus-fibration/blob/main/research/ke-dependencies.md) と三次元の [相対問題](https://github.com/uedakazushi/threefold-lagrangian-torus-fibration/blob/main/00_research_plan.md) を参照。強い目標には高次残余と成分の相対充填、全域被覆、特異葉の有限 isotropic stratification と Hausdorff 性を同時に要する。固定段階→小さい t→遅い対角選択の順を守る。
 
 ## 任意次元 actual GH の証明案と点検箇所
 

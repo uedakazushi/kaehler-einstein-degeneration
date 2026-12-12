@@ -1,0 +1,336 @@
+% !TeX root = ../ke-lagrangian-realization.tex
+\section{一つの下位交叉と互いに素な上位の管を同時に扱う}
+\label{lg:twisted-section}
+
+\Cref{lg:inc} の単項式を使わず，法線の計量と残余の切断を動かす方法を与える．
+これによって周囲の座標変換と形式を扱う部分を，残余での相対的な葉の構成から分離する．
+一つの $J$ を固定する．複数の上位 $I$ については，その残余の固定部分の周りに
+互いに素な管を先に選ぶ．
+
+\subsection{曲率のある法線と source}
+$W\Subset Y_J$ の少し広い近傍で $\prod x_j=t f(b)$ とし，
+$b$ を残余座標，$\psi_j$ を固定した滑らかな実関数とする．
+$\omega_b$ は残余の Kähler 形式で，$t\to0$ で固定コンパクト上
+滑らかに正の形式に収束してよい．
+\begin{align}
+ V_j&=e^{\psi_j}|x_j|^2,\qquad
+ \Omega_J=\omega_b+\sum_j\ddc h_t(V_j),\qquad
+ \gamma_j=\frac{d^c\psi_j}{2\pi},\qquad F_j=d\gamma_j ,
+ \label{lg:twisted-form}\\
+ \rho^2&=|f|^2\exp\Big(\sum_j\psi_j\Big),\qquad
+ \theta=\frac{d^c\log\rho^2}{2\pi},\qquad
+ \omega_q=\omega_b+\sum_j q_j F_j .
+ \notag
+\end{align}
+$\theta$ は $C=\{f=0\}$ の外で考える．$m(v)=2\pi v h_t'(v)$ は
+\cref{lg:inc} と同じである．$M$ は固定データの後に大きく取り，
+$q_j\ge0$，$\min q_j=0$，$\max q_j\le\delta/M$，
+その後に $|t|$ を十分小さくする．
+
+\begin{lemma}[曲率項と半径項の分離]\label{lg:twisted}
+深い領域の $\Omega_J$ は Kähler である．指定した $q$ における
+$T_J$ の軌道は各 $b$ で一意であり，還元形式は $C$ の外で
+\[
+  \omega_q+d(\eta\theta),\qquad
+  m(V_j)=q_j+\eta,\qquad
+  \prod_j m^{-1}(q_j+\eta)=|t|^2\rho^2 .
+\]
+$C$ 上での層への制限は $\omega_q|_C$ である．
+$\omega_q$ からこの還元形式への同定 $G_q$ が
+\cref{lg:radial} と同じ入れ子の範囲で存在し，
+$C$ を各点で固定し，順逆とも変位は $O(L^{-1/2})$ である．
+順逆とも $q$ を含め連続で，最小添字集合を固定すれば $C$ 外で滑らか，
+最小添字が唯一なら $C$ 上でも滑らかである．
+\end{lemma}
+\begin{proof}
+$d^ch_t(V_j)=m(V_j)(d\arg x_j/(2\pi)+\gamma_j)$ である．
+微分すると $m(V_j)F_j$ 以外は半正で法線上正定値となる．
+実際 $m'>0$ で，軸上では直接 $h_t'(0)>0$ を使う．
+深い範囲で $m=O(1/M)$ なので曲率は吸収される．
+軌道と $\eta$ は \cref{lg:radial} の積の式と同じで，
+$\eta\le C_W/L$，$\rho>0$ で $\partial_\rho\eta>0$ である．
+$\delta$ が十分小さく $|t|$ が十分小さければ解は深度 $2M$ より深い．
+固定した $q$ で角の和が $\arg(tf)$ となることから表示を得る．
+$C$ 上では最小添字の座標は零，他の $m$ は $q_j$ である．
+
+$C$ の外の時間変数 $v$ に対し
+\[
+ \omega_{q,v}=\omega_q+v\sum_j F_j,\qquad
+ \iota_{W_v}\omega_{q,v}=-\theta,\qquad
+ \mathcal D=\omega_q+d(v\theta)
+\]
+と置く．$0\le v\le C_W/L$ では $\omega_{q,v}$ は一様に正で，
+$\mathcal D$ の核は $\partial_v+W_v$ で張られる．
+$W_v=-\nabla^{g_{q,v}}\log\rho/(2\pi)$ なので積分曲線 $b(v)$ で
+\[
+ \frac{d}{dv}\rho^2=-\frac{|d\rho|_{g_{q,v}}^2}{\pi}\le0 .
+\]
+$C$ の近くでは横断性より右辺は負の二定数の間にあり，
+軌跡長は半径の差の定数倍以下，従って時間差の平方根の定数倍以下である．
+離れた所では速度が有界である．単調性から両評価を続けて使える．
+時刻零から $v=s\eta(\rho(b(v)))$ のグラフまで辿る．
+左右の差は狭義増加で，軸に達する前に一意に交わる．
+逆向きは交点から零まで戻す．固定した余裕と軌跡長の評価から
+順逆の退出が防げ，軸への連続性は $\eta\to0$ から従う．
+
+このグラフ上の形式は $\omega_q+s\,d(\eta\theta)$ であり，
+$\omega_{q,s\eta}$ に半正な $s\,d\eta\wedge\theta$ を加えたものである．
+グラフを $0\le s\le1$ で動かすと，核の条件により残余の場はこの形式に
+関して $-\eta\theta$ を縮約値とする Moser 場となる．
+従って終点写像 $G_q$ は所要の引戻しを与える．
+最小値が一重なら $\eta=\rho^2 E(\rho^2)$ で $E$ は滑らかなので，
+この場は軸でも滑らかで零となる．他の滑らかさも積の陰関数定理から従う．
+\end{proof}
+
+\subsection{上位の積模型を保ったまま下位の形式を指定する}
+
+各 $S$ に対し $h_S=\min(\{1,\ldots,d\}\setminus S)$ とし，
+$L_{h_S}=1$ のアフィン枠を取る．\Cref{lg:normal} で最後の法線座標と
+$f$ をともに $P_S(b)=\prod_{\ell\notin S}(L_\ell/L_{h_S})|_{D_S}(b)$
+で割る．これは $Y_S$ 上の単元であり，新しい右辺を $t f_S$ と書く．
+この規約で全法線の一次項は $L_i/L_{h_S}$ になる．
+等式は鉛筆全体で成り立つので，二座標系の積方程式は $t$ の係数も含めて
+一つの非消滅単元の倍だけ異なる．
+
+\begin{theorem}[上位の互いに素な管との共通形式]\label{lg:star}
+空でない $J$ と，その真の上集合 $I=J\sqcup E$ の有限族を取り，
+各 $I$ に対し \cref{lg:sim} のコンパクト集合と形式を指定する．
+まず同定を保護する上位の管を少し広い積模型の内側に選べる．
+各管では $u_i$ を上位法線，$z_e=u_e$ $(e\in E)$，
+$y$ を上位残余とする．その後に $Y_J$ の任意の固定コンパクト部分を選ぶ．
+これに各上位の管内で $z_e$ を零から離した任意の固定閉環帯の積と
+固定残余の積を加えてよい．
+十分小さい全ての非零 $t$ に対し，次を同時に満たせる．
+\begin{enumerate}
+\item 上位の各管では \eqref{lg:sim-form}，下位の固定部分の深い管では
+滑らかな座標で \eqref{lg:twisted-form} となる一つの閉形式を $X_t$ 上に取れる．
+$\omega_b$ は上位を作った段階の周囲の形式の $D_J$ への制限である．
+この全域形式から actual への同定で $\Lambda_t$ の変化と actual 変位は $O(1)$ である．
+\item 保護した開襟では $b=(z,y)$ と表示して，正則な単元 $c_j(b)$ により
+\begin{align}
+ x_j=c_j(b)u_j,\qquad
+ \prod_j c_j(b)\ f_I(y)&=\Big(\prod_e z_e\Big) f_J(b),\qquad
+ \psi_j=-\log|c_j|^2,\label{lg:collar-frame}\\
+ \omega_b&=\omega_I+\sum_e\ddc h_t(|z_e|^2).\notag
+\end{align}
+$r_e=\mathbf 1_{\{e=h_J\}}$ とすると $c_j\prod_e z_e^{r_e}$
+は一価の正則対数を持つ．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{座標の同定．}
+上位について \cref{lg:sim} を新しい正規形で適用する．
+$D_J$ 上では $(z,y)$ が残余の局所座標である．
+元の下位座標を $(x^o,b^o)$ と書く．$u_J=0$ での
+$x^o_j/u_j$ の値を $c_j(b)$ とする．上位座標では
+$u_i=(L_i/L_{h_I})(1+O(|u_I|))$ であり，
+$h_J\notin E$ なら $h_I=h_J$，他の場合は
+$L_{h_J}/L_{h_I}=z_{h_J}(1+O(|z|))$ である．
+従って $c_j\prod z_e^{r_e}=1+O(|z|)$ となり，管を小さくすれば対数が取れる．
+鉛筆の二つの式の比を $u_J=0$ に制限すると
+\eqref{lg:collar-frame} の積の関係を得る．特に $f_I=0$ を除く必要もない．
+
+上位で $(c_j(b)u_j,b)$ を座標にすれば，これも下位の積方程式を満たす．
+従って元の下位座標からこの座標への変更を
+$(a_j(x^o,b^o)x^o_j,B(x^o,b^o))$ と書くと，
+\[
+ a_j(0,b)=1,\quad B(0,b)=b,\qquad
+ f_J(B(x,b))=\Big(\prod_j a_j(x,b)\Big) f_J(b).
+\]
+$a_j,B$ の引数の $x^o$ だけを $\chi(b^o)x^o$ に替える．
+このとき最後の恒等式が残り，全ての $X_t$ が保たれる．
+$\chi$ は保護する部分で一，少し広い上位の管の外で零にする．
+下位の固定部分は $Y_J$ 内で少し広げても $z_e=0$ から離れ，
+上位の管は互いに素なのでこれができる．零切断で微分は可逆だから
+一様に深い範囲の滑らかな座標を得る．
+以下この座標から周囲への写像を $D$ とする．
+
+\emph{形式の補正．}
+上位の周囲の形式を $\widehat\omega_t$ と書く．下位の固定部分の近くで
+\[
+ \widehat\omega_t=\kappa_t+\sum_{j\in J}\ddc h_t(\|L_j\|_j^2)
+\]
+と分ける．$\kappa_t$ は $t\to0$ で滑らかに収束する．実際，残る法線には
+零がなく，\cref{lg:sim} で用いた二階微分の切断項も滑らかで固定である．
+$\omega_b=\kappa_t|_{D_J}$ は固定部分で一様に正である．これは同定理の
+切断誤差の吸収後にも射影計量の固定正倍が残るためである．
+$D^*\|L_j\|_j^2=e^{\Psi_j(x,b)}|x_j|^2$ とし $\psi_j=\Psi_j(0,b)$ と取る．
+上位の保護部分では $\|L_j\|_j^2=|u_j|^2$ だから
+\eqref{lg:collar-frame} が全て成立し，そこで $D^*\widehat\omega_t=\Omega_J$ となる．
+ここで $\Omega_J$ は $(x,b)$ に標準複素構造を入れて計算する．
+
+$D^*\widehat\omega_t-\Omega_J=d\beta$ の原始形式を次のように取る．
+$D^*\kappa_t-\omega_b$ には $(x,b)\mapsto(sx,b)$ のホモトピー原始形式を使う．
+各法線には両方の $d^ch_t$ の差を取る．保護する管は余裕を取ってあるので，
+補正の台と保護した管の交わりではこの $\beta$ 自体が零である．
+実際，この交わりから零切断までの線分で上位の式が成り立ち，
+$D^*\kappa_t$ は残余だけに依存し，法線項は正則座標変換で一致する．
+
+評価を明記する．$T=|t|$，$v=|x_j|^2$，
+$\alpha=A-\log(v+T)$，
+$Q(v)=h_t'(v)+v h_t''(v)=2(T\alpha+v)/((v+T)^2\alpha^2)$ とする．
+全ての $v\le e^{-M}$，$T\le e^{-M}$ で
+\[
+ Q(v)\ge c e^M/M^2,\qquad vQ(v)\le C/M,\qquad m'(v)=2\pi Q(v).
+\]
+$v$ を固定範囲の正の単元倍にしても $Q$ は同程度である．
+$|db|^2+\sum_j Q(|x_j|^2)|dx_j|^2$ を比較計量とする．
+この計量で $\Omega_J$ は標準複素構造に関して一様に上下から抑えられる．
+実際，法線の正の項は $dx_j+x_j\partial\psi_j$ を使って書け，
+$\sqrt{Q}|x_j|\le C/\sqrt M$ である．
+$D$ の微分は零切断で法線対角が恒等，残余対角も恒等で，
+残余から第 $j$ 法線への項は $O(|x_j|)$，異なる法線からも同じ評価となる．
+従って元の正則座標で見た $dD$ は比較計量で恒等と $o(1)$ しか違わず，
+$\Omega_J$ は $D$ で引き戻した実際の複素構造も一様に tame する．
+
+ホモトピーの項は $O(|x|)$ である．法線原始形式の各角係数の差は
+$|m(e^{\Psi_j}v)-m(e^{\psi_j}v)|\le C vQ(v)$ であり，
+$d\arg x_j$ を掛けると比較計量で $O(\sqrt{vQ(v)})$ となる．
+実際，元の正則な局所定義関数を引き戻すと $x_j$ と滑らかな単元の積であり，
+角の差と枠の接続の引戻しは通常の座標で有界で，その係数は $O(1/M)$ である．
+従って軸を含め $|\beta|\le C/\sqrt M$ である．
+
+残余の固定切断と各 $\alpha/M$ の切断の積 $\xi$ を取り，
+全深度 $2M$ 以上の指定部分で一，どれかが $M$ 以下なら零とする
+（$T$ は $M$ の後に十分小さくする）．
+$|d\alpha|\le C\alpha$ から比較計量で $|d\xi|\le C$ である．
+$D^*\widehat\omega_t-d(\xi\beta)$ は二形式の凸結合と
+$-d\xi\wedge\beta$ の和である．前者は一様に tame である．
+実際 $D^*\widehat\omega_t$ 側でも \cref{lg:sim} の吸収後の下界と
+同じ法線計量の比較が使える．後者は $O(1/\sqrt M)$ なので吸収される．
+零延長した補正を $X_t$ に制限し \cref{lg:tame} を適用すればよい．
+\end{proof}
+
+\subsection{同一の開襟における残余葉の照合}
+\begin{theorem}[無限遠の巻き数を含む全葉の照合]\label{lg:star-leaves}
+\Cref{lg:star} の各固定環帯を少し縮めた所で
+$\nu_e=m(|z_e|^2)$ とする．下位の残余 $(W,\omega_b)$ から
+$(W,\omega_q)$ への移送 $U_q$ を，固定部分の開近傍で
+$C$ を集合として保ち，$q$ に滑らかに依存するように取れる．
+その移動距離は $O(1/M)$ である．
+上位の moment を $(q_J,q_E)$，$\min_J q_j=0$ とし，
+$q_e$ は縮めた環帯の $\nu_e$ の範囲，$Q_J=\sum_{j\in J}q_j$ とする．
+上位残余の任意のコンパクトな葉 $H$ について，以下の二集合は一致する．
+\begin{enumerate}
+\item 上位で $H$ を \cref{lg:radial} の $G^I_{(q_J,q_E)}$ で移して
+全 $T_I$ 軌道を取ったもの．
+\item 下位で
+\begin{equation}\label{lg:star-shift}
+ \{\nu_e=q_e+r_e Q_J\ (e\in E)\}\times H
+\end{equation}
+を $G_{q_J}U_{q_J}$ で移して全 $T_J$ 軌道を取ったもの．
+\end{enumerate}
+いずれも \cref{lg:star} の同じ同定で actual に移すことができる．
+\end{theorem}
+\begin{proof}
+$\omega_b+s\sum q_j F_j$ の Moser 原始形式は
+$\sum q_j\gamma_j$ に完全微分を加えてよい．
+\eqref{lg:collar-frame} と対数の存在により，各襟で
+$\gamma_j-\sum_e r_e\,d\arg z_e/(2\pi)$ は完全である．
+その原始関数を切断して引き，襟での原始形式を
+$Q_J\sum r_e\,d\arg z_e/(2\pi)$ とする．
+$F_j=0$ で，場は $\dot\nu_e=-r_e Q_J$，角と $y$ は固定だから，
+$C=\{f_I(y)=0\}$ に接している．
+
+他の部分でも $C$ に接するよう，時刻ごとの原始形式に $dK_s$ を足す．
+$K_s|_C=0$ とし，そのシンプレクティック法線上での微分を
+現在の原始形式の負に指定する．$C$ は複素超曲面なので法線と接空間は補い合う．
+滑らかな管で法線に線形な関数を切断すればこの一次微分を実現でき，
+既に接している襟の内側は保てる．全ての変更は固定コンパクトで滑らかに
+$q$ に依存し $q=0$ で零なので，順逆とも所要の移動距離となる．
+この $U_q$ により \eqref{lg:star-shift} の円は $\nu_e=q_e$ に移る．
+
+次に \cref{lg:twisted} の時間 $v$ を使う．襟では
+\[
+ \rho=\frac{|f_I(y)|}{\prod_e|z_e|},\qquad
+ \theta=\frac{d\arg f_I-\sum_e d\arg z_e}{2\pi}.
+\]
+核の積分曲線に沿って $\nu_e=q_e+v$，各 $z_e$ の角は固定，
+$y$ は上位の $-\nabla\log|f_I|/(2\pi)$ の流で動く．
+従って停止条件は
+\[
+  \prod_{i\in I}m^{-1}(q_i+v)=|t|^2|f_I(y(v))|^2
+\]
+であり，上位のものと一致する．$f_I=0$ では移動時間は両方とも零である．
+$z_e$ の全位相を許すと，その各々について $T_J$ の一軌道を取ることは
+$T_I$ の全軌道を取ることと等しい．これで非自由軸も含め主張を得る．
+\end{proof}
+
+\begin{example}[固定切断では消せない周期]\label{lg:star-period}
+$a=1$ のとき $D_J$ から全ての上位点の小円板を除いた領域を $K_0$ とする．
+$\partial K_0$ の向きは正の子午線と逆なので
+\[
+ \int_{K_0}(\omega_q-\omega_b)=-Q_J .
+\]
+実際 $\sum_j q_j\gamma_j$ の正の子午線周期は
+$e=h_J$ で $Q_J$，他で零である．従って $Q_J>0$ なら固定領域を
+それ自身に移す同定は存在しない．\eqref{lg:star-shift} はこの面積差を
+一つの端で処理する．$a=2$ の六次三様体の二重交叉でも，
+四本の直線のうち無限遠だけが $q_1+q_2$ の補正を受ける．
+\end{example}
+
+\Cref{lg:star-leaves} から，固定した一つの下位残余で必要なのは
+$\omega_b$ について各開襟で指定した円と上位残余葉の積に一致する
+相対的な構成である．$U_q$ が $C$ を保つので，例えば
+\cref{lg:circle-hits} に必要な交わりの型を $q$ ごとに選び直す必要はない．
+ここでは，上位同士の重なる管での同定の合成や，指定した全襟に
+一致する残余葉の存在を仮定なしに示してはいない．
+
+\subsection{三段の包含での周期と還元の順序}
+$K=I\sqcup D$，$I=J\sqcup E$ とする．
+上位 $K$ の積座標内で，$E,D$ の座標を固定環帯に取る．
+\eqref{lg:star-shift} の周期を直接読むと
+$\nu_a=q_a+r_aQ_J$ $(a\in E\cup D)$ である．
+$p_l=\mathbf1_{\{l=h_I\}}$ $(l\in D)$ とする．
+$\vartheta_i=\arg u_i/(2\pi)$ とし，一価関数の微分を除いた周期を考える．
+中位の枠を経由すると $(e\in E,\ l\in D)$
+\begin{align*}
+ \vartheta'_e&=\vartheta_e-\sum_{l\in D}p_l\vartheta_l,&
+ \vartheta'_l&=\vartheta_l,\\
+ \nu'_e&=\nu_e,&
+ \nu'_l&=\nu_l+p_l\sum_{e\in E}\nu_e=q_l+p_l Q_I .
+\end{align*}
+実際 $r_l=(1-\sum_E r_e)p_l$ であり，角の式は
+\eqref{lg:collar-frame} の単元の巻き数から従う．代入により
+$\sum \nu'_a\,d\vartheta'_a=\sum \nu_a\,d\vartheta_a$ である．
+下位 $j$ の角も，中位を経た
+$\vartheta_j-\sum_D p_l\vartheta_l-\sum_E r_e\vartheta'_e$ と
+直行の $\vartheta_j-\sum_{E\cup D}r_a\vartheta_a$ が一致する．
+例えば $p_l=1$，$\sum_E\nu_e>0$ の場合，残余角の変更を省略すれば
+$l$ の子午線の周期が一致しない．
+
+\begin{lemma}[接続に関する還元の推移性]\label{lg:twisted-chain}
+上位でも \eqref{lg:twisted-form} の曲率を許す．
+$K=J\sqcup A$ の共通領域で，$A$ の法線を下位の残余に移す．
+$\alpha_i=d\vartheta_i+\gamma_i$ とし，次の等式を仮定する．
+\[
+ \omega_b^J=\omega_b^K+\sum_{a\in A}d(m_a\alpha_a),\quad
+ F_j^J=F_j^K,\quad
+ \rho_J^2=\rho_K^2/\prod_{a\in A} V_a,\quad
+ \theta_J=\theta_K-\sum_{a\in A}\alpha_a ,
+\]
+ここで $m_a=m(V_a)$ とし，上位の残余座標からの引戻しは省いた．
+このとき下位で $m_a=q_a$ から始める \cref{lg:twisted} の
+移送は，上位での同じ移送を水平に持ち上げつつ $m_a$ に共通時間を
+加えるものとなる．従って残余の曲率補正後，二段に分けても共通の
+全軌道を得る．
+\end{lemma}
+\begin{proof}
+$m_a=q_a+v$ において
+\[
+ \omega^J_{q_J,v}
+  =\omega^K_{q_K,v}+\sum_{a\in A}dm_a\wedge\alpha_a .
+\]
+右辺の接空間での式は，$m_a F_a$ を上位の曲率項に入れたものである．
+$W_v^K$ を $dm_a=\alpha_a=0$ で持ち上げ，
+$\sum_{a\in A}\partial_{m_a}$ を加えると縮約値は
+$-\theta_K+\sum\alpha_a=-\theta_J$ となる．
+従ってこれが $W_v^J$ であり，積の停止条件は $\rho$ の等式から同じである．
+軸上では共通時間が零である．各段で全位相を取るので水平持上げの
+角の選び方は全軌道の同定に影響しない．
+\end{proof}
+
+この仮定は上位の正則座標を下位がそのまま使い，$x_j=c_j u_j$，
+$\psi_j^J=\psi_j^K-\log|c_j|^2$ とする共通部分で成立する．
+任意の三管の切断の遷移域でこの仮定を作る問題と，周期の合成だけを
+確認する問題を区別する．
