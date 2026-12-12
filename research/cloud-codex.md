@@ -1,12 +1,12 @@
 # Cloud Codexでの任意次元KE–GH研究の実行と再開
 
-2026-12-12 / v1.3
+2026-12-12 / v1.4
 
 研究目標・優先順位は [研究方針](../00_research_plan.md)、保存・研究一般の規則は [AGENTS.md](../AGENTS.md)、技術的な未解決課題は [研究ノート](notes.md) を正本とする。本書は環境・実行と再開を補う。
 
 ## 現在の再開先
 
-[独立稿](../papers/higher-dimensional-ke-limit.tex) と [ノート冒頭](notes.md) を開く。主予想への無条件証明案の検証を優先する。第5節までの定性版と、第9–10節の定量的強化を別々に点検する。第11–12節の球体積、歪み制約下の輸送、混合点での両側評価と正則領域のファイバーは追加の成果である。TeX と SymPy を有効化してから `latexmk papers/higher-dimensional-ke-limit.tex`、`python3 research/check_hd_minors_diameter.py` を実行できる。後者は混合小行列式と直径の有限検算である。
+[独立稿](../papers/higher-dimensional-ke-limit.tex) と [ノート冒頭](notes.md) を開く。主予想への無条件証明案の検証を優先する。第5節までの定性版と、第9–10節の定量的強化を別々に点検する。第11–12節の球体積、歪み制約下の輸送、混合点での両側評価と正則領域のファイバーは追加の成果である。第13–14節は連結な被約単純正規交叉因子の横断的な鉛筆に関する拡張で、主予想の証明とは分けて確認する。TeX と SymPy を有効化してから `latexmk papers/higher-dimensional-ke-limit.tex`、`python3 research/check_hd_minors_diameter.py` を実行できる。後者は混合小行列式と直径の有限検算である。
 
 ## 開始指示
 

@@ -1,0 +1,226 @@
+% !TeX root = ../higher-dimensional-ke-limit.tex
+\section{一般の交叉における定量評価}\label{hd:snc-rate-section}
+
+\begin{theorem}\label{hd:snc-rate}
+\Cref{hd:snc} の仮定の下で，成分を記録した $\Lambda_t$ は
+\[
+ \sup_{p,p'\in X_t}\big|d_t(p,p')-d_R(\Lambda_t p,\Lambda_t p')\big|\le C,\qquad
+ d_{\GH}((X_t,R^{-1}d_t),K(D))\asymp R^{-1}
+\]
+を満たす．\Cref{hd:ball,hd:ldp} は $J_1(v)=\sum_i v_i-1$ として成り立ち，
+$q\ge2$ なら \cref{hd:best-transport} は \cref{hd:snc-weight} の重みで成り立つ．
+\end{theorem}
+
+第9節の証明に必要な修正を示す．中心から遠く離れた所で法線座標の枠の
+対数微分が指数的に増大し得る．従って座標での深度は領域と値の比較に使い，
+障壁の微分には固定した大域計量での深度を使う．
+
+\subsection{残余上の逆関数と比較領域}
+\begin{lemma}\label{hd:snc-quant}
+\Cref{hd:snc} の仮定で \eqref{hd:qp-gram} が \cref{hd:quant-pure} と同じ
+深度条件および $\|F(p)\|\ge m^{-\gamma_0}$ の下で成り立つ．また $D_J$ の各成分で $F=0$ と $j\notin J$ の $D_j$ を避ける一点の近くで
+$\prod_{j\in J}x_j=t$ となる pure 座標を取り，$k\in J$ を固定する．
+残余座標を固定し，$m\le s_i\le L/m$ $(i\in J\setminus\{k\})$ のとき，
+$dy=0$ への制限について \eqref{hd:qp-top} が成り立つ．
+指数は小さく取り直してよい．
+\end{lemma}
+\begin{proof}
+\emph{有限個の座標の選択．}
+$\|F(p)\|\ge m^{-1}$，$I\ne\varnothing$ とする．第9節と同じく
+$k$ を最大深度の添字，$T=\{j:\ell_j(p)\ge B_0\}$ とする．
+$B_0$ は十分大きく固定する．十分高い射影埋込みの超平面束 $H$ を取り，
+$H$ は非常に豊富，$H-D_j$ は大域切断で生成されるとする．これは各固定連接層 $\mathcal O(-D_j)$ を十分高く捻ればよい．
+各 $D_T$ 上の点の近くで
+\[
+ X_j=\frac{\sigma_j r_j}{s_0}\ (j\in T),\qquad
+ y'_a=\frac{h_a}{s_0}\ (1\le a\le N-|T|)
+\]
+を正則座標に取る．ここで $r_j$ は $H-D_j$ の切断，
+$s_0,h_a$ は $H$ の切断である．実際，その点で $r_j,s_0$ を非零に取り，
+交叉の横断性と射影埋込みの微分の単射性で残りの微分を選べばよい．
+$\Phi=((X_j)_{j\in T},y')$ と書き，
+\[
+ G=s_0^{2N}\bigwedge_{\lambda=1}^N d\Phi_\lambda
+\]
+と置く．分母を払うと $G$ は $K_M+2NH$ の大域正則切断である．
+コンパクト性から，$T$ ごとに有限個の選択肢で，
+中心 $p$ において $s_0,r_j,G$ の全てのノルムに共通の正の下界を持たせられる．
+実際 $D_T$ の近傍を最初に覆い，次に $B_0$ を大きくすればよい．
+これにより $S_j=-\log|X_j|^2$ は中心で $\ell_j+O(1)>2$ となる．
+
+第9節の指数 $a<b<c<e$ の選択を，区間を $q+1$ 個として行う．
+$J=\{j:\ell_j(p)\ge m^e\}$，$D'=J\setminus(I\cup\{k\})$ とし，
+$y=((X_j)_{j\in T\setminus J},y')$ を残余座標とする．
+$D_J$ 上の点 $Q$ 自体をパラメータに用い，残余座標の値だけで
+異なる点を同一視しない．各 $r_j$ の束には商計量を用い，固定した滑らかな計量に関して
+\[
+ \rho=C_*-\log\|F\|^2+\sum_{j\notin J}\ell_j
+      -\log\|s_0\|^2-\sum_{j\in T}\log\|r_j\|^2-\log\|G\|^2
+\]
+を $M$ 上で定める．零点で $+\infty$ とし，それ以外で
+$\rho\ge1$，$\ddc\rho\le C h_0$ となる．
+
+\medskip\noindent
+\emph{逆関数の大きさ．}
+$\rho(Q)\le m^b$ とする．そのとき上式の各ノルムは
+$\exp(-Cm^b)$ 以上である．以下では $C$ を有限回大きくしてよい．
+固定有限座標と局所枠で，$\Phi$ の二階までの微分，
+$(d\Phi_Q)^{-1}$ の大きさは $\exp(Cm^b)$ 以下である．
+前者は半径 $\exp(-C'm^b)$ の近傍でも成り立つ（$C'$ を大きく固定する）．
+実際，分母 $s_0$ の変化を中心値の半分以下にし，逆行列には $G$ の下界と
+余因子表示を使う．従って $Q$ の近くで $\Phi$ の逆枝は像の半径
+$\exp(-C''m^b)$ の球上に存在し，一階微分も $\exp(C''m^b)$ 以下である．
+これは線形部分の逆を掛け，二階微分上界により非線形部分の
+Lipschitz 定数を $1/2$ 以下にして縮小写像を使えば従う．
+
+特に $|X_j|\le\exp(-m^c/4)$ $(j\in J)$ として，
+$(X_J,y(Q))$ の近くの逆枝は一意に $Q$ から続く．
+逆関数の一意性により $Q$ の小近傍でこの選択は正則で，
+重なりでも同じ $Q$ から出た枝は一致する．
+得られる点を $P$ とすると $d_{h_0}(P,Q)\le\exp(-m^c/5)$ であり，
+$\rho(P)=\rho(Q)+o(1)$ である．これは全切断の変化が
+各ノルムの下界に比べて小さいためである．
+また $j\in J$ で $X_j\ne0$ なら $|\ell_j(P)-S_j|\le C m^b$ である．
+差は $\log\|r_j\|^2-\log\|s_0\|^2$ で，積の計量を使えば零点でもこの式で延びる．
+
+\medskip\noindent
+\emph{従属変数と密度．}
+\eqref{hd:qp-region} で $\rho(q_y)$ を $\rho(Q)$，
+$D$ を $D'$，$H(w_i)$ を $\Re w_i+1/\Re w_i$ に替える．
+$a_i=S_i(p)$，$\tau=L-\sum_{j\in D'}S_j$ とする．
+上の逆枝で族の式は
+\[
+ X_k=\frac{t\,U(P)}{\prod_{j\in J\setminus\{k\}}X_j},\qquad
+ U=-\frac{F\prod_{j\in J}(r_j/s_0)}{\prod_{j\notin J}\sigma_j}
+\]
+となる．右辺の $U$ は線束の因子が相殺して関数である．
+$|U|,|1/U|,|\partial_{X_k}U|\le\exp(Cm^b)$ であり，
+$\tau-\sum_{i\in I}S_i\asymp\tau\ge Lm^{-1/4}$ の比較から，
+第9節と同じく恒等写像と $\Psi$ の両方で $X_k$ が縮小写像で定まる．
+ここで $\Psi$ は同節の実伸縮と虚平行移動である．
+特に $S_k=\tau-\sum_{i\in I}S_i+O(m^b)$．
+元の中心 $p$ では $\Phi$ の逆枝が固定半径で使えるから，
+$X_J$ を零にして $Q$ を取れる．$j\notin J$ では $\ell_j(p)\le m^a$ で，
+$\|F(p)\|\ge m^{-1}$ なので $\rho(Q)=O(m^a+\log m)$，
+$\tau(p)\ge c_1L$ となり，元の点はこの枝で得られる．
+
+この領域で，恒等写像と $\Psi$ の側での $\omega_t$ の引戻しを $\mu,\nu$ とする．
+随伴体積を比較する際には固定局所枠で
+$\prod_j\sigma_j+tF=(\prod_{j\notin J}\sigma_j)
+\prod_{j\in J}(s_0/r_j)\,(\prod_{j\in J} X_j-tU)$ と書く．
+二つの点は同じ $Q$ に $\exp(-m^c/5)$ 以内まで近づくから，
+前因子，$d\Phi$ の行列式，固定 Hermitian 重みの比はいずれも上下有界である．
+留数の補正因子も $1+o(1)$ であり，cap の比較は
+$S_j\gg m^b$ $(j\in J)$ と $S_k\asymp\tau$ から従う．
+これで $|f|=|\log(\mu^n/\nu^n)|\le C$ を得る．
+
+\medskip\noindent
+\emph{虚方向と境界．}
+まず $\lambda_i=l_i/d_i$ を正の有理数とする．ここで $l_i,d_i$ は正整数である．
+$w_i$ の虚方向には両写像に共通の周期 $4\pi d_i/a_i$ がある．
+実際，両側とも $X_i$ とその像が一致し，$X_k$ は小さい枝の一意性で一致する．
+この周期で割れば比較領域はコンパクトである．$Q$ の範囲はコンパクトで，
+$D'$ の全変数には $\tau$ の条件から深度上界があるためである．
+各 $\xi=\mu,\nu$ に対応する実際の像点での $\ell_j,\rho$ を
+$\ell_j^{(\xi)},\rho^{(\xi)}$ と書き，第9節と同じ $\psi,b_j$ を用いて
+\[
+ P_\xi=\frac{\rho^{(\xi)}}{m^b}
+ +\sum_{i\in I}\left(
+ \frac{\ell_i^{(\xi)}/a_i+a_i/\ell_i^{(\xi)}}{m^{1/8}}\right)^\beta
+ +\sum_{j\in D'\cup\{k\}}
+ \left(\frac{b_j}{L\psi(\ell_j^{(\xi)}/L)}\right)^\beta
+\]
+とする．$|S_j-\ell_j|\le C m^b$ と各 $S_j$ の下界により，
+各境界面で両 $P_\xi$ は正の定数以上である．
+\eqref{hd:qp-hessian} も成り立つ．実際，$i\in I$ では両側で $\ell_i\le C Lm^{-7/8}+O(m^b)<2\kappa L$ である．
+$D'\cup\{k\}$ の項も微分を要するのは
+$\ell_j\le 2\kappa L$ の範囲だけであり，そこで
+$|d\log\ell_j|_{g_t}\le C$，$-C h_0\le\ddc\ell_j\le C h_0$ となる．
+最初の評価は \cref{hd:coarse} と固定局所枠による．
+各冪の項を $\ell_j$ の関数 $A$ とすれば
+$|\ell_j A'|+|\ell_j^2 A''|\le C\beta A$ なので，
+$\ell_j$ の曲率からの寄与も $C\beta P_\xi\,\xi$ で抑えられる．
+補助切断の対数微分はこの評価に現れない．
+
+従って \eqref{hd:qp-small} が成立する．定数は共通周期に依存せず，
+比較領域自体も $\lambda_i$ に依存しない．各点で $\lambda_i$ の連続性を使うと
+全ての許容された実伸縮でこの評価が成立する．
+
+\medskip\noindent
+\emph{中心評価と接方向．}
+中心近くで $\Phi$ は固定半径で正則座標となり，補助切断は全て
+零から一様に離れている．$\eta=\min(1,\|F(p)\|)$ として
+第9節と同じ対数変数 $(w,\zeta,y')$ の半径 $c_2\eta$ の球を取る．
+独立な $X_j,y'$ の変化は $O(c_2\eta)$ であり，$T$ の外の切断は
+固定正数以上，$T\setminus J$ の深度は $O(m^a)$ のままである．
+このため $\rho(Q)=O(m^a+\log m)$ で，$\tau\ge c_3 L$ と
+$\|F(P)\|\ge c_3\eta$ を保てる．
+各点の半径 $c_4\eta$ の actual 球上で $j\in T$ の $X_j$ は
+$0<|X_j|<1$ を満たすから，局所 Schwarz 評価で
+\eqref{hd:qp-ell} の下界を得る．また随伴体積では
+$j\in T\setminus J$ について $dX_j$ を $d\log X_j$ に替えると
+$\sigma_j^{-1}$ の因子が固定有界な単元を除いて相殺する．
+これより同式の上界も得る．\eqref{hd:qp-C3} と平均による行の抽出は
+この局所球だけを使うので，中心での計量行列を $\mathcal G$ とすると
+\[
+ \mathcal G_{i\bar\lambda}=\tfrac12\delta_{i\lambda}+O(m^{-\theta/5})
+ \quad(i\in I),\qquad
+ (\mathcal G^{-1})_{I\bar I}=2\,{\mathrm{Id}}+O(m^{-\theta/6})
+\]
+が $\eta\ge m^{-\gamma_0}$ の下で従う．
+中心では $S_i-\ell_i$ とその微分が一様有界なので \eqref{hd:qp-gram} が従う．
+
+最後に補題後半の座標で $I=J\setminus\{k\}$ とし，$I$ が空なら結論は自明である．
+$m/2$ を下限に用いれば，上の議論で $T=J$，深度で選ぶ集合も $J$ 自身となる．
+ここで $B_0$ は固定した座標域で $J$ の外を除けるように大きく取る．
+$x_i\partial_{x_i}-x_k\partial_{x_k}$ に $s_i$ を掛けた接ベクトルを $V_i$
+とする．$s_k\ge L/2$ なので周囲での大きさは $O(e^{-m/3})$ であり，
+$X_j/x_j$ は中心付近で一様な非消滅単元であるから
+\[
+ dw_j(V_i)=-2\delta_{ij}s_i/S_j(p)+O(e^{-m/3})\quad(j\in I),
+ \qquad dy'(V_i)=O(e^{-m/3}).
+\]
+従って $\eta$ が下から離れることと行の評価から，
+$V_i$ の Hermitian 行列は $2\,{\mathrm{Id}}+O(m^{-\gamma})$ となる．
+実計量に戻して所要の制限を得る．
+\end{proof}
+
+\subsection{成分を保つ経路と輸送}
+\begin{proof}[\Cref{hd:snc-rate} の証明]
+\Cref{hd:snc-quant} と固定 mixed 座標内の
+\cref{hd:quant-mixed} の証明から，任意の深度部分集合に対する同じ
+冪誤差付き上界が成立する．
+\Cref{hd:additive} の下界では $f_\lambda$ は成分を無視した座標で作る．
+得られるのはまず座標差の Euclid ノルムの評価だが，最終訪問時刻について
+成分を記録した閉立方体で分割するので各区間の両端ではこれが $d_R$ に等しい．
+上界では各 $Q_{J,C,k}$ に対し \cref{hd:snc} の証明で選んだ
+pure 座標で残余を固定して，\cref{hd:additive} の曲げた線分を持ち上げる．
+\Cref{hd:snc-quant} の後半で全く同じ長さ評価が得られる．
+両端の像は指定した閉立方体に入るので，端点の有界な座標差は
+$d_R$ の有界な誤差であり，接続費用も有界である．
+これで加法誤差を得る．充填による GH 下界は固定した一成分の
+一般点の $2n$ 次元の球と，高々 $n$ 次元の有限個の立方体を比較する
+\cref{hd:optimal} の証明から従う．
+
+\eqref{hd:cell-mass} は成分を無視しても同じ積分で成立する．
+球の下界では，像の属する閉立方体に対応する pure 座標を使い，
+\cref{hd:ball} の箱に残余座標の固定小球も加える．
+その像は同じ閉立方体にあり，中心の像との $d_R$ は有界である．
+従って接続と Bishop--Gromov 比較で同じ下界が得られる．
+固定半径の球の像の $d_R$ 直径は加法誤差から有界なので，\eqref{hd:width} と
+有限立方体被覆を使う大偏差の証明もそのまま通る．
+
+$q\ge2$ とする．異なる成分頂点間の距離は $2R$ 以上である．
+実際，最初の最大座標以外が初めて $R$ になるまでに長さ $R$ 以上を要し，
+そこから元の座標が零に下がるまでにも長さ $R$ 以上を要する．
+各頂点の半径 $R/2$ の球内ではその座標が $R$ であり，
+他の座標を比例させる半径方向の変更は各閉立方体で定義できて
+貼合せと両立する．$E_i$ の像と $Re_i$ は共通の立方体にあるので
+\eqref{hd:radial-tail} は成分を無視した箱の上界から従う．
+よって \cref{hd:snc-weight} の重み誤差を用いて
+\cref{hd:best-transport} の上界を得る．
+下界では交わる一対 $D_i,D_j$ と $D_{\{i,j\}}$ の一つの成分を固定し，
+両試験点に同じ成分を指定する．二点間の距離は $2R-u-v$ 以上で，
+その成分の両座標が $R$ である点を経て等号となる．
+異なる成分頂点の距離が $2R$ 以上であれば二球の議論が使え，下界も従う．
+\end{proof}

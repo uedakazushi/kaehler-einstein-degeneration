@@ -1,10 +1,12 @@
 # Kähler–Einstein degeneration
 
-更新：2026-12-12 / v1.35（研究資料。Part IV v1.17、Part V v1.10）
+更新：2026-12-12 / v1.36（研究資料。Part IV v1.17、Part V v1.10）
 
-**最優先の研究**　[一般型超曲面の全超平面退化における負 Kähler–Einstein 計量の距離極限](papers/higher-dimensional-ke-limit.tex)（独立稿 v0.4、`hd:main`）に、Part V `conj:higher-dimensional-limit` の無条件証明案を収録した。一般位置・全交叉への横断性、固定 n≥2、d≥n+3 を仮定する。距離を R=log(−log|t|²) で割ったとき、極限は単位立方体を貼った有限複体。主定理の定性的証明は第5節までで完結する。内部点検中。外部査読・新規性の包括確認は未了。CP/PBE/TC の全検証や Lagrangian 同時実現は含めない。
+**最優先の研究**　[一般型超曲面の全超平面退化における負 Kähler–Einstein 計量の距離極限](papers/higher-dimensional-ke-limit.tex)（独立稿 v0.5、`hd:main`）に、Part V `conj:higher-dimensional-limit` の無条件証明案を収録した。一般位置・全交叉への横断性、固定 n≥2、d≥n+3 を仮定する。距離を R=log(−log|t|²) で割ったとき、極限は単位立方体を貼った有限複体。主定理の定性的証明は第5節までで完結する。内部点検中。外部査読・新規性の包括確認は未了。CP/PBE/TC の全検証や Lagrangian 同時実現は含めない。
 
 **定量的な強化**　[半平面方向の冪評価](papers/sections/hd_quantitative.tex) と [距離比較](papers/sections/hd_additive.tex) により、固定切断の全射 Λ_t の歪みは拡大前で O(1)、規格化後の GH 距離は上下とも 1/R の次数となる。全発散中間尺度での動く基点の極限、極限の直径と等号点対、確率体積の成分頂点への等分を記した。六次三様体の直径は √14 R+O(1)。[固定半径の球の体積と最適輸送誤差](papers/sections/hd_ball.tex) では、距離の歪みを A/R 以下に制限したとき、A_*≤A≤R/3 で最小の W_p 誤差が exp(−A/(2p))/R の次数となることを示す。[混合点での両側評価](papers/sections/hd_tangent.tex) は複数の対数深度の微分と水平持上げに適用できる。[研究方針](00_research_plan.md) · [研究ノート](research/notes.md) · [Cloud Codex](research/cloud-codex.md)。組版は `latexmk papers/higher-dimensional-ke-limit.tex`。
+
+**交叉の成分を区別する拡張**　[第13節](papers/sections/hd_snc.tex) と [第14節](papers/sections/hd_snc_rates.tex) に、滑らかな射影多様体 M 上の連結な被約単純正規交叉因子 D、K_M+D ample、横断的な切断による鉛筆への証明案を加えた。交叉の連結成分ごとに立方体を貼る。三枚の座標超平面と Fermat 三次超曲面からなる六次の例では、番号だけに基づく座標像は四重交叉の三点を同一視してしまう。主予想の全超平面の場合にはこの重複はない。
 
 **既存成果の独立した公表計画：** 数学的価値の最大化を基準に、曲面P0・Part IVの最小局所解析・Part Iの距離と実球体積漸近を優先する。[研究方針](00_research_plan.md)に実行順序・達成基準・担当を記した。中心定理の構成、入力の範囲、先行研究との差を確定し、五次の同時atlas/GH実現を公表範囲へ加える。六次の標準等重み同時実現も公表範囲へ加え、追加保持集合や条件付き解析拡張は独立した完成基準で進める。
 

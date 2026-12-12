@@ -62,7 +62,7 @@
 \hypersetup{pdftitle={Cubical limits of negative KE metrics on hypersurfaces},pdfauthor={}}
 \title{\bfseries 一般型超曲面の全超平面退化における\\負 Kähler--Einstein 計量の距離極限}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.4}
+\date{2026年12月12日\quad 研究草稿 v0.5}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -79,6 +79,7 @@ $\log(-\log |t|^2)$ で割ったときの全空間の極限を調べる．
 固定半径の球の体積を求め，歪みの制約の下で成分頂点への輸送誤差を最適化する．
 また混合点でも深度の微分と対応する接ベクトルの長さを両側から評価する．
 立方体複体の直径と全ての直径点対を決定し，任意の発散中間尺度での基点付き極限を記述する．
+さらに交叉の連結成分を記録し，対数標準束が豊富な単純正規交叉因子の横断的な鉛筆へ拡張する．
 \end{abstract}
 
 \section{対象と尺度}
@@ -171,6 +172,12 @@ Lagrangian 射影の歪みで制御される尺度で四型を与える．本稿
 ここで正則ベクトル場の積分評価と局所平均値不等式を使う．
 これらの追加結果を距離極限の入力に戻すことはない．
 
+最後に \cref{hd:snc,hd:snc-rate} では，滑らかな射影多様体 $M$ 上で
+$K_M+D$ が ample である連結な被約単純正規交叉因子 $D$ と，
+全交叉に横断的な切断による鉛筆についても距離極限と収束の次数を求める．
+各交叉の連結成分を区別することが必要である（\cref{hd:snc-counter}）．
+任意の特異な中心ファイバーや任意の平滑化を扱うものではない．
+
 \input{sections/hd_volume_heat}
 \input{sections/hd_pure_limit}
 \input{sections/hd_mixed}
@@ -182,6 +189,9 @@ Lagrangian 射影の歪みで制御される尺度で四型を与える．本稿
 \input{sections/hd_additive}
 \input{sections/hd_ball}
 \input{sections/hd_tangent}
+\input{sections/hd_snc}
+\input{sections/hd_snc_rates}
+\clearpage
 \begin{thebibliography}{99}
 \bibitem{aubin} T.~Aubin, Équations du type Monge--Ampère sur les variétés kählériennes compactes,
 \emph{Bull. Sci. Math.} (2) \textbf{102} (1978), 63--95.
