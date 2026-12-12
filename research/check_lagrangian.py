@@ -1,4 +1,4 @@
-"""Finite checks for lg:transport, lg:cohomology, lg:relative, lg:profile, lg:radial and lg:inc."""
+"""Finite checks for lg:transport, lg:cohomology, lg:relative, lg:profile, lg:radial, lg:inc and lg:thin."""
 from itertools import combinations
 from math import comb, exp, log, pi, sqrt
 from fractions import Fraction
@@ -199,6 +199,39 @@ def check_incidence_transport(r, e, h, winding):
     return err
 
 
+def check_sparse_projection(n, h):
+    # Rational coordinates with ties near and below the n-skeleton.
+    # The last input is the weight of a point in the ambient simplex.
+    b = [Fraction(i + 1, h * (h + 1) // 2) for i in range(h)]
+    b += [Fraction(0)] * (n + 5 - h)
+    extra = [1 + (i % 3) for i in range(len(b))]
+    eps = Fraction(1, 1000 * n * n)
+    data = [(1 - eps)*v + eps*Fraction(a, sum(extra)) for a, v in zip(extra, b)]
+
+    def retract(point):
+        threshold = sorted(point, reverse=True)[n + 1]
+        w = [max(Fraction(0), v - threshold) for v in point]
+        return [v / sum(w) for v in w]
+
+    out = retract(data)
+    assert retract(b) == b and retract(out) == out
+    assert sum(out) == 1 and sum(v > 0 for v in out) <= n + 1
+    assert retract(data[::-1]) == out[::-1]
+    assert sum(abs(x-y) for x,y in zip(out,b)) <= 8*(n+1)*eps
+    # Vertex images of the affine difference map D are the unit
+    # vectors and minus their sum. The determinant of I + 11^t is n+2.
+    m = n + 1
+    rows = [[1 + int(i == j) for j in range(m)] for i in range(m)]
+    det = Fraction(1)
+    for i in range(m):
+        assert rows[i][i] != 0
+        det *= rows[i][i]
+        for j in range(i+1, m):
+            scale = Fraction(rows[j][i], rows[i][i])
+            rows[j] = [y-scale*x for x,y in zip(rows[i], rows[j])]
+    assert det == n+2
+
+
 if __name__ == "__main__":
     for k in range(1, 33):
         check_weights(k)
@@ -226,3 +259,8 @@ if __name__ == "__main__":
               for r in range(1, 6) for e in (1, 2, 3)
               for h in range(1, r+1) for winding in (-2, 0, 1)]
     print(f"PASS: {len(errors)} changes of normal variables, max full moment error {max(errors):.4g}")
+
+    cases = [(n, h) for n in range(2, 13) for h in range(1, n+2)]
+    for case in cases:
+        check_sparse_projection(*case)
+    print(f"PASS: {len(cases)} rational skeleton retractions and affine ranks")

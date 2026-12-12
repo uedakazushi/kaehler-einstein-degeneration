@@ -1,10 +1,10 @@
 # 研究ノート：一般型超曲面のKE退化
 
-更新：2026-12-12 / v1.43（Part IV本文はv1.17、Part V本文はv1.10）
+更新：2026-12-12 / v1.44（Part IV本文はv1.17、Part V本文はv1.10）
 
 ## 任意次元 actual KE–Lagrangian–GH 同時実現：部分結果と未解決点
 
-[同時実現稿 v0.6](../papers/ke-lagrangian-realization.tex) の `lg:goal` は未解決。距離稿の定性版を並行して検証する。
+[同時実現稿 v0.7](../papers/ke-lagrangian-realization.tex) の `lg:goal` は未解決。距離稿の定性版を並行して検証する。
 
 | 論点 | 結果と制限 |
 | --- | --- |
@@ -27,8 +27,10 @@
 | 共通の積模型 | `lg:sim`・`lg:tame`。交叉の本数の昇順で零切断上の Kähler 形式を滑らかな最大値で指定し、深い法線項で一次の誤差を吸収する。各固定残余の互いに素な近傍で一つの全域形式と actual への共通の移送を得る。tame な変更には原始形式の評価が必要。 |
 | 漸近全体積 | `lg:large-volume`。成分ごとに射影自己同型で大きな体積を一つの moment 球に入れ、全交叉を同時に扱う。第16節と異なり境界の葉も等方的であるが、領域の間に未被覆部が残る。制限した ambient 距離と制限確率体積で同じ極限を得る。 |
 | 法線の移行 | `lg:inc`・`lg:unit-change`。I=J∪E、x_j=u_j∏v_e^{B_je} で列和一。新しい円の周期1の moment は ν_e=q_e−∑B_je q_j。全位相を保つ移送は還元上で G^J(G^I)⁻¹ になり開襟で全葉が一致する。単元の変更後は追加の円作用を共役する。 |
+| 全葉の次元 | `lg:thin`・`lg:thin-mass`。第16節の全域の結論に加えて全葉の Hausdorff 次元が n 以下。各球は境界も含めて標準 moment の全葉を保ち、成分ごとの d 個の開単体で漸近全体積を得る。連結成分商を取る前の像が重なっても各球を分離できる。 |
+| 残余葉の障害 | `lg:residual-dimension`。閉球を全葉の合併とし、球の像が可縮で球の径が零に行くなら、球の外で被覆次元 n 以上の葉が必要。相対 Vietoris–Begle と Hurewicz の次元不等式を適用する。`lg:no-arc` は球の特定の選び方で残余から非定数の滑らかな弧を排除する。従って全葉の次元上界と正則部全測度性を同時に要求しても、特異葉の有限等方的層状化は従わない。 |
 
-次は一つの下位交叉 J で、上位 I の各開襟の全葉を保って内部まで延長する。まず全端の座標変換を第19節の単項式・単元と、零切断に沿って恒等に近い残余変換に分ける。開襟の残余形式を同じ類の大域形式から同時に誘導し、複数の端が交わるときの位相と周期の整合を点検する。第18節の指定は互いに素な部分だけであり、接着の量化を入れ替えられない。第16節の補強には球の外面を一点に潰さず moment のまま残して、迫る同心球面の像を外面と分離する案がある。ただし残った零体積集合での有限層状化が必要である。曲面の [依存表](https://github.com/uedakazushi/surface-lagrangian-torus-fibration/blob/main/research/ke-dependencies.md) と三次元の [相対問題](https://github.com/uedakazushi/threefold-lagrangian-torus-fibration/blob/main/00_research_plan.md) を参照。強い目標には高次残余と成分の相対充填、全域被覆、特異葉の有限 isotropic stratification と Hausdorff 性を同時に要する。固定段階→小さい t→遅い対角選択の順を守る。
+次は一つの下位交叉 J で、上位 I の各開襟の全葉を保って内部まで延長する。まず全端の座標変換を第19節の単項式・単元と、零切断に沿って恒等に近い残余変換に分ける。開襟の残余形式を同じ類の大域形式から同時に誘導し、複数の端が交わるときの位相と周期の整合を点検する。第18節の指定は互いに素な部分だけであり、接着の量化を入れ替えられない。第20節の球配置は強い目標に使えない。別の配置でも球外の全ての葉を n 次元測度零にすることはできず、正次元の等方的な部分を設計する必要がある。全域の基底に多面体性を課していない点に注意。曲面の [依存表](https://github.com/uedakazushi/surface-lagrangian-torus-fibration/blob/main/research/ke-dependencies.md) と三次元の [相対問題](https://github.com/uedakazushi/threefold-lagrangian-torus-fibration/blob/main/00_research_plan.md) を参照。強い目標には高次残余と成分の相対充填、全域被覆、特異葉の有限 isotropic stratification と Hausdorff 性を同時に要する。固定段階→小さい t→遅い対角選択の順を守る。
 
 ## 任意次元 actual GH の証明案と点検箇所
 

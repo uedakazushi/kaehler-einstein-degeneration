@@ -1141,10 +1141,10 @@
   },
   "lagrangian_draft": {
     "verified_date": "2026-12-12",
-    "version": "0.6",
+    "version": "0.7",
     "command": "latexmk papers/ke-lagrangian-realization.tex",
     "engine": "LuaHBTeX 1.18.0",
-    "pages_visually_reviewed": 57,
+    "pages_visually_reviewed": 63,
     "synctex": true,
     "log_free_of": [
       "Overfull",
@@ -1159,7 +1159,7 @@
     ],
     "warnings": "Japanese font configuration and size substitutions",
     "sha256": {
-      "papers/ke-lagrangian-realization.tex": "adc42a855e4237ed7b4010d6e284e3664e1be00b9d6ff3040bb5fe84e35222b7",
+      "papers/ke-lagrangian-realization.tex": "68ad9102d9bd2065e57f2c920af117bbfc19b8e39864b27e640bf74ac38bca01",
       "papers/sections/lg_transfer.tex": "b7e0be96a9a6e874f66e9cfc6a687f21558520e0d52b3f0b2a3df4980c46e302",
       "papers/sections/lg_rank.tex": "d73d9be64963832af6fdebb3efdde0075a1de2d6152e19a0558f7263e490e17f",
       "papers/sections/lg_transport.tex": "695ae61adcf0189260c5df7a63bc1f9fea7429e1be22c9293db4ab3a0e43fab8",
@@ -1178,19 +1178,20 @@
       "papers/sections/lg_energy.tex": "b4832665bcf92ed0d59e77026b1d099959a543b2a1ee79c5e6415e9307afda44",
       "papers/sections/lg_simultaneous.tex": "78ac8ef5a306ab8b904b96551b6f7b806ba18badf3ebc073fe846587349476cf",
       "papers/sections/lg_incidence.tex": "20900298395144c99b04608e5721ee4fa47bdee50bf8a9ef37a4e35ec469f47a",
-      "research/check_lagrangian.py": "018e992b0d472ae26b04e5374e9e1f0c0cb228f2e3d56c4177510d2a747d02d5",
-      "build/ke-lagrangian-realization.pdf": "a9d00038fca76f86f2cc3b706306688359af78369bb635d1af35020933f9658f"
+      "papers/sections/lg_thin.tex": "f08da1c8826052aa9dc77c1280e35a04d37a0379ba82b412db362fef74740035",
+      "research/check_lagrangian.py": "ce6e8240dfc37e5eda8c2ef428e66ba4851ad353b358825b807fc400905bd719",
+      "build/ke-lagrangian-realization.pdf": "5bd53e5752ad64b3d410fd78495fab7b58b3ea0f29537536bdb494ef551953ff"
     },
     "checks": {
-      "research/check_lagrangian.py": "32 weight paths and 29253 limiting residue matrix entries, 28 incidence graphs, 120 model derivative tests, 80 radial derivatives, 135 changes of normal variables, exit 0"
+      "research/check_lagrangian.py": "32 weight paths and 29253 limiting residue matrix entries, 28 incidence graphs, 120 model derivative tests, 80 radial derivatives, 135 changes of normal variables, 88 rational retractions and affine ranks, exit 0"
     },
     "scope": "Internal checks of partial results. Global simultaneous realization open.",
     "final_checks": {
-      "section_sources": 18,
-      "distinct_tex_labels": 109,
-      "distinct_referenced_labels": 83,
+      "section_sources": 19,
+      "distinct_tex_labels": 117,
+      "distinct_referenced_labels": 89,
       "unresolved_tex_references": 0,
-      "pdf_link_annotations": 339,
+      "pdf_link_annotations": 366,
       "unresolved_internal_pdf_targets": 0,
       "latex_workshop_recipe_via_shell": "latexmk -norc -r \"$PWD/.latexmkrc\" \"$PWD/papers/ke-lagrangian-realization.tex\" confirmed current outputs. No VS Code GUI run."
     }
