@@ -1,10 +1,10 @@
 # 研究ノート：一般型超曲面のKE退化
 
-更新：2026-12-12 / v1.47（Part IV本文はv1.17、Part V本文はv1.10）
+更新：2026-12-12 / v1.48（Part IV本文はv1.17、Part V本文はv1.10）
 
 ## 任意次元 actual KE–Lagrangian–GH 同時実現：全域の証明案と要検証箇所
 
-[同時実現稿 v0.10](../papers/ke-lagrangian-realization.tex) の `lg:result`（定理26.3）に `lg:goal` の無条件証明案がある。内部検証中。第17–18節および第21–26節が直接の経路。距離稿の定性版を並行して検証する。
+[同時実現稿 v0.11](../papers/ke-lagrangian-realization.tex) の `lg:result`（定理26.3）に `lg:goal` の無条件証明案がある。内部検証中。第17–18節および第21–27節が直接の経路。定理27.1では B_t=K、p_t=id。距離稿の定性版を並行して検証する。
 
 | 論点 | 結果と制限 |
 | --- | --- |
@@ -37,8 +37,12 @@
 | 同時規格化 | `lg:coherent-primitive`・`lg:normalized`・`lg:one-form`。q_J の基準を全て ε に拡張し D=2πk−dε。各成分で円方向を消した原始形式を一度だけ作り、全ての面で降ろす。source に接する完全微分補正を角の関数の延長で行う。各残余で一つの形式に関して面上の葉が一致すればよい。 |
 | 相対 Liouville 場 | `lg:relative-liouville`・`lg:critical-split`。初期の対数ポテンシャルの端での増加を全体と source 上で維持し、各面で外向きにする。source 上の Morse 臨界点近くで法線に b log(1+∣w∣²/b^(5/2)) を加え、積にする。残る source 上の場への射影は対数切断した完全微分で行う。 |
 | 強い全域同時実現 | `lg:relative-skeleton`・`lg:fill`・`lg:result`。臨界値の間の摂動を source 内外で分け、安定多様体が等方的でその閉包が層の合併になることを示す。角付き領域の境界で上位の全葉を引き戻し、逆流で錐の内部を埋める。固定閾値での同じ射影から全点対 GH・合併径 O(1)・確率測度極限。内部検証中。 |
+| 立方体複体への直接射影 | `lg:direct`・`lg:all-dimension`。残余商 M_J は J の外の高々 N−∣J∣ 個の正座標からなる錐。1/R を境に各面に沿って q と錐の座標を貼り、商全体を K と同定。全葉に n 次元の層があることを、骨格から位相トーラスへの全射と Sard の定理で示す。 |
+| 直接射影の確率体積 | `lg:direct-mass`。法線円板の積分と包除で残余体積 D_J(q)^a/a! を得る。唯一の最大添字 j ごとに質量 1/d、W_p は 1/R の次数。有限 t で頂点に原子があるという主張は含まない。距離稿の別の切断写像に対する収束率と区別する。 |
 
-次は第22–26節の証明全体の独立監査。第24節で境界円板上の周期と角での滑らかな延長、第25節で全段階に先立つ上下界の選択と source の法線の反発、第26節で source を保つ Morse–Smale 摂動が本当に全方向の横断性を与えるか、閉包条件と基底の次元を確認する。第20節の球配置は強い目標に使えない。別の配置でも球外の全ての葉を n 次元測度零にすることはできず、正次元の等方的な部分を設計する必要がある。全域の基底に多面体性を課していない点に注意。曲面の [依存表](https://github.com/uedakazushi/surface-lagrangian-torus-fibration/blob/main/research/ke-dependencies.md) と三次元の [相対問題](https://github.com/uedakazushi/threefold-lagrangian-torus-fibration/blob/main/00_research_plan.md) を参照。強い目標には高次残余と成分の相対充填、全域被覆、特異葉の有限 isotropic stratification と Hausdorff 性を同時に要する。固定段階→小さい t→遅い対角選択の順を守る。
+第22–27節で座標と面、相対構成、閉包条件、立方体複体への同定と残余体積を内部点検した。点検の範囲は [出典と検証](source-audit.md) を参照。次は定理27.1からの依存を中心に公表用に再構成し、一次文献と外部検証で反例・追加仮定の有無を調べる。作用 atlas は独立の強化目標である。
+
+第20節の球配置は強い目標に使えない。別の配置でも球外の全ての葉を n 次元測度零にすることはできず、正次元の等方的な部分を設計する必要がある。第27節では多面体の基底を構成できた。曲面の [依存表](https://github.com/uedakazushi/surface-lagrangian-torus-fibration/blob/main/research/ke-dependencies.md) と三次元の [相対問題](https://github.com/uedakazushi/threefold-lagrangian-torus-fibration/blob/main/00_research_plan.md) を参照。強い目標には高次残余と成分の相対充填、全域被覆、特異葉の有限 isotropic stratification と Hausdorff 性を同時に要する。固定段階→小さい t→遅い対角選択の順を守る。
 
 ## 任意次元 actual GH の証明案と点検箇所
 

@@ -62,30 +62,24 @@
 \hypersetup{pdftitle={Lagrangian projections in negative KE degenerations},pdfauthor={}}
 \title{\bfseries 負 Kähler--Einstein 退化の距離極限を実現する\\Lagrangian 射影に向けて}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.10}
+\date{2026年12月12日\quad 研究草稿 v0.11}
 \begin{document}
 \maketitle
 \begin{abstract}
-一般型超曲面の全超平面退化に対し，連続な射影を通じた距離と測度の極限の実現を，
-その全ファイバーにおける深度の振幅へ帰着する．最大交叉の周期から基底の最高次
-コホモロジーと正則部の成分数に下界を得る．また実際の負 Kähler--Einstein 形式に
-関するトーラス作用を，混合点の全軸を含めて構成する．一つの交叉の残余次元が
-零または一の場合，固定した切断領域の全葉に対する Lagrangian 射影を得る．
-さらに全ての残余曲線と最大交叉を全葉で接着し，$n$ 重交叉の和の固定近傍を覆う
-連結領域で，制限した ambient 距離について同じ射影で極限を実現する．
-高次の残余では還元形式が滑らかになる巡回被覆を決定する．
-全 moment を保つ流を用いて，残余内部の明示模型と境界での構成に問題を分ける．
-残余が曲面なら，法線 moment の壁を含む同時還元により，残余のホモトピー型を持つ
-内部領域で実際の形式に関する束を構成する．さらに全域で特異葉の層状化を除く
-同時実現を得る．全葉の Hausdorff 次元を $n$ 以下に抑えても，
-正次元の滑らかな層を一つも持たない $n$ 次元の葉が生じうることを示す．
-強い目標に向け，ポテンシャル差のエネルギーで周期を保つ移送を与える．
-複数の積模型を一つの形式に入れ，漸近全体積を持つ有限個の領域で
-特異葉も含む構成を得る．さらに単項式で法線を移す開襟では，
-巻き数による moment の変換と全葉の一致を示す．全交叉を覆う共通形式を構成し，
-一つの閾値での分割により，強い目標を退化パラメータに依存しない
-角付き残余領域の相対充填へ帰着する．さらに面と source を保つ移送と，
-角を持つ境界からの錐による帰納を使って全域同時実現の証明案を与える．
+一般型超曲面が一般位置の超平面の和に退化するとき，実際の負 Kähler--Einstein
+形式に関する全域の Lagrangian トーラス射影と，同じ写像による
+Gromov--Hausdorff 極限の同時実現の証明案を与える．
+基底は極限の立方体複体そのものに取る．全ファイバーは連結で，
+有限個の滑らかな等方的層に分かれ，最高次元の層を持つ．
+正則部の逆像は全体積を持ち，確率体積は成分頂点の等重み原子測度に収束する．
+全交叉を覆う一つの形式を作り，実際の形式へ有界変位で移送する．
+共通の閾値で切った各領域のトーラス商は法線 moment の多面体と
+退化パラメータに依存しない角付き領域の積である．
+全ての面と source を保つ簡約形式の規格化の後，境界の円束を使って
+交叉の残余次元の昇順に葉を作る．内部への延長には source に接する
+Liouville 場を使い，その安定多様体から錐の頂点の層状化を得る．
+比較のため，局所構成と全域の弱い存在も扱い，全葉の次元上界だけでは
+滑らかな層状化が従わないことを示す．
 \end{abstract}
 
 \section{問題と依存関係}
@@ -121,9 +115,13 @@ $d_{g_t}/R$ の GH 近似と，確率体積の成分頂点への等分を実現�
 ここでの層状化には有限性，滑らかな等方的層と閉包の条件を課し，Whitney 条件は主張しない．本稿の残余領域と切断は固定してから $t$ を小さくする．
 \Cref{lg:tops,lg:curve,lg:local-mixed-block} は各領域の結果であり，
 \cref{lg:joined} ではこれらのうち残余次元が一以下の部分を同時に接着する．
-\Cref{lg:result} がこの問題に対する本稿の証明案であり，内部検証中である．
+\Cref{lg:result,lg:direct,lg:all-dimension,lg:direct-mass} が本稿の証明案であり，内部検証中である．
+$B_t=K$，$p_t=\id$ と取れ，$\pi_t$ は固定深度写像 $A_t$ と一様に
+$O(1/R)$ だけ異なる．各ファイバーの ambient 直径は $O(1)$ であり，
+各ファイバーに $n$ 次元の滑らかな Lagrangian 層がある．
+$\pi_t$ の第 $j$ 座標だけが一となる領域の確率質量は各 $t$ で厳密に $1/d$ である．
 直接の経路は \cref{lg:global-energy,lg:tame} と
-\cref{lg:twisted-section,lg:system-section,lg:faces-section,lg:normalize-section,lg:weinstein-section,lg:filling-section}
+\cref{lg:twisted-section,lg:system-section,lg:faces-section,lg:normalize-section,lg:weinstein-section,lg:filling-section,lg:direct-section}
 である．弱い同時実現や個別の曲面充填はその仮定に含めない．
 
 \subsection*{先行研究との関係}
@@ -182,6 +180,7 @@ source に接する場の安定多様体と境界に出る葉を別々に扱い�
 \input{sections/lg_normalize}
 \input{sections/lg_weinstein}
 \input{sections/lg_filling}
+\input{sections/lg_direct}
 \begin{thebibliography}{99}
 \bibitem{hd} 同研究の距離稿，『一般型超曲面の全超平面退化における負 Kähler--Einstein 計量の距離極限』，
 \href{https://github.com/uedakazushi/kaehler-einstein-degeneration/tree/3cad4205dc048ac2ae34f9c47ed658b9ae6033e6/papers}{v0.5，3cad420}．
@@ -193,6 +192,8 @@ source に接する場の安定多様体と境界に出る葉を別々に扱い�
 \bibitem{fp} J. Fernández de Bobadilla and T. Pełka, Fibrations by Lagrangian tori for maximal Calabi--Yau degenerations and beyond, \href{https://arxiv.org/abs/2312.13248v4}{arXiv:2312.13248v4}.
 \bibitem{aak} M. Abouzaid, D. Auroux and L. Katzarkov, Lagrangian fibrations on blowups of toric varieties and mirror symmetry for hypersurfaces, \href{https://arxiv.org/abs/1205.0053v4}{arXiv:1205.0053v4}.
 \bibitem{em} J. D. Evans and M. Mauri, Constructing local models for Lagrangian torus fibrations, \href{https://arxiv.org/abs/1905.09229v3}{arXiv:1905.09229v3}.
+\bibitem{am} A. Abbondandolo and P. Majer, Stable foliations and CW-structure induced by a Morse-Smale gradient-like flow, \href{https://arxiv.org/abs/2003.07134v2}{arXiv:2003.07134v2}.
+\bibitem{weber} J. Weber, The Morse-Witten complex via dynamical systems, \href{https://arxiv.org/abs/math/0411465v2}{math/0411465v2}.
 \bibitem{bj} A. V. Bolsinov and B. Jovanovi\'c, Non-commutative integrability, moment map and geodesic flows, \href{https://arxiv.org/abs/math-ph/0109031v2}{math-ph/0109031v2}.
 \bibitem{hypersurf} 超曲面上の Lagrangian 射影の研究稿，\href{https://github.com/uedakazushi/hypersurface-torus-fibrations/blob/7120b6f5b51b7a05e2cacc8daf8c478ff117e4de/papers/hypersurface-torus-fibrations.tex}{7120b6f}，\texttt{prop:weak-existence}．
 \end{thebibliography}

@@ -1,5 +1,5 @@
-"""Finite checks for lg:transport, lg:cohomology, lg:relative, lg:profile, lg:radial, lg:inc, lg:thin, lg:star-leaves, lg:faces-model and lg:normalized."""
-from itertools import combinations
+"""Finite checks for lg:transport, lg:cohomology, lg:relative, lg:profile, lg:radial, lg:inc, lg:thin, lg:star-leaves, lg:faces-model, lg:normalized, lg:direct and lg:direct-mass."""
+from itertools import combinations, product
 from math import comb, exp, log, pi, sqrt
 from fractions import Fraction
 
@@ -307,6 +307,42 @@ def check_aggregate_volume(n, d):
     assert total == d
 
 
+def check_cubical_seams(d):
+    # Use the normalized logarithmic parameter on the high side.
+    # Reconstruct the low side via the successive cones, allowing all ties.
+    delta = Fraction(1, 3)
+    N = d - 2
+    grid = (0, delta/2, delta, (1+delta)/2, 1)
+    tests = 0
+    for w in product(grid, repeat=d):
+        if max(w) != 1 or sum(bool(x) for x in w) > N:
+            continue
+        high = {j for j, x in enumerate(w) if x > delta}
+        ties = {j for j, x in enumerate(w) if x == delta}
+        for k in range(len(ties)+1):
+            for chosen in combinations(ties, k):
+                active = high.union(chosen)
+                u = {j: (w[j]-delta)/(1-delta) for j in active}
+                z = {j: x/delta for j, x in enumerate(w) if j not in active and x}
+                assert max(u.values()) == 1 and len(z) <= N-len(active)
+                face = {}
+                radius = Fraction(1)
+                while z:
+                    step = max(z.values())
+                    assert 0 < step <= 1
+                    radius *= step
+                    block = {j for j in z if z[j] == step}
+                    if not face:
+                        assert (block if step == 1 else set()) == ties-active
+                    face.update({j: radius for j in block})
+                    z = {j: x/step for j, x in z.items() if j not in block}
+                back = tuple(delta+(1-delta)*u[j] if j in active
+                             else delta*face.get(j, 0) for j in range(d))
+                assert back == w
+                tests += 1
+    return tests
+
+
 if __name__ == "__main__":
     for k in range(1, 33):
         check_weights(k)
@@ -351,3 +387,6 @@ if __name__ == "__main__":
     for n, d in samples:
         check_aggregate_volume(n, d)
     print(f"PASS: {len(samples)} total volumes from residual faces")
+
+    tests = sum(check_cubical_seams(d) for d in (5, 6))
+    print(f"PASS: {tests} cubical charts including all seam choices on the test grid")

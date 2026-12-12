@@ -12,7 +12,7 @@ $C_J$ には接する場を作る．各 $B_J$ で場を別々に選ぶ．
 $\mathcal L_Z\sigma_J^*=\sigma_J^*$ を満たす滑らかな場 $Z$ がある．
 各境界面で厳密に外向き，$C_J$ に接し，
 内点にだけ臨界点を持つ Morse 関数 $\Phi$ が存在して，
-その臨界点以外では $d\Phi(Z)>0$，各臨界点の近くで $Z$ はある計量での
+その臨界点以外では $d\Phi(Z)>0$，臨界値は相異なり，各臨界点の近くで $Z$ はある計量での
 $\Phi$ の勾配である．$C_J$ 上の臨界点では横断方向は正時間で反発的であり，
 局所安定多様体は $C_J$ 内にある．
 \end{theorem}
@@ -86,7 +86,18 @@ $\sigma_J^*$ の原始形式を
 \end{equation}
 と取る．$\beta$ には \cref{lg:system} の更新ごとの原始形式の制限と
 $\epsilon\sum_J(\alpha_j-\alpha_j^0)|_{D_J}$ の和を使う．
-角の差は滑らかである．ここで次の二点が重要である．
+角の差は滑らかである．明示すると $\kappa=k\omega_{\FS}+d\Theta$，
+$\Theta$ は \cref{lg:system} の $-\xi\beta$ の各段の和として，制限を省けば
+\[
+ \lambda=\Theta+\sum_{e\notin J}
+ \big(m_T(V_e)\alpha_e-2\pi w\alpha_e^0\big)
+ +\epsilon\sum_{j\in J}(\alpha_j-\alpha_j^0).
+\]
+実際 $(d-r)w=k-r\epsilon/(2\pi)$ より微分は $\sigma_J^*$ である．
+初期の \eqref{lg:splice} の変更は既に $\phi$ に入っている．
+全ての管の選択と $\epsilon$ の固定後，各 $B_J$ はコンパクトであり，
+$e\notin J$ の初期・中間・最終のノルム二乗の全てで
+$V_e\ge2\sqrt T$ となるように $T$ を取れる．ここで次の二点が重要である．
 \begin{enumerate}
 \item $I$ での変更が $D_J$ に影響するのは $I\supsetneq J$ のときだけである．
 実際，$J\not\subset I$ なら台が交わらず，$J=I$ なら
@@ -157,7 +168,7 @@ $\sigma_J^*$ も $\ddc$ の差だけ変える．
 臨界値も各臨界点の近くで定数を加えて相異なるようにしてよい．
 これらの小摂動は通常の微分の零切断への横断性による．
 変更後を $\Phi,\omega,\lambda'=d^c\Phi+\beta$ と書く．
-$d\lambda'=\omega$ であり，$\beta=0$ の所では Liouville 場は
+$d\lambda'=\omega$ であり，$\supp\beta$ の外では Liouville 場は
 $\Phi$ の勾配の半分で，$C_J$ への制限でも同じである．
 特に $C_J$ 上の臨界点付近では積表示により既に場は $C_J$ に接している．
 
@@ -174,7 +185,7 @@ $Z+uY$ $(0\le u\le1)$ は $d\Phi$ について一様に正であり，
 接する全ての境界面で厳密に外向きである．
 このときの余裕は固定した $\epsilon$ に依存してよい．
 
-$C_J$ への管状距離 $r'$ の対数に関する切断 $\chi$ を取り，
+角の外まで延ばした $C_J$ への管状距離 $r'$ の対数に関する切断 $\chi$ を取り，
 上記近傍内に台を持ち，$C_J$ 近くでは一，$r'|d\chi|$ は任意に小さくする．
 $H$ が既に零の臨界点近傍では切断条件は不要である．
 $\lambda'$ に $d(\chi H)$ を足すと場は $Z+\chi Y$ と

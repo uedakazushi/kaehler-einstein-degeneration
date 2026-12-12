@@ -1,0 +1,166 @@
+% !TeX root = ../ke-lagrangian-realization.tex
+\section{立方体複体そのものへの射影}
+\label{lg:direct-section}
+\Cref{lg:fixed-p} は固定閾値より外の座標を零とする．
+\Cref{lg:fill} で構成した商には，それらの座標に残余錐の情報を保つ表示がある．
+
+\begin{theorem}\label{lg:direct}
+\Cref{lg:result} で $B_t=K$，$p_t=\id$ と取れる．このとき
+\[
+  \sup_{x\in X_t} d_\square(\pi_t(x), A_t(x))=O(1/R).
+\]
+正則開部分は $K$ の最上次元の立方体の内部の開部分に取れる．
+\end{theorem}
+\begin{proof}
+各残余の商を
+\[
+ M_J=\{z\in[0,1]^{J^c}:|\supp z|\le N-|J|\}
+\]
+と同定する．$|J|=N$ なら一点である．$a=N-|J|>0$ とし，
+$L_J$ を \cref{lg:fill} の境界の商とする．
+$e$ の面から来る $L_J$ の部分は帰納により
+$z_e=1$ とした $M_{J\cup\{e\}}$ である．
+複数の面が交わると，対応する全ての座標を一にした部分で同定される．
+実際，二つの像が交われば対応する境界葉全体がその二面の交わりに入る．
+逆に，これらの座標が一であれば，帰納による上位の面表示により
+その交わりから来る．従って $L_J$ は $\max z_i=1$ の部分と同相である．
+錐の半径 $e^{-s}$ をこのベクトルに掛け，頂点を零に写して $M_J$ を得る．
+いずれの同定もコンパクト空間から Hausdorff 空間への連続全単射である．
+
+$Z_{J,t}$ 上では \cref{lg:one-form} の証明の商を $P_J\times M_J$ とし，
+$\delta=1/R$ として
+\begin{equation}\label{lg:direct-coordinates}
+ w_j=\delta+(1-\delta)
+       \frac{\log((\epsilon+1/L)/(q_j+1/L))}{\log(1+\epsilon L)}
+ \quad(j\in J),\qquad w_i=\delta z_i\quad(i\notin J)
+\end{equation}
+と置く．これは $K$ のうち $J$ 上で $w_j\ge\delta$，
+$J$ 外で $w_i\le\delta$ となる部分への同相である．
+実際，各 $q_j$ を $[0,\epsilon]$ で厳密に単調に変換し，
+$\min q_j=0$ は $\max w_j=1$ に対応する．
+$e$ の面では $z_e=1$ と $q_e=\epsilon$ がともに $w_e=\delta$ になり，
+他の座標も \cref{lg:normalized} によって一致する．
+任意の $w\in K$ に対し $\{i:w_i>\delta\}\subseteq J\subseteq
+\{i:w_i\ge\delta\}$ が可能な表示の全てである．
+いずれも最大の選択の表示に同一視される．
+従って全体で商から $K$ への同相を得る．
+
+正則部では，$j_0$ が唯一の最小添字で，$w_{j_0}=1$，
+$j\in J\setminus\{j_0\}$ では $\delta<w_j<1$ である．
+残る正の座標は相異なる $a$ 個の添字に対応し，
+$\delta>w_{e_1}>\cdots>w_{e_a}>0$ である．
+実際，錐の半径を帰納に沿って $r_1,\ldots,r_a\in(0,1)$ とすると，
+$w_{e_i}=\delta r_1\cdots r_i$ となる．
+これらの変換は開領域で滑らかな逆を持つから座標を替えても
+正則部分は滑らかな束である．$a=0$ では残余座標はない．
+
+$J$ の各座標で $Rw_j=-\log(q_j+1/L)+O_\epsilon(1)$，
+それ以外では $Rw_i\le1$ である．従って \cref{lg:fixed-suffices}
+と同じ比較を $P_t$ で移送した後に使えば，$A_t$ との座標差は $O(1/R)$ である．
+実際，$v,w\in K$，$\|v-w\|_\infty<1$ なら，共通の台上で
+$\max(v_i,w_i)$，その外で零とする点は両方の最大値の添字で一となる．
+これを経て各立方体内の線分で結べば
+$d_\square(v,w)\le2\sqrt n\|v-w\|_\infty$ となる．
+全射性，連結性と全層は保たれ，
+\eqref{lg:distance-input} と \cite[\texttt{hd:connector}]{hd} より
+全点対の歪みの収束，確率測度の収束，ファイバーの径 $O(1)$ が従う．
+\end{proof}
+
+\begin{corollary}[全ファイバーの次元]\label{lg:all-dimension}
+\Cref{lg:direct} の各ファイバーには $n$ 次元の滑らかな Lagrangian 層がある．
+特に各ファイバーの Hausdorff 次元は厳密に $n$ である．
+\end{corollary}
+\begin{proof}
+残余次元 $a$ の各葉には $C_J$ の外に $a$ 次元の層があることを示す．
+$a=0$ は明らかである．$a>0$ の骨格での主張を先に証明する．
+$h_J$ 以外の $a$ 枚の残余超平面を選び，その添字集合を $E$ とする．
+\[
+ Y_J\longrightarrow (S^1)^a,\qquad
+ b\longmapsto\left(\frac{L_e/L_{h_J}}{|L_e/L_{h_J}|}(b)\right)_{e\in E}
+\]
+はこれらの交点を囲む小さい位相トーラスの上で次数一を持つ．
+実際，選んだ線形式の比は交点のアフィン座標で，交点は他の超平面を避ける．
+そのトーラスを $B_J$ への変形収縮で動かし，さらに時間 $-m$ の
+流を作用させても次数は変わらない．よって上の写像は
+$\varphi_{-m}(B_J)$ 上で全射である．各点の逆像とこれらの
+コンパクト集合の共通部分は減少列で全て非空なので，
+$\Sigma_J$ 上でも全射となる．全ての層が $a$ 次元未満なら
+Sard の定理に反する．各層は等方的であり，シンプレクティックな
+$C_J$ 内の層の次元は高々 $a-1$ なので，所要の層を得た．
+
+境界葉では帰納により上位のそのような層の上の円束を使う．
+内側の葉へは $C_J$ を保つ逆流で移せる．
+\Cref{lg:normalized} の後もこの性質があり，
+$C_J$ の外では全ての $q_J$ で $T_J$ が自由だから，
+持上げた層は $a+|J|-1=n$ 次元である．
+有限個の滑らかな等方的層の合併であることから最後の主張が従う．
+\end{proof}
+
+\subsection{同じ射影で成分ごとの質量を直接求める}
+\begin{proposition}\label{lg:direct-mass}
+\Cref{lg:direct} の $\pi_t$ に対し，
+$K^{(j)}=\{w\in K:w_j=1,\ w_l<1\ (l\ne j)\}$ とすると
+\[
+ \nu_t(\pi_t^{-1}(K^{(j)}))=1/d,\qquad
+ W_p((\pi_t)_*\nu_t,\nu_0)\asymp_p 1/R\quad(1\le p<\infty).
+\]
+従ってこの射影での確率測度の結論は距離稿の測度定理と独立にも従う．
+\end{proposition}
+\begin{proof}
+\emph{切断した残余体積．}
+$|J|=r$，$a=N-r$，
+$c=2\pi k-\sum_{j\in J}q_j$，$P_a(c)=c^a/a!$ と書く．
+$\sigma_{J,q}$ の式を一つの十分小さい $T>0$ で $D_J$ 全体に用いると
+その類は $cH$ であり，体積は $P_a(c)$ である．
+ここでは体積に次元の階乗の逆数を含める．
+$E\subset J^c$，$l=|E|\le a$ とし，全ての $e\in E$ で
+$m_T(V_e)<\epsilon$ とした部分の体積を求める．
+この不等式は $m_0(V_e)<\epsilon$ と同値である．
+\Cref{lg:faces-model} の多重円板束の表示は $D_{J\cup E}$ 全体で使える．
+その上の形式は，$s_e=m_T(V_e)$ とすると
+\[
+ \left.\left(\Omega_T+\sum_{j\in J}q_j F_j+
+                 \sum_{e\in E}s_e F_e\right)\right|_{D_{J\cup E}}
+       +\sum_{e\in E}ds_e\wedge\alpha_e
+\]
+となる．最初の括弧は底での式であり，$s_e$ を係数として引き戻す．
+これは上位座標で他の全法線を残余に含めた \cref{lg:system} の式である．
+円の周期が一なので，角と半径の積分により体積は
+\[
+ \int_{[0,\epsilon]^E}
+   P_{a-l}\left(c-\sum_E s_e\right)\prod_E ds_e
+   =\Delta_\epsilon^l P_a(c),\qquad
+ \Delta_\epsilon P(c)=P(c)-P(c-\epsilon).
+\]
+$l>a$ なら共通部分は空で，差分も零である．
+従って包除公式により
+\[
+ \int_{B_J}\frac{\sigma_{J,q}^a}{a!}
+   =(1-\Delta_\epsilon)^{d-r}P_a(c)
+   =\frac{D_J(q)^a}{a!}.
+\]
+
+\emph{一重最小値の領域．}
+$Z_{J,t}$ の内部で $q_j=0$ が唯一の最小値とすると，
+$T_J$ の格子基底には各 $i\in J\setminus\{j\}$ の位相を回し
+$j$ を逆回転するものを取れる．
+従って体積 $\Omega_T^n/n!$ を $q$ に送った密度は，この領域で
+\[
+             \frac{D_J(q)^a}{a!}\prod_{i\in J\setminus\{j\}}dq_i
+\]
+である．実際，各周期一の生成場で最高次形式を縮約すると，対応する
+moment の微分と固定 moment での還元体積の積を得る．
+角積分は一であり，還元の同定には \cref{lg:faces-model} を使った．
+$|J|=1$ では積分変数はない．境界と同点は零測度なので，
+各 $j$ に対し $J\ni j$ の全ての寄与を足すと，これは $j$ によらない．
+$P_t$ は体積を保ち，$q_j=0$ は \eqref{lg:direct-coordinates} の
+$w_j=1$ と同値なので最初の等式を得る．
+
+各 $K^{(j)}$ を $e_j$ へ送る．$w$ と $e_j$ は共通の立方体にあり，
+$J$ 外の座標は $1/R$ 以下で，$i\in J\setminus\{j\}$ については
+$w_i\le C_\epsilon(1+|\log q_i|)/R$ である．
+密度の上界と対数の全ての固定次数の可積分性から $W_p$ の上界を得る．
+逆に $J=\{j,i\}$ で $\epsilon/3<q_i<2\epsilon/3$ の領域の質量は
+固定正数であり，ここで $w_i\ge1/R$，$w_j=1$ だから
+どの成分頂点へも距離は $1/R$ 以上である．これで下界も得る．
+\end{proof}
