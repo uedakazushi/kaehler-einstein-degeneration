@@ -1179,9 +1179,9 @@
       "papers/sections/lg_simultaneous.tex": "78ac8ef5a306ab8b904b96551b6f7b806ba18badf3ebc073fe846587349476cf",
       "papers/sections/lg_incidence.tex": "20900298395144c99b04608e5721ee4fa47bdee50bf8a9ef37a4e35ec469f47a",
       "papers/sections/lg_thin.tex": "f08da1c8826052aa9dc77c1280e35a04d37a0379ba82b412db362fef74740035",
-      "papers/sections/lg_twisted.tex": "dc17758f6658f3aecd62c69fe63bed4ae3ccb901cb5c102ce919d94735c95397",
+      "papers/sections/lg_twisted.tex": "c3d078ec64f63b247340e388dc6a6e882f17f1d37db55e91c7470a675308a58a",
       "research/check_lagrangian.py": "a420b16837346e2a84754bab465cfe62b4061f4e3f8402c8f9a4c9e976746ad9",
-      "build/ke-lagrangian-realization.pdf": "a8227b3f0bec7b46df97e10c4005a6faa506efbb7aefcd033cf20f7a38003c5f"
+      "build/ke-lagrangian-realization.pdf": "9d8663c7b2531048164004328fbd94a38f6ccf6777a74eeae75ec54b50bb777c"
     },
     "checks": {
       "research/check_lagrangian.py": "32 weight paths and 29253 limiting residue matrix entries, 28 incidence graphs, 120 model derivative tests, 80 radial derivatives, 135 changes of normal variables, 88 rational retractions and affine ranks, 34680 flag angle and moment identities, exit 0"
