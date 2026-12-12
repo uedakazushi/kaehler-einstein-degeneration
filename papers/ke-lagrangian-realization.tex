@@ -62,7 +62,7 @@
 \hypersetup{pdftitle={Lagrangian projections in negative KE degenerations},pdfauthor={}}
 \title{\bfseries 負 Kähler--Einstein 退化の距離極限を実現する\\Lagrangian 射影に向けて}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.1}
+\date{2026年12月12日\quad 研究草稿 v0.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -71,7 +71,10 @@
 コホモロジーと正則部の成分数に下界を得る．また実際の負 Kähler--Einstein 形式に
 関するトーラス作用を，混合点の全軸を含めて構成する．一つの交叉の残余次元が
 零または一の場合，固定した切断領域の全葉に対する Lagrangian 射影を得る．
-異なる交叉の接着と全空間への延長は未解決である．
+さらに全ての残余曲線と最大交叉を全葉で接着し，$n$ 重交叉の和の固定近傍を覆う
+連結領域で，制限した ambient 距離について同じ射影で極限を実現する．
+高次の残余では還元形式が滑らかになる巡回被覆を決定する．
+全空間への延長は未解決である．
 \end{abstract}
 
 \section{問題と依存関係}
@@ -106,7 +109,8 @@ $d_{g_t}/R$ の GH 近似と，確率体積の成分頂点への等分を実現�
 その正則場の粗評価には球体積の定理11.1を使い，定量的な GH 収束率は不要である．
 ここでの層状化には有限性，滑らかな等方的層と閉包の条件を課し，Whitney 条件は主張しない．本稿の残余領域と切断は固定してから $t$ を小さくする．
 \Cref{lg:tops,lg:curve,lg:local-mixed-block} は各領域の結果であり，
-\cref{lg:goal} の全域存在を意味しない．
+\cref{lg:joined} ではこれらのうち残余次元が一以下の部分を同時に接着する．
+\Cref{lg:goal} の全域存在は未解決である．
 
 \subsection*{先行研究との関係}
 Ruan \cite[Theorems 3.1, 4.2]{ruan} は角平均と変形を用い，最大退化点近くの
@@ -128,6 +132,9 @@ Abouzaid--Auroux--Katzarkov \cite[§4]{aak} では開 conic bundle の
 \input{sections/lg_pure}
 \input{sections/lg_tubes}
 \input{sections/lg_mixed_model}
+\input{sections/lg_collar}
+\input{sections/lg_reduction}
+\input{sections/lg_relative}
 \begin{thebibliography}{99}
 \bibitem{hd} 同研究の距離稿，『一般型超曲面の全超平面退化における負 Kähler--Einstein 計量の距離極限』，
 \href{https://github.com/uedakazushi/kaehler-einstein-degeneration/tree/3cad4205dc048ac2ae34f9c47ed658b9ae6033e6/papers}{v0.5，3cad420}．

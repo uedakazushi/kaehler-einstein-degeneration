@@ -1,10 +1,10 @@
 # 研究ノート：一般型超曲面のKE退化
 
-更新：2026-12-12 / v1.38（Part IV本文はv1.17、Part V本文はv1.10）
+更新：2026-12-12 / v1.39（Part IV本文はv1.17、Part V本文はv1.10）
 
 ## 任意次元 actual KE–Lagrangian–GH 同時実現：部分結果と未解決点
 
-[同時実現稿 v0.1](../papers/ke-lagrangian-realization.tex) の `lg:goal` は未解決。距離稿の定性版を並行して検証する。
+[同時実現稿 v0.2](../papers/ke-lagrangian-realization.tex) の `lg:goal` は未解決。距離稿の定性版を並行して検証する。
 
 | 論点 | 結果と制限 |
 | --- | --- |
@@ -13,8 +13,11 @@
 | 移送 | `lg:transport` の非線形重みで全円平均から一度に戻す。生成場の元の計量での時間積分と primitive を制御。`lg:pure`・`lg:pure-prefix` は深度比任意、切断と共通部分作用を扱う。 |
 | 一交叉に沿う管 | `lg:normal`–`lg:value`。他成分を除く交叉の固定コンパクト上で source を含め正規化し、全軸で正逆移送を確保。最小値0の moment 代表 q で q_i+1/L と逆深度を比較。共通多面体と残余の積が軌道商。 |
 | 局所束 | `lg:tops` は全最大交叉の非連結和で制限 ambient GH。`lg:curve` は一つの残余曲線の全 source を Reeb グラフで扱う。`lg:local-mixed-block` は高次の残余も局所的に扱う。 |
+| 全端の接着 | `lg:joined`・`lg:remaining`。端の単元を曲線上で取り除き、平均順序による primitive の差を二重のホモトピー作用素で補正する。還元した時間依存場で全円周を移す。全 n 重交叉の固定近傍を覆う連結領域 Z で actual の全葉を構成し、制限 ambient GH と同じ値の葉の合併径 O(1) を得る。残りの深度像は台の大きさ n−1 以下。 |
+| 残余の幾何 | `lg:branch`・`lg:lift`。最小 q が h 重なら ζ^h=f の被覆で還元形式は滑らかな Kähler 形式。ポテンシャルの振幅は一様有界。h が変わるときの滑らかさは仮定できない。自由域の全軌道束は自明。 |
+| 充填条件 | `lg:relative`・`lg:three-boundary`。構成した全葉を保つ場合、六次三様体で Z の基底の一次類26本は全体に延長できず、残余側の基底には10本の一次類が必要。 |
 
-最初の接着は n 重交叉の穿孔端と最大交叉を選び、法線平均を先に行い、追加の円平均を還元空間の開襟で吸収する。全端同時には座標の単元、法線束、平均順序、period と monodromy、全葉 trim の整合が課題。曲面の [依存表](https://github.com/uedakazushi/surface-lagrangian-torus-fibration/blob/main/research/ke-dependencies.md) と三次元の [相対問題](https://github.com/uedakazushi/threefold-lagrangian-torus-fibration/blob/main/00_research_plan.md) を参照。高次残余の充填、全域被覆、特異葉の有限 isotropic stratification と Hausdorff 性を残す。固定段階→小さい t→遅い対角選択の順を守る。
+次は r=n−1 の二次元残余。六次三様体では四直線を除く平面上に六次曲線があり、同点 moment でその分岐二重被覆が出る。曲線との交わり方、還元形式、境界全葉の三者を同時に動かす必要がある。残余の各正則葉への法線主束の制限は `lg:lift` を使う。法線作用の選択・period・monodromy の整合，壁通過と非自由軌道の層状化を調べる。曲面の [依存表](https://github.com/uedakazushi/surface-lagrangian-torus-fibration/blob/main/research/ke-dependencies.md) と三次元の [相対問題](https://github.com/uedakazushi/threefold-lagrangian-torus-fibration/blob/main/00_research_plan.md) を参照。高次残余の充填、全域被覆、特異葉の有限 isotropic stratification と Hausdorff 性を残す。固定段階→小さい t→遅い対角選択の順を守る。
 
 ## 任意次元 actual GH の証明案と点検箇所
 

@@ -1,0 +1,125 @@
+% !TeX root = ../ke-lagrangian-realization.tex
+\section{高次の残余と分岐被覆上の還元形式}\label{lg:branch-section}
+
+\Cref{lg:block} の固定した一交叉に戻り，$a=N-r\ge1$ とする．
+$K_0$ の開近傍で考え，法線 moment の指定値を $\mu=[q]$，
+$\min q_i=0$，$S=\{i:q_i=0\}$，$h=|S|$ とする．
+切断を少し拡げた開集合を $W$ と書く．
+\begin{theorem}\label{lg:branch}
+$W\setminus\{f=0\}$ 上の還元形式を $\omega_\mu$ とする．
+\begin{enumerate}
+\item $\omega_\mu=\ddc P_\mu$ と書ける．$P_\mu$ は $W$ 上で連続であり，
+$\tau_i=(q_i+1/L)^{-1}$ として
+\begin{equation}\label{lg:reduced-bound}
+ \left|P_\mu-2\log L+2\sum_i\log\tau_i\right|\le C
+\end{equation}
+と取れる．定数は $W$ の固定内側で $t,M,\mu$ に一様である．
+\item 複素多様体
+\[
+ \widehat W_h=\{(y,\zeta):\zeta^h=f(y)\},\qquad \rho(y,\zeta)=y
+\]
+上で $\rho^*P_\mu$ は滑らかであり，
+$\ddc(\rho^*P_\mu)$ は分岐因子を含め Kähler 形式である．
+$h=1$ なら $W$ 自身で滑らかである．$h>1$ なら $z=f(y)$ を横断座標にしたとき，
+固定 $t,\mu$ での横断計量係数の次数は $|z|^{-2+2/h}$ である．
+\item $S$ を固定した領域では，被覆上のポテンシャルと形式は $\mu$ に
+滑らかに依存する．さらに $f\ne0$ 上の主 $T_J$ 束は大域的に自明であり，
+$h=1$ なら $f=0$ を含めて自明である．
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{ポテンシャルとその大きさ．}
+\Cref{lg:block} の一意な軌道上で
+\[
+ P_\mu(y)=\bar U(x,y)+\frac1{2\pi}\sum_{i\notin S}q_i s_i
+\]
+を評価する．$q_i>0$ の座標は消えず，商の同相から固定 $\mu$ で連続である．
+$f\ne0$ では右辺を軌道の外でも定義して $\Phi$ と書く．
+軌道上で $d\Phi$ は実法線深度に沿って零であり，位相にも不変なので，
+$y$ 射影の複素垂直接空間で消える．従って射影が正則であることから，
+任意の滑らかな局所切片 $\gamma$ に対して
+$d^cP_\mu=\gamma^*d^c\Phi$ が従う．$s_i$ は非零部で多重調和だから
+$\ddc P_\mu=\gamma^*\ddc\bar U=\omega_\mu$ である．
+法線の複素軌道の計量直交補空間は複素部分空間で，moment レベルに含まれ
+残余接空間に複素線形同型に写る．よって還元形式は正である．
+$h=1$ なら最小添字の座標を消去して，同じ証明が $f=0$ でも通る．
+主束の切片には，$S$ の一添字を除く全 $x_i$ を正の実数とし，
+残る座標を積で決めればよい．
+
+\Cref{lg:moment} より選ばれた軌道上で $\min(s_i,L)\asymp\tau_i$ である．
+線形項が非負なので \eqref{lg:potential} から下界を得る．上界では
+$f\ne0$ なら $S$ の一添字 $k$ を除き $s_i=\tau_i/(2r)$ とし，
+$s_k=L-\log|f|^2-\sum_{i\ne k}s_i$ とする．
+これは $s_k\ge L/2-O(1)$ を満たす．$\delta$ を十分小さく，$L/M$ を
+十分大きくしてあるので各 $s_i\ge2M$ である．$f=0$ なら $S$ の全座標を
+零とし，他を同じ試験深度とする．両方で $q_i\tau_i\le1$ であり，
+試験点の各 $\min(s_i,L)$ は $\tau_i$ と比較できる．
+\Cref{lg:block} の最小性から \eqref{lg:reduced-bound} の上界も従う．
+特に，$s_i\gg L$ のとき $q_i s_i$ を割線の上界だけで抑える必要がない．
+
+\medskip\noindent
+\emph{分岐上の切片．}
+$h\ge2$ とし，$y=(z=f,y')$ を局所座標として，$X_t$ 上では
+$(x_1,\ldots,x_r,y')$ を使う．$k\in S$ を固定し，
+$\xi_i\in S^1$ $(i\in S)$ の積を $t/|t|$ とする．
+被覆上で
+\[
+ x_j=b_j>0\quad(j\notin S),\qquad x_i=\xi_i c_i\zeta\quad(i\in S),
+ \qquad c_i>0,\qquad
+ \prod_{i\in S}c_i\prod_{j\notin S}b_j=|t|
+\]
+と置く．$b,c$ を選んで指定 moment を満たしたい．
+$m_{ik}=d^c\bar U(V_{ik})$ と書く．まず $j\notin S$ の
+$m_{jk}=q_j$ を課す．$\zeta=0$ では $b$ だけの方程式であり，
+\cref{lg:block} によって一意解を持ち，$\log b$ での微分は可逆である．
+
+$i\in S\setminus\{k\}$ の式には $m_{ik}/|\zeta|^2=0$ を使う．
+左辺は滑らかに延長でき，$\zeta=0$ での値は
+\begin{equation}\label{lg:axis-limit}
+ \pi(g_i c_i^2-g_k c_k^2)
+\end{equation}
+である．$g_i$ は $\ddc\bar U$ の実計量での軸上の
+$\partial_{\Re x_i}$ の二乗長である．実際，$b,y'$ を固定し，
+$S$ の成分を一斉に $v x_i$ $(0\le v\le1)$ とする道で
+$dm_{ik}=-\iota_{V_{ik}}\ddc\bar U$ を積分する．始点で $m_{ik}=0$ であり，
+生成場と速度の正則成分はそれぞれ $v\zeta$ と $\zeta$ を因子に持つ．
+形式は $(1,1)$ 型なので被積分関数から $v|\zeta|^2$ が滑らかに括れる．
+軸上の安定化群では $S$ の座標の指標は相異なり，$h=2$ でも互いに逆である．
+従ってこの部分の計量は対角で，$2\pi\int_0^1 v\,dv=\pi$ から
+\eqref{lg:axis-limit} を得る．
+
+$\zeta=0$ で $b$ と積を固定すると $g_i c_i^2$ が全て等しいという条件により
+$c$ が一意に決まる．$\sum_{i\in S}\delta\log c_i=0$ の上で差の微分は
+正定数倍の $(\delta\log c_i-\delta\log c_k)_{i\ne k}$ で可逆である．
+従って全体の三角な微分が可逆で，陰関数定理により被覆上の滑らかな切片
+$\widehat\gamma$ を得る．$\zeta\ne0$ では軌道の一意性から既存の解に一致する．
+同じ証明は $q_j>0$ の値をパラメータにして使える．
+
+これで $\rho^*P_\mu$ は滑らかであり，
+$\ddc(\rho^*P_\mu)=\widehat\gamma^*\ddc\bar U$ は稠密部分での等式から従う．
+$\zeta$ に $h$ 乗根の回転を施しても $b,c$ は不変である．
+実際，これは $S$ の同時回転であり $T_J$ に属する．
+従って $\zeta=0$ で $b$ の $\zeta$ 方向の実微分は零で，横断接平面は
+$\delta x_i=\xi_i c_i\delta\zeta$ で与えられる複素直線に写り，形式は正である．
+混合項は回転不変性から零，$y'$ に沿う制限は $x_i=0$ $(i\in S)$ 上で
+残りの自由な回転を還元した正の形式である．最後に
+$dz=h\zeta^{h-1}d\zeta$ が横断係数の次数を与える．
+\end{proof}
+
+\begin{corollary}\label{lg:lift}
+固定 moment で $f\ne0$ 内の埋め込まれた $a$ 次元の閉トーラスを取る．
+その全軌道の合併を $\phi$ で移したものは滑らかな $T^n$ であり，
+これが actual Lagrangian であることと，元のトーラスが
+$\ddc P_\mu$ に関し Lagrangian であることは同値である．
+$h=1$ では $f=0$ との交わりも許される．
+\end{corollary}
+\begin{proof}
+主束の切片で積に分かれ，moment レベルへの制限形式は還元形式の引戻しである．
+\end{proof}
+
+特に六次三様体の二重交叉で $q_1=q_2$ のときは，
+四直線を除いた平面上の六次曲線に沿う二重被覆が現れる．
+固定 $t$ でも，この値の還元形式を元の平面で一様に滑らかな形式の族として
+扱うことはできない．\eqref{lg:reduced-bound} はポテンシャルの振幅の評価であり，
+異なる $S$ の間の微分評価や，相対的な Lagrangian 束の存在を含まない．

@@ -1,0 +1,78 @@
+% !TeX root = ../ke-lagrangian-realization.tex
+\section{接着した領域を保つ延長の位相条件}\label{lg:relative-section}
+
+以下，$\check H$ は整数係数の Čech コホモロジーである．
+\Cref{lg:joined} のグラフ $\Gamma_J$ は鞍点だけで構成した木とする．
+\begin{proposition}\label{lg:relative}
+$B_t^Z$ は $n$ 元集合と $(n+1)$ 元集合の包含グラフとホモトピー同値で，
+\[
+ \check H^1(B_t^Z)=\ZZ^\rho,\qquad
+ \rho=n\binom d{n+1}-\binom dn+1 .
+\]
+$X_t$ からコンパクト Hausdorff 空間 $B$ への全射 $\pi$ が連続で全葉が連結，
+かつ $Z_t$ の全葉をそのまま全空間の葉にするとする．このとき
+$B_t^Z$ は $B$ の閉部分空間となり，
+\[
+ \check H^1(B)=0,\qquad \ZZ^\rho\hookrightarrow \check H^2(B,B_t^Z).
+\]
+\end{proposition}
+\begin{proof}
+各ブロックは可縮，貼合せは互いに素な閉球に沿う．この包含は両側で
+cofibration である．実際，積側では木の端点に襟があり，単体側では
+各閉球は面内部の開座標で凸多面体である．従って貼合せに写像円筒を挿入しても
+ホモトピー型は変わらず，各ブロックと各球を点にしたグラフと同じ型になる
+（写像円筒によるホモトピー押出しの不変性）．頂点数は
+$\binom dn+\binom d{n+1}$，辺数は $(n+1)\binom d{n+1}$ である．
+全葉の仮定から $\pi|_{Z_t}$ の誘導する写像は連続単射なので閉埋込みである．
+一方，Lefschetz の超平面定理から $X_t$ は単連結である．
+任意の連続写像 $B\to S^1$ は $X_t$ に引き戻すと実数値へ持ち上がり，
+持上げは各連結な葉で一定なので商写像 $\pi$ を通じて $B$ に降りる．
+従って $\check H^1(B)=[B,S^1]=0$ であり，対の完全列から単射を得る．
+\end{proof}
+
+\begin{proposition}\label{lg:three-boundary}
+$n=3$ とし，上の仮定の下で
+$C=\pi(X_t\setminus\operatorname{int} Z_t)$ とする．
+\Cref{lg:remaining} に合わせた十分大きい固定切断で全葉の深度振幅が
+$1$ 未満なら，十分小さい $t$ で
+\[
+ \check H^1(C)\cong\ZZ^{\binom{d-1}2}.
+\]
+\end{proposition}
+\begin{proof}
+$A=C\cap B_t^Z$ は $Z_t$ の外境界の葉の基底である．
+各 $\Delta_I$ の側では球面から四つの開円板を除いたもの，
+各 $J$ の側では $\partial P_M\times\Gamma_J$ であり，
+これらを端の円周で貼る．実際，\cref{lg:joined} の開いた重なりの
+積座標で貼合せ円板の内点は内部，縁は境界である．他は各ブロックの
+切断の境界だけが外境界になる．曲線側の $\partial P_M$ 上でも，
+軌道商が少し広い積に延び，コンパクト群の商写像が開なので全軌道が境界にある．
+
+$A$ の一次ホモロジーは包含グラフの階数 $\rho$ に加えて，
+各 $J$ の一円を生成元とし，各 $I$ の四つの境界円の符号付き和を
+関係式にした部分を持つ．これは円筒を挿入した被覆の Mayer--Vietoris 列で，
+交わりの $H_0$ からグラフのサイクル，$H_1$ から上記の円の同定を取ればよい．
+固定した一添字を含む $I$ の式だけで $\binom{d-1}3$ 本が独立である．
+実際，その添字を除いた $J$ がその式だけに現れる．
+従って $\check H^1(A)$ の階数は $\rho+\binom{d-1}2$ 以下である．
+コンパクト閉被覆 $B=B_t^Z\cup C$ の Mayer--Vietoris 列と
+\cref{lg:relative} から
+$\check H^1(B_t^Z)\oplus\check H^1(C)\hookrightarrow \check H^1(A)$
+であり，$\check H^1(C)$ は自由で所要の上界を得る．
+
+逆に \cref{lg:transfer,lg:remaining} から $p|_C$ は完全グラフ
+$K^{(1)}=\{w\in K:|\supp w|\le2\}$ に入る．
+各 $J$ につき $\Gamma_J$ の内部の正則値を一つ固定する．
+$\partial P_M$ 上で $q_i=0$ なら全葉で $A_{t,i}=1$，
+$q_i=\epsilon$ なら $A_{t,i}=0$ とできる．実際，\cref{lg:moment} と
+\cite[\texttt{hd:heat}, \texttt{hd:width}]{hd} により前者では
+$\ell_i\ge cL$，後者では $\ell_i\le C_M$ であり，固定切断を十分大きく取る．
+$J$ 外も零である．\eqref{lg:faces} からこの六角形の各辺は対応する
+三角形の半辺に写り，両端が指定される．従って境界全体で三角形を一周する．
+全三角形は完全グラフの一次ホモロジーを生成するので，
+$\check H^1(K^{(1)})\to\check H^1(C)$ は単射である．これで下界を得た．
+\end{proof}
+
+六次三様体では接着部分の $26$ 本の一次類が全体からの制限としては現れず，
+残余側そのものには $10$ 本の一次類を要する．この制約はここで選んだ
+全葉を保つ延長についてのものである．
