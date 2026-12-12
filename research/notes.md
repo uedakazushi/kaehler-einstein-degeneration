@@ -1,6 +1,6 @@
 # 研究ノート：一般型超曲面のKE退化
 
-更新：2026-12-12 / v1.32（Part IV本文はv1.17、Part V本文はv1.10）
+更新：2026-12-12 / v1.33（Part IV本文はv1.17、Part V本文はv1.10）
 
 ## 任意次元 actual GH の証明案と点検箇所
 
@@ -13,10 +13,14 @@
 | [純交叉](../papers/sections/hd_pure_limit.tex) | `hd:pure-sharp` は発散しつつ o(L) の全深度を別々に拡大する。極限密度は不変な基準密度と全域一様に比較できる。残余の罰則を固定して法線の罰則から先に外す。極限計量の完備性や固定SNCの族一様性を仮定しない。 |
 | [混合管](../papers/sections/hd_mixed.tex) | `hd:gram` は任意の複素係数の正則余接ベクトルを比較する。δに応じ cap を δ\|t\| に替えた局所障壁により、体積比 δ⁻²、trace 下界 cδ^(−2/n) を得る。t→0、δ→0、窓幅→0 の順。`hd:exit` は同じ障壁と実距離二乗のLaplacian比較を使う。 |
 | [全点対](../papers/sections/hd_distances.tex) | `hd:map` で R から L/R を残す。上界に必要なのは固定開立方体線分の持上げと、同じ極限値をもつ二点列の o(R) 接続である。全曲線での下界を先に示し、退出後の値の一致を得る。 |
+| [測度](../papers/sections/hd_measure.tex) | `hd:second` の第二深度の尾は C/a。混合では −log(絶対値 z)² の全ての固定次数のモーメントが有限。`hd:weights` は部分積分と射影グラフで最大深度の成分確率を 1/d+O(R/L) とする。二重交叉の 3R〜4R の帯で下界を得て、指定写像の W_p は固定 1≤p<∞ で R^(−1−1/p) の次数。 |
+| [直径](../papers/sections/hd_diameter.tex) | `hd:diam` の D² は d<2N で 4N+4−3(2N−d)、d≥2N で 4N+8。極値は互いに素な台の大きさが N と min(N,d−N) の頂点対。共通番号が一つの場合は二つの移動を同時に行って非頂点の等号を除く。 |
+
+[有限検算](check_hd_minors_diameter.py) は実有理値の混合 Hessian 小行列式を検算し、二軸零点では dz への交換項が全滅することも確認する。N=3,…,15、d=N+2,…,2N+1 で整数緩和の動的計画と実現する長さの二乗和を照合した。
 
 試験例の一般位置の6平面の交叉は6個の P³、15個の P²、20個の P¹、15個の四重交叉点。一般 F の source は各二重交叉 P² 上の滑らかな6次曲線（種数10）、各三重交叉 P¹ 上の横断的な6点（計120点）、四重交叉では空。三重交叉上の xyz=tw で二つ以上の座標が零となるときは dz 方向だけでは行列式は得られない。単一方向の係数1だけでは複数方向の下界にならない。
 
-曲面側の参照版は [959a228](https://github.com/uedakazushi/surface-lagrangian-torus-fibration/tree/959a228661be3dd465a91d86e4e4ae40b8abe7a1/papers/sections/paper) の `ke:global-clipped-depth-map`、`ke:sharp-scalar-normal-barrier`、`ke:source-tube-potential` 等。Part V `thm:abstract-pruning` の定量入力をそのまま仮定せず、上記の列による議論で置き換えた。旧稿の文献pinは保持する。次は上記の全証明鎖の検証、特に座標の変更、極限と閾値の順序、混合管の境界、測度の回収。既存の全稿の独立再監査・外部査読・新規性の網羅的確認は未実施。
+曲面側の参照版は [959a228](https://github.com/uedakazushi/surface-lagrangian-torus-fibration/tree/959a228661be3dd465a91d86e4e4ae40b8abe7a1/papers/sections/paper) の `ke:global-clipped-depth-map`、`ke:sharp-scalar-normal-barrier`、`ke:source-tube-potential` 等。Part V `thm:abstract-pruning` の定量入力をそのまま仮定せず、上記の列による議論で置き換えた。旧稿の文献pinは保持する。次は上記の全証明鎖の検証、特に座標の変更、極限と閾値の順序、混合管の境界を確認し、全中間尺度に必要な動く端点の接続に進む。既存の全稿の独立再監査・外部査読・新規性の網羅的確認は未実施。
 
 ## Savin の最小仮定と実・複素Hessianの対応
 

@@ -1,8 +1,8 @@
 # Kähler–Einstein degeneration
 
-更新：2026-12-12 / v1.32（研究資料。Part IV v1.17、Part V v1.10）
+更新：2026-12-12 / v1.33（研究資料。Part IV v1.17、Part V v1.10）
 
-**最優先の研究**　[一般型超曲面の全超平面退化における負 Kähler–Einstein 計量の距離極限](papers/higher-dimensional-ke-limit.tex)（独立稿 v0.1、`hd:main`）に、Part V `conj:higher-dimensional-limit` の無条件証明案を収録した。一般位置・全交叉への横断性、固定 n≥2、d≥n+3 の下で、actual 距離を log(−log|t|²) で割り、全域の歪みと稠密性を示す。内部点検段階。CP/PBE/TC の全検証、Lagrangian 同時実現、有効収束率を主張しない。[研究方針](00_research_plan.md) · [研究ノート](research/notes.md) · [Cloud Codex](research/cloud-codex.md)。組版は `latexmk papers/higher-dimensional-ke-limit.tex`。
+**最優先の研究**　[一般型超曲面の全超平面退化における負 Kähler–Einstein 計量の距離極限](papers/higher-dimensional-ke-limit.tex)（独立稿 v0.2、`hd:main`）に、Part V `conj:higher-dimensional-limit` の無条件証明案を収録した。一般位置・全交叉への横断性、固定 n≥2、d≥n+3 の下で、actual 距離を log(−log|t|²) で割り、全域の歪みと稠密性を示す。内部点検段階。CP/PBE/TC の全検証、Lagrangian 同時実現、GH の有効収束率を主張しない。同じ写像での確率体積は成分頂点に等分され、有限 p≥1 で W_p の次数は R^(−1−1/p)。極限の直径と全ての等号点対も求めた。六次三様体では √14。[研究方針](00_research_plan.md) · [研究ノート](research/notes.md) · [Cloud Codex](research/cloud-codex.md)。組版は `latexmk papers/higher-dimensional-ke-limit.tex`。
 
 **既存成果の独立した公表計画：** 数学的価値の最大化を基準に、曲面P0・Part IVの最小局所解析・Part Iの距離と実球体積漸近を優先する。[研究方針](00_research_plan.md)に実行順序・達成基準・担当を記した。中心定理の構成、入力の範囲、先行研究との差を確定し、五次の同時atlas/GH実現を公表範囲へ加える。六次の標準等重み同時実現も公表範囲へ加え、追加保持集合や条件付き解析拡張は独立した完成基準で進める。
 

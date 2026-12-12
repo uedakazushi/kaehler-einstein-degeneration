@@ -15,7 +15,7 @@ $x_1\cdots x_r=tz$ とする（mixed または source）．
 $r\le n$，$\dim_\CC y=n-r$ である．
 \end{itemize}
 逆関数定理を使う中心は $x_i=0$ である．内外に余裕のある固定多重円板を取り，
-$s_i=-\log|x_i|^2>1$ とする．$\ell_i-s_i$ は固定滑らかな関数である．
+$s_i=-\log|x_i|^2>1$，mixed では $|z|<1$ とする．$\ell_i-s_i$ は固定滑らかな関数である．
 コンパクト性で有限個の内側の座標域により小さい全 $X_t$ が覆われる．
 
 随伴同型で $\mathcal O(d-N-1)$ の計量を移した標準体積密度を
@@ -117,7 +117,7 @@ $\ddc$ が $\omega_t$ なので，各変数について最大値原理を順次�
 \medskip\noindent
 \textbf{射影計量．}
 $|w|\le C$，$\Delta_{\omega_t}w=n-\tr_{\omega_t}h_c$ である．
-射影空間への包含の Chern--Lu 不等式は $T=\tr_{\omega_t} h_0$ に対し
+射影空間への包含の Chern--Lu 不等式（\cite{schwarz} の Bochner 計算）は $T=\tr_{\omega_t} h_0$ に対し
 $\Delta_{\omega_t}\log T\ge-1-C T$ を与える．
 $\log T-Bw$ の最大点では $0\ge -1-Bn+(Bc-C)T$ なので，
 $B$ を大きく固定すると $T$ は全域で有界である．
@@ -184,7 +184,13 @@ Cut locus では最短線上で始点を微小にずらし，ずらした長さ�
 \begin{proof}
 下界は \cref{hd:coarse} と $g_t\ge c g_{\FS}$ から従う．
 正則な $d\log x_i$ の実部の評価は $J$ を用いて虚部にも使える．
-最大の $s_k$ を除くと右辺の体積は \eqref{hd:res} の枠で
-$\prod_{i\ne k}s_i^{-2}\asymp V^2$ に比例する．
+最大の $s_k$ を従属変数に取ると，右辺の体積は \eqref{hd:res} の枠で
+固定定数倍を除き
+\[
+ \left(1+\sum_{i\ne k}s_i^2/s_k^2\right)\prod_{i\ne k}s_i^{-2}
+ \asymp V^2
+\]
+である．実際 $d\log x_k=-\sum_{i\ne k}d\log x_i$ なので
+対角行列への階数一の更新であり，括弧内は $1$ と $r$ の間にある．
 \Cref{hd:volume} の上界により比較固有値の積が有界なので逆向きも従う．
 \end{proof}

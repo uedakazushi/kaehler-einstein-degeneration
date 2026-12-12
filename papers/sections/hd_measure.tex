@@ -1,0 +1,110 @@
+% !TeX root = ../higher-dimensional-ke-limit.tex
+\section{同じ写像での体積の集中}
+\label{hd:measure-section}
+
+$e_i$ を第 $i$ 標準基底ベクトルとする．体積を確率化して
+\[
+ \nu_t=\omega_t^n/\mathcal V,\qquad
+ \mathcal V=\int_{X_t}\omega_t^n=\int_{X_t}h_0^n
+   = d\big(2\pi(d-N-1)\big)^n,\qquad
+ \nu_0=\frac1d\sum_{i=1}^d\delta_{e_i}
+\]
+と置く．$W_p$ は $d_\square$ に関する Wasserstein 距離である．
+
+\begin{theorem}\label{hd:measure}
+\eqref{hd:map} の写像で，固定した $1\le p<\infty$ に対して
+\[
+ c_p R^{-1-1/p}\ \le\
+ W_p((\Theta_t)_*\nu_t,\nu_0)
+ \ \le\ C_p R^{-1-1/p}.
+\]
+特に同じ GH 近似で確率体積が弱収束する．極限測度に全台性は課さない．
+この率は切断 $m=R,\ M=L/R$ に対するものである．
+\end{theorem}
+
+\begin{lemma}[第二深度の尾]\label{hd:second}
+全 $\ell_i$ のうち二番目に大きい値を $B$ とする．固定した十分大きい $a_0$ について
+\[
+ \nu_t\{B\ge a\}\le C/a\qquad(a_0\le a\le L).
+\]
+\end{lemma}
+\begin{proof}
+各固定座標域で最大の $s_k$ ごとに分ける．$r=1$ では $B$ は有界である．
+座標軸は零測度なので，mixed では $x_k=tz/\prod_{i\ne k}x_i$ で消去する．
+\eqref{hd:res} はこのとき $\bigwedge_{i\ne k}d\log x_i\wedge dz\wedge dy$
+の絶対値二乗に比較できる．$s_k\ge L/r$ より $\alpha_k\asymp L$ で，
+\cref{hd:volume} から
+\[
+ d\nu_t\le C\,dV_{\mathrm E}(y,z)
+       \prod_{i\ne k,\ i\le r}\frac{ds_i\,d\theta_i}{\min(s_i,L)^2}.
+\]
+Pure では $z$ を除けば同じである．$q=-\log|z|^2$（pure では $q=0$）とすると
+全 $s_i$ は $[1,L+q]$ に入る．$B\ge a$ なら $k$ 以外の少なくとも一つで
+$s_i\ge a-C\ge a/2$ である．この一変数の積分は $2/a+q/L^2$ 以下，
+他の各積分は $1+q/L^2$ 以下である．$z$ の面積測度で $q$ の全ての固定次数の
+モーメントが有限なので，有限被覆で足せばよい．
+\end{proof}
+
+\begin{lemma}[成分の重み]\label{hd:weights}
+$\ell_i$ が最大である点を，等号時には最小番号で振り分け，その集合を $E_i$ とする．
+このとき $\nu_t(E_i)=1/d+O(R/L)$ である．
+\end{lemma}
+\begin{proof}
+$u=\log(\omega_t^n/\Omega_{0,t})$ とすれば
+$\omega_t=h_0+\ddc u$，\cref{hd:volume} から $\sup|u|\le CR$ である．
+切断した深度そのものを試験関数に用いる．
+$\ddc\alpha_i\le\omega_{\FS}$ は \eqref{hd:cap} の計算，すなわち
+$\ddc\log(\|L_i\|^2+\epsilon)\ge-\omega_{\FS}$ から従う．
+閉正形式 $T_t=\sum_{j=0}^{n-1}\omega_t^j\wedge h_0^{n-1-j}$ に対し
+$\ddc\alpha_i\wedge T_t$ は全質量零の符号付き測度であり，その全変動は
+$2\int_{X_t}\omega_{\FS}\wedge T_t=O(1)$ 以下である．よって
+\begin{equation}\label{hd:weights-ibp}
+ \left|\int_{X_t}\alpha_i(\omega_t^n-h_0^n)\right|
+ =\left|\int_{X_t}u\,\ddc\alpha_i\wedge T_t\right|\le CR.
+\end{equation}
+
+射影計量での積分は直接求められる．$H_j$ 上で他の全ての
+$\|L_k\|\ge L^{-1}$ を満たす部分を $K_j$ とする．除いた部分の
+$h_0^n$ 体積は滑らかな超平面の管の評価から $O(L^{-2})$ である．
+各 $K_j$ の上に $X_t$ のグラフがあり，零切断との差は
+$C^1$ で $O(|t|L^C)$ である．実際，中心が $H_j$ の外にある固定線形射影で
+$H_j$ に射影し，有限個の局所自明化で法線座標を $x=L_j$ の局所表示とする．
+方程式は $x=tG(x,y)$，$G$ は $-F$ を他の局所式の積で割ったものとなる．
+$|x|\le c/L$ なら分母の各因子は $c'/L$ 以上なので，$G$ と一階微分は
+$C L^C$ 以下である．縮小写像と陰関数微分が結論を与え，局所解の
+$O(|t|L^C)$ の小ささと一意性で貼り合う．
+
+これら $d$ 個のグラフは互いに交わらず，各々の $h_0^n$ 体積は
+$\mathcal V/d+O(L^{-2})$ なので全体の外の体積も $O(L^{-2})$ である．
+第 $j$ グラフ上では $\alpha_j=L/2+O(1)$，$i\ne j$ なら $\alpha_i=O(R)$．
+ゆえに \eqref{hd:weights-ibp} から
+$\int (2\alpha_i/L)\,d\nu_t=1/d+O(R/L)$ となる．
+
+一方，$E_i$ 上で $B<L/(4d)$ なら $\sum_j\ell_j\ge L-C$ より
+$\ell_i>L/2$，従って $2\alpha_i/L=1+O(1/L)$ である．
+$B\ge L/(4d)$ の質量は $O(1/L)$ であり，$E_i$ の外では
+$\alpha_i\le C+\min(B,L)$ である．\Cref{hd:second} を積分すれば
+$\int\min(B,L)\,d\nu_t\le C R$ なので
+$\int|2\alpha_i/L-\mathbf 1_{E_i}|\,d\nu_t\le CR/L$ が従う．
+\end{proof}
+
+\begin{proof}[\Cref{hd:measure} の証明]
+$E_i$ 上で $\Theta_t$ と $e_i$ は同じ閉立方体に入る．
+$S=R-2\log R$，$Z=\min\{S,(\log(B/R))_+\}$ とすると
+\[
+ d_\square(\Theta_t,e_i)\le \sqrt n\, Z/S,\qquad
+ \int Z^p\,d\nu_t\le \frac{C}{R}\int_0^S p u^{p-1}e^{-u}\,du\le C_p/R .
+\]
+実際 $0<u<S$ で $Re^u\le L/R$ なので \cref{hd:second} を使える．
+まず全 $E_i$ を $e_i$ へ運ぶ．その後 \cref{hd:weights} により
+$O(R/L)$ の質量を有界距離だけ再配分すればよい．
+$R/L=o(R^{-p-1})$ と三角不等式で上界を得る．
+
+下界には $D_{\{i,j\}}^*$ の一点で $x_i x_j=t$ の座標を使う．
+残余座標を固定小球に制限し，位相全体と $3R\le s_j\le4R$ を取ると
+$s_i=L-s_j$，$\alpha_i\asymp L$ であり，\cref{hd:volume} の下界を
+\eqref{hd:res} の対数枠で積分して少なくとも $c/R$ の質量がある．
+その像は第 $i$ 座標が $1$，第 $j$ 座標が $c'/R$ 以上であり，
+どの成分頂点からも少なくとも $c'/R$ 離れる．従って任意の輸送で
+$p$ 乗費用は $c_p R^{-p-1}$ 以上となる．
+\end{proof}

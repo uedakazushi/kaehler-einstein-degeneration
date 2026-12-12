@@ -62,7 +62,7 @@
 \hypersetup{pdftitle={Cubical limits of negative KE metrics on hypersurfaces},pdfauthor={}}
 \title{\bfseries 一般型超曲面の全超平面退化における\\負 Kähler--Einstein 計量の距離極限}
 \author{}
-\date{2026年12月12日\quad 研究草稿}
+\date{2026年12月12日\quad 研究草稿 v0.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -74,6 +74,8 @@ $\log(-\log |t|^2)$ で割ったときの全空間の極限を調べる．
 極限の半平面自己同型群による不変性から独立な尖点方向を決める．
 さらに混合領域で同一の障壁から複数の深度の同時評価と短い退出を得る．
 これらを用いて，極限が単位立方体を貼った有限複体になることを示す．
+同じ写像による確率体積の成分頂点への集中についても，輸送費用の上下界を求める．
+また立方体複体の直径と全ての直径点対を決定する．
 \end{abstract}
 
 \section{対象と尺度}
@@ -114,7 +116,9 @@ Lagrangian 射影の構成や，従来の条件付き経路の全解析仮定は
 \cref{hd:connector}と\cref{hd:segment} で全域距離の上界を得る．
 
 \subsection*{先行結果と本稿の範囲}
-Ruan \cite{ruan} の通常交叉および toroidal 退化の粗比較，
+曲線では Odaka \cite[Proposition 3.10, Lemma 3.12, Corollary 3.13]{odaka}
+が安定曲線の一変数退化について，直径を $1$ にした双曲計量の極限と等辺双対グラフを扱った．
+高次元では Ruan \cite{ruan} の通常交叉および toroidal 退化の粗比較，
 Zhang \cite[Theorem 2.4]{zhang} の選択基点での崩壊と零次元交叉付近の
 semi-flat 収束は重要な先行結果である．後者は simple toroidal かつ全空間が
 $\mathbf Q$-factorial という仮定を置く．本稿の族には
@@ -131,10 +135,24 @@ Song--Sturm--Wang \cite[Theorem 6.1]{ssw} の安定族の多基点極限は
 以下はこれらの解析結果を仮定せず，正次元の残余と混合領域を含めて証明する．
 全ての混合方向の計量漸近や収束の有効速度は主張しない．
 
+体積に関しては，Pille-Schneider \cite[Theorem A]{ps} が半安定還元の仮定で
+標準モデルの成分に交点数を重みとする hybrid 原子極限を得ている．
+本稿の写像は二重対数を使うため，例えば $\ell_j=\sqrt L$ は
+$\ell_j/L\to0$ でも $\Theta_{j,t}\to1/2$ となる．
+曲面では \cite[\texttt{ke:global-volume-measure}]{surface} に別の写像で等重みの極限がある．
+\Cref{hd:measure} では全次元で同じ \eqref{hd:map} による重みと
+$W_p$ の両側の次数を，切断体積比較と部分積分から直接得る．
+
+\Cref{hd:diam} はこの極限の直径も決定する．
+$d<2N$ では二つの最大立方体が使う超平面番号が少なくとも $2N-d$ 個重なり，
+$d\ge2N$ では互いに素な番号集合が選べる．この違いが直径の式に現れる．
+
 \input{sections/hd_volume_heat}
 \input{sections/hd_pure_limit}
 \input{sections/hd_mixed}
 \input{sections/hd_distances}
+\input{sections/hd_measure}
+\input{sections/hd_diameter}
 \begin{thebibliography}{99}
 \bibitem{aubin} T.~Aubin, Équations du type Monge--Ampère sur les variétés kählériennes compactes,
 \emph{Bull. Sci. Math.} (2) \textbf{102} (1978), 63--95.
@@ -150,6 +168,15 @@ Riemannian geometry of Kähler--Einstein currents III,
 \href{https://arxiv.org/abs/2003.04709v1}{arXiv:2003.04709v1}.
 \bibitem{sun} J.~Sun, Projective embedding of degenerating family of Kähler--Einstein manifolds with normal crossing limit,
 \href{https://arxiv.org/abs/2609.03845v1}{arXiv:2609.03845v1}.
+\bibitem{schwarz} S.-T.~Yau, A general Schwarz lemma for Kähler manifolds,
+\emph{Amer. J. Math.} \textbf{100} (1978), 197--203.
+\bibitem{twwy} V.~Tosatti, Y.~Wang, B.~Weinkove and X.~Yang,
+$C^{2,\alpha}$ estimates for nonlinear elliptic equations in complex and almost complex geometry,
+\href{https://arxiv.org/abs/1402.0554v2}{arXiv:1402.0554v2}.
+\bibitem{odaka} Y.~Odaka, Tropical geometric compactification of moduli, II,
+\href{https://arxiv.org/abs/1705.05545v1}{arXiv:1705.05545v1}.
+\bibitem{ps} L.~Pille-Schneider, Hybrid convergence of Kähler--Einstein measures,
+\href{https://arxiv.org/abs/1911.03357v3}{arXiv:1911.03357v3}.
 \bibitem{parts} 多重スケール Kähler--Einstein 幾何 IV, V，
 \href{https://github.com/uedakazushi/kaehler-einstein-degeneration/tree/5a9682c85c2431d9dda45afc63f2ef6f91f7ea69/papers}{研究稿 5a9682c}．
 \bibitem{surface} 曲面の全平面退化の研究稿，

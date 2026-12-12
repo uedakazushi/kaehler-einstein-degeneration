@@ -1,8 +1,17 @@
 # 現行原稿の証明状態と監査範囲
 
-2026-12-12 / v1.6。研究資料v1.32、Part IV v1.17・Part V v1.10。
+2026-12-12 / v1.7。研究資料v1.33、Part IV v1.17・Part V v1.10。
 
 本書は現在有効な主張と、実際に確認した範囲をまとめる。原資料の回収元・版・hashは `source-manifest.json` と `migration.md`、組版・計算・表示の実行記録は `validation.json` が正本である。原稿に証明があること、今回その証明を読んだこと、計算・形式証明による確認を区別する。
+
+## 任意次元の独立稿 v0.2
+
+[独立稿](../papers/higher-dimensional-ke-limit.tex) の全域距離・確率体積・直径は原稿内の無条件証明案。混合点の小行列式、熱平均、純交叉の拡大と二段階最大値原理、混合管の境界と障壁、線分の接続、第二深度の尾と成分重み、直径の偶奇と等号点対を内部点検した。純交叉行列式の係数、座標枠の誤差、実 Hessian の楕円定数の記述を補った。形式証明・外部査読は未了。
+
+- [Tosatti–Wang–Weinkove–Yang](https://arxiv.org/pdf/1402.0554v2) PDF pp.15–18、Definition 3.2 と Theorem 3.4。全実対称行列への凹拡張で半正定値増分を作用素ノルムの 1/(4Λ) 倍と n/(2λ) 倍で挟み、右辺 u の Hölder 評価を Poisson 評価から先に得る。
+- [Zhang](https://arxiv.org/pdf/1505.04728v2) Theorem 2.4, pp.7–9 の基点・単体内部・全空間の仮定と、[Song–Sturm–Wang](https://arxiv.org/pdf/2003.04709v1) Theorem 6.1, pp.23–24 の尺度を確認。[Sun](https://arxiv.org/pdf/2609.03845v1) Theorems 1.1–1.2 は Bergman 像を扱う。
+- [Odaka](https://arxiv.org/pdf/1705.05545v1) pp.30–31、Proposition 3.10, Lemma 3.12, Corollary 3.13 は直径1の曲線。[Pille-Schneider](https://arxiv.org/pdf/1911.03357v3) Theorem A は hybrid 空間上の体積の極限。二重対数深度での質量評価は別に示した。
+- 2025年以降の関連 arXiv 表題・選択した抄録と定理も調べた。調査範囲で同じ高次元全域結論を与える先行定理は見つけていない。優先権の確定や網羅調査ではない。
 
 ## 実方向におけるSavinの一様楕円性
 

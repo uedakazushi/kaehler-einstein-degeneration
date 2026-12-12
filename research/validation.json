@@ -1085,5 +1085,42 @@
       "tree": "Current Part IV main's seven root input files all exist in GitHub main; files with omitted .tex extensions were normalized before checking.",
       "execution_date": "2026-11-23"
     }
+  },
+  "higher_dimensional_draft": {
+    "verified_date": "2026-12-12",
+    "version": "0.2",
+    "command": "latexmk papers/higher-dimensional-ke-limit.tex",
+    "engine": "LuaHBTeX 1.18.0",
+    "pages_visually_reviewed": 17,
+    "synctex": true,
+    "log_free_of": [
+      "Overfull",
+      "Underfull",
+      "Missing character",
+      "undefined references",
+      "undefined citations",
+      "LaTeX Warning: Reference",
+      "LaTeX Warning: Citation",
+      "multiply defined",
+      "LaTeX Error"
+    ],
+    "warnings": "Japanese font configuration and size substitutions",
+    "sha256": {
+      "papers/higher-dimensional-ke-limit.tex": "b9791fc4209735857a490ea8d77a27e74462cd227ec59af843a8b2904b27402a",
+      "papers/sections/hd_diameter.tex": "bfaad7d23559fbc09ea6383000d3cb17cac8d0f2a52614f73f20ee4cd8e25d3e",
+      "papers/sections/hd_distances.tex": "65d382abac6db9d63a49a50a6b500b5dad0fd1881d88570718f4461f252063e9",
+      "papers/sections/hd_measure.tex": "32221c2c99a4cb76093d4268d25440aad511c62b6c75241694c9df696e6b097b",
+      "papers/sections/hd_mixed.tex": "04991d06ae4b81eef81c0fb4e93e62dc9fba19bf2c0f3e8130a48785a54a98e9",
+      "papers/sections/hd_pure_limit.tex": "83080ef705317f90bfd5890321de192c889df49051adb62dd66d2054a5cf19cc",
+      "papers/sections/hd_volume_heat.tex": "09303ca98fea0eba70df2e6275bcfa14fedd6e02c65b2d85265f0f1ae54d1673",
+      "research/check_hd_minors_diameter.py": "dd61607dd72e722bb17428b6a2a78693c45c8702a74bb7a63d9b29252c286713",
+      "build/higher-dimensional-ke-limit.pdf": "613ed40095ae9bce785cce13e1698c415f9a12657a7e791aa4197f760e854b47"
+    },
+    "checks_2026_12_12": {
+      "scripts/run_checks.py": "21/21 exit 0",
+      "research/check_capped_prefactor.py": "PASS",
+      "research/check_hd_minors_diameter.py": "1092 determinant and 117 parity cases, exit 0"
+    },
+    "scope": "Internal checks. No formal proof or external review."
   }
 }
