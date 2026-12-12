@@ -1,0 +1,197 @@
+% !TeX root = ../higher-dimensional-ke-limit.tex
+\section{Source を離れた極限の半平面対称性}
+
+固定した $\|F\|$ の正の下界の下で，$L$ に比べ小さい全ての発散深度を
+同時に扱う．残余因子の端や $F=0$ での極限計量の完備性は仮定しない．
+
+\begin{proposition}[Pure 領域の同時極限]\label{hd:pure-sharp}
+$t\to0$，$p_t\in X_t$，$\inf_t\|F(p_t)\|>0$ とする．添字集合 $I$ を固定し，
+$i\in I$ で $\ell_i(p_t)\to\infty$，$\ell_i(p_t)/L\to0$ ならば，
+一様に $b\in\CC^I$ に対し
+\begin{equation}\label{hd:pure-gram}
+ 2\left|\sum_{i\in I}b_i\frac{\partial\ell_i}{\ell_i}\right|_{\omega_t}^2(p_t)
+   =(1+o(1))\sum_{i\in I}|b_i|^2 .
+\end{equation}
+特に $|J|=N$ の交叉点で，固定 pure 座標 $\prod_{i\in J}x_i=t$ を用い，
+$k\in J$ 以外の全ての $s_i=-\log|x_i|^2$ が発散し，かつ $s_i/L\to0$ とする．
+このとき $\theta_i=\arg x_i$ として実二次形式の意味で
+\begin{equation}\label{hd:pure-top}
+ g_t=(1+o(1))\sum_{i\in J\setminus\{k\}}
+                \frac{ds_i^2+4d\theta_i^2}{s_i^2}
+\end{equation}
+である．いずれも位相やこれらの深度相互の比に制限を置かない．
+\end{proposition}
+
+\begin{proof}
+\emph{極限を取る積領域．}
+任意の列から部分列を取り，$p_t$ の射影空間内の極限を $p$，
+$p$ を通る超平面の添字集合を $J$，$r=|J|$ とする．
+さらに $J$ の各深度比 $\ell_j(p_t)/L$ が収束するとして，
+極限が零の添字を $A$，正の添字を $B$ とする．
+積の式から比の極限の和は $1$ であり，$I\subset A$，$B\ne\varnothing$ である．
+$A$ が空の場合は両主張とも自明なので以下 $A\ne\varnothing$ とし，$k\in B$ を固定する．
+\begin{align*}
+ Y&=D_J\setminus\Big(\{F=0\}\cup\bigcup_{j\notin J}H_j\Big),\\
+ T_B&=\left\{v\in\CC^{B\setminus\{k\}}:
+        \sigma_b=\Re v_b>0,\quad
+        \sigma_k=1-\sum_{b\ne k,\ b\in B}\sigma_b>0\right\}.
+\end{align*}
+$|B|=1$ なら $T_B$ は一点とする．$\HH=\{w:\Re w>0\}$ とし，
+\[
+ Z=\HH^A\times T_B\times Y
+\]
+のコンパクト集合上に順次定義される正則局所同型により $\omega_t$ を引き戻す．
+
+実際，$h\notin J$ を選ぶと $Y$ 全体が $L_h\ne0$ に入る．
+そこで $X_j=L_j/L_h$ $(j\in J)$ をアフィン座標の一部とし，残りを
+$y\in\CC^{N-r}$ とする．族の方程式を
+$\prod_{j\in J}X_j=tU(X,y)$ と書くと $U(0,y)$ は $Y$ 上で正則かつ非零である．
+$x_j=X_j$ $(j\ne k)$，$x_k=X_k/U$ による座標変換の逆は
+各 $K\Subset Y$ の上で $x=0$ の一様な近傍に存在する．
+逆関数は零切断に沿う芽の一意性により，小さくすれば重なりで一致する．
+$a_i=-\log|X_i(p_t)|^2\to\infty$ $(i\in A)$ と置き，
+\[
+ x_i=\exp(-a_i w_i/2)\ (i\in A),\qquad
+ x_b=\exp(-L v_b/2)\ (b\in B\setminus\{k\}),\qquad
+ x_k=t\Big/\prod_{j\in J\setminus\{k\}}x_j
+\]
+とし，$y$ はそのままにする．$Z$ の各コンパクト集合で
+$s_i=a_i\Re w_i$，$s_b=L\sigma_b$ $(b\ne k,\ b\in B)$，
+$s_k=L\sigma_k-\sum_{i\in A}a_i\Re w_i$ であり，
+$a_i=o(L)$ から全 $x_j$ は全固定階で零に収束する．
+従って以上は各コンパクト集合の近傍上で十分小さい $t$ について定義される．
+位相の代表を $[-\pi,\pi]$ に選べば，$p_t$ は一つの固定コンパクト集合内に
+持ち上がる．単射性や固定された角度周期での単射半径下界は不要である．
+
+\emph{局所極限．}
+引戻しを $\mu_t$ と書く．次の実計量を，対応する K\"ahler 形式とも同一視する．
+\[
+ h_A=\sum_{i\in A}\frac{|dw_i|^2}{(\Re w_i)^2},\qquad
+ h_B=\sum_{b\in B}\frac{|dv_b|^2}{\sigma_b^2},
+ \qquad v_k=1-\sum_{b\ne k,\ b\in B}v_b .
+\]
+\Cref{hd:pure} より各コンパクト集合で $\mu_t$ は一様楕円である．
+実際，上記の変数変換で
+$\sum_{j\in J}(ds_j^2+4d\theta_j^2)/s_j^2$ は $h_A+h_B$ に収束する．
+$k$ 項では微分に含まれる $a_i/L$ が零に行くことを使う．
+各 $K\Subset Y$ に対してはその上の固定 pure 座標の有限被覆を先に取るので，
+この粗比較の定数は $K$ だけによってよい．
+従って極限では，$K$ 上の\emph{全ての} $(w,v)$ に対し，同じ定数で比較できる．
+
+滑らかな相対コンパクト性もここで確認する．固定座標球上で
+$\mu_t=\ii G_{\alpha\bar\beta}\,dz^\alpha\wedge d\bar z^\beta$，
+$u=\log\det G$ と書けば $\ddc u=\mu_t$ である．従って $u$ と実 Euclid
+Laplacian が有界であり，内点 $W^{2,p}$ 評価から $u$ は一様に $C^{1,\gamma}$
+となる（$p>2n$，$0<\gamma<1-2n/p$）．
+実 Hessian から複素 Hessian を取る線形写像を $\mathcal H$ とし，
+$\lambda I\le G\le\Lambda I$ とする．作用素
+\[
+ \mathscr F(P)=\inf_{\lambda I\le M\le\Lambda I}
+ \left\{\log\det M+\tr\big(M^{-1}(\mathcal H(P)-M)\big)\right\}
+\]
+は凹で，$Q\ge0$ に対し $\mathcal H(Q)\ge0$，
+$\tr\mathcal H(Q)=\tr Q/4$ より実一様楕円である．
+$\log\det$ の接平面表示から $\mathscr F(D^2u)=u$ であり，
+凹な一様楕円方程式の Evans--Krylov 内点評価により $C^{2,\gamma'}$ 評価を得る．
+以後は元の $\log\det$ の方程式の微分と Schauder 評価を用いる．
+可算なコンパクト exhaustion で対角列を取り，
+$\mu_t\to\mu$ が $Z$ 上 $C^\infty_{\mathrm{loc}}$ で成立し，$\Ric(\mu)=-\mu$ となる．
+上の粗比較と \cref{hd:volume} の射影下界から
+\begin{equation}\label{hd:limit-protection}
+ \mu\ge c\,\omega_{\FS}|_{Y}\quad\text{on }Z,\qquad
+ \mu\ge c_K(h_A+h_B)\quad\text{on }\HH^A\times T_B\times K .
+\end{equation}
+第一式は射影空間への写像が $C^1_{\mathrm{loc}}$ で $y$ への射影と $D_J$ の包含の
+合成に収束することによる．
+
+\emph{密度の対称性との一様比較．}
+$\Psi$ を各 $\HH$ にその任意の正則自己同型を作用させ，残りの因子は
+固定する写像とする．ここで必要なのは
+\[
+ f=\log\frac{\mu^n}{(\Psi^*\mu)^n}
+ \quad\text{が } Z\text{ 全体で有界}
+\]
+という事実である．\Cref{hd:limit-protection} の $K$ ごとの比較のみでは足りない．
+これを \cref{hd:volume} の $\Om$ との比較から示す．
+各 $y\in Y$ の近くで adjunction の体積 $\Omega_{0,t}$ は
+\[
+ H(x,y)\left|
+   \bigwedge_{j\in J\setminus\{k\}}\frac{dx_j}{x_j}
+          \wedge dy_1\wedge\cdots\wedge dy_{N-r}
+ \right|^2
+\]
+と書ける．実際，族の局所方程式を非零な単元で割り $\prod x_j-t$ とすると，
+残余を取るときの $k$ 方向の微分は $\prod_{j\ne k}x_j$ であり，
+単元・座標 Jacobian と固定 Hermitian 計量からなる $H$ は $x=0$ まで滑らかで正である．
+この $H$ の $Y$ の端での一様評価は必要ない．
+各固定 $(w,v,y)$ において
+\[
+ \frac{\alpha_i}{a_i}\longrightarrow \Re w_i\ (i\in A),\qquad
+ \frac{\alpha_b}{L}\longrightarrow \min(\sigma_b,1/2)\ (b\in B).
+\]
+残る $\alpha_j$ は $y$ のみの正の関数に収束する．よって $\Om$ の引戻しは，
+$H(0,y)$ などを含む正の関数 $H_0(y)$ によって
+\[
+ H_0(y)\prod_{i\in A}(\Re w_i)^{-2}
+         \prod_{b\in B}\min(\sigma_b,1/2)^{-2}\,dV_{\mathrm E}(w,v,y)
+\]
+に点ごとに収束する．ここでは分子の $L^2$ と対数微分の Jacobian を合わせて
+$L^{2|B|}\prod_{i\in A}a_i^2$ の因子が相殺される．
+この極限密度は $\Psi$ で不変である．$\mu^n$ との二側比較定数が全点で共通なので
+$f$ は有界となる．
+
+\emph{二段階の最大値原理．}
+残余と法線で別々の発散関数を用いる．定数を加えて非負にした
+\[
+ \rho_Y=-\log\|F\|^2+\sum_{j\notin J}\ell_j\quad\text{on }Y
+\]
+は各劣位集合がコンパクトで，
+$\ddc\rho_Y\le C\omega_{\FS}|_Y$ である．零次元では定数でよい．また
+\[
+ \rho_N=\sum_{i\in A}\log\frac{1+|w_i|^2}{\Re w_i}
+    -\sum_{b\in B}\log\sigma_b
+    +\log\left(1+\sum_{b\ne k,\ b\in B}|v_b|^2\right)
+\]
+は法線の積領域上で非負であり，各劣位集合はコンパクトである．
+$(1+|w|^2)^{-2}\le(\Re w)^{-2}$ と $\sigma_b\le1$ から
+$\ddc\rho_N\le C(h_A+h_B)$ である．
+$\Psi$ は $h_A,h_B$ と残余射影を保つから，
+\cref{hd:limit-protection} は $\nu=\Psi^*\mu$ に対しても同じ定数で成立する．
+
+$0<\eps,\delta<1$ を取り，
+$f-\eps\rho_Y-\delta\rho_N$ の最大点と
+$f+\eps\rho_Y+\delta\rho_N$ の最小点を取る．
+一つの固定内点の値と比較すると，$f$ の有界性により両点の残余座標は
+$\delta$ によらない $K_\eps\Subset Y$ に入る．
+$\ddc f=\mu-\nu$ なので最大点では
+\[
+ \mu\le (1+C\eps+C_{K_\eps}\delta)\nu ,
+\]
+最小点では対応する下界
+$\mu\ge(1-C\eps-C_{K_\eps}\delta)\nu$ を得る．
+右辺の係数を正とし，両点で行列式を取る．任意の固定点 $z\in Z$ で
+\begin{align*}
+ f(z)&\ge n\log(1-C\eps-C_{K_\eps}\delta)-\eps\rho_Y(z)-\delta\rho_N(z),\\
+ f(z)&\le n\log(1+C\eps+C_{K_\eps}\delta)+\eps\rho_Y(z)+\delta\rho_N(z).
+\end{align*}
+まず $\delta\downarrow0$，次に $\eps\downarrow0$ とすれば $f=0$，
+従って $\mu=\nu$ である．$F=0$ を横切る滑らかな延長や
+$C_{K_\eps}$ の増大率は使っていない．
+
+\emph{係数の決定．}
+各半平面の等方群が当該接平面を独立に回転させるので，
+$\mu$ のその因子と他因子の間の混合項は全て零である．
+推移性から半平面ブロックは標準双曲計量の正の関数倍であり，
+閉性と混合項の消滅からこの関数は他因子にも依存しない．
+残りのブロックも半平面変数に依存しない．
+従って $\Ric(\mu)=-\mu$ と $|dw|^2/(\Re w)^2$ の曲率 $-1$ により
+各定数は $1$ となる．
+各 $i\in A$ で $d\log s_i=d\log\Re w_i$ であり，
+$\ell_i-s_i$ とその微分は持ち上げた点の固定近傍で有界なので
+\eqref{hd:pure-gram} が従う．
+最大交叉で $B=\{k\}$ なら $Z=\HH^A$ であり，極限の全計量が決まる．
+この場合には最初から指定された局所 pure 座標で同じ引戻しを行える．
+実際，$Y$ は一点で，局所座標だけで全コンパクト集合を尽くし，
+同じ残余表示が成り立つ．これで \eqref{hd:pure-top} を得る．
+全ての反例列に同じ部分列議論を適用できるので，一様性も従う．
+\end{proof}

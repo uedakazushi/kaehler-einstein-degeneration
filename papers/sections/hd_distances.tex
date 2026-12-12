@@ -1,0 +1,183 @@
+% !TeX root = ../higher-dimensional-ke-limit.tex
+\section{対数深度による全域距離の回収}\label{hd:metric}
+
+$K=\mathcal C_{d,N}$，$d_t=d_{g_t}$ と書く．$K$ の各最大立方体は
+$N$ 元集合 $J$ と $k\in J$ に対し
+\[
+ Q_{J,k}=\{w\in[0,1]^d:w_k=1,\ w_i=0\ (i\notin J)\}
+\]
+で与えられる．各閉立方体内では線分の長さが両端の Euclid 距離に等しく，
+これより短い道は周囲の $\RR^d$ にも存在しない．
+従って $K$ は内在距離 $d_\square$ についても有限個のコンパクトな立方体の和であり，
+その位相は部分空間位相と一致する．また任意の可長曲線を，各線分が一つの閉立方体に入る
+有限折れ線で，両端を保ち長さを増やさずに置換できる．実際，始点を含む立方体のうち
+曲線上で最後に訪れる時刻が最も遅いものを取り，そこまでを線分に置き換える．
+終点に達していなければ，直後の点列と閉立方体の有限性により，その時刻の点を含み
+さらに先まで訪れる立方体がある．同じ操作で時刻は真に進み，一度選んだ立方体は再び
+選ばれない．これで $d_\square$ はこのような折れ線の長さの下限でもある．
+
+\subsection{全曲線での距離下界}
+
+$m=R$，$M=L/R$，$S=\log(M/m)=R-2\log R$ として
+\begin{equation}\label{hd:map}
+ \Theta_t=(\Theta_{i,t})_{i=1}^d,\qquad
+ \Theta_{i,t}=\left[\frac{\log(\ell_i/m)}{S}\right]_0^1,
+ \qquad [a]_0^1=\max\{0,\min\{1,a\}\}
+\end{equation}
+と置く．$L_i=0$ では $\Theta_{i,t}=1$ とする．
+零点の開近傍ではその座標は定数なので，固定 $t$ ごとに局所 Lipschitz である．
+全 $L_i\ne0$ のとき積方程式から $\sum_i\ell_i\ge L-C$ であり，
+十分小さい $|t|$ で少なくとも一つの座標が $1$ となる．
+一般位置よりどの $N+1$ 本にも共通零点がなく，対応するノルムの二乗和には
+$\PP^N$ 上で正の下界がある．ゆえに $\ell_i>m$ は高々 $N$ 本であり，
+$\Theta_t(X_t)\subset K$ となる．
+
+\Cref{hd:gram} を実係数に適用し，
+$|df|_{g_t}^2=2|\partial f|_{\omega_t}^2$ を用いると，
+$m<\ell_i<M$ を満たす全添字について
+$v\mapsto(d\log\ell_i(v))_i$ の作用素ノルムは一様に $1+o(1)$ 以下である．
+絶対連続曲線に沿って，各座標の導関数はその定値集合上ほとんど至る所零であるから，
+切断値に等しい時刻も含めて
+\[
+ |(\Theta_t\circ\gamma)'|_{\RR^d}
+ \le \frac{1+o(1)}{S}\,|\gamma'|_{g_t}\qquad\text{a.e.}
+\]
+となる．この Euclid 速度の積分は $K$ 内の道の長さであり，
+全曲線について下限を取ると
+\begin{equation}\label{hd:lower}
+ d_\square(\Theta_t x,\Theta_t y)
+ \le (1+o(1))R^{-1}d_t(x,y)
+\end{equation}
+を得る．特に経路が source を通過する回数を制限していない．
+
+\subsection{像の極限が一致する二点の接続}
+
+\begin{lemma}\label{hd:connector}
+任意の非零列 $t\to0$ と $p_t,q_t\in X_t$ について，
+$\Theta_t p_t,\Theta_t q_t\to w\in K$ なら $d_t(p_t,q_t)=o(R)$ である．
+\end{lemma}
+
+\begin{proof}
+任意の部分列からさらに部分列を取って示せばよい．
+\Cref{hd:exit} により，各点を $o(R)$ の費用で $\|F\|\ge\delta>0$ の点へ移せる．
+\Cref{hd:lower} より像の極限は変わらない．以下，移した後の各点が
+$\PP^N$ 内で収束するとしてよい．$I=\supp w$ とし，
+\[
+ D_J^*=\left(\bigcap_{i\in J}\{L_i=0\}\right)
+  \setminus\left(\{F=0\}\cup\bigcup_{i\notin J}\{L_i=0\}\right)
+\]
+と書く．まず一方の点列の極限を $a\in D_J^*$ とする．$I\subset J$ である．
+$a$ の近傍の pure NC 座標 $\prod_{i\in J}x_i=t$ と残余座標 $y$ を取り，
+$s_i=-\log|x_i|^2$，$\theta_i=\arg x_i$ とする．
+ここで $\sum_{i\in J}s_i=L$，$s_i\to\infty$ であり，$\ell_i=s_i+O(1)$ より
+\[
+ R^{-1}\log s_i\longrightarrow w_i\qquad(i\in J).
+\]
+実際，$1\le s_i\le L$ での上下の切断と再規格化による差は
+$O(\log R/R)$ である．
+
+この座標内の固定された少し小さい多重円板では
+\cref{hd:pure} によって
+\begin{equation}\label{hd:coarse-path}
+ g_t\le C\left(|dy|^2+
+    \sum_{i\in J}\frac{ds_i^2+4d\theta_i^2}{s_i^2}\right)
+\end{equation}
+を使える．$k\in I$ を $w_k=1$ となるように選び，
+十分大きい固定の $A$ に対して
+\[
+ s_i^*=\begin{cases}
+ L^{w_i}/(2N)& (i\in I\setminus\{k\}),\\
+ A & (i\in J\setminus I),
+ \end{cases}
+ \qquad
+ s_k^*=L-\sum_{i\in J\setminus\{k\}}s_i^*
+\]
+とする．$s_k^*\ge L/3$ となり，全添字で
+$R^{-1}\log s_i^*\to w_i$ である．
+位相と残余座標を固定し，全深度を $s_i$ から $s_i^*$ へ同時に線形補間する．
+総和の条件を保ち，各深度は単調なので，費用は
+\[
+ C\sum_{i\in J}|\log(s_i^*/s_i)|=o(R)
+\]
+以下である．残余座標と位相も同じ座標内で $O(1)$ の費用で調整できる．
+実際，$k$ 以外の位相をそれぞれ長さ $\pi$ 以下の弧で動かし，
+$k$ 番目を積条件から決めればよい．これで終点を $D_I^*$ の一点に
+収束させることができる．$J=I$ のときもこの議論が使える．
+
+両点列にこの操作を施す．$D_I^*$ は射影空間から有限個の真の代数的閉集合を
+除いたものであり，弧状連結である．実際，異なる二点を通る射影直線上で
+有限個の点を避ければよく，$|I|=N$ なら一点である．
+従って両極限を $D_I^*$ 内の固定された区分的滑らかな道で結べる．
+そのコンパクトな像を，添字集合が $I$ の pure NC 座標の有限列で覆い，
+各小区間を一つの座標の内部で扱う．最初の点列から出発し，
+各区間で深度と位相を固定して残余座標を次の重なりの指定点まで動かす．
+詳しくは，区間の始点に収束する点列の残余座標をまずその始点の残余座標に
+短い線分で合わせ，続いて道の残余座標をたどる．全 $i\in I$ の深度が発散するので，
+終点は指定した重なりの点に収束する．座標の切替えで $x_i$ は非零正則単元倍しか
+変わらず，$s_i$ の差は $O(1)$ である．従って全段階で
+$R^{-1}\log s_i\to w_i$ を保ち，\cref{hd:coarse-path} による総費用は $O(1)$ である．
+最後の共通座標で両点列の深度を線形補間し，位相と残余座標を合わせると，
+同じ計算で $o(R)$ の費用となる．
+\end{proof}
+
+\subsection{最大立方体内の線分と全域上界}
+
+\begin{lemma}\label{hd:segment}
+一つの最大閉立方体内の任意の固定二点 $p,q$ について，
+$\Theta_t a_t\to p$，$\Theta_t b_t\to q$ かつ
+\[
+ \limsup_{t\to0}R^{-1}d_t(a_t,b_t)\le |p-q|
+\]
+となる $a_t,b_t\in X_t$ が存在する．
+\end{lemma}
+
+\begin{proof}
+まず $p,q$ を $Q_{J,k}$ の相対内部に取る．
+$D_J^*$ は一点であり，その近傍で $\prod_{i\in J}x_i=t$ と書ける．
+$\lambda\in[0,1]$ に対し $k$ 以外の $n$ 個の位相を固定し，
+\[
+ s_i(\lambda)=L^{(1-\lambda)p_i+\lambda q_i}\quad(i\in J\setminus\{k\}),
+ \qquad x_k=t\Big/\prod_{i\in J\setminus\{k\}}x_i
+\]
+として経路を取る．固定内部二点について，ある $c>0$ により
+$L^c\le s_i\le L^{1-c}$ が全区間で成り立つから，
+$s_k=L-\sum_{i\ne k,\ i\in J}s_i\sim L$ となり，
+この経路は十分小さい $|t|$ で座標の内部に入る．
+$\ell_i=s_i+O(1)$ より両端の像の極限はそれぞれ $p,q$ である．
+\Cref{hd:pure-sharp} より経路上で一様に
+\[
+ g_t\le (1+o(1))\sum_{i\in J\setminus\{k\}}
+       \frac{ds_i^2+4d\theta_i^2}{s_i^2}.
+\]
+実際，一様性に反する点列も上の深度条件を満たす．
+$d\log s_i/d\lambda=R(q_i-p_i)$ なので，
+長さは $(1+o(1))R|q-p|$ 以下である．$p=q$ なら定値経路でよい．
+
+境界の点を含む場合は，同じ立方体の内部二点 $p_j,q_j$ を $p,q$ に近づける．
+固定 $j$ で上の証明を適用し，両端の像の誤差と正規化した長さの超過を
+$1/j$ 以下にする $|t|$ の閾値を選ぶ．閾値を単調に零へ下げてから
+$j=j(t)\to\infty$ と選べば結論を得る．
+\end{proof}
+
+\begin{proof}[\Cref{hd:main} の距離収束の証明]
+\Cref{hd:segment} を $p=q$ に適用し，$K$ の任意の固定有限ネットを使うと，
+$\Theta_t(X_t)$ と $K$ の Hausdorff 距離は零へ行く．
+任意の列 $t\to0$ と $x_t,y_t\in X_t$ に対し，部分列を取って
+$\Theta_t x_t\to p$，$\Theta_t y_t\to q$ とする．
+固定した $\eps>0$ に対して，$p$ から $q$ へ各線分が一つの最大閉立方体に入る
+長さ $d_\square(p,q)+\eps$ 以下の有限折れ線を選ぶ．
+各線分に \cref{hd:segment} を適用する．隣接する二本の対応する端点，
+および最初と最後の端点と指定点 $x_t,y_t$ は，
+それぞれ像の極限が一致する．\Cref{hd:connector} によりこれらを合計 $o(R)$ で結べる．
+従って
+\[
+ \limsup_{t\to0} R^{-1}d_t(x_t,y_t)\le d_\square(p,q)+\eps
+\]
+がこの部分列上で成り立つ．$\eps\downarrow0$ とし，\cref{hd:lower} と合わせる．
+一様収束に反する点対の列にも同じ部分列論法を適用できるので
+\[
+ \sup_{x,y\in X_t}
+ \left|R^{-1}d_t(x,y)-d_\square(\Theta_t x,\Theta_t y)\right|\longrightarrow0 .
+\]
+これと稠密性が，非零複素パラメータ全体について主張した Gromov--Hausdorff 収束を与える．
+\end{proof}

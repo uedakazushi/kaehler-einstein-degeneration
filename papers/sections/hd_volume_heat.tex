@@ -1,0 +1,190 @@
+% !TeX root = ../higher-dimensional-ke-limit.tex
+\section{全域の体積比較と深度の局在}
+\subsection{二つの正規形}
+$L_i$ と $F$ は誘導された Fubini--Study ノルムを使い，
+定数倍を $F$ にも反映して $\ell_i=-\log\|L_i\|^2>1$ とする．
+零点での深度は $+\infty$ とする．
+中心ファイバーの点を通る超平面だけを $1,\ldots,r$ と番号付けする．
+その局所方程式を $u_i$ とすると，固定した非消滅因子を除いて
+$\prod u_i=t h$ と書ける．$h$ は $-F$ の局所表示を残りの超平面の式の積で割ったものである．
+\begin{itemize}
+\item $F\ne0$ なら一つの $u_i$ を $u_i/h$ に替え，残余座標 $y$ とともに
+$x_1\cdots x_r=t$ とする（pure）．$r\le N$，$\dim_\CC y=N-r$ である．
+\item $F=0$ なら $x_i=u_i,\ z=h$ と置き，横断性により
+$x_1\cdots x_r=tz$ とする（mixed または source）．
+$r\le n$，$\dim_\CC y=n-r$ である．
+\end{itemize}
+逆関数定理を使う中心は $x_i=0$ である．内外に余裕のある固定多重円板を取り，
+$s_i=-\log|x_i|^2>1$ とする．$\ell_i-s_i$ は固定滑らかな関数である．
+コンパクト性で有限個の内側の座標域により小さい全 $X_t$ が覆われる．
+
+随伴同型で $\mathcal O(d-N-1)$ の計量を移した標準体積密度を
+$\Omega_{0,t}$ とする．すなわち局所枠の随伴像の絶対値二乗を枠のノルム二乗で割る．
+$\ddc\log\Omega_{0,t}=h_0=(d-N-1)\omega_{\FS}|_{X_t}$ で，
+留数計算から，それぞれ
+\begin{equation}\label{hd:res}
+ \Omega_{0,t}\asymp
+ \left|\bigwedge_{i\ne k}d\log x_i\wedge dy\right|^2,\qquad
+ \Omega_{0,t}\asymp
+ \left|\frac{dx_1\wedge\cdots\wedge dx_r\wedge dy}{t}\right|^2 .
+\end{equation}
+最初の積は $1\le i\le r$ のうち任意の一つ $k$ を除き，$dy$ は残余の最高次形式を表す．
+比較因子は固定 ambient 座標の Jacobian，方程式の unit と Hermitian 重みからなる
+滑らかな正関数である．特に第二式の $t$ は枠の選択に吸収しない．
+
+\subsection{二種類の小行列式}
+$\epsilon=|t|$，$A_0$ を十分大きい固定定数として
+\[
+ \alpha_i=A_0-\log(\|L_i\|^2+\epsilon),\qquad
+ V=\frac{L}{\prod_{i=1}^d\alpha_i},\qquad
+ \Om=V^2\Omega_{0,t},\qquad h_c=\ddc\log\Om .
+\]
+局所の $i\le r$ では $\alpha_i=\min(s_i,L/2)+O(1)\asymp\min(s_i,L)$，
+$i>r$ では $\alpha_i\asymp1$ である．
+
+\begin{theorem}\label{hd:volume}
+全 $X_t$ 上で
+\[
+ h_c\ge c h_0,\quad h_c^n\ge c\Om,\qquad
+ c\Om\le\omega_t^n\le C\Om,\qquad \omega_t\ge c h_0 .
+\]
+\end{theorem}
+\begin{proof}
+一つの項で $u=\|L_i\|^2=b|x|^2$，$\Theta=-\ddc\log b$，
+$\eta=dx+x\partial\log b$ とすれば
+\begin{equation}\label{hd:cap}
+ \ddc(-2\log\alpha_i)=-\frac{2u}{(u+\epsilon)\alpha_i}\Theta+
+ Q\,\ii\eta\wedge\bar\eta,\qquad
+ Q=\frac{2b(\epsilon\alpha_i+u)}{\alpha_i^2(u+\epsilon)^2}.
+\end{equation}
+この恒等式は零点でも成り立つ．各固定座標域で $b,b^{-1}$ とその微分は有界，
+$Q|x|^2\le C/\alpha_i$ なので，$A_0$ を大きくして曲率項と枠の微分を吸収すると
+\[
+ h_c\ge c h_0+c\sum_{i=1}^r Q_i\,\ii dx_i\wedge d\bar x_i .
+\]
+実際 $|\eta(v)|^2\ge |dx(v)|^2/2-|x\partial\log b(v)|^2$ を用いればよい．
+全域の正値性には最初から全 $d$ 項の非負部分を残せる．
+$Q_i\ge c\alpha_i^{-2}$ であり，$|x_i|^2\ge c_0\epsilon$ なら
+$|x_i|^2Q_i\ge c(c_0)\alpha_i^{-2}$ である．
+
+Pure では $s_k$ を最大とすると $s_k\ge L/r$，
+$i\ne k$ で $s_i\le L/2$．残余に $h_0$ を使い，$k$ を除く
+$r-1$ 方向を取れば \eqref{hd:res} の枠で行列式は
+$c\prod_{i\ne k}\alpha_i^{-2}\ge c' V^2$ 以上となる（局所積は $i\le r$）．
+Mixed でも $\max s_i\ge L/r$ だが，同時にいくつもの $x_i$ が零になり得る．
+$|x_i|^2<\epsilon$ が一つ以下なら最大の $s_k$ を選び，
+$dx_k$ の代わりに $h_0$ から $dz$ を取る．
+$\partial z/\partial x_k=\prod_{i\ne k}x_i/t$ なので
+\eqref{hd:res} の第二の枠で下界は
+$c\prod_{i\ne k}(|x_i|^2Q_i)\ge c' V^2$ となる．
+二つ以上ならそのうち二つで $\alpha_i\asymp L$，
+$Q_i\ge c/(\epsilon L)$ である．全 $dx_i$ と残余を使うと
+\[
+ |t|^2\prod_{i=1}^r Q_i
+ \ \ge\ c |t|^2(\epsilon L)^{-2}L^4\prod_{i=1}^r\alpha_i^{-2}
+ \ \ge\ c' V^2 .
+\]
+これには $r=3$ の $xyz=tw$ の原点も含まれる．
+$w=\log(\omega_t^n/\Om)$ の最小点では $\omega_t-h_c=\ddc w\ge0$
+なので $\omega_t^n\ge c\Om$ が全域で従う．
+
+\medskip\noindent
+\textbf{上界．}
+Pure の内側の点で同じ $k$ を取り，独立な対数座標を
+$x_i=x_i(p)\exp(s_i(p)\zeta_i)$ $(i\ne k)$ と書く．
+$y=y(p)+\eta$，$x_k=t/\prod_{i\ne k}x_i$ とする．
+十分小さい固定半径の複素多重円板の閉包が外側の座標域に入る．
+実際，浅い方向には内外の余裕があり，$s_k$ の変化は半径の $2r$ 倍と
+$s_k(p)$ の積以下である．この局所双正則写像の引戻しを多重円板の完備な
+Ricci $-1$ の積計量と比較する．体積比は境界で零に近づき，
+対数比の正の最大点では形式の大小と行列式が矛盾する．
+従って中心の引戻し体積係数は上に有界である．
+\eqref{hd:res} の対数枠では上界は $C\prod_{i\ne k}s_i^{-2}\asymp V^2$ となる．
+特に任意の固定 $\delta>0$ で $\{\|F\|\ge\delta\}$ 上にこの上界がある．
+
+Mixed で $|z|\le b_0<1$ とし，$b_0$ は外側の円板半径より小さく固定する．
+$S=L-\log b_0^2$ とし，$\lambda_i=\min(s_i,H)$，$\sum_i\lambda_i=S$
+と選ぶ．$\sum_i s_i\ge S$ なので選べて $H\ge S/r$ である．
+従って $\lambda_i\asymp\min(s_i,L)$．$y$ を固定し，
+$|x_i|\le e^{-\lambda_i/2}$ の多重円板で $z=\prod x_i/t$ とすれば，
+全体が座標域内にあり，元の点を含む．全ての円周の積上では $|z|=b_0$，
+従って $\|F\|$ は正の固定値以上で，既に得た上界が使える．
+この積上の $V$ は元の点の $V$ と比較可能である．
+\eqref{hd:res} 第二式の正則枠に対する $\omega_t^n$ の対数密度は
+$\ddc$ が $\omega_t$ なので，各変数について最大値原理を順次使える．
+これで軸も含めた上界を得た．
+
+\medskip\noindent
+\textbf{射影計量．}
+$|w|\le C$，$\Delta_{\omega_t}w=n-\tr_{\omega_t}h_c$ である．
+射影空間への包含の Chern--Lu 不等式は $T=\tr_{\omega_t} h_0$ に対し
+$\Delta_{\omega_t}\log T\ge-1-C T$ を与える．
+$\log T-Bw$ の最大点では $0\ge -1-Bn+(Bc-C)T$ なので，
+$B$ を大きく固定すると $T$ は全域で有界である．
+\end{proof}
+
+\begin{remark}
+同じ $\alpha_i$ と随伴規格化で $L^2$ を $L^\beta$ に替えると，
+$\omega_t^n$ の一様下界が保たれるのは $\beta\le2$ に限る．
+これは二側比較の帰結であり，$h_c$ 自身と $\omega_t$ の一様な二側比較を意味しない．
+\end{remark}
+
+\subsection{熱方程式による粗い距離制御}
+\begin{lemma}\label{hd:heat}
+$f_i=\log\alpha_i$ に対して，全 $p,q\in X_t$ で
+$|f_i(p)-f_i(q)|\le C(1+d_{g_t}(p,q))$ である．
+\end{lemma}
+\begin{proof}
+$H=\tr_{\omega_t} h_c$，$P_s=\exp(s\Delta_{g_t})$ と置く．
+\eqref{hd:cap} の各半正項は $h_c$ で抑えられる．また
+$\ii\partial f_i\wedge\bar\partial f_i$ は同じ半正項の半分以下である．
+従って
+\[
+ |\nabla f_i|^2+|\Delta_{g_t} f_i|\le C H,\qquad
+ \int_0^1 P_s H\,ds=n+(w-P_1w)/2\le C .
+\]
+第二式には $\Delta_{g_t}w=2(n-H)$ と熱作用素の正値性を使った．
+$F_i^*=\int_0^1 P_s f_i\,ds$ とすれば
+$|P_s f_i-f_i|\le C\int_0^s P_uH\,du$ から $|F_i^*-f_i|\le C$．
+Bochner 公式と $\Ric(g_t)=-g_t$ により
+$(\partial_s-\Delta_{g_t})(e^{-2s}|\nabla P_s f_i|^2)\le0$ であるから
+\[
+ |\nabla F_i^*|^2\le \int_0^1 e^{2s}P_s(|\nabla f_i|^2)\,ds\le C .
+\]
+各滑らかなコンパクトファイバー上での最大値原理しか使わない．
+\end{proof}
+
+\begin{lemma}\label{hd:coarse}
+固定内側座標域において，ある $\kappa_0>0$ に対し
+$s_i\le\kappa_0 L$ なら $|d\log s_i|_{g_t}\le C$ である．
+Pure では上側制限を外せる．
+\end{lemma}
+\begin{proof}
+\Cref{hd:volume} により十分小さい固定半径 $\rho\le1$ の actual 球が外側の座標域に入る．
+\Cref{hd:heat} よりその球上で $\alpha_i(q)\le C\alpha_i(p)$．
+従って $\kappa_0$ を小さく選べば $\alpha_i(q)<L/3$ となり，
+$x_i$ は球上で消えない．Pure では初めから消えない．
+$U=2|\partial s_i|_{\omega_t}^2/s_i^2=|d\log s_i|_{g_t}^2$
+に対し正の所で $\Delta_{\omega_t}\log U\ge U-1$ となる．
+実際，正則形式 $\partial s_i$ の Bochner 不等式と
+$\Delta_{\omega_t}(-2\log s_i)=U$ を足せばよい．
+$a=d_{g_t}(p,\cdot)$ に対し $\Delta_{g_t} a^2\le C_n$ なので
+$(\rho^2-a^2)^2U$ の正の最大点で対数を微分すれば
+$U\le 1+C_n/(\rho^2-a^2)+C_n\rho^2/(\rho^2-a^2)^2$．
+Cut locus では最短線上で始点を微小にずらし，ずらした長さを足した上側支持関数で
+同じ計算をして極限を取る．従って中心で $U\le C(1+\rho^{-2})$ を得る．
+\end{proof}
+
+\begin{lemma}\label{hd:pure}
+固定 pure 座標域の内側で，制約 $\prod x_i=t$ の接空間上
+\[
+ g_t\asymp |dy|^2+\sum_{i=1}^r\frac{|d\log x_i|^2}{s_i^2}.
+\]
+\end{lemma}
+\begin{proof}
+下界は \cref{hd:coarse} と $g_t\ge c g_{\FS}$ から従う．
+正則な $d\log x_i$ の実部の評価は $J$ を用いて虚部にも使える．
+最大の $s_k$ を除くと右辺の体積は \eqref{hd:res} の枠で
+$\prod_{i\ne k}s_i^{-2}\asymp V^2$ に比例する．
+\Cref{hd:volume} の上界により比較固有値の積が有界なので逆向きも従う．
+\end{proof}

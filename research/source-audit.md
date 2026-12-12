@@ -1,6 +1,6 @@
 # 現行原稿の証明状態と監査範囲
 
-2026-11-23 / v1.5。研究資料v1.30、Part IV v1.17・Part V v1.10。
+2026-12-12 / v1.6。研究資料v1.32、Part IV v1.17・Part V v1.10。
 
 本書は現在有効な主張と、実際に確認した範囲をまとめる。原資料の回収元・版・hashは `source-manifest.json` と `migration.md`、組版・計算・表示の実行記録は `validation.json` が正本である。原稿に証明があること、今回その証明を読んだこと、計算・形式証明による確認を区別する。
 
@@ -109,7 +109,7 @@ ZhangのQ-factorial/simple toroidalな退化定理をsource方程式xy=tzへ直�
 
 定数は固定dと固定族に依存してよい。Primitive normalizationでは距離は1/√(d−4)倍、co-Gramは(d−4)Iとなる。次数に一様な評価は主張しない。
 
-高次元degree-d hypersurface X⊂P^NではK_X=O(d−N−1)、体積は(2π)^(N−1)d(d−N−1)^(N−1)/(N−1)!。候補C_(d,N)={max w_i=1, |supp w|≤N}はsk_(N−1)Δ^(d−1)と同相である。一方N≥4ではsource locusが正次元で高階strataと交わり、mixed modelsの解析が残るためactual GH極限は予想の段階である。
+高次元degree-d hypersurface X⊂P^NではK_X=O(d−N−1)、体積は(2π)^(N−1)d(d−N−1)^(N−1)/(N−1)!。候補C_(d,N)={max w_i=1, |supp w|≤N}はsk_(N−1)Δ^(d−1)と同相である。一方N≥4ではsource locusが正次元で高階strataと交わり、Part IV/V自体では予想とした。現在の独立稿 `higher-dimensional-ke-limit.tex` は、混合領域で切断を変えた障壁を使い、直接の証明案を与える。草稿の内部点検中である。
 
 ## 未了の公表前確認
 

@@ -1,8 +1,8 @@
 # Kähler–Einstein degeneration
 
-更新：2026-12-12 / v1.31（研究資料。Part IV v1.17、Part V v1.10）
+更新：2026-12-12 / v1.32（研究資料。Part IV v1.17、Part V v1.10）
 
-**最優先の新規研究：** 任意次元・固定次数の一般型超曲面の全超平面退化に対する actual 負KE計量の径尺度GH極限（Part V `conj:higher-dimensional-limit`）を無条件に証明する。6次三様体は一般化の試験例。Pure NCの行列式評価と固定SNC解析は既存の成果だが、mixed source・sharp multi-active co-Gram・connector・大域距離比較は未完成。Lagrangian fibrationとの同時実現は別の後続課題。[研究方針](00_research_plan.md) · [Cloud Codexの実行・再開](research/cloud-codex.md) · [研究ノート](research/notes.md)。
+**最優先の研究**　[一般型超曲面の全超平面退化における負 Kähler–Einstein 計量の距離極限](papers/higher-dimensional-ke-limit.tex)（独立稿 v0.1、`hd:main`）に、Part V `conj:higher-dimensional-limit` の無条件証明案を収録した。一般位置・全交叉への横断性、固定 n≥2、d≥n+3 の下で、actual 距離を log(−log|t|²) で割り、全域の歪みと稠密性を示す。内部点検段階。CP/PBE/TC の全検証、Lagrangian 同時実現、有効収束率を主張しない。[研究方針](00_research_plan.md) · [研究ノート](research/notes.md) · [Cloud Codex](research/cloud-codex.md)。組版は `latexmk papers/higher-dimensional-ke-limit.tex`。
 
 **既存成果の独立した公表計画：** 数学的価値の最大化を基準に、曲面P0・Part IVの最小局所解析・Part Iの距離と実球体積漸近を優先する。[研究方針](00_research_plan.md)に実行順序・達成基準・担当を記した。中心定理の構成、入力の範囲、先行研究との差を確定し、五次の同時atlas/GH実現を公表範囲へ加える。六次の標準等重み同時実現も公表範囲へ加え、追加保持集合や条件付き解析拡張は独立した完成基準で進める。
 
@@ -67,7 +67,7 @@ Sourceを含む固定基底のendとshellは、同じ曲面稿の `ke:source-inc
 
 ## 残る核心と次の着手
 
-新規研究は pure NC の一般次元解析と mixed source x_1⋯x_r=tz（特に xyz=tw）の必要最小評価、曲面の直接scalar/portal・Part Vの距離論の一般化を優先する。具体的な証明義務と次の着手は研究方針冒頭およびノートを参照する。以下は既存曲面成果の公表課題で、GH高次元化の前提ではない。
+新規研究は独立稿の論証の検証を優先する。具体的な証明義務と次の着手は研究方針冒頭およびノートを参照する。以下は既存曲面成果の公表課題で、GH高次元化の前提ではない。
 
 本repoの公表準備では、固定faceの局所安定性と固定end移送の最小入力を基準に、未確認の一次資料・定量的新規性と実際の利用箇所を絞って確認する。既存のcapped-volume、full-triple、固定endの指定証明鎖を一律に反復しない。曲面の同じ射影によるatlas/GH実現と確率測度極限の適用範囲を整え、六次の先指定追加保持集合への拡張、CP/PBE/TCと高次元化は別の完成条件で進める。
 

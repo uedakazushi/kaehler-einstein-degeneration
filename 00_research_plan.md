@@ -1,6 +1,6 @@
 # 現行研究方針：一般型超曲面の負Kähler–Einstein退化
 
-更新：2026-12-12 / v1.31・現行研究方針（Part IV v1.17、Part V v1.10；数学本文は今回変更なし）
+更新：2026-12-12 / v1.32・現行研究方針（Part IV v1.17、Part V v1.10；高次元独立稿 v0.1）
 
 ## 最優先の研究目標：任意次元の actual KE–GH 極限
 
@@ -12,19 +12,13 @@ Part V の `conj:higher-dimensional-limit` を主予想とする。複素次元 
 
 第一の達成基準は、actual ambient 距離に対する全域 GH 近似（または同値な correspondence）の歪みと稠密性を示すこと。局所・protected 距離、固定 compact 収束、補助 Kähler 計量の極限、体積収束だけでは達成としない。複素次元3・次数6を最初の非自明な試験例とするが、常に任意次元への拡張可能性を検査する。次元固有と確定した結果の追究は原則として後回しにし、一般補題・反例・障害へ接続するものを優先する。
 
-### 実行順序（具体的な依存と検証課題は research/notes.md）
+### 証明の現在地と次の検証
 
-1. 曲面の直接 scalar/portal 経路と Part V の抽象 pruning–transport を読み、GH に必要な最小の上界・下界・connector 条件を任意次元で定式化する。曲面の証明から次元非依存部分と曲面固有部分を分離する。必要なら GH 近似を Lagrangian 射影と独立に構成する。
-2. Pure NC 模型 x_1⋯x_r=t の既存行列式評価を出発点に、任意次元の global capped density、complete simplex の境界比較、active co-Gram を必要な範囲で研究する。最大交叉と正次元残余因子のケースを分離し、固定境界入力の成立・全位相・定数の一様性を点検する。
-3. Mixed source 模型 x_1⋯x_r=tz を重点的に研究する。まず r=3、複素次元3の xyz=tw を検証し、r=2 の曲面 source と任意 r の機構を統一する。体積障壁、sharp scalar/multi-active 評価、source からの短い退出と connector を分け、全 tensor の精密漸近を要求し過ぎない。Pure NC と mixed source の全域被覆・移行域を明示する。1–3 は依存に応じて並行し、具体的な証明・反例を作る。
-4. 任意次元の global no-shortcut と endpoint/portal 上界を統合する。元の CP/PBE/TC の全検証は一つの方法に過ぎず、より弱い十分条件や別経路を優先する。固定段階→t の閾値→遅い対角選択の量化を保つ。主予想の達成条件を一つずつ閉じる。
-5. GH の証明と整合する確率体積極限（等重み成分頂点を候補とする）、直径と有限複体の距離幾何、許容中間尺度の pointed GH を研究する。全ての中間尺度や作用座標の極限を既存の大域歪みだけから主張しない。Actual KE–Lagrangian fibration の同時実現は後続の独立課題とし、GH の完成条件から外す。
+[独立稿](papers/higher-dimensional-ke-limit.tex) の `hd:main` に、上記の横断性だけを置いた任意次元の証明案をまとめた。未証明の解析仮定を置かず、二重対数深度の切断写像で全点対の歪みと稠密性を扱う。従来のPart IV/Vの範囲と原文は保存する。新稿は内部検証段階であり、外部査読・形式検証・新規性の包括確認は未了。仮定・式・反例探索の再開先は [研究ノート](research/notes.md)。
 
-毎回、最も進展が見込める未解決補題を選び、証明、反例、一次文献調査、必要な計算を実行する。計画・条件付き帰着だけで完了としない。先行研究により主予想が既知と判明した場合は具体的な出典と範囲を確認し、真の未解決・新規部分へ研究を振り替える。成果・障害は現行ノートと原稿へ統合する。初期の証明・実行手順は [Cloud Codex](research/cloud-codex.md)。
-
-### 現時点の状態
-
-Part IV `eq:high-dimensional-pure-NC-determinant` の pure NC 行列式評価、固定 SNC 対の Part I、Part V の抽象距離定理は既存の原稿に証明がある。任意次元の mixed source を含む global capped density、全深度比一様比較、sharp multi-active co-Gram、短い connector と大域 GH の解析的適用は未完成。曲面の直接 GH 証明を高次元の証明と読み替えない。本方針更新では既存の数学的主張の状態を変更しない。
+1. 最優先で新稿の論証を反例を意識して再点検する。特に混合軸での随伴体積、熱平均とactual球、pureの半平面対称性を得る二段階の最大値原理、混合管での係数1と退出の順序、残余を移る端点接続を確認する。六次三様体の xyz=tw は試験例である。
+2. 先行研究の原文比較と必要な計算・組版を進める。全域の主張を妨げる穴があれば、その補修を優先する。固定SNCからの族一様性やCP/PBE/TC全体の証明を必須入力にしない。
+3. 同じ近似写像に対する確率体積の等重み成分頂点への収束、次いで直径・有限複体の距離幾何・許容中間尺度を調べる。全中間尺度の収束やLagrangian同時実現を主定理に含めない。
 
 ## 曲面と既存局所成果の独立した公表計画
 
@@ -87,7 +81,7 @@ Part IV v1.15は、complete simplexの最小存在入力と直接証明を保持
 
 - `papers/kaehler-einstein-degeneration.tex`：Part IV、現行v1.15は、complete simplexの最小存在入力と直接証明を保持し、固定深度座標での局所安定性率の最適性と指定先行結果との比較を統合した。126頁に組版し、変更箇所を含む9頁を150dpiで実表示した。主要log六分類は0で、詳細は検証JSONを参照する。局所模型、source packing、固定次数d≥5の代数・残差packageに、全深部三重点のactual tensor比較、simplex境界の積漸近、全閉cornerのGH定理を統合。Sourceを含むquintic exteriorのcoarse metric geometryは独立な(TC)_5付き。全域のsharp co-Gramは粗い比較に加えて(PBE)_d付きであり、証明済みの三重点内のactive co-Gramと区別する。Bounded-densityからtensor比較を導く一般的推論は反例により排除した。
 - `papers/cubical-gh-limit.tex`：Part V、現行v1.10は37頁。Abstract pruning–transportとdiam(C_5)=sqrt(13)は解析仮定と独立。本稿の全曲面actual degree-d GHへの適用経路は(CP)_d+(PBE)_d付きであり、このpackageの検証は未完。関連する[曲面fibration研究](https://github.com/uedakazushi/surface-lagrangian-torus-fibration)の `ke:global-metric-realization` は別の直接scalar/portal評価で同じ族の大域GH実現を与えるが、このpackage自体の検証を結論しない。
-- 高次元ではmixed source–higher-stratum modelsの解析が残るためGH極限は予想。
+- 高次元のPart Vの予想には独立稿で直接の証明案を与えた。Part Vの強い条件付き経路の検証は別問題。
 - Fixed arrangement complement側Part I–IIIの正本は[multiscale-kaehler-einstein](https://github.com/uedakazushi/multiscale-kaehler-einstein)。固定空間の結果から族の一様性を自動的に導かない。
 
 ## 全深部三重点の actual semi-flat 比較

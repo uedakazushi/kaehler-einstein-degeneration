@@ -1,0 +1,175 @@
+% !TeX root = ../higher-dimensional-ke-limit.tex
+\section{混合 source を通る複数深度の同時評価}
+\label{hd:tiny-section}
+
+\begin{theorem}[全域の co-Gram 上界]\label{hd:gram}
+$m=R$, $M=L/R$ とする．任意の $p\in X_t$ と
+$I\subset\{i:m\le\ell_i(p)\le M\}$ に対し，$b\in\CC^I$ について一様に
+\begin{equation}\label{hd:gram-est}
+ 2\left|\sum_{i\in I} b_i\frac{\partial\ell_i}{\ell_i}\right|_{\omega_t}^2(p)
+ \le (1+o(1))\sum_{i\in I}|b_i|^2
+ \qquad(t\to0)
+\end{equation}
+が成立する．
+\end{theorem}
+
+\begin{proof}
+$|b|=1$ とする．反例列を取り，部分列で $I$ と射影空間内の極限点を固定する．
+$\|F\|$ が零から離れていれば \cref{hd:pure-sharp} に反する．
+そこで極限点上で $F=0$ とする．この点を通る超平面に $1,\ldots,r$ と番号を付け，
+固定座標 $x_1\cdots x_r=tz$，$y\in\CC^{n-r}$ を用いる．
+ここで $x_i$ は超平面の局所方程式で，$\|F\|\asymp|z|$ である．
+$s_i=-\log|x_i|^2$ とし，$x_i=0$ では $s_i=+\infty$ と約束する．
+$\ell_i-s_i$ は滑らかな関数に延び，その微分の actual ノルムも
+$g_t\ge c g_{\FS}$ により有界である．
+
+全ての $s_i(p)$ は発散する．更に部分列を取り，
+$J=\{i:s_i(p)/L\to0\}$，$H=\{1,\ldots,r\}\setminus J$ として，
+$h\in H$ では $\liminf s_h(p)/L>0$ とする．
+$I\subset J$ であり，積の式から $H\ne\varnothing$ である．
+$j\in J$ について $a_j=s_j(p)$，$h\in H$ について $a_h=L$ と置く．
+$0<\sigma<1/4$ を固定し，$\kappa>0$ を
+$\kappa<1/8$，$s_h(p)>3\kappa L$ $(h\in H)$，
+かつ $s_i\le 2\kappa L$ の十分深い範囲で \cref{hd:coarse} が使えるように選ぶ．
+反例列の有限個の項は随時除く．
+
+\medskip\noindent
+\textbf{局所化．}
+$B>0$ を小さく固定し，固定した十分小さい $0<\delta<1$ について
+\[
+ D=\left\{
+ \left|s_j/a_j-1\right|\le\sigma\ (j\in J),\quad
+ s_h\ge\kappa L\ (h\in H),\quad
+ |y-y(p)|\le B,\quad |z|\le\delta
+ \right\}
+\]
+を取る．$t$ が十分小さければ $D$ は固定座標近傍の内部に相対コンパクトで，
+$p$ を内点に持つ．$y$ の次元が零なら対応する条件と項は省く．
+$\Delta=\tr_{\omega_t}\ddc$ とし，分母を中心値に固定した正則 $1$-形式とその二乗ノルムを
+\[
+ \xi=\sum_{i\in I}b_i\frac{\partial s_i}{a_i},
+ \qquad U=2|\xi|_{\omega_t}^2
+\]
+と置く．$x_i\ne0$ $(i\in I)$ より $\xi$ は $D$ の近傍で正則である．
+Bochner 公式と $\Ric(\omega_t)=-\omega_t$ から $\Delta U\ge -U$ であり，
+\cref{hd:coarse} により $D$ 全体で $U\le C_0$ である．
+特に $p$ では，\eqref{hd:gram-est} の左辺との差は
+$O(\max_{i\in I}a_i^{-1})$ である．
+
+$0\le\chi\le1$ を $[0,1]$ で $1$，$[2,\infty)$ で $0$ の滑らかな関数とし，
+\[
+ P=\sum_{j\in J}\frac{(s_j/a_j-1)^2}{\sigma^2}
+    +\sum_{h\in H}\chi\!\left(\frac{s_h}{\kappa L}\right)
+    +\frac{|y-y(p)|^2}{B^2}
+\]
+と置く．$P(p)=0$ で，$|z|=\delta$ 以外の境界面で $P\ge1$ である．
+$\chi$ の項は $x_h=0$ の近傍で恒等的に零であり，微分が現れる範囲は
+$\kappa L\le s_h\le 2\kappa L$ に限られる．
+$s_i$ は有限な所で多重調和であり，\cref{hd:coarse} および射影計量の下界から
+$|\Delta P|\le C_1$ を得る．$C_0,C_1$ は $\sigma,\kappa,B$ に依存してよいが，
+$\delta,t$ に依存しない．
+
+\medskip\noindent
+\textbf{小さい source 管での障壁．}
+$e=\delta|t|$ とし，固定した $A>1$ を用いて
+\[
+ u_i=|x_i|^2,\qquad A_i=A-\log(u_i+e),\qquad
+ \Psi=-\sum_{i=1}^r\log(A_i/a_i)+\frac{|z|^2}{\delta^2}+|y|^2
+\]
+と置く．$L\ge 2|\log\delta|$ とし，必要なら更に $t$ を小さくすれば，
+$D$ で $A_i\asymp a_i$，$|\Psi|\le C_2$ である．
+実際，$j\in J$ では $u_j\gg |t|$，$h\in H$ では
+$\kappa L-O(1)\le A_h\le A+L/2+|\log\delta|$ である．
+元の cap も $\alpha_i\asymp a_i$ $(1\le i\le r)$ を満たし，
+残りの cap は上下有界である．以下の比較定数も $\delta$ に依存しない．
+
+$\Omega=dx_1\wedge\cdots\wedge dx_r\wedge dy_1\wedge\cdots\wedge dy_{n-r}/t$
+を局所留数枠とし，$|\Omega|^2$ でその正の体積密度を表す．
+\cref{hd:volume} により
+\[
+ \omega_t^n\le C L^2\prod_{i=1}^r a_i^{-2}\,|\Omega|^2.
+\]
+一方，$\ddc\Psi$ は正定値で，
+\begin{equation}\label{hd:tiny-minors}
+ (\ddc\Psi)^n\ge c\delta^{-2} L^2\prod_{i=1}^r a_i^{-2}\,|\Omega|^2 .
+\end{equation}
+これを二種類の小行列式で示す．$-\log A_i$ の複素 Hessian の
+$x_i$ 方向の係数は
+\[
+ Q_i=\frac{e A_i+u_i}{A_i^2(u_i+e)^2}.
+\]
+$u_i\ge e$ なら $u_i Q_i\ge c a_i^{-2}$，
+$u_i<e$ なら $i\in H$ で $Q_i\ge c/(e L)$ である．
+いずれでも $Q_i\ge c a_i^{-2}$ が成り立つ．
+$u_i<e$ が二個以上なら，そのうち二個で強い評価を用い，
+全 $dx_i$ と $dy$ の小行列式を残すと
+\[
+ |t|^2\prod_i Q_i
+ \ge c |t|^2(eL)^{-2}L^4\prod_i a_i^{-2}
+ = c\delta^{-2} L^2\prod_i a_i^{-2}.
+\]
+一個以下なら，その一個を $k$，なければ任意の $k\in H$ を取る．
+全 $i\ne k$ で $u_i\ge e$ なので，$dx_k$ を $dz$ に替えた小行列式は
+$\partial z/\partial x_k=\prod_{i\ne k}x_i/t$ により，
+$|\Omega|^2$ に対する係数が固定正定数倍を除き
+\[
+ \delta^{-2}\prod_{i\ne k}(u_i Q_i)
+ \ge c\delta^{-2} a_k^2\prod_i a_i^{-2}
+ =c\delta^{-2} L^2\prod_i a_i^{-2}
+\]
+となる．これで \eqref{hd:tiny-minors} が従う．特に $dz=0$ となる点も
+最初の小行列式で扱っている．相加相乗平均から
+$\Delta\Psi\ge c_2\delta^{-2/n}$ となる．
+
+\medskip\noindent
+\textbf{最大値の移動．}
+$D$ 上で
+\[
+ W=U-(C_0+1)P+C_3\delta^{2/n}\Psi
+\]
+を考える．$C_3c_2>C_0+(C_0+1)C_1$ と固定すれば $\Delta W>0$ で，
+最大値は境界で取られる．$P\ge1$ の面では $U-(C_0+1)P\le-1$ である．
+$|z|=\delta$ の面では $\|F\|\ge c\delta$ であり，
+$i\in I$ について $s_i\to\infty$ かつ $s_i/L\to0$ が一様に成立する．
+\Cref{hd:pure-sharp} を係数 $b_i s_i/a_i$ に適用すると
+\[
+ U\le (1+o(1))\sum_{i\in I}|b_i s_i/a_i|^2
+   \le (1+o(1))(1+\sigma)^2
+\]
+となる．ここで $o(1)$ は $\delta$ を固定して $t\to0$ とするもので，
+一様性は違反点列を取れば同じ定理から従う．従って
+\[
+ U(p)\le (1+o(1))(1+\sigma)^2+2C_2 C_3\delta^{2/n}.
+\]
+まず $t\to0$，次に $\delta\downarrow0$，最後に $\sigma\downarrow0$ として
+反例列に矛盾する．
+\end{proof}
+
+\begin{proposition}[短い退出]\label{hd:exit}
+任意の固定 $0<\rho\le1$ に対して $\delta_\rho>0$ と $t_\rho>0$ が存在し，
+$0<|t|<t_\rho$ のとき，全ての $p\in X_t$ について
+\[
+ B_{g_t}(p,\rho)\cap\{\|F\|\ge\delta_\rho\}\ne\varnothing .
+\]
+\end{proposition}
+\begin{proof}
+そうでなければ $t\to0$ と $p=p_t$ を選んで
+$\sup_{B_{g_t}(p,\rho)}\|F\|\to0$ とできる．射影空間での極限点を固定すると
+そこは $F=0$ である．\Cref{hd:gram} の証明で $I$ を使わない部分，
+すなわち $J,H$ の分割，固定 $\sigma=1/8$ と $\kappa,B$ の選択，
+$D,P,\Psi$ および \eqref{hd:tiny-minors} を用いる．
+$J$ が空でも $P$ の第一和を除くだけでよい．
+特に $P(p)=0$，$|\Delta P|\le C_1$，$|\Psi|\le C_2$，
+$\Delta\Psi\ge c_2\delta^{-2/n}$ で，定数は $\delta$ に依存しない．
+$a=d_{g_t}(p,\cdot)$ として
+\[
+ W_*=\Psi-(2C_2+1)(P+4a^2/\rho^2)
+\]
+を $D\cap\{a\le\rho/2\}$ で考える．Laplacian 比較により $\Delta a^2\le C_n$
+なので，$\delta$ を十分小さく固定すると $\Delta W_*>0$ となる．
+その後 $t$ を小さくすればこの球に $|z|=\delta$ の点は存在しない．
+他の全ての境界では $W_*\le-C_2-1<W_*(p)$ である．内点での最大は
+\cref{hd:coarse} と同じ上側支持関数を $a$ に使っても排除される．
+すなわち最大点で $W_*$ に下から接する滑らかな関数もそこで最大となり，
+その Laplacian が正となることに矛盾する．
+\end{proof}
