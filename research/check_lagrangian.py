@@ -1,6 +1,6 @@
-"""Finite checks for lg:transport, lg:cohomology, lg:relative and lg:profile."""
+"""Finite checks for lg:transport, lg:cohomology, lg:relative, lg:profile and lg:radial."""
 from itertools import combinations
-from math import comb, exp, log, pi
+from math import comb, exp, log, pi, sqrt
 from fractions import Fraction
 
 
@@ -97,6 +97,51 @@ def check_profile(r, L, ell, q):
     return exact
 
 
+def check_radial(r, h, rho):
+    # Real radial metric b(rho) = 1 + rho^2. Set h equal smallest moments.
+    L = 48
+    T = exp(-L / 2)
+    zs = [0.0] * h + [0.13 * i for i in range(1, r - h + 1)]
+    center = (2 * log(rho) - L - sum(zs)) / r
+
+    def moment(w):
+        v = exp(w)
+        return 4 * pi * v / ((v + T) * (2 - log(v + T)))
+
+    eta = moment(center)
+    q = [moment(center + z) - eta for z in zs]
+
+    def event(offset):
+        logs, reciprocal = [], 0.0
+        for qi in q:
+            lo, hi = -100.0, 0.0
+            for _ in range(65):
+                mid = (lo + hi) / 2
+                if moment(mid) > eta + qi + offset:
+                    hi = mid
+                else:
+                    lo = mid
+            w = (lo + hi) / 2
+            v = exp(w)
+            m = moment(w)
+            logs.append(w)
+            reciprocal += 1 / (m * (T / (v + T) + m / (4 * pi)))
+        dst = exp((L + sum(logs)) / 2)
+        # pi*(src**2 + src**4/2) = pi*(dst**2 + dst**4/2) + eta.
+        area = pi * (dst**2 + dst**4 / 2) + eta + offset
+        src = sqrt(sqrt(1 + 2 * area / pi) - 1)
+        return src, dst, reciprocal
+
+    a, b, j = event(0)
+    assert abs(b / rho - 1) < 1e-11 and a > b
+    eps = 1e-5 / j
+    x, y, _ = event(eps)
+    xx, yy, _ = event(-eps)
+    derivative = (y - yy) / (x - xx)
+    expected = (2 * pi * a * (1 + a**2)) / (2 * pi * b * (1 + b**2) + 2 / (b * j))
+    assert abs(derivative / expected - 1) < 5e-6
+
+
 
 if __name__ == "__main__":
     for k in range(1, 33):
@@ -115,3 +160,8 @@ if __name__ == "__main__":
             for L in (240, 480, 720):
                 ratios.append(check_profile(r, L, ell, 0.8) / check_profile(r, L, ell, 0))
     print(f"PASS: {2 * len(ratios)} profile derivatives, largest ratio {max(ratios):.4g}")
+    tests = [(r, h, rho) for r in range(2, 7) for h in range(1, r + 1)
+             for rho in (0.02, 0.1, 0.3, 0.7)]
+    for data in tests:
+        check_radial(*data)
+    print(f"PASS: {len(tests)} radial area derivatives over all tie multiplicities r=2..6")

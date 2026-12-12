@@ -1,10 +1,10 @@
 # 研究ノート：一般型超曲面のKE退化
 
-更新：2026-12-12 / v1.40（Part IV本文はv1.17、Part V本文はv1.10）
+更新：2026-12-12 / v1.41（Part IV本文はv1.17、Part V本文はv1.10）
 
 ## 任意次元 actual KE–Lagrangian–GH 同時実現：部分結果と未解決点
 
-[同時実現稿 v0.3](../papers/ke-lagrangian-realization.tex) の `lg:goal` は未解決。距離稿の定性版を並行して検証する。
+[同時実現稿 v0.4](../papers/ke-lagrangian-realization.tex) の `lg:goal` は未解決。距離稿の定性版を並行して検証する。
 
 | 論点 | 結果と制限 |
 | --- | --- |
@@ -18,9 +18,11 @@
 | 充填条件 | `lg:relative`・`lg:three-boundary`。構成した全葉を保つ場合、六次三様体で Z の基底の一次類26本は全体に延長できず、残余側の基底には10本の一次類が必要。 |
 | 端の制御 | `lg:log-gradient`・`lg:residues`。距離稿の mixed 正則場の発散項を残し、複素時間円板から密度の方向微分を得る。無限遠を含む留数を正に補正し、全還元の臨界点を共通コンパクトに入れる。残余切断 B→法線 M→小さい t の順。 |
 | 錐と移送 | `lg:horizontal-flow`・`lg:cone-domain`。最小値零の q で平均後の原始形式から角成分を引く。軸で零延長して固定 t で局所 Lipschitz。錐の先端は連結・体積零。有限等方層状化は別問題。`lg:inflow` では法線 moment を保って明示模型から収縮移送し、境界から入った時刻ごとの葉で残りを充填できる。 |
-| 未解決の二入力 | `lg:separate`。模型内部の全葉と、変形中の各境界の全葉を連続族で作る必要がある。外側とは開襟まで合わせる。`lg:profile` の模型では同じ残余葉を全 moment に使える条件は FS-Lagrangian かつ f の実階数が高々一。source と横断的な葉を固定する案は破綻する。 |
+| 模型の還元 | `lg:profile` で固定葉が全 moment で使える条件は基準形式に関して Lagrangian かつ f の実階数が高々一。`lg:radial` では葉を動かし、水平に持ち上げた半径方向の面積と moment の和を保って source を固定する。移動域での同定。 |
+| 二次元残余 | `lg:finite-hits`–`lg:surface-block`。曲面稿の境界付き錐の葉を Hamilton 変形し各葉の source との交わりを有限にする。r=n−1≥2 の各交叉で全 moment、全端を持つ内部領域の actual の束と制限 ambient GH。六次三様体では四直線を除く平面、非自由部分の商は種数10から24枚の開円板を除いた曲面。 |
+| 接着の条件 | `lg:circle-hits`・`lg:surface-period`。指定した開襟で source と円周で交わる葉を残せる。正の子午線の周期は 2π exp(−C₀)(mα−wα)。流の収縮と切断の選択が接着に影響する。 |
 
-次は r=n−1 の二次元残余。六次三様体では四直線を除く平面上に六次曲線があり、同点 moment でその分岐二重被覆が出る。まず f の正則値上で遷移をシンプレクティック平行移動として計算し、閉曲線の holonomy と分岐被覆での境界を検査する。残余の各正則葉への法線主束の制限は `lg:lift` を使う。法線作用の選択・period・monodromy の整合，壁通過と非自由軌道の層状化を調べる。曲面の [依存表](https://github.com/uedakazushi/surface-lagrangian-torus-fibration/blob/main/research/ke-dependencies.md) と三次元の [相対問題](https://github.com/uedakazushi/threefold-lagrangian-torus-fibration/blob/main/00_research_plan.md) を参照。高次残余の充填、全域被覆、特異葉の有限 isotropic stratification と Hausdorff 性を残す。固定段階→小さい t→遅い対角選択の順を守る。
+次は第8節の外側と同じ全葉を開襟で得る問題。第15節の領域は第13節の K₀ 全体を覆わず、`lg:separate` の二入力は未解決。変形する境界での接触同型の共形因子を Liouville 方向の変位で補正し、固定した外側の法線作用、全周期、非自由部分での円周交叉と両立するかを調べる。曲面の [依存表](https://github.com/uedakazushi/surface-lagrangian-torus-fibration/blob/main/research/ke-dependencies.md) と三次元の [相対問題](https://github.com/uedakazushi/threefold-lagrangian-torus-fibration/blob/main/00_research_plan.md) を参照。高次残余の充填、全域被覆、特異葉の有限 isotropic stratification と Hausdorff 性を残す。固定段階→小さい t→遅い対角選択の順を守る。
 
 ## 任意次元 actual GH の証明案と点検箇所
 

@@ -62,7 +62,7 @@
 \hypersetup{pdftitle={Lagrangian projections in negative KE degenerations},pdfauthor={}}
 \title{\bfseries 負 Kähler--Einstein 退化の距離極限を実現する\\Lagrangian 射影に向けて}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.3}
+\date{2026年12月12日\quad 研究草稿 v0.4}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -75,7 +75,8 @@
 連結領域で，制限した ambient 距離について同じ射影で極限を実現する．
 高次の残余では還元形式が滑らかになる巡回被覆を決定する．
 全 moment を保つ流を用いて，残余内部の明示模型と境界での構成に問題を分ける．
-全空間への延長は未解決である．
+残余が曲面なら，法線 moment の壁を含む同時還元により，残余のホモトピー型を持つ
+内部領域で実際の形式に関する束を構成する．全空間への延長は未解決である．
 \end{abstract}
 
 \section{問題と依存関係}
@@ -125,6 +126,8 @@ Abouzaid--Auroux--Katzarkov \cite[§4]{aak} では開 conic bundle の
 円作用と還元を用いる．Evans--Mauri \cite[Definition 2.5, Lemmas 2.16, 2.22]{em}
 の等方的特異葉，リンクの錐による充填，接続の曲率条件も関連する．
 曲面の actual 構成 \cite{surf} から円平均，primitive と全葉の相対化を参照する．
+残余が曲面の \cref{lg:surface-block} では同稿の多直線配置の錐射影を使い，
+source との接触を調整してから全法線 moment で同時に移送する．
 これらの構成を高次元での全域接着定理としては用いない．
 
 \input{sections/lg_transfer}
@@ -139,12 +142,15 @@ Abouzaid--Auroux--Katzarkov \cite[§4]{aak} では開 conic bundle の
 \input{sections/lg_escape}
 \input{sections/lg_cone}
 \input{sections/lg_deform}
+\input{sections/lg_radial}
+\input{sections/lg_marked_surface}
 \begin{thebibliography}{99}
 \bibitem{hd} 同研究の距離稿，『一般型超曲面の全超平面退化における負 Kähler--Einstein 計量の距離極限』，
 \href{https://github.com/uedakazushi/kaehler-einstein-degeneration/tree/3cad4205dc048ac2ae34f9c47ed658b9ae6033e6/papers}{v0.5，3cad420}．
 \bibitem{surf} 曲面の研究稿，
 \href{https://github.com/uedakazushi/surface-lagrangian-torus-fibration/tree/df3fcaa9f102402ae01390b5a0738c0e80084716/papers/sections/paper}{df3fcaa}，
-\texttt{ke:circle-exact-transport}，\texttt{ke:relative-fiber-preserving}，\texttt{ke:positive-residue-finite-type}．
+\texttt{ke:circle-exact-transport}，\texttt{ke:relative-fiber-preserving}，\texttt{ke:positive-residue-finite-type}，
+\texttt{ke:compact-relative-morse-smale}，\texttt{snc:main}，\texttt{comp:finite}．
 \bibitem{ruan} W.-D. Ruan, H-minimal Lagrangian fibrations in Kähler manifolds and minimal Lagrangian vanishing tori in Kähler--Einstein manifolds, \href{https://arxiv.org/abs/math/0309177v2}{math/0309177v2}.
 \bibitem{fp} J. Fernández de Bobadilla and T. Pełka, Fibrations by Lagrangian tori for maximal Calabi--Yau degenerations and beyond, \href{https://arxiv.org/abs/2312.13248v4}{arXiv:2312.13248v4}.
 \bibitem{aak} M. Abouzaid, D. Auroux and L. Katzarkov, Lagrangian fibrations on blowups of toric varieties and mirror symmetry for hypersurfaces, \href{https://arxiv.org/abs/1205.0053v4}{arXiv:1205.0053v4}.

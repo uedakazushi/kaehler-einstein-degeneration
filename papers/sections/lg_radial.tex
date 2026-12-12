@@ -1,0 +1,120 @@
+% !TeX root = ../ke-lagrangian-realization.tex
+\section{全ての法線 moment にわたる模型の還元同定}\label{lg:radial-section}
+
+\Cref{lg:profile} の二形式の差は，残余葉を動かせば吸収できる．
+ここでは conic bundle の特異還元を滑らかな形式へ移す
+\cite[§4，特に Lemma 4.1]{aak} の問題に関連して，
+法線の本数が任意の場合に使える面積座標を与える．
+移送の途中で source の周りを一周する平行移動は用いない．
+
+$Y=Y_J$，$D_f=\{f=0\}\subset Y$ とする．
+$\PP^a$ 上で $\omega_b=(d-N-1)\omega_{\FS}+\ddc g>0$ となる
+滑らかな実関数 $g$ を固定する．$\lambda_b=d^c(H+g)$ は $Y$ 上の原始形式である．
+\Cref{lg:deform-section} の $U^0$ を $U^0+g(y)$ に替え，この節以降
+その模型の還元形式を $\omega_\mu^{\rm mod}$ と書く．
+\Cref{lg:model-uniform,lg:inflow} はこの変更後にも成立する．
+実際，$g$ は法線の割線と moment に影響せず，値には $O(1)$，
+$V_\alpha$ 微分には $O(|v_\alpha|)$ だけを加え，模型の正値性も保たれる．
+
+\begin{theorem}[source を固定する還元同定]\label{lg:radial}
+固定開集合 $W_0\Subset W_1\Subset W_2\Subset Y$ を取る．
+これらを $W_B$ に含め，\cref{lg:model-uniform} の順でパラメータを取る．
+十分小さい全ての非零 $t$ で $\mu\in P_M$ に連続に依存する
+開埋込み $G_\mu:W_1\to W_2$ があり，$W_0\subset G_\mu(W_1)$，
+$G_\mu|_{D_f}=\id$ である．順逆の移送とも固定計量で一様に
+$O(L^{-1/2})$ しか動かず，$D_f$ から離れた固定コンパクト部分では
+$O(1/L)$ である．$D_f$ の外では
+\begin{equation}\label{lg:radial-exact}
+ G_\mu^*\omega_\mu^{\rm mod}=\omega_b,\qquad
+ G_\mu^*(\lambda_b+\beta_\mu)=\lambda_b+dQ_\mu,\qquad
+ \beta_\mu=\frac{\eta_\mu(|f|)}{2\pi}\,d\arg f ,
+\end{equation}
+ここで $\eta_\mu$ は \cref{lg:profile} の共通加数，$Q_\mu$ は
+$D_f$ 上に零で連続に延びる一価関数である．
+最小添字が唯一の領域では $D_f$ を含め，$\mu$ と点について滑らかな
+微分同相である．最小添字集合を固定すると，$D_f$ 外で同じ滑らかさがある．
+$D_f$ 上の制限形式は分岐上の還元でも $\omega_b|_{D_f}$ である．
+\end{theorem}
+\begin{proof}
+$\rho=|f|$，$\theta=\arg f$ と置く．$v_j=|x_j|^2$ について
+\[
+ m(v_j)=q_j+\eta_\mu(\rho),\qquad
+ \prod_jv_j=|t|^2\rho^2,\qquad
+ m(v)=\frac{4\pi v}{(v+|t|)(A_0-\log(v+|t|))}
+\]
+である．$\rho>0$ では $\eta_\mu$ は狭義増加で，$\rho=0$ では零とする．
+積の最小因子と $m$ の単調性から
+\begin{equation}\label{lg:eta-small}
+ 0\le\eta_\mu(\rho)\le m((|t|\rho)^{2/r})\le C_{W_2}/L .
+\end{equation}
+最後の式には $\rho$ の固定上界を使った．
+特に $t$ 固定で $(\mu,\rho)$ に同時連続である．
+$\rho>0$ で $m'$ は正であり，$\mu$ の滑らかさは差の座標を用いた陰関数定理から
+最小添字集合が一定の部分で従う．
+$\rho=0$ の近くでは，固定 $\mu,t$ で $h$ 個の最小添字の
+$v_j$ が共通に $m^{-1}(\eta)$，他の $v_j$ は正の滑らかな関数なので
+\[
+ \eta_\mu(\rho)=\rho^{2/h}E_{\mu,t}(\rho^{2/h}),\qquad E_{\mu,t}(0)>0
+\]
+で $E_{\mu,t}$ は滑らかである．従って $h=1$ なら $\beta_\mu$ は
+滑らかであり，$h>1$ でも分岐被覆上では滑らかである．
+
+\Cref{lg:profile} の微分式から $\omega_\mu^{\rm mod}=\omega_b+d\beta_\mu$．
+$d\beta_\mu$ は半正で，$D_f$ への接方向では被覆上で消える．
+$D_f$ の外で
+\[
+ \omega_s=\omega_b+s\,d\beta_\mu,\qquad
+ \iota_{X_s}\omega_s=-\beta_\mu,\qquad 0\le s\le1
+\]
+と置く．$\rho$ に固定正下界があれば，$\omega_s\ge\omega_b$ と
+\eqref{lg:eta-small} から $|X_s|_{g_b}\le C/L$ である．
+ここで $g_b$ は $\omega_b$ の計量である．$df=0$ も許す．
+
+$D_f$ の近くでは $df$ は全射である．
+$\ker df$ の $\omega_b$ 直交補空間で $f$ 平面の半径方向を持ち上げる．
+小さい固定半径で，始点 $p\in D_f$ から角度 $\theta$ を固定した半直線を
+持ち上げると $(p,\theta,\rho)$ が極座標となる．
+実際，持上げは半径零まで固定角で滑らかであり，
+逆向きに零まで戻した点が $p$ を与える．必要な範囲のコンパクト性から
+少し広い座標域で一様な小半径を取れる．
+半径の持上げを $Y_\rho$ とすると
+\[
+ \iota_{Y_\rho}\omega_b=b(p,\theta,\rho)\rho\,d\theta,\qquad
+ b=|Y_\rho|_{g_b}^2\asymp1 .
+\]
+これは $f$ が正則なので角方向の水平持上げが $\rho JY_\rho$ となるためである．
+従って $X_s$ は $Y_\rho$ の倍数で，$p,\theta$ を固定すると
+\[
+ A(\rho)=2\pi\int_0^\rho b(p,\theta,v)v\,dv,\qquad
+ \frac{d}{ds}\left(A(\rho(s))+s\,\eta_\mu(\rho(s))\right)=0 .
+\]
+特に始点 $\rho_0$，終点 $\rho_1$ の関係は
+\begin{equation}\label{lg:area-radius}
+ A(\rho_1)+\eta_\mu(\rho_1)=A(\rho_0).
+\end{equation}
+両側の半径関数は狭義増加で零を零に写す．
+この式と逆式は $\mu$ を含め同時連続であり，半径零を各点で固定する．
+同じ式が任意の途中時刻で成り立ち，
+$|\rho(s)^2-\rho(s')^2|\le C/L$ だから，単調な軌跡の長さは
+$C'/\sqrt L$ 以下である．この評価は軌跡が座標域を出るまで有効である．
+二つの入れ子の小半径でこの評価と外の評価を使えば，
+小さいほうから大きいほうの外へ出ることも逆向きに横切ることもできない．
+固定した開集合の間の余裕から，$W_1$ からの順流，$W_0$ からの逆流が存在し，
+逆流の終点は $W_1$ に入る．これで所要の開埋込みを得る．
+$h>1$ なら固定 $\mu,t$ で $\rho_1\asymp\rho_0^h$ であり，
+その逆の微分を軸で仮定しない．$h=1$ なら通常の滑らかな流である．
+
+流を $G_{\mu,s}$ と書くと，Cartan の公式から \eqref{lg:radial-exact} に
+\[
+ Q_\mu=\int_0^1 G_{\mu,s}^*((\lambda_b+s\beta_\mu)(X_s))\,ds
+\]
+を使える．$\beta_\mu(X_s)=0$ で，軸の近くでは軌跡長が始点の半径の
+定数倍以下だから連続な零延長を得る．
+\end{proof}
+
+$f$ が一定でない連結な開領域で，この同定の像を同じ固定領域に
+指定することは一般にできない．実際，$d\beta_\mu\ge0$ は $df\ne0$ で
+階数一だから，固定された相対コンパクト開領域上で模型の還元体積が
+$\omega_b$ の体積を厳密に上回る．軸は零体積であり，
+体積の有限性は \cref{lg:branch} による．
+以下，切断は $G_\mu$ の像とともに動かす．
