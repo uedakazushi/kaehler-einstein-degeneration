@@ -62,7 +62,7 @@
 \hypersetup{pdftitle={Lagrangian projections in negative KE degenerations},pdfauthor={}}
 \title{\bfseries 負 Kähler--Einstein 退化の距離極限を実現する\\Lagrangian 射影に向けて}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.8}
+\date{2026年12月12日\quad 研究草稿 v0.9}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -82,7 +82,9 @@
 強い目標に向け，ポテンシャル差のエネルギーで周期を保つ移送を与える．
 複数の積模型を一つの形式に入れ，漸近全体積を持つ有限個の領域で
 特異葉も含む構成を得る．さらに単項式で法線を移す開襟では，
-巻き数による moment の変換と全葉の一致を示す．一つの下位交叉では，互いに素な上位の管を保った共通形式を構成し，残余の切断に必要な平行移動を求める．
+巻き数による moment の変換と全葉の一致を示す．全交叉を覆う共通形式を構成し，
+一つの閾値での分割により，強い目標を退化パラメータに依存しない
+角付き残余領域の相対充填へ帰着する．
 \end{abstract}
 
 \section{問題と依存関係}
@@ -144,6 +146,9 @@ source との接触を調整してから全法線 moment で同時に移送す�
 同時に有限等方的層状化が独立の課題であることを示す．
 \Cref{lg:star,lg:star-leaves} は一つの下位交叉と指定した複数の上位の管で，
 形式と座標の同定を残余の相対充填から切り離す．
+\Cref{lg:system,lg:faces-model} は独立に選んだノルムと接続を使い，
+全交叉にわたる共通の還元と面の同定を与える．
+\Cref{lg:fixed-suffices} の入力のうち残余次元二以上の存在は未解決である．
 
 \input{sections/lg_transfer}
 \input{sections/lg_rank}
@@ -165,6 +170,8 @@ source との接触を調整してから全法線 moment で同時に移送す�
 \input{sections/lg_incidence}
 \input{sections/lg_thin}
 \input{sections/lg_twisted}
+\input{sections/lg_system}
+\input{sections/lg_faces}
 \begin{thebibliography}{99}
 \bibitem{hd} 同研究の距離稿，『一般型超曲面の全超平面退化における負 Kähler--Einstein 計量の距離極限』，
 \href{https://github.com/uedakazushi/kaehler-einstein-degeneration/tree/3cad4205dc048ac2ae34f9c47ed658b9ae6033e6/papers}{v0.5，3cad420}．

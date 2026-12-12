@@ -1,0 +1,171 @@
+% !TeX root = ../ke-lagrangian-realization.tex
+\section{全交叉を覆う共通形式と座標}
+\label{lg:system-section}
+
+上位の管で行った切断の中を次の管が通ると，正則な座標の仮定は失われる．
+ここではノルムと円接続を別々に動かす．また，固定した非零半径では
+$t$ への依存を厳密になくす．$T=|t|$ とし，この節以降の $m_T$ は
+次の関数とする．
+\begin{align}
+ m_T^c(v)&=\frac{4\pi v}{(v+T)(A-\log(v+T))},&
+ m_0(v)&=\frac{4\pi}{A-\log v},\notag\\
+ m_T(v)&=m_T^c(v)+\chi(v/\sqrt T)(m_0(v)-m_T^c(v)),&
+ Q_T(v)&=m_T'(v)/(2\pi).
+ \label{lg:splice}
+\end{align}
+$\chi$ は $[0,1]$ で零，$[2,\infty)$ で一の非減少滑らかな関数，
+$m_T(0)=m_0(0)=0$ とする．$A$ は初期のノルムに合わせて大きく固定し，
+以下の変更でも $A-\log(v+T)>2$ を保つ．
+$\alpha_i$ は $H_i$ の外の実一形式で，正則枠での $L_i$ の表示を $w$ として
+$d\arg w/(2\pi)$ と滑らかな一形式の和である．従って
+$F_i=d\alpha_i$ は軸に滑らかに延長する．
+$V_i=\|L_i\|_i^2$ とし，$m_T(V_i)\alpha_i$ は軸を越えて滑らかである．
+$\alpha_i$ はこの Hermitian ノルムの Chern 接続であることを要求しない．
+
+\begin{theorem}[全交叉で整合する模型]\label{lg:system}
+固定した $V_i,\alpha_i$ と，$k[\omega_{\FS}]$ を表す固定した滑らかな
+閉形式 $\kappa$ があり，十分小さい全ての非零 $t$ に対し
+\begin{equation}\label{lg:system-form}
+ \Omega_T=\kappa+\sum_i d\big(m_T(V_i)\alpha_i\big)
+\end{equation}
+は周囲で元の複素構造を一様に tame する．
+$X_t$ に制限すると $P_t^*\omega_t=\Omega_T|_{X_t}$ となる
+全域微分同相 $P_t$ があり，
+\[
+ \sup_{x\in X_t}\big(d_t(x,P_tx)+\|\Lambda_t(x)-\Lambda_t(P_tx)\|_\infty\big)
+ \le C .
+\]
+さらに次が成り立つ．
+\begin{enumerate}
+\item $\bigcup_i H_i$ の開近傍を，空でない $I$ に対応する有限個の
+固定管で覆える．各管は $I$ 外の超平面を閉包でも避ける．
+管は $D_I$ の開部分の上の滑らかな法線座標 $(u_i,b_I)$ を持ち，
+$b_I$ は零切断上の実際の点，$u_i$ は $L_i/L_{h_I}$ の滑らかな単元倍で，
+零切断で単元は一である．\Cref{lg:star} の $f_I$ について
+$\prod_{i\in I}u_i=t f_I(b_I)$ が鉛筆の式である．
+\item $i\in I$ では
+\[
+ V_i=e^{\psi_i^I(b_I)}|u_i|^2,\qquad
+ \alpha_i=d\arg u_i/(2\pi)+\gamma_i^I(b_I),\qquad
+ \Omega_T=\omega^I_{b,T}+\sum_{i\in I}d(m_T(V_i)\alpha_i),
+\]
+ただし $\omega^I_{b,T}=\Omega_T|_{D_I}$ はこの底で十分小さい $T$ に対し
+一定である．底からの引戻しを省いた．
+\item 管の重なりは包含鎖だけで起こる．$I\supset J$ の重なりでは
+$b_J$ は上位で $u_J=0$ とした点であり，$u_j^J=c_j(b_J)u_j^I$ である．
+従って各 $V_j$ と円作用が両方で一致する．各管の公式と重なりの公式は
+閉包の少し外でも有効にできる．
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{初期形式と比較計量．}
+\Cref{lg:cap-transfer} で $\kappa=k\omega_{\FS}$ とし，
+$V_i$ は初期の固定ノルム，$\alpha_i=d^c\log V_i/(2\pi)$ とする．
+まず $m_T^c$ を $m_T$ に替える．$m_T^c\le m_0$ は
+$v(A-\log v)$ の単調性から従う．$v\ge\sqrt T$ のとき
+$D=A-\log v$ とすると
+\[
+ 0\le m_0-m_T^c\le CT/(vD),\qquad
+ (m_T^c)'/m_0'=1+O(TD/v).
+\]
+従って $Q_T>0$ で，切断微分も含め $Q_T$ と $(m_T^c)'/(2\pi)$ は
+一様に比較できる．特に $vQ_T(v)\le C m_T(v)$ である．
+\Cref{lg:cap-transfer} の半正項と曲率項の分解から変更後も正で，
+変更の原始形式は有界である．実際，角係数の差を
+$\sqrt{vQ_T(v)}$ で割った量は変更域で $O(T/v)$ である．
+
+帰納中も周囲で，二形式の上界と tame 性の下界を，
+固定射影計量に各零点近くの $Q_T(|w|^2)|dw|^2$ を加えた計量で保つ．
+この比較計量は固定の滑らかな単元による $w$ の変更で同程度である．
+実際 $Q_T$ は引数の固定正倍で同程度であり，
+$\sqrt{Q_T}|w|$ は有界である．原始形式の有界性もこの計量で測る．
+最初の cap に対しては \cref{lg:cap-transfer} の見積りが上下界を与える．
+
+\emph{有限被覆と座標の帰納．}
+$|J|$ の降順，同じ大きさでは任意の順で進める．
+既処理の管はその内部の開管の閉包を保護し，公式を使える余裕を残す．
+各段で後に使う縮小を有限回分用意する．
+$D_J$ のうち既処理の保護する開管で覆われない部分は $Y_J$ の
+コンパクト集合である．実際，$D_J$ と他の超平面の交わりは
+大きい添字集合を処理したとき既に覆われた．少し広い固定部分を
+$Y_J$ に取り，その周りで次の操作を行う．
+$J\not\subset I$ の既処理の管の閉包は $D_J$ を避ける．
+従って新しい操作の台はそのような管を全て避けられる．
+
+$J\subset I$ の既処理の管では，$u_J^I=0$ とした点 $b_J$ と
+\[
+ u'_j=c_j^{JI}(b_J)u_j^I,\qquad
+ c_j^{JI}(b_J)=\left.\frac{L_j/L_{h_J}}{u_j^I}\right|_{D_J}
+\]
+を用いる．分数は滑らかな単元の制限を表す．
+この操作は上位の管が複数あっても共通の芽を定める．
+実際 $J\subset I\subset K$ の場合，$K$ 側で $u_J^K$ を零にしても
+$b_I$ と $u_i^I/u_i^K$ は変わらず，$i\in I\setminus J$ の座標も変わらない．
+従って零を代入する二通りの操作は同じで
+$c_j^{JK}=c_j^{JI}c_j^{IK}$ となる．
+これは零切断近くの等式でよく，既処理の管の閉包での余裕と
+有限性から共通の近傍に取れる．
+
+この座標も鉛筆の式を満たす．実際，元の正則な下位座標と上位座標で
+$\prod L_i/(-F)$ を比較して分母を払うと，零切断への制限で
+\eqref{lg:collar-frame} の積の恒等式を得る．$c_j^{JI}$ は
+$u_J^I$ に依存しないので零切断の外でも新しい積方程式が成立する．
+従って \cref{lg:star} の引数だけを変える切断を，既処理部分の和に対し
+一度使えばよい．これにより条件を保つ一つの滑らかな下位座標 $(x,b)$ を得る．
+
+\emph{法線のデータと残る閉形式の更新．}
+新しい座標で
+\[
+ V_j=e^{\Psi_j(x,b)}|x_j|^2,\quad
+ \alpha_j=\frac{d\arg x_j}{2\pi}+A_j(x,b),\quad
+ B=\kappa+\sum_{i\notin J}d(m_T(V_i)\alpha_i)
+\]
+と書く．$B$ はこの固定部分の近傍では十分小さい $T$ で固定である．
+$\pi(x,b)=b$，$\iota(b)=(0,b)$ とし，$B-\pi^*\iota^*B=d\beta$ の
+原始形式を $(x,b)\mapsto(sx,b)$ のホモトピーで作る．
+残余切断と各深度 $-\log |x_j|^2$ を $M$ で割った変数の切断の積を
+$\xi$ とし，深度 $M$ 以下で零，指定した部分の全深度 $2M$ 以上で一とする．
+固定した十分大きい $M$ に対して
+\begin{align*}
+ \Psi_j&\longmapsto\Psi_j+\xi(\pi^*\iota^*\Psi_j-\Psi_j),\\
+ A_j&\longmapsto A_j+\xi(\pi^*\iota^*A_j-A_j),&
+ \kappa&\longmapsto\kappa-d(\xi\beta)
+\end{align*}
+と更新する．これらは固定された滑らかな変更であり，台の外には変更を零延長する．
+$A_j$ は一形式として制限する．既処理の管では $\Psi_j,A_j$ は
+上位の底の係数にそれぞれ $-\log|c_j^{JI}|^2,-d\arg c_j^{JI}/(2\pi)$
+を足したもので，既に $b$ からの引戻しである．
+また $B=\Omega_T-\sum_{j\in J}d(m_T(V_j)\alpha_j)$ も $b$ からの引戻しで，
+$\beta=0$ となる．よって先の公式は保たれる．
+単元が非正則でも $d\arg c$ は一価であり，ここでは $d^c\log|c|^2$ と同一視しない．
+
+\emph{遷移域での一様な下界．}
+$v_j=|x_j|^2$ とし，$G=|db|^2+\sum Q_T(v_j)|dx_j|^2$ を使う．
+$T\ll e^{-2M}$ とすれば $|d\xi|_G\le C$ である．
+実際，深度による切断微分が非零のときその $v_j$ は
+$[e^{-2M},e^{-M}]$ にあり，$v_jQ_T(v_j)\asymp M^{-2}$ である．
+また台全体で $Q_T(v_j)\ge ce^M/M^2$，
+$v_jQ_T(v_j)\le C/M$ である．
+\Cref{lg:star} と同じく，新しい座標の複素構造と元のものとの差は
+$G$ で $o(1)$ である．ここで $M\to\infty$，各 $M$ の後に $T$ を小さくし，
+前段階までの定数への依存を許す．
+
+変更後の記号で $|d\Psi_j|_G,|A_j|_G,|dA_j|_G\le C$ となる．
+従って $d(m_T(V_j)\alpha_j)$ の主項は
+$2e^{\Psi_j}Q_T(V_j)d\Re x_j\wedge d\Im x_j$ で，
+残りは $G$ で $O(\sqrt{v_jQ_T(v_j)}+m_T(V_j))=O(M^{-1/2})$ である．
+$B-d(\xi\beta)$ は $\pi^*\iota^*B$ と $o(1)$ しか違わない．
+実際，接成分の差と $\beta$ は $O(|x|)$ であり，
+滑らかな二形式の法線を含む項には $Q_T^{-1/2}$ が少なくとも一つ付く．
+$\iota^*B$ は変更前の全形式の $D_J$ への制限で一様に tame である．
+主項を合わせると $G$ に関する両評価が残る．
+変更の原始形式も有界である．角の係数差には
+\cref{lg:star} と同じ $C v_jQ_T(v_j)$ の上界を使える．
+以上で帰納が閉じる．
+
+最終形式と最初の cap の差は比較計量で有界な原始形式を持つ．
+\Cref{lg:tame} の証明を最初の cap から適用すれば同定が得られる．
+各段の内側の管は全ての $D_J$ を覆い，従ってコンパクト性から
+十分小さい全ての非零 $t$ の $X_t$ も覆う．
+\end{proof}

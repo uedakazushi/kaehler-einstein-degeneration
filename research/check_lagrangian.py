@@ -1,4 +1,4 @@
-"""Finite checks for lg:transport, lg:cohomology, lg:relative, lg:profile, lg:radial, lg:inc, lg:thin, and lg:star-leaves."""
+"""Finite checks for lg:transport, lg:cohomology, lg:relative, lg:profile, lg:radial, lg:inc, lg:thin, lg:star-leaves and lg:faces-model."""
 from itertools import combinations
 from math import comb, exp, log, pi, sqrt
 from fractions import Fraction
@@ -263,6 +263,37 @@ def check_flag_periods(size):
     return count
 
 
+def check_splice(L, z):
+    # z=v/sqrt(T) spans both ends of the smoothing interval.
+    # Use a smooth monotone cutoff chi and differentiate with respect to log v.
+    def data(z):
+        v, t = z * exp(-L/4), exp(-L/2)
+        den = 12 - log(v+t)
+        cap = 4*pi*v/((v+t)*den)
+        dcap = cap*(t + v/den)/(v+t)
+        exact = 4*pi/(12 - log(v))
+        if z <= 1:
+            chi = deriv = 0
+        elif z >= 2:
+            chi, deriv = 1, 0
+        else:
+            u = exp(-1/(z-1))
+            w = exp(-1/(2-z))
+            chi = u/(u+w)
+            deriv = chi*(1-chi)*z*(1/(z-1)**2 + 1/(2-z)**2)
+        value = cap + chi*(exact-cap)
+        deriv = dcap + chi*(exact**2/(4*pi)-dcap) + deriv*(exact-cap)
+        assert value > 0 and 0 < deriv <= 2*value
+        assert .99 <= deriv/dcap <= 1.01
+        return value, deriv
+
+    step = 1e-4
+    finite = (data(z*exp(step))[0] - data(z*exp(-step))[0])/(2*step)
+    err = abs(finite / data(z)[1] - 1)
+    assert err < 1e-6, (L, z, err)
+    return err
+
+
 if __name__ == "__main__":
     for k in range(1, 33):
         check_weights(k)
@@ -298,3 +329,7 @@ if __name__ == "__main__":
 
     tests = sum(check_flag_periods(d) for d in range(5, 8))
     print(f"PASS: {tests} three-stage angular and moment period identities")
+
+    errors = [check_splice(L, k/32) for L in (80, 200, 380, 640)
+              for k in range(16, 81)]
+    print(f"PASS: {len(errors)} spliced derivatives, max relative error {max(errors):.4g}")
