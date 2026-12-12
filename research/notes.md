@@ -1,21 +1,20 @@
 # 研究ノート：一般型超曲面のKE退化
 
-更新：2026-12-12 / v1.37（Part IV本文はv1.17、Part V本文はv1.10）
+更新：2026-12-12 / v1.38（Part IV本文はv1.17、Part V本文はv1.10）
 
-## 任意次元 actual KE–Lagrangian–GH 同時実現：技術的着手先
+## 任意次元 actual KE–Lagrangian–GH 同時実現：部分結果と未解決点
 
-最終目標は [研究方針](../00_research_plan.md) の主予想。以下は未解決の構成課題であり、新しい証明を追加したものではない。距離稿の定性的主定理を確認しながら、以下の幾何を並行して進める。
+[同時実現稿 v0.1](../papers/ke-lagrangian-realization.tex) の `lg:goal` は未解決。距離稿の定性版を並行して検証する。
 
-| 構成段階 | 利用候補と未解決の核心 |
+| 論点 | 結果と制限 |
 | --- | --- |
-| Pure NC 最大交叉 | 高次元距離稿 `hd:pure-sharp`・`hd:all-gram`・`hd:horizontal`・`hd:fibre`。距離・接余接比較は ω_t の正確な Lagrangian 性を与えない。局所 torus 平均と actual ω_t の exact な差、相対 Moser の正値性・正逆 flow buffer・primitive periods を確認し、修正された作用写像と深度写像の一様値比較を証明する。 |
-| Mixed source | x_1⋯x_r=tz の積を保つ (S¹)^(r−1) 作用の候補を出発点に、actual ω_t に関する不変化・moment の固定軸、source を含む reduction の特異性を扱う。距離稿 `hd:gram`・`hd:exit` は検証対象で、Moser flow や全葉接着を自動的に与えない。まず xyz=tw と r=2 の正次元残余を比較する。 |
-| 残余・重なり | 曲面の [依存表](https://github.com/uedakazushi/surface-lagrangian-torus-fibration/blob/main/research/ke-dependencies.md) の K2/K5・共通 moment・全葉接着を参照する。高次元では reduced space が曲面以上になるため、面積Moserだけでは足りない。相対 Lagrangian 構成・法線束の clutching・period と monodromy の整合を研究する。 |
-| Core・特異 fiber | 三次元の [局所模型と相対問題](https://github.com/uedakazushi/threefold-lagrangian-torus-fibration/blob/main/00_research_plan.md) を参照する。既存 focus block の任意固定や球面基底を初期仮定にしない。Actual ω_t の相対充填、全域被覆、whole-fiber trim、isotropic stratification と Hausdorff quotient を証明する。 |
-| 同一射影の GH | f_t=p_tπ_t の全域値比較 sup d_□(f_t,Λ_t/R)→0 を優先的に試す。距離稿の歪みが証明されていれば三角不等式で f_t の歪みに移る。Λ_t の近似値比較が成立しない場合は直接 scalar/portal を使う。p_t の全 fiber 合併の径と π_t の Lagrangian 性は別に確認する。 |
-| 測度・作用 | 同じ f_t の確率体積を押出す。測度極限は一様値比較から移送可能ならその条件を確認する。作用周期・アフィン構造の整合は後続強化。 |
+| 同じ射影 | `lg:transfer`・`lg:transfer-equivalence`。コンパクト Hausdorff 商の全葉で A=Λ/R の最大振幅が消えることと、全葉の ambient 径 o(R)、連続全射 p による GH・測度同時実現は距離稿第1–6節の下で同値。分割と切断で座標0と1を保ち各最大立方体で全射性を得る。 |
+| 位相 | `lg:cohomology`–`lg:regular-chambers`。最大交叉の位相トーラスに対する留数と局所 Thom 類。基底の第 n Betti 数は binom(d−1,n+1) 以上。これに反すると振幅1の葉を生じる。有限 n 次元多面体基底の正則部は binom(d,n+1) 成分以上。六次三様体では5と15。 |
+| 移送 | `lg:transport` の非線形重みで全円平均から一度に戻す。生成場の元の計量での時間積分と primitive を制御。`lg:pure`・`lg:pure-prefix` は深度比任意、切断と共通部分作用を扱う。 |
+| 一交叉に沿う管 | `lg:normal`–`lg:value`。他成分を除く交叉の固定コンパクト上で source を含め正規化し、全軸で正逆移送を確保。最小値0の moment 代表 q で q_i+1/L と逆深度を比較。共通多面体と残余の積が軌道商。 |
+| 局所束 | `lg:tops` は全最大交叉の非連結和で制限 ambient GH。`lg:curve` は一つの残余曲線の全 source を Reeb グラフで扱う。`lg:local-mixed-block` は高次の残余も局所的に扱う。 |
 
-まず full-dimensional pure NC の正則領域における torus 平均・相対 Moser とその変位予算を一般次元で証明し、同時に mixed source の作用・reduction の局所模型を検討する。曲面の P0 における source buffer、正逆流、同じ primitive の period、core の距離予算を必要な範囲で引用し、既存の固定段階の量化を moving 領域へ無条件に拡張しない。SNC拡張・最適率の監査は同時実現に必要なものを優先する。
+最初の接着は n 重交叉の穿孔端と最大交叉を選び、法線平均を先に行い、追加の円平均を還元空間の開襟で吸収する。全端同時には座標の単元、法線束、平均順序、period と monodromy、全葉 trim の整合が課題。曲面の [依存表](https://github.com/uedakazushi/surface-lagrangian-torus-fibration/blob/main/research/ke-dependencies.md) と三次元の [相対問題](https://github.com/uedakazushi/threefold-lagrangian-torus-fibration/blob/main/00_research_plan.md) を参照。高次残余の充填、全域被覆、特異葉の有限 isotropic stratification と Hausdorff 性を残す。固定段階→小さい t→遅い対角選択の順を守る。
 
 ## 任意次元 actual GH の証明案と点検箇所
 

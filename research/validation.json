@@ -1138,5 +1138,49 @@
       "unresolved_internal_pdf_targets": 0,
       "latex_workshop_recipe_via_shell": "latexmk -norc -r \"$PWD/.latexmkrc\" \"$PWD/papers/higher-dimensional-ke-limit.tex\" confirmed current outputs. No VS Code GUI run."
     }
+  },
+  "lagrangian_draft": {
+    "verified_date": "2026-12-12",
+    "version": "0.1",
+    "command": "latexmk papers/ke-lagrangian-realization.tex",
+    "engine": "LuaHBTeX 1.18.0",
+    "pages_visually_reviewed": 21,
+    "synctex": true,
+    "log_free_of": [
+      "Overfull",
+      "Underfull",
+      "Missing character",
+      "undefined references",
+      "undefined citations",
+      "LaTeX Warning: Reference",
+      "LaTeX Warning: Citation",
+      "multiply defined",
+      "LaTeX Error"
+    ],
+    "warnings": "Japanese font configuration and size substitutions",
+    "sha256": {
+      "papers/ke-lagrangian-realization.tex": "d5daa679cde388a195483d84eccc37991b333b5ed10752dc9b5836ff5c453264",
+      "papers/sections/lg_transfer.tex": "e0617b2e6c9534fd7419be025ceff07c675de559f8b62006e957c739cca3b7ee",
+      "papers/sections/lg_rank.tex": "d73d9be64963832af6fdebb3efdde0075a1de2d6152e19a0558f7263e490e17f",
+      "papers/sections/lg_transport.tex": "695ae61adcf0189260c5df7a63bc1f9fea7429e1be22c9293db4ab3a0e43fab8",
+      "papers/sections/lg_pure.tex": "77316eece8d17d4ababd73ffb11aa5ae2bd4f1314eeafd6fc8f31e586cbe2451",
+      "papers/sections/lg_tubes.tex": "5d3e294fe4788a506545e37596b2f4a1ffcc2f4cf60b8b1b54058f43a75e3ca7",
+      "papers/sections/lg_mixed_model.tex": "afa7621c04953c22bcf81c88288ac4ced08f26cfd8b0e414064006fbf53319f9",
+      "research/check_lagrangian.py": "ff2ba04d9e9bec349a8c8c4985587b41c2674a36b806a526eadd659afc923e88",
+      "build/ke-lagrangian-realization.pdf": "d8ad00e97e25f0d0286caa918a98ffd2e45fb5180306bbd81f2a7c77870dc58a"
+    },
+    "checks": {
+      "research/check_lagrangian.py": "32 weight paths and 29253 limiting residue matrix entries, exit 0"
+    },
+    "scope": "Internal checks of partial results. Global simultaneous realization open.",
+    "final_checks": {
+      "section_sources": 6,
+      "distinct_tex_labels": 42,
+      "distinct_referenced_labels": 30,
+      "unresolved_tex_references": 0,
+      "pdf_link_annotations": 101,
+      "unresolved_internal_pdf_targets": 0,
+      "latex_workshop_recipe_via_shell": "latexmk -norc -r \"$PWD/.latexmkrc\" \"$PWD/papers/ke-lagrangian-realization.tex\" confirmed current outputs. No VS Code GUI run."
+    }
   }
 }

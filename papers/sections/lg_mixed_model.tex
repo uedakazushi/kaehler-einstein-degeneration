@@ -1,0 +1,174 @@
+% !TeX root = ../ke-lagrangian-realization.tex
+\section{残余方向を含む混合点の局所トーラス束}
+\label{lg:local-mixed}
+
+\Cref{lg:normal} の残余座標を $f=0$ の近くで $(z=f,y)$ と取り直す．
+以下この節では $x_1\cdots x_r=tz$，残る座標数を $m=n-r$ とし，
+残余座標の中心を $y=0\in\CC^m$ とする．$2\le r\le n$ とし，
+$m=0$ のときは以下の $y$ とその moment に関する項を全て除く．
+積を保つ法線トーラスのほかに各 $y_l$ を独立に回転し，
+全体を $G=T^{r-1}\times T^m$ と書く．
+局所正則枠 $\Omega_{\mathrm{loc}}=dx_1\wedge\cdots\wedge dx_r\wedge dy_1\wedge\cdots\wedge dy_m/t$
+に対する $\log(\omega_t^n/|\Omega_{\mathrm{loc}}|^2)$ の $G$ 平均を $\varphi$，
+$\bar\omega=\ddc\varphi$ とする．
+$\mu$ は法線 moment の差，$q_i$ はその最小値を零にした表示とする．
+周期 $1$ の残余生成場 $W_l=2\pi\partial_{\arg y_l}$ に対して
+$\eta_l=d^c\varphi(W_l)$ と置く．
+局所正則枠と元の留数枠との比は $(z,y)$ だけの非消滅単元で，対数絶対値の
+法線微分は零である．滑らかな moment 写像は $(\mu,\eta)$ であり，$q_i$ は連続な表示である．
+
+\begin{proposition}[軸を含む局所全葉]\label{lg:local-mixed-block}
+$0<c<b$ を固定し，$b+c$ は $z$ の固定円板の半径より十分小さく取る．
+$H=|z-c|^2$ と置く．十分小さい固定 $\epsilon,\epsilon_y>0$ を適切に選ぶと，
+十分小さい全ての非零 $t$ について，平均側の
+\[
+  (\mu,\eta,H)\colon \mathcal P_t\longrightarrow
+  \{\mu:\max_i q_i\le\epsilon\}\times[0,\epsilon_y]^m\times[0,b^2]
+\]
+は座標域内部のコンパクトな全葉の合併からの連続全射となる．
+全葉は連結で，開稠密な正則部で滑らかな Lagrangian $T^n$ 束となり，
+その逆像は全シンプレクティック体積を持つ．
+各葉は有限個の滑らかな等方的層に分解できる．
+これらの結論は \cref{lg:transport} により局所的に actual $\omega_t$ へ移る．
+\end{proposition}
+\begin{proof}
+\emph{残余 moment の範囲．}
+$G$ 不変な多重円板で，$s_i=-\log|x_i|^2\ge M$，
+$|z|\le b+c$，$|y_l|\le d_0$ とする．$M$ は大きい固定数，
+$d_0>0$ は固定内側半径であり，$s_i=+\infty$ も許す．
+距離稿 \cite[\texttt{hd:volume}, \texttt{hd:primal-coarse}]{hd} により，
+$\rho=|y_l|$ の半径方向について $c_1\le\bar g(\partial_\rho,\partial_\rho)\le C_1$
+である．実際，射影計量の下界と残余座標場の上界は回転後も使える．
+$\iota_{W_l}\bar\omega=-d\eta_l$，$\eta_l|_{y_l=0}=0$ より
+\[
+ \partial_\rho\eta_l=2\pi\rho\,\bar g(\partial_\rho,\partial_\rho),
+ \qquad \pi c_1|y_l|^2\le\eta_l\le\pi C_1|y_l|^2 .
+\]
+
+指定範囲の各 $(\mu,\eta,z)$ に対し，$\eta_l=0$ の $y_l$ を零に固定する．
+$z=0$ では更に $q_i=0$ の $x_i$ を零に固定する．
+この零座標の指定は \cref{lg:moment,lg:block} と同じである．
+ここでは $\mu$ も $G$ 平均後の $d^c\varphi$ から定める．
+残る $y_l$ に対し $v_l=-\log|y_l|^2$ とし，
+\cref{lg:block} の法線最小化に
+$\sum_{\eta_l>0}\eta_l v_l/(2\pi)$ を加え，$v_l$ も同時に動かす．
+実際，残る複素トーラス軌道の対数座標では $\varphi$ は虚方向に不変で，
+実 Hessian は正定値の複素 Hessian の正の定数倍である．
+従って混合項があってもこの最小化は狭義凸であり，
+$v_l$ の停留条件は所望の残余 moment を与える．
+固定 $t$ で $\varphi$ は下に有界なので，無限に向かう自由な深度は
+正係数の線形項で抑えられる．
+法線の境界での内向き微分の符号は \cref{lg:block} のままであり，
+$|y_l|=d_0$ でも $\epsilon_y<\pi c_1 d_0^2$ なら内向き微分は負である．
+従って最小点は内点に一意に存在する．自由変数がないときは指定された零点を取る．
+位相はちょうど一つの $G$ 軌道をなす．
+各境界の不等式に余裕を残せば，$M$ を少し下げ，$d_0,b,\epsilon,\epsilon_y$
+を少し増やしても同じ結論が成り立つ．
+従って上の基底の逆像 $\mathcal P_t$ はコンパクトであり，
+外側の局所模型の葉を途中で切らない．
+
+\medskip\noindent
+\emph{円への射影と層．}
+$(\mu,\eta,H)$ を固定した葉から $z$ への写像は円（$H=0$ なら一点）への
+コンパクトな全射で，各逆像は連結な一軌道である．
+葉が二つの非空な開閉集合に分かれれば円が互いに素な二つの非空閉集合に
+分かれるため，葉は連結である．
+
+正の $\eta_l$ の数を $m'$ とし，零に固定した $y_l$ の回転を除く．
+$z\ne0$ では残る群の作用は自由であり，$z$ と残る moment の実微分は独立である．
+実際，$z$ は沈め込みで，その各レベル上の moment は上の正定値 Hessian により
+最大階数を持つ．$z=0$ でも零座標 $x_i$ が一つならそれを $z$ と交換して
+同じ議論が使える．従って $H>0$ で，円が零を通らないか，
+通っても $q_i=0$ が一つなら，葉は円上の主 $T^{r-1+m'}$ 束である．
+連結トーラスの円上の主束は自明である．
+軌道接方向と葉の任意の接方向の組合せで $\bar\omega$ は消え，
+軌道以外に高々一つの実方向しかないので，葉は等方的である．
+$m'=m$ なら Lagrangian となる．これらの値のうち基底内部のものに制限すると
+固有な沈め込みであり，滑らかな束を得る．$H=0$ の葉は一軌道である．
+
+$H=c^2$ かつ $h=\#\{i:q_i=0\}\ge2$ なら，
+円から零を除いた開弧上の滑らかな等方的部分と，
+$z=0$ の一軌道 $T^{r-h+m'}$ が二つの層である．
+後者は前者の閉包に含まれる．実際，コンパクト性から極限点があり，
+その全軌道が閉包に入る．上で除いた値の逆像は零測度である．
+$z=0$ と $y_l=0$ は正余次元の複素解析集合であり，その外では
+$(\mu,\eta,z)$ が沈め込みなので，円，点または多面体の境界に対応する
+集合は零測度である．
+
+\medskip\noindent
+\emph{二つの零座標での横断二次項．}
+$h=2$ かつ全 $\eta_l>0$ とし，零座標を $x_1,x_2$ とする．
+$x_j$ $(j>2)$ と $y_l$ を回す自由部分群で，対応する moment を固定して
+局所的に簡約する．ここで $x_j$ の回転は $x_1$ の逆回転で補う．
+非零座標の位相を固定し，その半径は正定値 Hessian により滑らかに解けるので，
+切片座標は $(x_1,x_2)$ となる．残る円は重み $(1,-1)$ で作用する．
+原点では自由部分群の moment の $x_1,x_2$ 微分はこの円の不変性から零で，
+切片の接空間は複素 $x_1,x_2$ 平面そのものである．従って原点の簡約形式は
+対角な正の Hermitian 形式から来る．対角な線形規格化で座標を $u,v$ とすると，
+残る moment と $H-c^2$ の二次項はそれぞれ
+\[
+ C_2(|u|^2-|v|^2),\qquad \Re(C_3 uv),\qquad C_2C_3\ne0 .
+\]
+第一式は線形円作用の Hamiltonian から，第二式は
+$z=x_1x_2(\prod_{j>2}x_j)/t$ から従う．位相と定数を変えて第二式を $\Im(uv)$ とする．
+$u=(Q_1+\ii P_1+\ii(Q_2+\ii P_2))/\sqrt2$，
+$v=(Q_1+\ii P_1-\ii(Q_2+\ii P_2))/\sqrt2$ というユニタリ変換で，
+二式は非零定数倍を除いて $Q_1P_2-Q_2P_1$ と $Q_1P_1+Q_2P_2$ になり，
+focus--focus 型である．
+三つ以上の零座標に同じ非退化性は課していない．
+
+\medskip\noindent
+\emph{追加の回転の移送範囲．}
+流れには $|z|\le b+c$ の外に固定した正の余裕を用意する．
+残余の回転の生成場の長さには $O(|y|)$ の項がある．
+\Cref{lg:transport} の速度評価を各点の $G$ 軌道に用いると，
+$s_i\ge M$ の範囲で，正逆いずれの流れについても，向きに応じた非負関数 $k$ により
+\[
+ |\dot p(u)|_{g_t}\le C k(u)\big(M^{-1}+|y(p(u))|\big),
+ \qquad \int_0^1 k(u)\,du\le C
+\]
+となる．実際，回転は $|y|$ と各 $|x_i|$ を保つので，
+\cite[\texttt{hd:primal-coarse}]{hd} によるこの生成場上界は全ての部分平均にも使える．
+射影下界により $|dy|,|dz|$ の actual 余接ノルムは有界である．
+従って Gronwall の不等式から，最初の退出までは
+\[
+ \sup |y|+\Length_{g_t}(p)\le C'\big(M^{-1}+|y_{\mathrm{start}}|\big).
+\]
+法線領域 $s_i\ge2M$ から $s_i=M$ まで出るには
+\cite[\texttt{hd:coarse}]{hd} を $[M,2M]$ で積分して固定正長が必要である．
+まず $M$ を十分大きくし，次に $\epsilon$ を \cref{lg:moment} により
+$\mathcal P_t$ 上の全 $s_i$ が $2M$ 以上になるよう小さくし，
+$\epsilon_y$ も十分小さくする．すると上の長さが法線の退出費用および
+$y,z$ の固定余裕に必要な長さを下回り，$\mathcal P_t$ の近傍全体を
+actual 側に移せる．この議論は各葉の微分に依存しない．
+逆向きにも，十分大きい固定 $M'\gg M$ に対し，
+$s_i\ge2M'$，$|z|\le(b-c)/2$，$|y|$ が十分小さい actual 点から
+同じ議論を $M'$ で行える．長さを任意に小さくでき，
+終点で $s_i\ge M'$，$|z-c|<b$，$\eta_l<\epsilon_y$，
+$q_i<\epsilon$ を得る．従って移送したブロックは全軸を含むこの内側領域を覆う．
+\end{proof}
+
+\begin{corollary}[局所的な立方体への射影]\label{lg:local-mixed-depth}
+上の actual ブロックで，葉の基底から
+$\{w\in[0,1]^r:\max_i w_i=1\}$ への連続全射を
+\[
+ w_i=\left[\frac{\log(\epsilon/q_i)}{\log(\epsilon L)}\right]_0^1,
+ \qquad w_i=1\quad(q_i=0)
+\]
+とする．局所因子の外を零とすれば，この合成射影と距離稿の
+$\Lambda_t/R$ の値の差は立方体複体の内在距離で一様に $O(1/R)$ である．
+従って同じ値に送られる局所全葉の合併の actual ambient 直径は $O(1)$ である．
+\end{corollary}
+\begin{proof}
+最大値 $1$ の座標で $q_i=0$ とし，他の座標で表示を解けば全射性を得る．
+固定 $\epsilon$ に対し $Rw_i=-\log(q_i+1/L)+O(1)$ である．
+\Cref{lg:moment} および \cite[\texttt{hd:width}]{hd} により，
+平均側の点で $Rw_i=\Lambda_{t,i}+O(1)$ となる．
+局所因子以外の深度は有界である．移送の長さは有界だから，
+\cite[\texttt{hd:heat}, \texttt{hd:width}]{hd} によりこの評価は actual 側でも保たれる．
+座標誤差から内在距離への移行には \cite[\texttt{hd:connector} の証明の末尾]{hd}
+を使い，直径には \cite[\texttt{hd:additive}]{hd} を使う．
+\end{proof}
+
+この構成では $y$ の中心と座標を固定した．異なる残余座標域の回転作用の一致や，
+それらの境界に生じる葉の大域的な接着は結論に含めていない．

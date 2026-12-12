@@ -1,0 +1,142 @@
+% Author display intentionally omitted at the user's request (2026-11-26).
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[margin=27mm,headheight=16pt]{geometry}
+\usepackage[haranoaji]{luatexja-preset}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,aliascnt}
+\usepackage{booktabs,array,longtable,tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{fancyhdr}
+\allowdisplaybreaks
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0.14em}
+\setlength{\emergencystretch}{3em}
+\setlist[enumerate]{leftmargin=2.55em,itemsep=.25em,topsep=.45em}
+\setlist[itemize]{leftmargin=2.25em,itemsep=.22em,topsep=.4em}
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newaliascnt{proposition}{theorem}\newtheorem{proposition}[proposition]{命題}\aliascntresetthe{proposition}
+\newaliascnt{lemma}{theorem}\newtheorem{lemma}[lemma]{補題}\aliascntresetthe{lemma}
+\newaliascnt{corollary}{theorem}\newtheorem{corollary}[corollary]{系}\aliascntresetthe{corollary}
+\newaliascnt{claim}{theorem}\newtheorem{claim}[claim]{主張}\aliascntresetthe{claim}
+\newaliascnt{conjecture}{theorem}\newtheorem{conjecture}[conjecture]{予想}\aliascntresetthe{conjecture}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}\newtheorem{definition}[definition]{定義}\aliascntresetthe{definition}
+\newaliascnt{assumption}{theorem}\newtheorem{assumption}[assumption]{仮定}\aliascntresetthe{assumption}
+\newaliascnt{hypothesis}{theorem}\newtheorem{hypothesis}[hypothesis]{仮定}\aliascntresetthe{hypothesis}
+\newaliascnt{example}{theorem}\newtheorem{example}[example]{例}\aliascntresetthe{example}
+\theoremstyle{remark}
+\newaliascnt{remark}{theorem}\newtheorem{remark}[remark]{注意}\aliascntresetthe{remark}
+\renewcommand{\proofname}{証明}
+
+\crefname{theorem}{定理}{定理}\crefname{proposition}{命題}{命題}\crefname{lemma}{補題}{補題}
+\crefname{corollary}{系}{系}\crefname{claim}{主張}{主張}\crefname{conjecture}{予想}{予想}
+\crefname{definition}{定義}{定義}\crefname{assumption}{仮定}{仮定}\crefname{hypothesis}{仮定}{仮定}
+\crefname{example}{例}{例}\crefname{remark}{注意}{注意}\crefname{section}{節}{節}\crefname{table}{表}{表}\crefname{equation}{式}{式}
+
+\newcommand{\PP}{\mathbf P}\newcommand{\CC}{\mathbf C}\newcommand{\RR}{\mathbf R}\newcommand{\ZZ}{\mathbf Z}\newcommand{\NN}{\mathbf N}
+\newcommand{\cC}{\mathcal C}\newcommand{\cK}{\mathcal K}\newcommand{\cT}{\mathcal T}\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}\newcommand{\cN}{\mathcal N}\newcommand{\cL}{\mathcal L}\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}\newcommand{\cM}{\mathcal M}\newcommand{\cE}{\mathcal E}\newcommand{\cU}{\mathcal U}\newcommand{\cR}{\mathcal R}
+\newcommand{\eps}{\varepsilon}\newcommand{\dd}{\,\mathrm d}\newcommand{\ddc}{\sqrt{-1}\,\partial\bar\partial}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\diam}{\operatorname{diam}}\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Ric}{\operatorname{Ric}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\osc}{\operatorname{osc}}\newcommand{\vol}{\operatorname{Vol}}
+\newcommand{\Length}{\operatorname{Length}}\newcommand{\Lip}{\operatorname{Lip}}\newcommand{\GH}{\mathrm{GH}}\newcommand{\id}{\mathrm{id}}
+\newcommand{\Hess}{\operatorname{Hess}}\newcommand{\rank}{\operatorname{rank}}\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Norm}[1]{\left\lVert #1\right\rVert}\newcommand{\Abs}[1]{\left\lvert #1\right\rvert}\newcommand{\inner}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\Cfive}{\mathcal C_5}\newcommand{\dsq}{d_{\square}}\newcommand{\Lt}{L_t}\newcommand{\Rt}{R_t}
+\newcommand{\rawq}{q_t}\newcommand{\Phialg}{\Phi_t^{\mathrm{alg}}}
+
+\newcommand{\ii}{\sqrt{-1}}
+\newcommand{\FS}{\mathrm{FS}}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\Om}{\Omega_{\mathrm{cap}}}
+\newcommand{\ddvol}{\mathrm{dV}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 全超平面退化と Lagrangian 射影}
+\fancyhead[R]{\small 同時実現への部分結果}\fancyfoot[C]{\thepage}
+\hypersetup{pdftitle={Lagrangian projections in negative KE degenerations},pdfauthor={}}
+\title{\bfseries 負 Kähler--Einstein 退化の距離極限を実現する\\Lagrangian 射影に向けて}
+\author{}
+\date{2026年12月12日\quad 研究草稿 v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+一般型超曲面の全超平面退化に対し，連続な射影を通じた距離と測度の極限の実現を，
+その全ファイバーにおける深度の振幅へ帰着する．最大交叉の周期から基底の最高次
+コホモロジーと正則部の成分数に下界を得る．また実際の負 Kähler--Einstein 形式に
+関するトーラス作用を，混合点の全軸を含めて構成する．一つの交叉の残余次元が
+零または一の場合，固定した切断領域の全葉に対する Lagrangian 射影を得る．
+異なる交叉の接着と全空間への延長は未解決である．
+\end{abstract}
+
+\section{問題と依存関係}
+$n\ge2$，$N=n+1$，$d\ge n+3$ を固定する．$\PP^N$ で
+$H_i=\{L_i=0\}$ $(1\le i\le d)$ を一般位置の超平面とし，
+$d$ 次式 $F$ はそれらの全ての正次元交叉上で零点が横断的，
+零次元交叉では非零とする．
+\[
+ X_t=\{\textstyle\prod_iL_i+tF=0\},\quad
+ \Ric(\omega_t)=-\omega_t,\quad R=\log(-\log |t|^2),\quad 0<|t|\ll1 .
+\]
+$g_t$ は対応する実計量，$d^c=\ii(\bar\partial-\partial)/2$ とする．
+距離稿 \cite{hd} の極限候補は
+\[
+ K=\{w\in[0,1]^d:\max_i w_i=1,\ |\supp w|\le N\}
+\]
+に単位立方体の内在距離 $d_\square$ を入れたものである．
+
+\begin{conjecture}\label{lg:goal}
+十分小さい全ての非零複素 $t$ で，コンパクト Hausdorff な $n$ 次元空間
+$B_t$ への連続全射 $\pi_t:X_t\to B_t$ があり，全ファイバーは連結で，
+開稠密な正則部上では滑らかな $\omega_t$-Lagrangian $T^n$ 束となり，
+その逆像は全体積を持ち，特異ファイバーは有限個の滑らかな等方的層に分解される．
+さらに連続全射 $p_t:B_t\to K$ があって，同じ $p_t\pi_t$ が
+$d_{g_t}/R$ の GH 近似と，確率体積の成分頂点への等分を実現する．
+\end{conjecture}
+
+\Cref{lg:transfer,lg:cohomology} は深度座標から直接従う．
+距離と測度への帰結では \cite[第2--6節]{hd} を使う．純交叉での
+\cref{lg:pure} は同稿の局所楕円性と内点評価を，
+混合点を含む \cref{lg:tube-flow} はさらに同稿の補題12.1を用いる．
+その正則場の粗評価には球体積の定理11.1を使い，定量的な GH 収束率は不要である．
+ここでの層状化には有限性，滑らかな等方的層と閉包の条件を課し，Whitney 条件は主張しない．本稿の残余領域と切断は固定してから $t$ を小さくする．
+\Cref{lg:tops,lg:curve,lg:local-mixed-block} は各領域の結果であり，
+\cref{lg:goal} の全域存在を意味しない．
+
+\subsection*{先行研究との関係}
+Ruan \cite[Theorems 3.1, 4.2]{ruan} は角平均と変形を用い，最大退化点近くの
+指定した縮小領域で H-minimal トーラスを扱う．本稿は H-minimal 性を課さず，
+全深度比の純交叉と混合点での全葉及び値の制御を扱う．
+Fernández de Bobadilla--Pełka \cite[Example 5.1, Theorem 6.14]{fp} は
+滑らかな全空間の通常交叉退化で，構成した形式に対する部分領域の束，
+残余曲線の Reeb グラフおよび距離極限を扱う．本稿の全空間には
+$x_1\cdots x_r=tz$ の特異点がある．
+Abouzaid--Auroux--Katzarkov \cite[§4]{aak} では開 conic bundle の
+円作用と還元を用いる．Evans--Mauri \cite[Definition 2.5, Lemmas 2.16, 2.22]{em}
+の等方的特異葉，リンクの錐による充填，接続の曲率条件も関連する．
+曲面の actual 構成 \cite{surf} から円平均，primitive と全葉の相対化を参照する．
+これらの構成を高次元での全域接着定理としては用いない．
+
+\input{sections/lg_transfer}
+\input{sections/lg_rank}
+\input{sections/lg_transport}
+\input{sections/lg_pure}
+\input{sections/lg_tubes}
+\input{sections/lg_mixed_model}
+\begin{thebibliography}{99}
+\bibitem{hd} 同研究の距離稿，『一般型超曲面の全超平面退化における負 Kähler--Einstein 計量の距離極限』，
+\href{https://github.com/uedakazushi/kaehler-einstein-degeneration/tree/3cad4205dc048ac2ae34f9c47ed658b9ae6033e6/papers}{v0.5，3cad420}．
+\bibitem{surf} 曲面の研究稿，
+\href{https://github.com/uedakazushi/surface-lagrangian-torus-fibration/tree/df3fcaa9f102402ae01390b5a0738c0e80084716/papers/sections/paper}{df3fcaa}，
+\texttt{ke:circle-exact-transport}，\texttt{ke:relative-fiber-preserving}．
+\bibitem{ruan} W.-D. Ruan, H-minimal Lagrangian fibrations in Kähler manifolds and minimal Lagrangian vanishing tori in Kähler--Einstein manifolds, \href{https://arxiv.org/abs/math/0309177v2}{math/0309177v2}.
+\bibitem{fp} J. Fernández de Bobadilla and T. Pełka, Fibrations by Lagrangian tori for maximal Calabi--Yau degenerations and beyond, \href{https://arxiv.org/abs/2312.13248v4}{arXiv:2312.13248v4}.
+\bibitem{aak} M. Abouzaid, D. Auroux and L. Katzarkov, Lagrangian fibrations on blowups of toric varieties and mirror symmetry for hypersurfaces, \href{https://arxiv.org/abs/1205.0053v4}{arXiv:1205.0053v4}.
+\bibitem{em} J. D. Evans and M. Mauri, Constructing local models for Lagrangian torus fibrations, \href{https://arxiv.org/abs/1905.09229v3}{arXiv:1905.09229v3}.
+\end{thebibliography}
+\end{document}

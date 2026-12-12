@@ -1,8 +1,10 @@
 # Kähler–Einstein degeneration
 
-更新：2026-12-12 / v1.37（研究資料。Part IV v1.17、Part V v1.10）
+更新：2026-12-12 / v1.38（研究資料。Part IV v1.17、Part V v1.10）
 
 **最優先の研究目標**　任意次元・固定次数の actual 負KE形式に対する全域 Lagrangian T^n fibration と、その同じ合成射影による全 ambient GH・確率測度極限の同時実現。全 fiber の連結性、正則部の全体積性、特異 fiber の isotropic stratification を目標に含める。距離稿の検証と並行して、純交叉での相対 Moser、mixed source の作用・reduction、core の相対充填と深度近似への適合性を研究する。高次元での同時実現は未完成。[研究方針](00_research_plan.md) · [Cloud Codex](research/cloud-codex.md)。
+
+**同時実現の部分結果**　[負 Kähler–Einstein 退化の距離極限を実現する Lagrangian 射影に向けて](papers/ke-lagrangian-realization.tex)（独立稿 v0.1、21頁）。全ファイバー上の深度振幅による必要十分条件、基底の位相、actual への重み付き Moser 移送、最大交叉と残余曲線を含む管での構成を収録。全域の葉の接着と core の充填は未解決。組版は `latexmk papers/ke-lagrangian-realization.tex`。
 
 **中間目標：距離極限**　[一般型超曲面の全超平面退化における負 Kähler–Einstein 計量の距離極限](papers/higher-dimensional-ke-limit.tex)（独立稿 v0.5、`hd:main`）に、Part V `conj:higher-dimensional-limit` の無条件証明案を収録した。一般位置・全交叉への横断性、固定 n≥2、d≥n+3 を仮定する。距離を R=log(−log|t|²) で割ったとき、極限は単位立方体を貼った有限複体。主定理の定性的証明は第5節までで完結する。内部点検中。外部査読・新規性の包括確認は未了。この距離稿自体は CP/PBE/TC の全検証や Lagrangian 同時実現を含まない。
 

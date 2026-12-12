@@ -1,0 +1,240 @@
+% !TeX root = ../ke-lagrangian-realization.tex
+\section{全ファイバーの深度振幅と極限への連続全射}\label{lg:transfer-section}
+
+$N=n+1$ とし，距離稿 \cite[\texttt{hd:map}]{hd} の固定切断を使う．
+以下では $K=\mathcal C_{d,N}$，$d_t=d_{g_t}$，
+$\ell_i=-\log\|L_i\|_{\FS}^2>1$ と書き，
+$L_i=0$ では $\ell_i=+\infty$ とする．$L=-\log|t|^2$，$R=\log L$ に対し
+\[
+ A_t=\Lambda_t/R,\qquad
+ A_{t,i}=\left[\frac{\log\ell_i-b_0}{R-2b_0}\right]_0^1,\qquad
+ [u]_0^1=\min(1,\max(0,u))
+\]
+と置く．$b_0$ は以下の有限個の座標域に合わせて十分大きく固定する．
+最大閉立方体を
+\[
+ Q_{J,k}=\{v\in[0,1]^d:v_k=1,\ v_i=0\ (i\notin J)\},
+ \qquad |J|=N,\quad k\in J
+\]
+と書く．$A_t$ は $K$ への連続全射である．
+
+写像 $f:X_t\to K$ の歪みを
+\[
+ \operatorname{dis}_t(f)=\sup_{x,x'\in X_t}
+ \big|R^{-1}d_t(x,x')-d_\square(f(x),f(x'))\big|
+\]
+とし，$\nu_t=\omega_t^n/\int_{X_t}\omega_t^n$，
+$\nu_0=d^{-1}\sum_{i=1}^d\delta_{e_i}$ とする．以下で使う距離稿の結論は
+\begin{equation}\label{lg:distance-input}
+ \operatorname{dis}_t(A_t)\longrightarrow0,\qquad
+ W_q((A_t)_*\nu_t,\nu_0)\longrightarrow0\qquad(1\le q<\infty)
+\end{equation}
+である．実際，\cite[\texttt{hd:main}, \texttt{hd:measure}]{hd} の
+$\Theta_t$ と $A_t$ の一様距離は
+\cite[\texttt{hd:width}]{hd} により $O((\log R)/R)$ である．
+特に一様加法誤差の定量的強化を入力にする必要はない．
+
+\begin{theorem}[深度振幅からの全射の構成]\label{lg:transfer}
+$\pi:X_t\to B$ をコンパクト Hausdorff 空間への連続全射とし，
+\[
+ \delta=\sup_{\pi(x)=\pi(x')}\|A_t(x)-A_t(x')\|_\infty
+\]
+と置く．十分小さい全ての非零 $t$ で，$\delta<1$ なら，
+任意の $\delta/2<\eps<1/2$ に対して連続全射 $p:B\to K$ が存在し，
+$f=p\circ\pi$ は
+\begin{align}
+ &A_{t,i}(x)\in\{0,1\}\ \Longrightarrow\ f_i(x)=A_{t,i}(x),\label{lg:faces}\\
+ &\sup_{x\in X_t}d_\square(f(x),A_t(x))\le 2\sqrt n\,\eps ,
+ \qquad f\simeq A_t\ \text{in }K \label{lg:face-control}
+\end{align}
+を満たす．$\delta=0$ なら $f=A_t$ とできる．
+\end{theorem}
+
+\begin{proof}
+$b\in B$ ごとに，$\pi^{-1}(b)$ 上の $A_{t,i}$ の最大値と最小値の平均を
+第 $i$ 成分とする $v_b\in[0,1]^d$ を取る．このファイバー全体が
+$O_b=\{x:\|A_t(x)-v_b\|_\infty<\eps\}$ に含まれる．
+$\pi$ は閉写像なので $U_b=B\setminus\pi(X_t\setminus O_b)$ は $b$ の開近傍である．
+有限部分被覆 $U_{b_j}$ に従属する連続な単位分割 $\varphi_j$ を取り，
+$v=\sum_j\varphi_j v_{b_j}$ と置くと，
+$\|v(\pi(x))-A_t(x)\|_\infty<\eps$ が全点で成立する．
+そこで
+\[
+ p_i(b)=\left[\frac{v_i(b)-\eps}{1-2\eps}\right]_0^1
+\]
+とすれば \eqref{lg:faces} が成り立つ．特に $f(x)$ は
+$A_t(x)$ を含む最小閉面上にあり，$\pi$ が全射なので $p(B)\subset K$ である．
+切断を含む上の一次変換は各座標の値を高々 $\eps$ しか動かさない．
+共通の面で動ける座標は高々 $n$ 本なので，直線補間により
+\eqref{lg:face-control} の距離評価とホモトピーを得る．
+
+全射性には最大交叉の座標を使う．各 $Q_{J,k}$ について
+$D_J=\bigcap_{i\in J}H_i$ は一点で $F$ はそこで非零である．
+固定した座標近傍で $\prod_{i\in J}x_i=t$，
+$s_i=-\log|x_i|^2$，$\ell_i=s_i+O(1)$ とできる．
+$u\in[0,1]^{J\setminus\{k\}}$ に対し，独立な位相を固定し，
+\[
+ s_i=(1-u_i)e^{b_0}/2+u_i\,2Le^{-b_0}\quad(i\in J\setminus\{k\}),
+ \qquad x_k=t\Big/\prod_{i\in J\setminus\{k\}}x_i
+\]
+により連続写像 $\sigma$ を定める．
+$b_0$ が十分大きければ $s_k\ge L/2$ で，全体がこの座標域の内部に入る．
+また $\ell_i$ は $J$ の外で有界だから $A_t\sigma$ は $Q_{J,k}$ に入り，
+$u_i=0,1$ では対応する座標がそれぞれ $0,1$ になる．
+従って \eqref{lg:faces} より $f\sigma$ も同じ性質を持つ．
+自由座標への射影を $G=(f_i\sigma)_{i\in J\setminus\{k\}}$ と書く．
+任意の目標値 $y$ に対し，立方体の自己写像
+$u\mapsto [u+y-G(u)]_0^1$（成分ごとの切断）の Brouwer 不動点を取る．
+$0<u_i<1$ なら $G_i(u)=y_i$ であり，$u_i=0,1$ でも
+$G_i(u)=u_i$ と不動点条件から同じ結論となる．従って
+$f\sigma$ は $Q_{J,k}$ を覆う．これを全ての最大立方体で行えばよい．
+$\delta=0$ のときは $\pi$ が商写像なので $A_t$ 自身が連続に降りる．
+\end{proof}
+
+\begin{corollary}[同じ合成射影による距離と測度]\label{lg:transfer-equivalence}
+任意の連続全射の族 $\pi_t:X_t\to B_t$ について，$B_t$ をコンパクト Hausdorff とする．
+次の三条件は同値である．
+\begin{enumerate}
+ \item 全ファイバーで取った上記の $\delta_t$ が零に収束する．
+ \item $\sup_{b\in B_t}\diam_{d_t}\pi_t^{-1}(b)=o(R)$ である．
+ \item 十分小さい全ての非零 $t$ で連続全射 $p_t:B_t\to K$ が存在し，
+ $f_t=p_t\pi_t$ について $\operatorname{dis}_t(f_t)\to0$ かつ
+ $(f_t)_*\nu_t\rightharpoonup\nu_0$ となる．
+\end{enumerate}
+第三条件を満たす任意の選択で，
+$\sup_{v\in K}\diam_{d_t}\pi_t^{-1}(p_t^{-1}(v))=o(R)$ である．
+\end{corollary}
+\begin{proof}
+第三条件の歪みだけで最後の主張および第二条件が従う．
+$\|A_t(x)-A_t(x')\|_\infty\le d_\square(A_t(x),A_t(x'))$
+と \eqref{lg:distance-input} から第二条件は第一条件を与える．
+第一条件の下で $\eps_t\to0$ を \cref{lg:transfer} の範囲で選び，
+同定理の $f_t$ を取る．三角不等式と
+$(f_t,A_t)_*\nu_t$ による輸送から
+\begin{align*}
+ \operatorname{dis}_t(f_t)&\le\operatorname{dis}_t(A_t)+4\sqrt n\,\eps_t,\\
+ W_q((f_t)_*\nu_t,\nu_0)&\le W_q((A_t)_*\nu_t,\nu_0)+2\sqrt n\,\eps_t .
+\end{align*}
+よって \eqref{lg:distance-input} から第三条件を得る．
+\end{proof}
+
+\section{最大交叉のトーラスと基底の位相的制約}\label{lg:restriction-section}
+
+以下のコホモロジーは複素係数の特異コホモロジーとする．
+この節で調べるトーラスは深度写像の逆像であり，その Lagrangian 性は仮定しない．
+
+\begin{theorem}[深度写像による最高次類の検出]\label{lg:cohomology}
+十分小さい全ての非零 $t$ について
+\[
+ \dim H^n(K;\CC)=\binom{d-1}{N},\qquad
+ A_t^*:H^n(K;\CC)\longrightarrow H^n(X_t;\CC)
+ \quad\text{は単射である．}
+\]
+\end{theorem}
+
+\begin{proof}
+$w\mapsto w/\sum_iw_i$ は $K$ と $(d-1)$ 次元標準単体の $n$-骨格との
+同相を与え，逆は $v\mapsto v/\max_i v_i$ である．
+一つの頂点 $h$ を固定し，その閉星を一点に潰す．閉星は可縮な部分複体であり，
+残る各 $n$-単体の全境界は閉星に含まれる．従って商は
+$h$ を含まない $N$ 元集合 $J$ の個数だけの $n$ 次元球面の一点和であり，
+相対コホモロジーの完全列から次元の式が従う．
+
+各 $J$ に対し $k\in J$ を一つ選び，
+$Q_{J,k}$ の自由座標が全て $1/2$ である内点を $w_J$ とする．
+この点は対応する $n$-単体の内部にある．
+$H^n(K,K\setminus\{w_J\};\CC)$ の局所向き類の絶対コホモロジーへの像を
+$\beta_J$ とする．上の商で見るとこれらは各球面の生成元に対応する．
+
+\medskip\noindent
+\textbf{逆像の全体．}
+$T_{J,t}=A_t^{-1}(w_J)$ と置く．この上で
+$\ell_i=\sqrt L$ $(i\in J\setminus\{k\})$，$\ell_k\ge Le^{-b_0}$ である．
+従って射影空間での極限点は $D_J$ の一点 $a_J$ に限られ，
+$t$ が十分小さければ逆像全体がその固定 pure 座標域に入る．
+ここで $\ell_i=s_i+r_i(x)$，$r_i$ は固定された滑らかな関数である．
+独立な $x_i$ の位相を固定し，$s_i$ を
+$|s_i-\sqrt L|\le C$ の箱の中で動かす．$C$ は各 $|r_i|$ の上界より大きく取る．
+$k$ 成分は積条件で決まり，箱全体で $s_k\ge L/2$ である．
+$\partial_{s_i}x_i=-x_i/2$，$\partial_{s_i}x_k=x_k/2$ より
+\[
+ \big\|D_s(r_i)_{i\in J\setminus\{k\}}\big\|\le C' e^{-c\sqrt L}
+\]
+が全位相で成立する．よって自己写像 $s\mapsto(\sqrt L-r_i)_{i\ne k,\ i\in J}$
+は縮小写像で，各位相にただ一つの解を与える．この箱では常に
+$A_{t,k}=1$，$A_{t,i}=0$ $(i\notin J)$ であるから，余分な条件はない．
+陰関数定理により $T_{J,t}$ は全位相上の滑らかなトーラスであり，
+自由座標の微分は全階数を持つ．特に $A_t$ は逆像近傍で
+開立方体への滑らかな沈め込みである．
+局所向き類の引戻しは逆像の法束の Thom 類なので，
+$A_t^*\beta_J$ は向きを除き $[T_{J,t}]$ の Poincaré 双対である．
+これは逆像近傍での相対コホモロジーと切除による記述であり，
+$A_t$ の全域での滑らかさは不要である．
+
+\medskip\noindent
+\textbf{正則形式とのペアリング．}
+$Z_0,\ldots,Z_N$ を射影斉次座標とし，
+\[
+ \Omega=\sum_{\ell=0}^N(-1)^\ell Z_\ell\,
+ dZ_0\wedge\cdots\wedge\widehat{dZ_\ell}\wedge\cdots\wedge dZ_N,
+ \qquad P_J=\prod_{i\notin J\cup\{h\}}L_i .
+\]
+$\deg P_J=d-N-1$ より
+\[
+ \eta_{J,t}=\operatorname{Res}_{X_t}
+          \frac{P_J\Omega}{\prod_i L_i+tF}
+\]
+は $X_t$ 上の正則 $n$-形式であり，閉じている．
+$h$ を含まない別の $N$ 元集合を $J'$ と書き，$J'=J$ の場合も許す．
+$a_{J'}$ の固定座標域で従属添字を $k'\in J'$ とすると
+\[
+ \eta_{J,t}=U_{J'}(x)\,P_{J,\mathrm{loc}}(x)
+       \bigwedge_{i\in J'\setminus\{k'\}}d\log x_i .
+\]
+ここで $P_{J,\mathrm{loc}}$ は固定局所枠での表示，
+$U_{J'}$ は中心で非零の正則関数である．実際，分母の局所表示は
+正則単元倍の $\prod_{i\in J'}x_i-t$ で，$x_{k'}$ による偏微分から
+$\prod_{i\in J'\setminus\{k'\}}x_i$ が現れる．単元と座標 Jacobian を
+$U_{J'}$ に含めた．
+
+$T_{J',t}$ の独立な深度を位相ごとに $\sqrt L$ へ線形補間し，
+従属座標を積条件で決めれば，同じ pure 座標域内で定半径トーラスに変形できる．
+従って位相の順序で向きを決めると
+\[
+ \int_{T_{J',t}}\eta_{J,t}
+ \longrightarrow (2\pi\ii)^n U_{J'}(0)\,P_{J,\mathrm{loc}}(0) .
+\]
+実際，定半径トーラスで $d\log x_i=\ii\,d\arg x_i$ であり，
+全座標は $t$ の偏角によらず一様に零へ収束する．
+$J'\ne J$ なら $J'\setminus J$ の添字の一つが $P_J$ に含まれるので，
+$a_{J'}$ での値は零である．$J'=J$ なら一般位置性から非零である．
+よってこの周期行列は極限で可逆な対角行列となり，
+十分小さい全ての非零 $t$ で可逆である．
+従って $[T_{J,t}]$ は一次独立であり，Poincaré 双対性から主張を得る．
+\end{proof}
+
+\begin{corollary}[基底の最高次と大きいファイバー]\label{lg:base-rank}
+\Cref{lg:transfer} の状況で $\delta<1$ なら
+\[
+ \dim H^n(B;\CC)\ge\binom{d-1}{n+1}.
+\]
+特にこの次元が不足する任意の基底では，同じファイバーに属する二点
+$x,x'$ と一つの添字 $i$ が存在して
+\[
+ A_{t,i}(x)=0,\qquad A_{t,i}(x')=1,\qquad
+ d_t(x,x')\ge R\big(1-\operatorname{dis}_t(A_t)\big)
+\]
+となる．
+\end{corollary}
+\begin{proof}
+$\delta<1$ なら \cref{lg:transfer} より $A_t^*=\pi^*p^*$ であるから，
+\cref{lg:cohomology} より $p^*$ が単射である．
+従って次元が不足すれば $\delta=1$ である．
+$\{(x,x'):\pi(x)=\pi(x')\}$ はコンパクトなので上限は達成される．
+該当する座標の差はその二点の像の内在距離以下であり，歪みの定義から従う．
+\end{proof}
+
+したがって連結閉 $n$ 次元多様体，特に球面を基底とする構成は
+この同時実現には使えない．六次三様体では必要な最高次の次元は少なくとも
+$\binom54=5$ である．この制約は特異な基底を許す場合の存在を排除せず，
+全ファイバーの深度振幅を小さくする Lagrangian 束の構成は別の問題として残る．

@@ -1,0 +1,155 @@
+% !TeX root = ../ke-lagrangian-realization.tex
+\section{複数の円平均を一つの Moser 流で移す方法}
+\label{lg:transport-section}
+
+円平均による primitive の移送 \cite[\texttt{ke:circle-exact-transport}]{surf} を
+可換な複数の円に適用する．各段階の平均形式で測った短さから，
+最初の計量で測った全軌跡の長さを抑えるため，途中の部分平均も経路に組み込む．
+作用の周期は $1$，moment の規約は $\iota_V\omega=-d\mu$ とする．
+
+\begin{lemma}[部分平均に重みを付けた移送]\label{lg:transport}
+K\"ahler 多様体 $(U,J,\omega)$ 上に
+$\mathbb T^k=(\RR/\ZZ)^k$ の正則作用 $\rho$ があるとする．
+$k\ge1$ とし，第 $j$ 円の作用を $\rho_{j,a}$，生成場を $V_j$ と書く．
+固定点を許し，各 $j$ について $|V_j|_{g_\omega}\le\eps$ が $U$ 上で成り立つとする．
+微分形式 $\xi$ に対し
+\[
+ A_j\xi=\int_0^1\rho_{j,a}^*\xi\,da,\qquad
+ K_j\xi=\int_0^1(1/2-a)\rho_{j,a}^*(\iota_{V_j}\xi)\,da,\qquad
+ A=A_k\cdots A_1
+\]
+と置く．このとき $A\omega$ から $\omega$ に至る K\"ahler 形式の経路
+$\eta(u)$ と，$\phi_0=\id$，$\phi_u^*\eta(u)=A\omega$ を満たす局所流を，
+次の性質を持つように選べる．
+\begin{enumerate}
+ \item 任意の二時刻の間で定義された順方向・逆方向の各軌跡は，
+ 元の $g_\omega$ による長さが $C_k\eps$ 以下である．$C_k$ は $k$ のみに依存する．
+ \item $K\subset D\Subset U$ で $K$ はコンパクトかつ作用で飽和し，$D$ は開集合とする．
+ $U$ 内の長さ距離で
+ \begin{equation}\label{lg:transport-buffer}
+ d_{g_\omega}^{U}(K,\partial D)>(2C_k+k/2)\eps
+ \end{equation}
+ ならば，飽和開集合 $O$ 上で $\phi=\phi_1$ が定義され，
+ $K\subset O\cap\phi(O)$ とできる．$\phi:O\to\phi(O)$ は微分同相であり，
+ $\phi\rho\phi^{-1}$ は $\phi(O)$ 上で $\omega$ を保つ．
+ \item $\omega=d\lambda$ なら流の定義域上で
+ \begin{equation}\label{lg:transport-exact}
+ \phi^*\lambda=A\lambda+dQ
+ \end{equation}
+ が成り立つ．従って共役作用の第 $j$ moment として
+ $((A\lambda)(V_j))\circ\phi^{-1}$ が取れ，この値は対応する周期 $1$ の
+ パラメータ付き軌道上での $\lambda$ の積分に等しい．
+ \item $\omega$ がもともと $\rho$ に不変な飽和開集合では，流は恒等写像である．
+ 全トーラスの固定点も動かさない．さらに，$\omega$ を保ち $\rho$ と可換な
+ 任意の既存の作用と，構成した局所流は可換である．その作用の生成場 $W$ が
+ $\iota_W\omega=-dH$ を満たせば，$\phi^*H=AH$ であり，加法定数も保たれる．
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+$\eta_0=\omega$ とし，$1\le j\le k$ に対して
+\[
+ \eta_j=A_j\eta_{j-1},\qquad \beta_j=K_j\eta_{j-1}
+\]
+と置く．Cartan の公式と $a$ に関する部分積分から
+$dK_j+K_jd=A_j-\id$，従って $d\beta_j=\eta_j-\eta_{j-1}$ である．
+全ての作用は正則で互いに可換なので，各 $\eta_j$ は同じ $J$ に関する
+K\"ahler 形式で，どの $V_l$ にも $|V_l|_{g_{\eta_j}}\le\eps$ が成立する．
+実際，引戻しの計量での二乗長は，移動先での二乗長に等しい．
+$w(a)=1/2-a$ とすると，任意の実接ベクトル $X$ に対し
+\begin{equation}\label{lg:transport-beta}
+ |\beta_j(X)|
+ \le \eps\int_0^1 |w(a)|\,|d\rho_{j,a}(X)|_{g_{\eta_{j-1}}}\,da
+ \le \eps\|w\|_{L^2(0,1)}|X|_{g_{\eta_j}} .
+\end{equation}
+
+\medskip\noindent
+\textbf{経路と元の計量での速度．}
+$p_0=3^{k-1}$，$p_j=p_0-3^{j-1}$ $(1\le j\le k)$ とする．
+$0\le u\le1$ について
+\[
+ a_0(u)=u^{p_0},\qquad a_j(u)=(1-u)u^{p_j}\ (1\le j\le k),
+ \qquad c_i(u)=\frac{a_i(u)}{\sum_{l=0}^k a_l(u)}
+\]
+とする．$p_k=0$ なので $a_k(u)=1-u$ であり，分母は両端を含めて正である．
+\[
+ \eta(u)=\sum_{i=0}^k c_i(u)\eta_i,\qquad
+ B_j(u)=\frac{d}{du}\sum_{i<j}c_i(u),\qquad
+ \iota_{Y_u}\eta(u)=\sum_{j=1}^k B_j(u)\beta_j
+\]
+と定める．$\eta(0)=\eta_k=A\omega$，$\eta(1)=\omega$ である．
+$\sum_i c_i'=0$ なので
+\[
+ \partial_u\eta(u)=\sum_{j=1}^k B_j(u)(\eta_{j-1}-\eta_j)
+                 =-d(\iota_{Y_u}\eta(u)).
+\]
+従って $Y_u$ の流 $\phi_u$ で引き戻せば $\phi_u^*\eta(u)=A\omega$ となる．
+
+$0<u<1$ では各 $g_{\eta_i}\le c_i(u)^{-1}g_{\eta(u)}$ である．
+$X=JY_u$ として \eqref{lg:transport-beta} を使い，
+$|Y_u|_{g_{\eta(u)}}^2=\eta(u)(Y_u,JY_u)$ を評価すると
+\begin{equation}\label{lg:transport-speed}
+ |Y_u|_{g_\omega}
+ \le \eps\|w\|_{L^2(0,1)}
+       \sum_{j=1}^k\frac{|B_j(u)|}{\sqrt{c_0(u)c_j(u)}} .
+\end{equation}
+$u\downarrow0$ で $B_j(u)=O(u^{p_{j-1}-1})$ であり，右辺の各分数は
+$O(u^{p_{j-1}-1-(p_0+p_j)/2})$ である．
+$j=1$ では $2p_0-p_0-p_1=1$，$j\ge2$ では
+$2p_{j-1}-p_0-p_j=3^{j-2}>0$ だから，全て可積分である．
+$u\uparrow1$ では $c_0\to1$，$c_j\asymp1-u$ $(j\ge1)$ であり，
+各分数は $O((1-u)^{-1/2})$ である．よって右辺の $\eps$ を除いた関数の
+積分を $C_k$ とすれば，順逆両方向の長さの主張を得る．
+$Y_u$ 自身は $\eta(u)$ の非退化性により両端まで滑らかである．
+
+\medskip\noindent
+\textbf{飽和した定義域．}
+$D$ 内に全時刻留まる順方向の初期点集合を $E$ とする．
+解の初期値依存性から $E$ は開であり，トーラスのコンパクト性から
+$O=\{y:\rho_a(y)\in E\ \text{for all }a\in\mathbb T^k\}$ も開である．
+$K$ から出発する順逆の流は長さの評価と \eqref{lg:transport-buffer} により
+$\partial D$ に達せず，$\overline D$ 上での延長定理で全時間存在する．
+$K$ の飽和性から $K\subset O$ である．時刻 $1$ の $x\in K$ から逆流して
+時刻 $0$ の点 $y$ を得る．$y$ から任意の $\rho_a(y)$ へは，
+各円を半周以下ずつ辿って長さ $k\eps/2$ 以下で結べる．
+この道に逆流と $\rho_a(y)$ からの順流を合わせても総長は
+$(2C_k+k/2)\eps$ 以下で，途中の初退出は不可能である．
+従って $\rho_a(y)\in E$，$y\in O$ であり，$x\in\phi(O)$ を得る．
+流の一意性と逆流により $\phi$ は像への微分同相である．
+$A\omega$ の不変性を $\phi$ で移せば共役作用の不変性が従う．
+
+\medskip\noindent
+\textbf{Primitive と既存の対称性．}
+$\lambda_0=\lambda$，$\lambda_j=A_j\lambda_{j-1}$，
+$\lambda(u)=\sum_i c_i(u)\lambda_i$ と置く．
+$d\lambda_j=\eta_j$ と Cartan の公式から
+\[
+ \lambda_j-\lambda_{j-1}=\beta_j+d(K_j\lambda_{j-1}),\qquad
+ \partial_u\lambda(u)+\mathcal L_{Y_u}\lambda(u)
+   =d\left(\lambda(u)(Y_u)-\sum_j B_j(u)K_j\lambda_{j-1}\right).
+\]
+従って \eqref{lg:transport-exact} で
+\[
+ Q=\int_0^1\phi_u^*
+        \left(\lambda(u)(Y_u)-\sum_j B_j(u)K_j\lambda_{j-1}\right)\,du
+\]
+と取れる．$\iota_{V_j}A\omega=-d((A\lambda)(V_j))$ と
+\eqref{lg:transport-exact} の周期積分から moment の主張が従う．
+
+$\omega$ が不変な飽和開集合では全ての $\eta_j$ が $\omega$ と一致し，
+$w$ の平均が零なので各 $\beta_j$ は消える．全固定点でも $V_j=0$ より
+$\beta_j=0$ である．さらに $\rho$ と可換で $\omega$ を保つ変換は，
+引戻しが各 $A_j,K_j$ と可換なので $\eta(u)$ と $\iota_{Y_u}\eta(u)$ を保つ．
+従って $Y_u$ を保ち，流の一意性から最大定義域上で流と可換である．
+$O$ へ制限する場合には両辺が定義される範囲でこの主張を使う．
+
+最後に $H_0=H$，$H_j=A_j H_{j-1}$，$H(u)=\sum_i c_i(u)H_i$ と置く．
+$W$ が各円と可換なので $\iota_W\eta_j=-dH_j$ である．
+$\eta_{j-1}(V_j,W)=dH_{j-1}(V_j)$ を $w(a)$ で積分すれば
+$\beta_j(W)=H_j-H_{j-1}$ となる．よって
+\[
+ \partial_u H(u)=-\sum_j B_j(u)\beta_j(W),\qquad
+ dH(u)(Y_u)=\eta(u)(Y_u,W)=\sum_j B_j(u)\beta_j(W).
+\]
+両式を足して流で引き戻すと $\phi_u^*H(u)=H(0)=AH$ である．
+\end{proof}

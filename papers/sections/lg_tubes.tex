@@ -1,0 +1,253 @@
+% !TeX root = ../ke-lagrangian-realization.tex
+\section{一つの交叉全体に沿う作用と共通 moment 領域}\label{lg:tube-section}
+
+$2\le r=|J|\le N$，$D_J=\bigcap_{i\in J}H_i$ とする．
+$Y_J=D_J\setminus\bigcup_{h\notin J}H_h$ からは $F=0$ を除かない．
+以下，$Y_J$ 内に有限個の入れ子の相対コンパクト開集合を固定し，必要な閉集合を
+その内側に取る．各定数はこの選択に依存してよい．
+残余次元は $a=N-r$ で，添字を局所的に $J=\{1,\ldots,r\}$ と振り直す．
+
+\begin{lemma}[共通の正規形]\label{lg:normal}
+上の任意の固定コンパクト集合に沿って，周囲の正則座標 $(x_1,\ldots,x_r,y)$ を
+同時に選び，$y\in\CC^a$，$D_J$ 上で $y$ は固定したアフィン座標として
+\[
+ H_i=\{x_i=0\}\ (i\in J),\qquad
+ X_t=\{x_1\cdots x_r=t f(y)\}
+\]
+とできる．$f$ は $D_J$ 上の $-F$ のアフィン表示である．座標変換は $t$ に依存しない．
+\end{lemma}
+\begin{proof}
+$h\notin J$ を取り $L_h=1$ のアフィン表示を使う．
+$X_i=L_i/L_h$ $(i\in J)$ と残余変数 $v$ はアフィン座標をなす．
+$P$ を残る線形式の積，$G=-F/L_h^d$ として
+$\prod X_i\cdot P=tG(X,v)$，$f(v)=G(0,v)$ と書く．
+横断性から $f,\partial_1 f,\ldots,\partial_a f$ は全アフィン空間上で共通零点を持たない．
+零点定理により，多項式 $A,B=(B_l)$ で $Af+\sum_l B_l\partial_l f=1$ となる．
+そこで
+\[
+ G(X,v)=(1+A(v)\tau) f\big(v+\tau B(v)\big)
+\]
+を $X=0,\tau=0$ の近くで解く．右辺の $\tau$ 微分はそこで $1$ であり，
+小さい解は固定コンパクト集合に沿って一意に貼り合う．
+$y=v+\tau B(v)$，$x_i=X_i$ $(i<r)$，$x_r=X_rP/(1+A\tau)$ とすればよい．
+零切断で法線の微分は可逆，残余への制限は恒等である．固定コンパクト集合を
+少し拡げてから近傍を縮めれば単射になる．実際，近づく二つの逆像列は零切断上の
+同一点に収束し，局所単射性に反する．$a=0$ なら $f$ は非零定数である．
+\end{proof}
+
+以下 $s_i=-\log|x_i|^2$，零点で $+\infty$ とする．
+$T_J=\{(\zeta_i)\in(S^1)^J:\prod\zeta_i=1\}$ は $x_i$ を回転し $y$ を保つ．
+$X_t$ 上で，$\prod x_i-t f(y)$ について $dx_1\wedge\cdots\wedge dx_r\wedge dy$
+の留数を $\Omega$ とし，
+\[
+ U=\log(\omega_t^n/|\Omega|^2),\qquad
+ \lambda=d^c U,\qquad \bar U=\int_{T_J}g^*U\,dg
+\]
+と置く．$\Omega$ は非消滅で $T_J$ 不変，$d\lambda=\omega_t$ である．
+\cite[定理2.1]{hd} の随伴密度との比較は，固定単元と座標の Jacobian を
+除けばこの枠での比較であり，固定残余上で一様に
+\begin{equation}\label{lg:potential}
+ U=2\log L-2\sum_{i\in J}\log\min(s_i,L)+O(1)
+\end{equation}
+となる．右辺は全位相に一様なので $\bar U$ についても同じである．
+
+\begin{proposition}[全軸を含む正逆流]\label{lg:tube-flow}
+固定した $W_0\Subset W_1\Subset W_2\Subset Y_J$ について
+$E_i(b)=\{s_j>b\ (j\in J),\ y\in W_i\}$ と書く．
+十分大きい $M$，$L\ge C_*M$ で
+\[
+ \phi:E_1(2M)\to E_2(M),\quad
+ \phi^*\omega_t=\ddc\bar U,\quad
+ \phi^*\lambda=d^c\bar U+dQ,\quad E_0(4M)\subset\phi(E_1(2M))
+\]
+を満たす開埋込みが存在する．移動の軌跡長と移送後の各 $T_J$ 軌道の
+ambient 直径は $C/M$ 以下である．$\phi$ による共役で
+$\omega_t$ に関する Hamiltonian $T_J$ 作用を得る．
+\end{proposition}
+\begin{proof}
+$f\ne0$ の固定 pure 座標では \cite[補題2.5]{hd} から生成場の長さが
+$C/M$ 以下となる．$f=0$ 付近では $z=f(y)$ を残余座標の一つに取り，
+残る座標と合わせる．このとき $i,r$ の逆回転の正則部分は
+$2\pi\ii(x_i\partial_{x_i}-x_r\partial_{x_r})$ であり，
+\cite[補題12.1]{hd} の上界が全ての軸上を含めて使える．
+同補題は同稿の固定半径球の体積と正則場の部分積分を使う．
+この適用は $f$ が小さい点すべてを有限個の座標域で覆った上で行う．
+有限被覆を取ると $E_2(M)$ 上で \cref{lg:transport} を $\eps=C/M$ で適用できる．
+
+外側への退出には固定正距離を要する．実際，残余方向には
+$\omega_t\ge c\omega_{\FS}$ を用いる．深度方向には $[M,2M]$ で
+$|d\log s_j|_{g_t}\le C$ を使う．これは \cite[補題2.4]{hd} の適用域に
+$2M$ が入るよう $C_*$ を大きくして得られる．零軸からの退出もこの帯を通る．
+逆流は $[2M,4M]$ と $W_0\Subset W_1$ で同様である．
+始域は全位相を含む．二点を平均前の軌道上で結ぶ費用と二つの移送の
+費用を足せば直径評価を得る．共役作用の moment は $d^c\bar U$ を
+生成場に評価したものを $\phi^{-1}$ で移した関数である．
+\end{proof}
+
+\subsection{中心化と深度の比較}
+$V_{ij}$ を $i,j$ を正負に回す周期 $1$ の生成場とし，
+\[
+ q_i-q_j=d^c\bar U(V_{ij}),\qquad \min_i q_i=0
+\]
+とする．$q$ は moment の同時平行移動を除いた連続な表示であり，
+滑らかな座標には差を用いる．$T_J$ の moment の値を
+$\mu=[q]\in\RR^J/\RR\mathbf1$ と書く．
+\begin{lemma}\label{lg:moment}
+全軸を含め，$s_i\ge 2M$，固定した残余コンパクト集合の上で一様に
+\[
+ c/\min(s_i,L)\ \le\ q_i+L^{-1}\ \le\ C/\min(s_i,L).
+\]
+$f(y)=0$ のときは $q_i=0$ と $x_i=0$ が同値である．
+\end{lemma}
+\begin{proof}
+$s_h$ を最大とする．$s_h\ge L/(2r)$ である．
+$V_{ih}$ の複素化で $x_i$ に $e^{-v/2}$，$x_h$ に $e^{v/2}$ を掛け，
+この曲線に沿う $\bar U$ を $u(v)$ とする．$d^c=\frac{\ii}2(\bar\partial-\partial)$
+の規約で $q_i-q_h=-2\pi u'(0)$ である．正則な複素化と回転不変性，
+$\ddc\bar U>0$ から $u$ は凸で，少なくとも一方が非零なら狭義凸である．
+軸では零座標はそのままにして同じ議論ができる．
+
+$s_i\le\kappa L$ の場合，まず大きい固定数 $K_1>1$，次に小さい
+$\kappa<1/(4rK_1)$ を取る．$v=-s_i/2,(K_1-1)s_i$ での割線を使う．
+$v$ を後者まで増しても $\min(s_h-v,L)$ は中心値の半分以上で，
+\eqref{lg:potential} により $u((K_1-1)s_i)-u(0)\le-2\log K_1+C$，
+$|u(-s_i/2)-u(0)|\le C$ である．この $C$ は $K_1$ に依存しない．
+よって $c/s_i\le q_i-q_h\le C'/s_i$ を得る．
+$s_i\ge\kappa L$ の場合には $v=\pm\kappa L/2$ の割線で
+$|q_i-q_h|\le C_\kappa/L$ を得る．両者と $\min q_j=0$ から主張が従う．
+$f(y)=0$ なら零座標同士の差は零である．$x_h=0$，$x_i\ne0$ の場合，
+$u(v)$ は $v\to+\infty$ で有限値に収束し狭義凸なので $u'(0)<0$ である．
+\end{proof}
+
+\begin{theorem}[共通領域と還元]\label{lg:block}
+$K_0\subset W_0$ を固定コンパクト集合とする．十分小さい固定 $\delta>0$ に対し
+\[
+ P_M=\{\mu:\max_i q_i\le\delta/M\}
+\]
+と置く．十分大きい $M$ と $L\ge C_*M$ で，$s_i\ge2M$ の中の
+$(\mu,y)\in P_M\times K_0$ となる部分を $\mathcal B$ とする．
+$\mathcal B$ はコンパクトで，$\mathcal B/T_J\cong P_M\times K_0$ である．
+これは少し広い領域の全軌道を保った切断である．
+$f(y)\ne0$ なら作用は自由，$f(y)=0$ なら安定化群は
+$h=\#\{i:q_i=0\}$ に対して $(S^1)^{h-1}$ と同型である．
+自由部分で $(\mu,y)$ は沈め込みであり，$\mu$ を固定した還元空間の滑らかな
+部分には $y$ を座標に取れる．以上は $\phi$ で移した actual 側でも成り立つ．
+\end{theorem}
+\begin{proof}
+$f(y)\ne0$ なら $\sum s_i=L-\log|f(y)|^2$，$s_i\ge2M$ の閉単体で，
+指定値 $q^*$ に対し
+\[
+ \bar U+\frac1{2\pi}\sum_i q_i^*s_i
+\]
+を最小化する．位相は一軌道であり，対数座標の実 Hessian は
+正定値の複素 Hessian の正定数倍なので狭義凸である．
+境界 $s_i=2M$ では最大深度 $s_h$ を減らし $s_i$ を増す方向の微分が
+$(-q_i+q_h+q_i^*-q_h^*)/(2\pi)<0$ である．実際，直前の割線評価を使い，
+$\delta$ を小さく，$C_*$ を十分大きく取ればよい．最小点は内点で一意であり，
+停留条件が $\mu=[q^*]$ である．
+
+$f(y)=0$ なら $q_i^*=0$ の全座標 $x_i$ を零にし，残りの深度だけで
+同じ関数を最小化する．固定 $t$ で $\bar U$ は軸まで滑らかで下に有界である．
+残る係数は全て正なので無限遠へ発散し，境界も同じ割線評価で除ける．
+正の係数がなければ原点である．少なくとも一つの零座標があるから
+残る位相には独立に回転が作用し，安定化群は零座標の回転で積が $1$ のものである．
+\Cref{lg:moment} より別の零座標集合で同じ値は取れない．
+
+従ってコンパクトな軌道空間から指定した積への連続全単射を得た．
+境界の不等式は厳密であり，$\delta$ と残余集合を少し拡大しても適用できる．
+自由点では $y$ と独立な $r-1$ 個の非零 $x_i$ を座標にでき，
+深度方向の Hessian が正定値であるから微分は全射である．
+$\mu$ の各正則レベル上で形式の核は軌道方向であり，軌道を割ると
+非退化な二形式が降りる．\Cref{lg:tube-flow} で全体を移せばよい．
+\end{proof}
+
+\subsection{深度への射影}
+$K_J=\{w\in K:w_i=0\ (i\notin J)\}$ とする．
+$\epsilon=\delta/M$ と置き，$\epsilon L>1$ とする．
+\begin{corollary}\label{lg:value}
+$P_M$ から $K_J$ への連続全射を
+\[
+ p_{J,i}(\mu)=\left[\frac{\log(\epsilon/q_i)}{\log(\epsilon L)}\right]_0^1
+ \quad (i\in J),\qquad
+ p_{J,i}=1\ (q_i=0),\qquad p_{J,i}=0\ (i\notin J)
+\]
+で与える．固定段階，すなわち $M$ と残余集合を固定したとき
+\[
+ \sup_{x\in\mathcal B}
+ d_\square\big(p_J(\mu(x)),A_t(\phi(x))\big)\le C_M/R .
+\]
+従って同じ $p_J$ の値を持つ全軌道の合併は actual ambient 距離で
+直径 $o(R)$ である．
+\end{corollary}
+\begin{proof}
+値 $1$ の全座標で $q_i=0$ とし，他の自由座標で表示を解けばよい．
+$Rp_{J,i}=-\log(q_i+1/L)+O(1+|\log\epsilon|)$ であり，
+\cref{lg:moment} から平均側ではこれは $\log\min(s_i,L)+O_M(1)$ である．
+他の添字の深度は固定有界である．\cite[補題2.3，式(5.2)]{hd} と
+\cref{lg:tube-flow} から移送後と各座標で $O_M(1/R)$ しか違わない．
+$K$ 上で内在距離は座標差の最大値の定数倍以下である
+\cite[補題5.1の証明]{hd}．最後に \eqref{lg:distance-input} を使う．
+\end{proof}
+
+\begin{corollary}[最大交叉の閉領域]\label{lg:tops}
+全ての $|J|=N$ について，互いに素なコンパクト領域に
+actual Lagrangian $T^n$ 束があり，その基底 $P_M$ は
+共通面を含む $K_J$ に全射する．各最大交叉の平衡深度も含む．
+これらの領域の合併に $X_t$ の距離を制限すると，
+同じ合成射影が $K$ への GH 近似となる．
+\end{corollary}
+\begin{proof}
+残余は一点で $f\ne0$ である．\Cref{lg:block} の自由なトーラス作用の
+軌道は moment のレベルに含まれて等方的で，次元は $n$ である．
+各 $D_J$ は相異なるので初めから互いに素な座標域を取れる．
+$\bigcup K_J=K$ と \cref{lg:value} および \eqref{lg:distance-input} で結論を得る．
+ここには領域どうしを結ぶ経路や，全体積被覆の主張は含まれない．
+\end{proof}
+
+\subsection{残余が曲線のときの全 source の同時処理}
+\begin{theorem}\label{lg:curve}
+$r=n$ なら $Y_J$ は $d-n$ 点を除いた射影直線である．各穿孔の小円板を
+除いたコンパクト曲面 $K_0$ に全ての $d$ 個の source を内点として含める．
+各境界に平行な円周の葉を持ち，相異なる臨界値を持つ Morse 関数 $H$ を取り，
+各 source は相異なる正則値に置く．連結レベル成分への商を
+$h:K_0\to\Gamma$ とする．
+このとき
+\[
+ \phi(\mathcal B)\longrightarrow P_M\times\Gamma,\qquad
+ \phi(x)\longmapsto\big(\mu(x),h(y(x))\big)
+\]
+は連結な全葉を持つ連続全射で，開稠密な正則部上で滑らかな
+actual Lagrangian $T^n$ 束となり，その逆像が領域内で全体積を持つ．
+各特異葉は有限個の滑らかな等方的層に分解できる．
+合成に $p_J$ を使えば \cref{lg:value} が適用される．
+\end{theorem}
+\begin{proof}
+一つの穿孔を外側として，平面領域を三境界の球面に切り分け，鞍点を
+一つずつ持つ高さ関数を円筒で結べば所要の関数を得る．
+例えば二つの円から一つへの部分は平面上の $|z^2-1|^2$ の
+$0<c_1<1<c_2$ の間を用いる．境界の高さは必要なら円筒で調整する．
+内点の有限個の指定は境界の近くを固定する微分同相で正則レベルへ移せる．
+従って $\Gamma$ は有限グラフで Hausdorff である．
+
+\Cref{lg:block} の商で見ると各葉は一つの連結なレベル成分上の
+コンパクトな全軌道の合併である．閉全射と軌道の連結性から葉も連結である．
+$\Gamma$ の頂点，境界，source の像を除き，$P_M$ は内部に制限すると，
+自由な作用で円周上の主 $T^{n-1}$ 束を得る．連結トーラスの円周上の主束は
+自明だから葉は $T^n$ である．固定 moment 上で軌道は全ての接方向と
+シンプレクティック直交し，軌道以外には実一次元しか残らない．
+これで Lagrangian 性を得る．正則部上では固有な沈め込みである．
+除外した集合は自由な部分では沈め込み $(\mu,y)$ の下の零測度集合の逆像であり，
+非自由な部分は移送前には複素解析的な軸の和に含まれる．
+
+全ての特異レベル成分を source と臨界点で切る．
+開弧または円の上では同じ等方性があり，各切断点の上は一つの等方的な軌道である．
+弧の端での極限点はコンパクト性から存在し，閉包は作用不変なので
+端点上の軌道全体がその閉包に入る．境界 moment でも，拡げた領域で
+同じ議論ができる．これで有限の層状化を得る．
+\end{proof}
+
+六次三様体の各三重交叉では $K_0$ は三境界の球面であり，一つの鞍点と
+六つの source を同じ二次元 moment 領域で扱える．
+$xyz=tw$ の原点は最小 moment が三重に重なる軌道に対応する．
+この定理では穿孔ごとに境界付近の全葉を与えたが，
+別に作った最大交叉の束との一致はまだ結論しない．

@@ -1,0 +1,146 @@
+% !TeX root = ../ke-lagrangian-realization.tex
+\subsection{異なる最大交叉を隔てる特異値}
+
+各 $N$ 元集合 $J$ について一つの $k=k(J)\in J$ を選び，
+\cref{lg:cohomology} の証明で用いた $w_J\in Q_{J,k}$ と
+$T_{J,t}=A_t^{-1}(w_J)$ を取る．以下では $J$ を全ての $N$ 元集合にわたって動かし，
+根となるラベル $h$ は固定しない．
+
+\begin{lemma}[最大交叉の相異なるホモロジー直線]\label{lg:distinct-lines}
+十分小さい全ての非零 $t$ で，複素係数の中間ホモロジー
+$H_n(X_t;\CC)$ の部分空間
+\[
+ \mathscr L_{J,t}=\operatorname{span}_{\CC}\{[T_{J,t}]\}\qquad (|J|=N)
+\]
+は全て一次元で，二つずつ相異なる．
+\end{lemma}
+\begin{proof}
+$h\notin J$ とすれば，\cref{lg:cohomology} の周期行列により
+$[T_{J,t}]\ne0$ である．次に $J\ne J'$ に対し，
+$h\notin J$ で $J'\not\subset J\cup\{h\}$ となるものを選ぶ．
+$|J'\setminus J|\ge2$ ならどの $h\notin J$ でもよく，
+$|J'\setminus J|=1$ なら $d\ge N+2$ より $J\cup J'$ の外に取れる．
+この $h$ で定めた正則形式 $\eta_{J,t}$ の周期は，
+$T_{J,t}$ 上では非零の極限を持ち，$T_{J',t}$ 上では零に収束する．
+実際，後者では $J'\setminus(J\cup\{h\})$ の一つの添字が
+$P_J$ の積に現れ，$a_{J'}$ で消える．この局所計算には $h\notin J'$
+を要しない．$J,J'$ を交換して選んだ形式を第二行に使えば，
+二次の周期行列は極限で非退化な対角行列になる．
+添字対は有限個なので，十分小さい $|t|$ の範囲は共通に取れる．
+\end{proof}
+
+\begin{theorem}[正則部の連結成分数]\label{lg:regular-chambers}
+$\pi:X_t\to B$ をコンパクト Hausdorff 空間への連続全射とし，
+開稠密な部分 $B^{\mathrm{reg}}\subset B$ は境界のない滑らかな $n$ 次元多様体で，
+その上で $\pi$ は滑らかな $T^n$ 束とする．次のいずれかが成立するとする．
+\begin{enumerate}
+ \item 各 $J$ に対し，ある正則ファイバーの基本類が
+ $\mathscr L_{J,t}$ の非零元である．例えば各 $T_{J,t}$ を
+ $X_t$ 内の isotopy で移した葉を一枚ずつ保持すればよい．
+ \item $B$ は有限 $n$ 次元多面体であり，
+ \cref{lg:transfer} の深度振幅が $\delta<1$ である．
+\end{enumerate}
+このとき十分小さい全ての非零 $t$ で
+\[
+ \#\pi_0(B^{\mathrm{reg}})\ \ge\ \binom dN .
+\]
+第二の場合，正則ファイバーを事前に指定する必要はない．
+特異値集合が部分複体であることも仮定しない．
+\end{theorem}
+
+\begin{proof}
+同じ正則連結成分内の二点は道で結べて，その道に沿うトーラス束の
+自明化から，対応する二つのファイバーの基本類は $X_t$ 内で符号を除き一致する．
+従って \cref{lg:distinct-lines} より第一の場合は従う．
+以下，第二の仮定の下で第一の条件を示す．
+
+\medskip\noindent
+\textbf{開立方体に写る葉の局在．}
+\Cref{lg:transfer} の写像 $p:B\to K$ を取り，
+$J$ を固定して $Q=Q_{J,k}$，$Q^\circ$ をその相対内部と書く．
+$p(b)\in Q^\circ$ なら
+\begin{equation}\label{lg:whole-leaf-cube}
+ \pi^{-1}(b)\subset A_t^{-1}(Q^\circ)
+\end{equation}
+である．実際，各 $x\in\pi^{-1}(b)$ に対し，\eqref{lg:faces} から
+$A_{t,i}(x)\in(0,1)$ が $i\in J\setminus\{k\}$ で必要であり，
+$A_t(x)$ の値 $1$ の座標は $k$ に限られる．
+値 $1$ の座標は必ず存在し，台の大きさは高々 $N$ なので結論を得る．
+
+ここで固定切断 $b_0$ を十分大きく取っておく．
+$A_t^{-1}(Q^\circ)$ 上では全ての $i\in J$ で $\ell_i>e^{b_0}$ なので，
+この集合全体が $a_J$ の固定 pure 座標域内に入る．
+これはその座標域の外で $\max_{i\in J}\|L_i\|_{\FS}$ が
+正の最小値を持つことによる．さらに $i\in J\setminus\{k\}$ では
+$\ell_i<Le^{-b_0}$ であり，$\ell_i-s_i=O(1)$ より，この集合は
+\[
+ \mathcal U_{J,t}=
+ \left\{\frac{e^{b_0}}2<s_i<2Le^{-b_0}\ (i\in J\setminus\{k\}),
+ \quad x_k=t\Big/\prod_{i\in J\setminus\{k\}} x_i\right\}
+\]
+に含まれる．$s_k\ge L/2$ となるように $b_0$ を選べるので，
+この箱の全位相が同じ pure 座標域に入る．
+$\mathcal U_{J,t}$ は開箱と $T^n$ の積で，$T_{J,t}$ は全位相上のグラフである．
+従って $H_n(\mathcal U_{J,t};\CC)$ の $H_n(X_t;\CC)$ への像は
+$\mathscr L_{J,t}$ である．
+
+\medskip\noindent
+\textbf{特異値を避ける局所的な区分線形近似．}
+$Q^\circ$ を自由座標で $(0,1)^n$ と同一視し，
+$w_J$ を中心とする半径 $3r$ の閉球がこの開立方体に入るように
+$r>0$ を取る．$p$ の自由座標だけを抜き出した連続写像
+$B\to\RR^n$ を，十分細かい有限単体分割の各単体上で頂点での値を
+アフィン補間した写像 $g$ により，一様誤差 $r/4$ 未満で近似する．
+$p(b)$ が半径 $2r$ の閉球内にあれば自由座標を $g(b)$ に替え，
+半径 $3r$ の球外では変更せず，間は $p(b)$ の中心からの距離に応じて
+線形補間する．変更は $p^{-1}(Q^\circ)$ の中だけで行い，補間先も
+$Q^\circ$ 内に収まるように $r$ を小さく取る．
+得た写像 $\widetilde p:B\to K$ は $p$ とホモトピックである．
+半径 $r$ の開球内の点の $\widetilde p$ による全逆像は，
+$p(b)$ が半径 $2r$ の開球内にある部分に入り，その近傍では
+$\widetilde p$ の自由座標は $g$ である．
+
+$S=B\setminus B^{\mathrm{reg}}$ は閉集合で内部を持たない．
+次元 $n$ 未満の各単体と，$g$ の階数が $n$ 未満の各 $n$ 単体の
+$g$ による像は $\RR^n$ 内で閉かつ内部を持たない．
+残る各閉 $n$ 単体 $\sigma$ では $g|_\sigma$ はアフィン同相であり，
+$g(S\cap\sigma)$ も閉かつ内部を持たない．実際，
+$\sigma$ の相対内部は $B$ の開集合である．
+これら有限個の集合を全て避けて半径 $r$ の開球内に $y$ を取ると，
+$\widetilde p^{-1}(y)$ は有限個の正則部の点 $b_1,\ldots,b_m$ から成り，
+各 $b_j$ の近傍で $\widetilde p$ は局所同相である．ここで正則性は
+$\pi$ に関するもので，単体分割と滑らかな構造の両立は使っていない．
+
+\medskip\noindent
+\textbf{基本類の検出．}
+局所向き類には整数係数の生成元を複素係数に移したものを使う．
+$y$ の局所向き類の絶対コホモロジーへの像は，向きを揃えると
+$\beta_J$ である．実際，$y,w_J$ は同じ開立方体内で結ばれ，
+その内部の球内で両点を移し合う恒等写像からの isotopy がある．
+$F_j=\pi^{-1}(b_j)$ と置くと，符号 $\epsilon_j\in\{1,-1\}$ が存在して
+\[
+ \operatorname{PD}_{X_t}\big(A_t^*\beta_J\big)
+ =\operatorname{PD}_{X_t}\big((\widetilde p\circ\pi)^*\beta_J\big)
+ =\sum_{j=1}^m\epsilon_j [F_j]\quad\text{in }H_n(X_t;\CC).
+\]
+第一の等号は \eqref{lg:face-control} と上のホモトピーによる．
+第二の等号を確認するには，局所向き類をまず
+$H^n(X_t,X_t\setminus\bigcup_j F_j;\CC)$ に引き戻す．
+各 $b_j$ の互いに交わらない小座標球を $B^{\mathrm{reg}}$ 内に取り，
+その上で $\pi$ を自明化する．切除により各逆像で調べればよい．
+局所同相 $\widetilde p$ は局所向き類を符号を除き小座標球の局所向き類に移す．
+さらに束射影で引き戻すと，積の中の中心ファイバーの Thom 類になる．
+絶対コホモロジーへ移して双対を取れば上の和が得られる．
+$B$ 全体の向きや $\widetilde p$ の微分可能性は不要である．
+
+左辺は \cref{lg:cohomology} により零でない．従って少なくとも一つの
+$[F_j]$ は非零である．元の $p$ について $p(b_j)\in Q^\circ$ だから，
+\eqref{lg:whole-leaf-cube} により全ての $[F_j]$ が $\mathscr L_{J,t}$ に属する．
+これで各 $J$ に対して第一の条件が従う．
+\end{proof}
+
+特に有限 $n$ 次元多面体上で正則連結成分の数がこの下界に達しなければ，
+\cref{lg:base-rank} の証明と同様に $\delta=1$ で，
+一つのファイバーの直径が $R(1-\operatorname{dis}_t(A_t))$ 以上となる．
+六次三様体の同時実現では，この型の基底には少なくとも
+$\binom64=15$ 個の正則連結成分を要する．

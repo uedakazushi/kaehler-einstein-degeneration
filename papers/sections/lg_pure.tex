@@ -1,0 +1,303 @@
+% !TeX root = ../ke-lagrangian-realization.tex
+\section{通常交叉での一様な平均と全葉の保持}\label{lg:pure-section}
+
+\subsection{既にある葉をどこまで保てるか}
+
+\Cref{lg:transport} の重み付き経路を用いる．曲面の位相トーラスに関する
+\cite[\texttt{ke:relative-fiber-preserving}]{surf} の議論は，平均に使う群の
+軌道が葉全体を占めない場合にも適用できる．
+
+\begin{proposition}[不変な Lagrangian 葉の保持]\label{lg:pure-relative}
+\Cref{lg:transport} の作用で集合として保たれる，境界のないコンパクトな
+滑らかな $\omega$-Lagrangian 部分多様体 $P\subset U$ を取る．
+このとき移送の流は全時刻で $P$ をそれ自身へ微分同相に写す．
+
+さらに開集合 $D\subset U$ から Hausdorff 空間への連続写像 $\pi$ があり，
+各ファイバーがコンパクトで，上記のような全葉の合併が $D$ 内で稠密であるとする．
+このとき流は $D$ の全てのファイバーを集合として保ち，$D$ で
+$\pi\circ\phi_u=\pi$ が成り立つ．ここでは $U$ 内の最大定義域の流を使う．
+\end{proposition}
+\begin{proof}
+包含を $i_P$ とする．$i_P^*\eta_0=0$ であり，各円の平行移動は
+$P$ 上の微分同相を誘導し，生成場 $V_j$ は $P$ に接する．従って
+$\eta_j=A_j\eta_{j-1}$，$\beta_j=K_j\eta_{j-1}$ に関して帰納的に
+\[
+ i_P^*\eta_j=0,\qquad i_P^*\beta_j=0 .
+\]
+$\eta(u)=\sum_i c_i(u)\eta_i$ は非退化だから $P$ は各時刻で Lagrangian である．
+$B_j(u)=(\sum_{i<j}c_i(u))'$ に対して
+$\iota_{Y_u}\eta(u)=\sum_j B_j(u)\beta_j$ なので，$Y_u$ は
+$(TP)^{\perp_{\eta(u)}}=TP$ に属する．コンパクト性により制限した場の順逆の流が
+全区間で存在し，一意性から主張を得る．
+
+一般の点から出た軌跡が $D$ 内にある間は，初期点を上記の滑らかな葉上の点で
+近似し，流と $\pi$ の連続性を使えば基底値は一定である．従って軌跡は
+$D$ 内の一つのコンパクトなファイバーに留まり，全区間で延長できる．
+逆方向も同じなので特異な葉についても全葉の等式となる．
+\end{proof}
+
+この議論では，各円が個々の葉を保つことを使った．葉を互いに置換するだけの
+作用や，Lagrangian より低次元の等方的軌道だけからは，移送の生成場の接性は出ない．
+また $\beta_j$ の外微分だけを指定して他の原始形式に替えると，
+$i_P^*\beta_j=0$ は一般には保たれない．
+
+\subsection{深度比に依存しない微分評価}
+
+固定した pure 座標の開多重円板 $P_*$ で
+\[
+ x_1\cdots x_r=t,\qquad y\in\CC^{N-r},\qquad
+ s_i=-\log|x_i|^2>1,\qquad \sum_{i=1}^r s_i=L
+\]
+とする．$2\le r\le N$ とし，$x$ の各円板の中心は零に取る．
+$P_1\Subset P_2\Subset P_3\Subset P_*$ を同心の固定多重円板とする．
+$I\subset\{1,\ldots,r\}$，$|I|\ge2$ として
+\[
+ T_I=\{(\tau_i)\in(S^1)^r:\ \tau_i=1\ (i\notin I),\
+                       \textstyle\prod_i\tau_i=1\},\qquad
+ m_I(p)=\min_{i\in I}s_i(p)
+\]
+と置く．作用は $x_i\mapsto\tau_i x_i$ であり，$y$ を固定する．
+$T_I$ の固定した正次元の部分トーラス $G$ を取り，
+選んだ整数基底の円作用に \cref{lg:transport} の記号を用いる．
+$G=T_I$ も許す．$A$ は $G$ に関する全平均である．
+
+比較計量と正則枠を
+\[
+ h=|dy|^2+\sum_{i=1}^r\frac{|d\log x_i|^2}{s_i^2},\qquad
+ \Omega=\bigwedge_{i\ne l}d\log x_i\wedge dy_1\wedge\cdots\wedge dy_{N-r}
+\]
+とする．$h$ は制約面への制限で，$\Omega$ は省く添字 $l$ に符号を除いて
+依存しない．$\varphi=\log(\omega_t^n/|\Omega|^2)$，
+$\lambda=d^c\varphi$ と置く．ここで正則枠の絶対値二乗は正の体積密度を表し，
+$d^c=(\ii/2)(\bar\partial-\partial)$ である．負 KE 方程式から
+$d\lambda=\ddc\varphi=\omega_t$ である．以下
+$|\xi|_{q,h}=\sum_{a=0}^q|(\nabla^h)^a\xi|_h$ とする．
+
+\begin{lemma}[平均との差の全階評価]\label{lg:pure-estimate}
+$P_3\cap X_t$ 上で $c h\le g_t\le C h$ である．任意の整数 $q\ge0$，
+$M\ge1$ に対し，同じ領域で
+\begin{align}
+ |\omega_t|_{q,h}+|\lambda|_{q,h}&\le C_q,\label{lg:pure-bounded}\\
+ |\varphi-A\varphi|_{q,h}+|\lambda-A\lambda|_{q,h}
+      +|\omega_t-A\omega_t|_{q,h}&\le C_{q,M}m_I^{-M} .\label{lg:pure-rapid}
+\end{align}
+定数は $t$，各位相，深度の比に依存しない．$I$ の外の深度には
+発散を課さない．
+\end{lemma}
+\begin{proof}
+粗比較には距離稿 \cite[定理2.1，補題2.4，補題2.5]{hd} を用いる．
+点 $p$ で $s_l$ が最大となる $l$ を選び，$a_i=s_i(p)$ とする．
+正則な局所同型
+\[
+ x_i=x_i(p)\exp(a_i\zeta_i)\quad(i\ne l),\qquad
+ x_l=t/\prod_{i\ne l}x_i,\qquad y=y(p)+v
+\]
+を使う．固定した十分小さい半径の多重円板上で $s_i\asymp a_i$ となる．
+実際，$s_l-a_l=2\sum_{i\ne l}a_i\Re\zeta_i$ で $a_i\le a_l$ だからである．
+半径は像が $P_*$ の固定内側に入るように取れる．独立な対数方向から
+引戻しの $h$ の下界があり，$l$ 項も含め上界と全階微分の有界性がある．
+従ってこの被覆の座標微分での評価は $h$ の共変微分の評価を与える．
+
+引き戻した $\omega_t$ の Hermitian 行列を $D$ とすると一様楕円であり，
+$U=\log\det D$ は $\ddc U$ が引戻し形式に等しい．
+距離稿 \cite[命題3.1の証明，局所極限]{hd} の内点評価により，
+半径を縮めた固定多重円板上で $D,U$ は全 $C^q$ で有界である．
+実際，$U$ と実 Euclid Laplacian の有界性から内点 $W^{2,p}$ 評価で
+$C^{1,\gamma}$ の上界を得る．次に $\log\det$ を上記の楕円範囲での
+接平面の下限により一様楕円な凹作用素へ延長して実 Hessian に作用させると，
+右辺は $U$ なので内点 $C^{2,\gamma'}$ 評価が使える．以後は元の方程式の
+微分と Schauder 評価を繰り返せばよい．ここでは半平面への極限操作を要しない．
+$\varphi$ の引戻しと $U$ の差は，$\prod_{i\ne l}a_i$ と密度の規約による定数である．
+従って \eqref{lg:pure-bounded} が成立する．
+
+各 $i\ne l$ について $x_i,x_l$ を逆向きに回す円の平均を $P^{(i)}$ と書く．
+被覆では $\Im\zeta_i$ の周期が $2\pi/a_i$ の平行移動に対応する．
+他の変数と実部を固定し，虚部は全範囲へ延ばせる．全ての位相で
+上の評価を同じ半径で使えるから，平行移動後の全ての点に同じ微分上界がある．
+各実座標微分 $\partial^\alpha$ について，一周期の平均が零の関数の絶対値の上限を
+周期と一次微分の上限の積で抑える操作を $M$ 回繰り返すと
+\[
+ \big|\partial^\alpha(\varphi-P^{(i)}\varphi)\big|
+ \le (2\pi/a_i)^M\sup\big|
+        \partial_{\Im\zeta_i}^{\,M}\partial^\alpha U\big|
+ \le C_{\alpha,M}a_i^{-M}.
+\]
+ここで上限は同じ円上で取り，微分中は被覆の $a_i$ を固定する．
+$T_{I\cup\{l\}}$ の平均 $P$ は $i\in I\setminus\{l\}$ の $P^{(i)}$ の積である．
+順に差を取って足すと $|\varphi-P\varphi|_{q,h}\le C_{q,M}m_I^{-M}$ となる．
+$AP=P$ であり，各平行移動は $h$ の等長写像なので
+$(1-A)\varphi=(1-A)(\varphi-P\varphi)$ にも同じ評価がある．
+作用が正則だから $d^c,\ddc$ と平均は可換であり，二階まで余分に評価すれば
+\eqref{lg:pure-rapid} を得る．
+\end{proof}
+
+\subsection{台を制限した移送と作用周期}
+
+\[
+ U_1=P_1\cap X_t\cap\{m_I>m\},\quad
+ U_2=P_2\cap X_t\cap\{m_I>m/2\},\quad
+ U_3=P_3\cap X_t\cap\{m_I>m/4\}
+\]
+と置き，$m$ は十分大きい定数または $t$ とともに発散する量とする．
+以下の主張は領域が空でない範囲で用いる．
+
+\begin{theorem}[Pure 領域の負 KE 形式に対するトーラス作用]\label{lg:pure}
+十分小さい全ての非零 $t$ と十分大きい全ての $m$ について，
+$X_t$ 上に $U_3$ 内に台を持つ微分同相の族 $\Phi_u$，$0\le u\le1$，
+$\Phi_0=\id$ が存在する．$\Phi=\Phi_1$ と書く．
+\begin{enumerate}
+\item $U_2$ 上で $\Phi^*\omega_t=A\omega_t$ であり，
+$\Phi^{-1}(U_1)\subset U_2$，$\Phi(U_1)\subset U_2$ である．
+全ての順逆の軌跡の $g_t$-長さは任意の $M$ に対して $C_M m^{-M}$ 以下である．
+$U_2$ 上で $|\log s_i\circ\Phi_u-\log s_i|\le C_Mm^{-M}$ が全ての $i$ で成立し，
+\[
+ e^{-C_Mm^{-M}}h\le\Phi_u^*h\le e^{C_Mm^{-M}}h .
+\]
+\item $U_2$ 上で $\Phi^*\lambda=A\lambda+dQ$ となる一価関数 $Q$ がある．
+従って $\Phi(U_2)$ 上の共役作用は $\omega_t$ に関する Hamilton 作用で，
+整数サイクル $b$，その生成場 $V_b$ と周期 $1$ の軌道 $\gamma_{b,p}$ に対し
+moment は
+\begin{equation}\label{lg:pure-period}
+ \widehat\mu_b(\Phi p)=(A\lambda)(V_b)(p)
+                 =\int_{\Phi\circ\gamma_{b,p}}\lambda
+\end{equation}
+である．この作用の軌道は等方的で，誘導計量の直径も $X_t$ 内の
+ambient 直径も $C/m$ 以下である．
+\item $r=N$，$I=\{1,\ldots,N\}$，$G=T_I$ のとき，$\Phi(U_2)$ 上で
+$(s_1,\ldots,s_N)\circ\Phi^{-1}$ は像への固有な滑らかな
+$\omega_t$-Lagrangian $T^n$ 束である．$U_2$ 内の既に Lagrangian な
+各位相トーラスは全時刻で集合として保たれる．
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\Cref{lg:transport} の平均順序と重みを取り，$\eta_0=\omega_t$ とする．
+$C_j(u)=\sum_{i<j}c_i(u)$ と置いて，局所的に
+\[
+ \alpha(u)=\sum_{j=1}^k(1-C_j(u))\beta_j,\qquad
+ \eta(u)=\omega_t+d\alpha(u),\qquad
+ -\partial_u\alpha(u)=\sum_j B_j(u)\beta_j
+\]
+と書ける．実際，$d\beta_j=\eta_j-\eta_{j-1}$ を代入すればよい．
+各 $V_j$ は被覆の虚方向で成分が $2\pi/a_i$ の固定整数倍である定数場で，
+$i\notin I$ の成分は零である．従って $U_3$ 上で $|V_j|_{q,h}\le C_q/m$ となる．
+$K_j$ の核は平均零なので $K_jA\omega_t=0$ であり，
+$\eta_{j-1}-A\omega_t$ は $\omega_t-A\omega_t$ の部分平均である．
+\Cref{lg:pure-estimate} と $h$ の不変性により，任意の $q,M$ で
+\begin{equation}\label{lg:pure-beta}
+ |\beta_j|_{q,h}+|\alpha(u)|_{q,h}
+      +|\partial_u\alpha(u)|_{q,h}\le C_{q,M}m^{-M}\quad\text{on }U_3 .
+\end{equation}
+ここには $c_i,c_i'$ の固定上界だけを使う．同じ計算は時間だけに依存する
+他の滑らかな非負の重みで，和が $1$，両端の形式が同じ頂点
+$\eta_k,\eta_0$ に対応する場合にも使える．
+
+$U_2$ の閉包の近傍で $1$，台が $U_3$ にコンパクトに含まれる
+不変な滑らかな切断関数 $\chi$ を取る．全ての $|\chi|_{q,h}$ は一様有界にできる．
+実際，固定多重円板の間の不変な切断関数に，$i\in I$ について
+$s_i/m$ の固定切断関数を掛ける．後者の微分が現れる所で $s_i\asymp m$ であり，
+被覆上で $s_i$ は実アフィン関数である．前者の評価には
+$x_i$ の被覆上の正の階数 $q$ の微分が $C_q a_i^q e^{-a_i/2}$ 以下であることを
+中心で使う．従属座標でも $a_i\le a_l$ からこの評価が成立する．
+
+$\chi\alpha(u)$ を零で延長し，$X_t$ 上で
+\[
+ \widetilde\eta(u)=\omega_t+d(\chi\alpha(u)),\qquad
+ \iota_{\widetilde Y_u}\widetilde\eta(u)
+     =-\chi\partial_u\alpha(u)
+\]
+と置く．\eqref{lg:pure-beta} と $g_t\asymp h$ から，十分大きい $m$ で
+$\widetilde\eta(u)$ は非退化である．切断の遷移領域で型 $(1,1)$ は要しない．
+全域で閉じた形式の経路となり，$U_3$ 上では逆行列の微分も一様有界である．
+従って
+\begin{equation}\label{lg:pure-field}
+ |\widetilde Y_u|_{q,h}\le C_{q,M}m^{-M}\quad\text{on }U_3 .
+\end{equation}
+$X_t$ はコンパクトなのでこの場の流 $\Phi_u$ は全時間存在し，
+$\Phi_u^*\widetilde\eta(u)=\widetilde\eta(0)$ となる．
+$\alpha(1)=0$ であり，$\widetilde\eta(0)$ は $U_2$ 上で $A\omega_t$ に等しい．
+従って所望の引戻し等式を得る．
+
+長さの主張は \eqref{lg:pure-field} の零階から順逆両方向に従う．
+$|d\log s_i|_h\le 2$，$|dy|_h\le C$ であり，$U_1$ から $U_2$ の外へ
+出るにはいずれかの $\log s_i$ または $y$ が固定正量以上変化する必要がある．
+従って初退出を考えれば両方向で $U_1$ からの軌跡は $U_2$ に留まる．
+$U_2$ からの軌跡も台の条件から $U_3$ に留まる．
+$|\mathcal L_{\widetilde Y_u}h|_h\le C_Mm^{-M}$ を積分すれば計量の評価を得る．
+
+さらに各中心での上記の被覆に流を恒等写像から持ち上げれば，固定小球上で
+恒等写像との差は任意の $C^q$ で $O_{q,M}(m^{-M})$ である．
+実際，少し大きな被覆座標球を取り，台の外で場を零とすると，
+\eqref{lg:pure-field} と被覆計量の一様評価から座標微分にも同じ上界がある．
+零階の変位で球内に留まることを確かめ，流の方程式を初期点で順次微分して
+Gronwall の不等式を使えばよい．同じ評価は逆向きにも成立する．
+
+原始形式については，pure 座標域全体で
+$\widetilde\lambda(u)=\lambda+\chi\alpha(u)$ とすれば
+\[
+ \partial_u\widetilde\lambda(u)
+       +\mathcal L_{\widetilde Y_u}\widetilde\lambda(u)
+ =d\big(\widetilde\lambda(u)(\widetilde Y_u)\big) .
+\]
+$U_2$ 上の初期値は $\lambda+\sum_j\beta_j$ である．
+$\lambda_0=\lambda,\ \lambda_j=A_j\lambda_{j-1}$ とすると
+$\beta_j=\lambda_j-\lambda_{j-1}-d(K_j\lambda_{j-1})$ だから，
+引き戻して積分すると
+\[
+ Q=\int_0^1\Phi_u^*\big(\widetilde\lambda(u)(\widetilde Y_u)\big)\,du
+       -\sum_j K_j\lambda_{j-1}
+\]
+が使える．特に流が $\chi=1$ の領域を一時出てもこの等式は成立する．
+不変な $A\lambda$ に Cartan の公式を適用し，周期積分を取れば
+\eqref{lg:pure-period} を得る．$G$ が可換なので $d(A\lambda)$ は軌道上で消える．
+元の軌道の任意の二点は各円を半周以下ずつ進めば $h$-長さ $C/m$ の道で
+結べる．像での誘導長は流の一次微分評価と $g_t\le Ch$ から $C'/m$ 以下である．
+
+最大交叉の全位相作用では軌道の実次元は $n$ である．元の深度射影は
+$\sum s_i=L$ 内の開集合とトーラスの積からの射影であり，その固有性は
+微分同相で移る．最後に \cref{lg:pure-relative} の $P$ に対し
+$i_P^*(\chi\beta_j)=0$ だから，切断後も $i_P^*\widetilde\eta(u)=0$ であり，
+同じ接性の証明で全葉の保持が従う．
+\end{proof}
+
+\begin{remark}[周期の規格化]\label{lg:pure-frame}
+$G=T_I$ とし，$I$ の一つ $l$ を従属添字として $i\in I\setminus\{l\}$ につき
+$V_i=2\pi(\partial_{\arg x_i}-\partial_{\arg x_l})$ を取れば，
+$(A\lambda)(V_i)=-2\pi\partial_{s_i}(A\varphi)$ である．この微分では
+他の独立な深度を固定し，$s_l$ を積の制約で決める．実際
+$d^c s_i=-d\arg x_i$ である．正則枠を $f\Omega$ に替えると
+$\lambda$ は $\lambda-d\arg f$ になり，\eqref{lg:pure-period} の右辺は
+$f$ のその周回での巻き数の $-2\pi$ 倍だけ変わる．中心を含む多重円板上で
+正則かつ非零の $f$ なら巻き数は零である．
+\end{remark}
+
+\begin{corollary}[共通部分作用の指定]\label{lg:pure-prefix}
+固定した整数基底の最初の $b$ 本が生成する部分トーラスを $H\subset G$
+とする．$1\le b<k=\dim G$ とし，対応する平均を
+$A_H=A_b\cdots A_1$，残る平均を $A'=A_k\cdots A_{b+1}$ とする．
+$A_H\omega_t$ から $\omega_t$ への上記の移送を $\phi$ とする．
+内側の $U_1$ 上で全平均の移送 $\Theta$ を選び，$H$ の共役作用を
+$\phi H\phi^{-1}$ と一致させられる．$H$ の整数サイクルの生成場 $V$ に対し，
+$\mu=(A_H\lambda)(V)$ と置くと
+\[
+ (\mu\circ\phi^{-1})\circ\Theta=A'\mu .
+\]
+\end{corollary}
+\begin{proof}
+$A\omega_t$ から $A_H\omega_t$ へ残る円を用いて先に戻す移送を $\psi$ とし，
+$\Theta=\phi\circ\psi$ とする．$\psi$ の構成には初期形式として
+$A_H\omega_t$ を使う．粗比較と全微分評価は部分平均により保たれ，
+\eqref{lg:pure-rapid} の差も部分平均で抑えられる．この局所的な二つの流と
+その逆は，$U_1$ から始めれば長さ評価により $U_2$ に留まる．
+この範囲では両方とも切断前の流である．
+$\psi$ は既存の $H$ 作用と可換であり，
+\cref{lg:transport} の既存の moment に関する等式から $\mu\circ\psi=A'\mu$
+である．また $\Theta\rho_h=\phi\rho_h\psi$ $(h\in H)$ なので，
+$\Theta(U_1)$ 上で共役作用の一致を得る．
+\end{proof}
+
+この一致には同じ部分作用と同じ移送を用いた．異なる pure 座標で
+深度が近くても軌道の一致は従わない．例えば
+$x'_1=x_1e^{x_1},\ x'_2=x_2e^{-x_1}$ とし他を固定すれば，
+積は保たれるが一つの位相トーラス上で $|x'_1|$ は変化する．
+重なりで全葉を同定するには，残る作用や簡約後の葉も合わせる必要がある．

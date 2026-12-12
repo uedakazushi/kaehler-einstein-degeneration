@@ -1,10 +1,12 @@
 # Cloud Codexでの任意次元KE–Lagrangian–GH研究の実行と再開
 
-2026-12-12 / v1.5
+2026-12-12 / v1.6
 
 研究目標・優先順位は [研究方針](../00_research_plan.md)、保存・研究一般の規則は [AGENTS.md](../AGENTS.md)、技術的な未解決課題は [研究ノート](notes.md) を正本とする。本書は環境・実行と再開を補う。
 
 ## 現在の再開先
+
+[同時実現稿](../papers/ke-lagrangian-realization.tex) と [ノート](notes.md) 冒頭で部分結果と制限を確認。残余曲線から最大交叉への共通作用と全葉接着を優先する。組版は `latexmk papers/ke-lagrangian-realization.tex`、重みと留数の有限検算は `python3 research/check_lagrangian.py`。
 
 [独立稿](../papers/higher-dimensional-ke-limit.tex) と [ノート冒頭](notes.md) を開く。最優先は actual KE–Lagrangian fibration と同じ射影の GH 同時実現。距離稿の定性証明案の必要な検証と、ノート冒頭の pure NC の相対 Moser・mixed source の作用/reduction・core 接着を直ちに並行して進める。GH 単独の完成で終了しない。第5節までの定性版と、第9–10節の定量的強化を別々に点検する。第11–12節の球体積、歪み制約下の輸送、混合点での両側評価と正則領域のファイバーは追加の成果である。第13–14節は連結な被約単純正規交叉因子の横断的な鉛筆に関する拡張で、主予想の証明とは分けて確認する。TeX と SymPy を有効化してから `latexmk papers/higher-dimensional-ke-limit.tex`、`python3 research/check_hd_minors_diameter.py` を実行できる。後者は混合小行列式と直径の有限検算である。
 
