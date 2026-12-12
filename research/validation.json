@@ -1088,10 +1088,10 @@
   },
   "higher_dimensional_draft": {
     "verified_date": "2026-12-12",
-    "version": "0.3",
+    "version": "0.4",
     "command": "latexmk papers/higher-dimensional-ke-limit.tex",
     "engine": "LuaHBTeX 1.18.0",
-    "pages_visually_reviewed": 27,
+    "pages_visually_reviewed": 33,
     "synctex": true,
     "log_free_of": [
       "Overfull",
@@ -1106,18 +1106,20 @@
     ],
     "warnings": "Japanese font configuration and size substitutions",
     "sha256": {
-      "papers/higher-dimensional-ke-limit.tex": "b8ecd05cbeb8499dcc797909222e9c827e3e359943a181dfa90e4a30dea8dd1a",
+      "papers/higher-dimensional-ke-limit.tex": "fe2f5e50bf09e69306e5d0287fb14ccd6ca378881e7226783445118f079c0ee7",
       "papers/sections/hd_additive.tex": "c2e0f17c76418044dace4aadec469f4205bdb24e38b83afa3a9684c8d03a4a92",
+      "papers/sections/hd_ball.tex": "f00781241e96a54d9edf3a93e1b50a5a6a62656a0e3ba3bcdf70d21c0c886245",
       "papers/sections/hd_diameter.tex": "bfaad7d23559fbc09ea6383000d3cb17cac8d0f2a52614f73f20ee4cd8e25d3e",
       "papers/sections/hd_distances.tex": "c0069af6eaa331cbed1939b773a76f6f28beb853dd6400116b52af48af153893",
       "papers/sections/hd_intermediate.tex": "985508027fb3426d20a77ad63d9d8cccfe7df951b7827dcf5766d1ccb4e32f1a",
       "papers/sections/hd_measure.tex": "32221c2c99a4cb76093d4268d25440aad511c62b6c75241694c9df696e6b097b",
       "papers/sections/hd_mixed.tex": "d5f8d3041bec8a351ca9127aa3476528ca2bd9c1c4384de6959cb132be6131b2",
       "papers/sections/hd_pure_limit.tex": "83080ef705317f90bfd5890321de192c889df49051adb62dd66d2054a5cf19cc",
-      "papers/sections/hd_quantitative.tex": "841f1fec64cbccaf7f28e927f6486e1a6de465ef36166b243e573976c75fab24",
+      "papers/sections/hd_quantitative.tex": "b5bc451a2ac92a59c141d059c6ce7ad8cd730f834b5dabe4104a507c7343a92f",
+      "papers/sections/hd_tangent.tex": "300e97b3d3f773392e6faeafce61f967e9870fc8d1a6ec715e2494147d02b9f3",
       "papers/sections/hd_volume_heat.tex": "09303ca98fea0eba70df2e6275bcfa14fedd6e02c65b2d85265f0f1ae54d1673",
       "research/check_hd_minors_diameter.py": "dd61607dd72e722bb17428b6a2a78693c45c8702a74bb7a63d9b29252c286713",
-      "build/higher-dimensional-ke-limit.pdf": "719d05530cd72146f4eb68b40b0c5adc745d79491c3e126bc9016fea7f4bf0f1"
+      "build/higher-dimensional-ke-limit.pdf": "2c8e5c148f6d6c4370917bb2d1432d18446ea53c038b97cefeed3316bc7ac291"
     },
     "checks_2026_12_12": {
       "scripts/run_checks.py": "21/21 exit 0",
@@ -1126,11 +1128,11 @@
     },
     "scope": "Internal checks. No formal proof or external review.",
     "final_checks": {
-      "section_sources": 9,
-      "distinct_tex_labels": 49,
-      "distinct_referenced_labels": 43,
+      "section_sources": 11,
+      "distinct_tex_labels": 64,
+      "distinct_referenced_labels": 54,
       "unresolved_tex_references": 0,
-      "pdf_link_annotations": 145,
+      "pdf_link_annotations": 203,
       "unresolved_internal_pdf_targets": 0,
       "latex_workshop_recipe_via_shell": "latexmk -norc -r \"$PWD/.latexmkrc\" \"$PWD/papers/higher-dimensional-ke-limit.tex\" confirmed current outputs. No VS Code GUI run."
     }

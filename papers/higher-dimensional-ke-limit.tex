@@ -62,7 +62,7 @@
 \hypersetup{pdftitle={Cubical limits of negative KE metrics on hypersurfaces},pdfauthor={}}
 \title{\bfseries 一般型超曲面の全超平面退化における\\負 Kähler--Einstein 計量の距離極限}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.3}
+\date{2026年12月12日\quad 研究草稿 v0.4}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -76,7 +76,8 @@ $\log(-\log |t|^2)$ で割ったときの全空間の極限を調べる．
 これらを用いて，極限が単位立方体を貼った有限複体になることを示す．
 さらに，切断幅を固定した写像の距離誤差を拡大前に一様有界に抑え，
 規格化後の Gromov--Hausdorff 距離の最適な次数を求める．
-確率体積の成分頂点への集中について，歪みと輸送費用の関係も示す．
+固定半径の球の体積を求め，歪みの制約の下で成分頂点への輸送誤差を最適化する．
+また混合点でも深度の微分と対応する接ベクトルの長さを両側から評価する．
 立方体複体の直径と全ての直径点対を決定し，任意の発散中間尺度での基点付き極限を記述する．
 \end{abstract}
 
@@ -164,6 +165,12 @@ $d\ge2N$ では互いに素な番号集合が選べる．この違いが直径�
 Lagrangian 射影の歪みで制御される尺度で四型を与える．本稿では
 固定切断の写像を用い，この歪みに関する条件を要しない．
 
+\Cref{hd:ball,hd:best-transport} では固定半径の球の質量から，
+許された距離誤差の下での最小輸送誤差を定数倍の精度で決定する．
+\Cref{hd:primal} は混合軸でも深度の微分の特異値を決める．
+ここで正則ベクトル場の積分評価と局所平均値不等式を使う．
+これらの追加結果を距離極限の入力に戻すことはない．
+
 \input{sections/hd_volume_heat}
 \input{sections/hd_pure_limit}
 \input{sections/hd_mixed}
@@ -173,6 +180,8 @@ Lagrangian 射影の歪みで制御される尺度で四型を与える．本稿
 \input{sections/hd_intermediate}
 \input{sections/hd_quantitative}
 \input{sections/hd_additive}
+\input{sections/hd_ball}
+\input{sections/hd_tangent}
 \begin{thebibliography}{99}
 \bibitem{aubin} T.~Aubin, Équations du type Monge--Ampère sur les variétés kählériennes compactes,
 \emph{Bull. Sci. Math.} (2) \textbf{102} (1978), 63--95.
@@ -203,5 +212,8 @@ $C^{2,\alpha}$ estimates for nonlinear elliptic equations in complex and almost 
 \href{https://github.com/uedakazushi/surface-lagrangian-torus-fibration/tree/959a228661be3dd465a91d86e4e4ae40b8abe7a1/papers}{959a228}，
 \texttt{ke:global-ambient-lower}，\texttt{ke:global-ambient-upper}，
 \texttt{ke:global-metric-realization}．
+\bibitem{bds} F.~Berger, G.~M.~Dall'Ara and D.~N.~Son,
+Exponential decay of Bergman kernels on complete Hermitian manifolds with Ricci curvature bounded from below,
+\href{https://arxiv.org/abs/1804.07540v2}{arXiv:1804.07540v2}.
 \end{thebibliography}
 \end{document}

@@ -1,0 +1,146 @@
+% !TeX root = ../higher-dimensional-ke-limit.tex
+\section{固定半径の球の体積と成分頂点への輸送}\label{hd:ball-section}
+
+\subsection{球の体積と大偏差}
+
+$v\in K_R$ に対して $J_R(v)=\sum_i v_i-R$，$w\in K$ に対して
+$J_1(w)=\sum_i w_i-1$ とする．
+\begin{theorem}\label{hd:ball}
+任意の固定 $\rho>0$ に対し，全点 $p\in X_t$ で一様に
+\[
+ \nu_t(B_{g_t}(p,\rho))\asymp_\rho
+ \exp(-J_R(\Lambda_t p))\asymp V(p)=\frac{L}{\prod_i\alpha_i(p)} .
+\]
+\end{theorem}
+\begin{proof}
+最後の比較は \cref{hd:width} による．まず任意の固定 $M>0$ に対し，
+$v\in K_R$ について
+\begin{equation}\label{hd:cell-mass}
+ \nu_t\{q:\|\Lambda_t q-v\|_\infty\le M\}
+ \le C_M\exp(-J_R(v))
+\end{equation}
+を示す．\Cref{hd:second} と同じ固定座標域で最大深度 $s_k$ を消去する．
+集合が空でなければ $v_k=R+O_M(1)$，局所因子の外では $v_i=O_M(1)$ である．
+残る独立な各因子で $s_i\ge c_M e^{v_i}$ なので，
+$Q=-\log|z|^2$（pure では $Q=0$）として
+\[
+ \int_{\max(1,c_M e^{v_i})}^{L+Q}
+       \frac{ds}{\min(s,L)^2}
+ \le C_M e^{-v_i}+\frac{Q}{L^2}\le C'_M e^{-v_i}(1+Q)
+\]
+である．ここで $c_M\le1$ とした．積を取り $z$ と他の変数を積分すれば
+\eqref{hd:cell-mass} が従う．\Cref{hd:heat,hd:width} より固定半径の球は
+$v=\Lambda_t p$ としたこの集合に入る．
+
+下界のため $v=\Lambda_t p\in RQ_{J,k}$ とし，\cref{hd:connector} の証明の
+最大交叉の座標で，独立変数に対して
+\[
+ u_i=\exp\big(b_0+(1-2b_0/R)v_i\big),\qquad u_i\le s_i\le 2u_i
+       \quad (i\in J\setminus\{k\})
+\]
+とする．$b_0$ は十分大きく取ってあり，任意の位相で $s_k\ge L/2$ が成立する．
+この箱で $\Lambda_t$ と $v$ の座標差は有界である．従って
+\cref{hd:connector} により箱は $p$ の一様な固定半径 $T$ の球内にある．
+\Cref{hd:volume} の下界を \eqref{hd:res} の枠で積分すると箱の質量は
+\[
+ c\prod_{i\in J\setminus\{k\}}u_i^{-1}\ge c'\exp(-J_R(v))
+\]
+以上である．$\rho<T$ なら $\Ric(g_t)=-g_t$ と Bishop--Gromov 比較により
+半径 $\rho$ の球の質量は半径 $T$ の球の質量の固定正定数倍以上である．
+\end{proof}
+
+\begin{corollary}\label{hd:ldp}
+$b_0\le b=o(R)$ に対して $\mu_t=(P_b/R)_*\nu_t$ は速度 $R$，
+率関数 $J_1$ の大偏差原理を満たす．すなわち Borel 集合 $A\subset K$ に対し
+\[
+ -\inf_{A^\circ}J_1\le
+ \liminf_{t\to0}\frac{\log\mu_t(A)}R\le
+ \limsup_{t\to0}\frac{\log\mu_t(A)}R\le-\inf_{\overline A}J_1 .
+\]
+\end{corollary}
+\begin{proof}
+\Cref{hd:width} より $\|P_b-\Lambda_t\|_\infty=o(R)$ である．
+$\Lambda_t$ の像を各最大立方体の辺長高々 $1$ の小箱 $O(R^n)$ 個で覆う．
+$P_b/R\in A$ となる点を含む箱では $J_R\ge R\inf_{\overline A}J_1-o(R)$ なので
+\eqref{hd:cell-mass} を足せば上界を得る．下界には $w\in A^\circ$ を固定し，
+$\Lambda_t p=Rw$ の点を取る．\Cref{hd:heat,hd:width} により，
+半径 $1$ の球は十分先で $P_b/R$ により $A$ に入るので，
+\cref{hd:ball} を使い $w$ を動かせばよい．
+\end{proof}
+
+\subsection{歪みの制約の下で最小となる輸送誤差}
+
+\Cref{hd:tradeoff} の座標別切断では複数座標の変位が加わる．
+ここでは各成分頂点の近くで半径方向に圧縮する．
+
+\begin{theorem}\label{hd:best-transport}
+ある固定定数 $A_*$ が存在し，固定 $1\le p<\infty$，$A_*\le A\le R/3$ で一様に
+\[
+ \inf_{\operatorname{dis}\Phi\le A/R}
+ W_p(\Phi_*\nu_t,\nu_0)\asymp_p \frac{\exp(-A/(2p))}{R}.
+\]
+下限を取る範囲は $X_t$ から $K$ への全ての Borel 写像とする．
+連続全射に限っても同じ評価が成り立つ．
+\end{theorem}
+
+\begin{proof}
+\emph{上界．}
+$r_i=d_R(\Lambda_t,Re_i)$ とすると，\cref{hd:weights} の $E_i$ 上では
+$\Lambda_{t,i}=R$ であり，$r_i$ は $i$ 以外の座標の Euclid ノルムである．
+次の尾の評価を使う．
+\begin{equation}\label{hd:radial-tail}
+ \nu_t(E_i\cap\{r_i\ge x\})\le C e^{-x}\qquad(x\ge0).
+\end{equation}
+実際，$i$ 以外の各座標の整数部分を並べたベクトル $l$ ごとに分割すれば，
+\eqref{hd:cell-mass} より質量は $C e^{-\sum l_j}$ 以下である．
+一つの最大成分を $M$，残りの和を $S$ とすると
+\[
+ r_i\le\sqrt d+|l|_2\le\sqrt d+\sqrt{M^2+MS}\le\sqrt d+M+S/2 .
+\]
+最大成分の位置と他の成分を固定し，$M\ge x-\sqrt d-S/2$ で先に和を取ると
+$C e^{-x}e^{-S/2}$ 以下となる．残りを足して \eqref{hd:radial-tail} が従う．
+
+\Cref{hd:additive} の定数を $C_0$ とし，$A_*>C_0$，$H=(A-C_0)/2$ とする．
+$K_R$ の各 $Re_i$ の半径 $R/2$ の球を取る．球は互いに素であり，
+各球内では第 $i$ 座標は $R$ である．実際，他の座標が値 $R$ に達するまでに
+少なくとも長さ $R$ を要する．この球内で $Re_i$ からの線分に沿い半径 $r$ を
+\[
+ r'\,=\,\frac{R/2}{R/2-H}(r-H)_+
+\]
+に変更する．球外では恒等とすれば，これは $K_R$ から自身への連続全射である．
+実際，方向を保ったまま球の境界まで延長でき，貼り合わせにも依らない．
+各点の移動量は高々 $H$ なので，$\Lambda_t$ にこの変換を施して $R$ で割った
+写像 $\Phi$ は歪みが $(C_0+2H)/R=A/R$ 以下である．
+$E_i$ 上で $r_i<R/2$ なら $R\,d_\square(\Phi,e_i)\le 3(r_i-H)_+/2$．
+$r_i\ge R/2$ でも，移動量が $H\le R/6$ なので同じ右辺の定数を $2$ に
+替えれば成立する．よって \eqref{hd:radial-tail} より
+\[
+ \int_{E_i}d_\square(\Phi,e_i)^p\,d\nu_t
+ \le\frac{C_p}{R^p}\int_0^\infty u^{p-1}e^{-H-u}\,du
+ \le C'_p R^{-p} e^{-A/2}.
+\]
+\Cref{hd:weights} の再配分の $p$ 乗費用 $O(R/L)$ はこの上界に吸収される．
+
+\medskip\noindent
+\emph{下界．}
+$i\ne j$ とし $K_R$ の二点 $Re_i+u e_j$ と $Re_j+v e_i$ の距離は
+$2R-u-v$ である．実際，第三の座標が途中で $R$ に達すれば往復で
+少なくとも $2R$ を要する．そうでなければ $i,j$ 両方が $R$ の点を通る必要がある．
+この下界は $R(e_i+e_j)$ を経て実現される．特に $e_i,e_j$ の $K$ での距離は $2$ である．
+
+十分大きい固定 $B>0$ で $u=v=A/2+B$ とし，
+この二点の $\Lambda_t$ による逆像を一つずつ取る．
+両逆像点の半径 $1$ の球は \cref{hd:ball} によりそれぞれ質量が
+$c_B e^{-A/2}$ 以上である．両球から任意に一つずつ選んだ点の $d_t$ 距離は
+\cref{hd:additive} より $2R-A-2B$ と $C_0+2$ 以内で一致する．
+よって歪みが $A/R$ 以下の任意の写像で，像の二点の距離は
+\[
+ 2-\frac{2A+2B+C_0+2}{R}
+ \ \le\ d_\square(\Phi(x),\Phi(y))\
+ \le\ 2-\frac{2B-C_0-2}{R}.
+\]
+$2B>C_0+5$ と固定すると，大きい $R$ で両者がともに成分頂点集合に
+距離 $1/R$ 未満まで近づくことは，同じ頂点にも別々の頂点にも不可能である．
+従って一方の球の像は全てこの集合から $1/R$ 以上離れ，
+任意の輸送で $p$ 乗費用は $c_B R^{-p}e^{-A/2}$ 以上である．
+\end{proof}

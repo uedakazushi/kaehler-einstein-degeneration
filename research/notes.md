@@ -1,6 +1,6 @@
 # 研究ノート：一般型超曲面のKE退化
 
-更新：2026-12-12 / v1.34（Part IV本文はv1.17、Part V本文はv1.10）
+更新：2026-12-12 / v1.35（Part IV本文はv1.17、Part V本文はv1.10）
 
 ## 任意次元 actual GH の証明案と点検箇所
 
@@ -19,6 +19,10 @@
 | [定量解析](../papers/sections/hd_quantitative.tex) | `hd:quant-pure` は深度に空いた区間で法線と残余を分ける。比較される計量ごとに従属座標そのものの深度で境界を検出し、F の対数微分を避ける。Calabi 評価と局所平均で co-Gram に冪誤差を得る。`hd:quant-mixed` は m の小負冪の管で trace 下界の損失を吸収する。 |
 | [加法誤差](../papers/sections/hd_additive.tex) | `hd:additive` は下界に方向別に補正した 1-Lipschitz 関数、上界に端点からの距離に応じて境界面から対数的に離した経路を使う。Λ_t の歪みは拡大前で O(1)。`hd:optimal` の逆向きは 2n 次元と n 次元の充填数を比較。 |
 | 同 `hd:tradeoff` | b₀≤b≤R/3 で P_b/R の歪みは b/R、固定有限 p の W_p は exp(−b/p)/R の次数。任意の Borel 写像の歪み A/R≤1/3 に対して W_p≥c_p exp(−A/p)/R。二つの二重交叉帯で距離と質量を同時に検出する。 |
+| [実球と輸送](../papers/sections/hd_ball.tex) | `hd:ball` は固定半径の actual 球の確率体積を全中心で L/∏α_i と比較する。下界は最大交叉の箱、接続と Bishop–Gromov から従う。`hd:ldp` の速度は R、率関数は ∑w_i−1。 |
+| 同 `hd:best-transport` | A_*≤A≤R/3、固定 1≤p<∞ で歪み A/R 以下の Borel 写像の W_p の下限は exp(−A/(2p))/R の次数。上の `hd:tradeoff` の下界を改善する。上界は半径方向の圧縮による連続全射、下界は異なる成分頂点から互いに向かう二球で得る。 |
+| [接方向の評価](../papers/sections/hd_tangent.tex) | `hd:primal-coarse` は積を保つ正則場の部分積分、平均値不等式と球の体積を使う。混合管の境界で接方向を比較し、双対性と合わせ `hd:all-gram` を得る。m≤ℓ_i≤L/m の全方向で微分の特異値は 1+O(m^(−γ))。第5節までの論証でこの強化を用いない。 |
+| 同 `hd:horizontal`, `hd:fibre` | 正則領域での水平持上げと、n 個の対数深度 u_i を指定したときの d−n 個の実トーラスを扱う。六次三様体では確率密度の主項は 24 exp(−∑u_i)。Lagrangian 性、特異葉や大域射影への延長は別課題。 |
 
 [有限検算](check_hd_minors_diameter.py) は実有理値の混合 Hessian 小行列式を検算し、二軸零点では dz への交換項が全滅することも確認する。N=3,…,15、d=N+2,…,2N+1 で整数緩和の動的計画と実現する長さの二乗和を照合した。
 

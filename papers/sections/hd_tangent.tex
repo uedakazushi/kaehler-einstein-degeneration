@@ -1,0 +1,251 @@
+% !TeX root = ../higher-dimensional-ke-limit.tex
+\section{混合点でも成立する接方向と余接方向の両側評価}\label{hd:tangent-section}
+
+距離下界に使った \cref{hd:gram} では余接方向の片側の評価で十分であった．
+ここでは体積の情報を使って逆側も求め，実際の接ベクトルの長さを決定する．
+以下の結果は \cref{hd:main,hd:additive} の証明には使っていない．
+複素接ベクトルの二乗ノルムは Hermitian 行列 $G$ で計算する．
+
+\subsection{正則ベクトル場の積分評価}
+
+固定した内側の mixed 座標域 $x_1\cdots x_r=tz$ において，
+ファイバーの正則座標を $x_1,\ldots,x_r,y_1,\ldots,y_{n-r}$ とする．
+$\partial_{x_j}$ はこの座標での微分なので，周囲の空間で見ると
+$z$ 方向の成分を含み得る．
+
+\begin{lemma}\label{hd:primal-coarse}
+$c_j,\ d_l$ は複素定数で $\sum_{j=1}^r c_j=0$ とする．
+\[
+ Z=\sum_{j=1}^r c_j x_j\partial_{x_j}+\sum_{l=1}^{n-r}d_l\partial_{y_l}
+\]
+について，内側の任意の点 $p$ で
+\[
+ |Z|_{\omega_t}^2(p)\le
+ C\left(\sum_{j=1}^r\frac{|c_j|^2}{\alpha_j(p)^2}+\sum_l|d_l|^2\right).
+\]
+$x_j=0$ の点も含む．
+\end{lemma}
+\begin{proof}
+右辺の括弧内を $1$ に規格化する．$Zz=0$ であり，
+$x,y$ に関する Euclid 発散は零である．
+$u=\log\det G$ とすると $\ddc u=\omega_t$ なので，
+$\operatorname{div}_{\nu_t} Z=Zu$，
+$\overline Z(Zu)=|Z|_{\omega_t}^2$ である．
+任意の実数値コンパクト台 cutoff $\chi$ について，部分積分して実部を取ると
+\begin{equation}\label{hd:field-energy}
+ \begin{aligned}
+ \int\chi^2|Z|_{\omega_t}^2\,d\nu_t
+  &= -\int\left(\chi^2|Zu|^2+
+        2\chi\Re\big((\overline Z\chi)Zu\big)\right)d\nu_t\\
+  &\le \int |Z\chi|^2\,d\nu_t .
+ \end{aligned}
+\end{equation}
+この式では $u$ そのものの大きさも微分の先行上界も使っていない．
+
+小さい固定 $\rho>0$ で $B_{g_t}(p,2\rho)$ が中間の座標域に入るようにする．
+これは \cref{hd:volume} の射影計量下界による．
+この中間域で $1$，外側の座標域内に台を持つ周囲の滑らかな cutoff に，
+各 $j\le r$ について
+\[
+ A_j=A_0-\log(|x_j|^2+|t|),\qquad
+ \chi_j=\chi_0(\log A_j-\log A_j(p))
+\]
+を掛けて $\chi$ とする．ここで $A_j=\alpha_j+O(1)$ であり，
+\cref{hd:heat} により，$\chi_0$ を十分広い固定区間で $1$ とした
+滑らかなコンパクト台関数に取れば球上で $\chi=1$ となる．
+台上で $A_j\asymp \alpha_j(p)$ である．
+$|ZA_j|\le|c_j|\le\alpha_j(p)$ と $A_j|x_j|\le C$ より
+$|Z\chi_j|$ と周囲の cutoff の $Z$ 微分はともに有界である．
+後者には $Zz=0$ を使う．
+
+非負関数 $U=|Z|_{\omega_t}^2$ は Bochner 公式により
+$\Delta_{\omega_t} U=|\nabla Z|_{\omega_t}^2+U\ge0$ を満たす．
+完備多様体上の局所平均値不等式
+\cite[Theorem 4.1, (4.1)--(4.2)]{bds} を
+$K=-1$，$q=1$，$\lambda=0$，$\delta=1/4$，半径 $\rho$ で用い，
+\eqref{hd:field-energy} を適用すると
+\[
+ U(p)\le
+ \frac{C}{\nu_t(B_{g_t}(p,\rho))}
+      \int_{B_{g_t}(p,\rho)} U\,d\nu_t
+ \le C'\frac{\nu_t(\supp\chi)}{\nu_t(B_{g_t}(p,\rho))}.
+\]
+$\supp\chi$ では $\Lambda_t$ の全座標が中心値と有界な差しか持たない．
+局所因子には \cref{hd:width} を，それ以外には台が固定外側座標域の
+相対コンパクト部分に入ることを使う．従って \cref{hd:cell-mass,hd:ball}
+から最後の比は一様有界である．非崩壊仮定は不要である．
+\end{proof}
+
+\subsection{係数の決定}
+
+\begin{theorem}\label{hd:primal}
+$0<\kappa_*<1$ を固定する．上と同じ mixed 座標で $s_j=-\log|x_j|^2$ とし，
+$p$ において $s_k(p)\ge\kappa_* L$ となる $k$ を取る．
+$m\le s_i(p)\le L/m$ $(i\in I)$ とし，$m$ は十分大きいとする．
+$a_i=s_i(p)$，$b\in\CC^I$ に対し
+\[
+ Z_b=\sum_{i\in I} b_i a_i
+          (x_i\partial_{x_i}-x_k\partial_{x_k}),\qquad
+ \xi_b=\sum_{i\in I} b_i\,\partial s_i/a_i
+\]
+と置く．ある $\gamma>0$ により一様に
+\begin{equation}\label{hd:primal-both}
+ \tfrac12|Z_b|_{\omega_t}^2(p)=(1+O(m^{-\gamma}))|b|^2,\qquad
+ 2|\xi_b|_{\omega_t}^2(p)=(1+O(m^{-\gamma}))|b|^2 .
+\end{equation}
+さらに全 $X_t$ 上で，$m\le\ell_i(p)\le L/m$ $(i\in I)$ なら
+\begin{equation}\label{hd:all-gram}
+ 2\left|\sum_{i\in I} b_i\,\partial\log\ell_i\right|_{\omega_t}^2(p)
+   =(1+O(m^{-\gamma}))|b|^2 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+$|b|=1$ とする．まず $\|F(p)\|\ge (m/2)^{-\gamma_0}$ の場合に，
+\cref{hd:quant-pure} の証明の中心における行の評価を利用する．
+ここでは同証明の下限パラメータを $m/2$ とする．
+同証明で従属添字 $k$ は最大深度でなくても
+$\ell_k(p)\ge c L$ なら使える．実際，$k\in J\setminus I$ は変わらず，
+$\tau(p)\ge c'L$ は \eqref{hd:qp-values} の計算
+$\tau(p)=S_k(p)+\sum_{i\in I} S_i(p)+O(m^b)$ から従う．
+ここで $m^b$ の $b$ は深度を分離する指数を表す．
+この中心での式は，元の点で積方程式の絶対値を取るだけでも得られる．
+
+同証明で $B_0$ を大きく取って $T$ に入る番号を局所因子に限る．
+$Z_b z=Z_b y=0$ なので，固定した周囲の座標でこの場の大きさは
+\[
+ C\sum_{i\in I} a_i(|x_i(p)|+|x_k(p)|)
+ \le C_{\kappa_*}e^{-m/3}
+\]
+以下である．$X_j=L_j/L_h$ $(j\in T)$ は $x_j$ の非消滅単元倍であり，
+中心で $\|L_h\|\ge c_*$ なので単元とその逆および一次微分は一様有界である．
+従って \cref{hd:quant-pure} の中心座標では
+\[
+ dw_i(Z_b)=-2b_i a_i/S_i(p)+O(e^{-m/3})\quad(i\in I),
+ \qquad d\zeta_j(Z_b),\ dy'(Z_b)=O(e^{-m/3}).
+\]
+実際，$X_k$ は独立変数から除かれ，$I$ の外の独立な対数方向には
+単元の変化しか入らない．$S_i(p)=a_i+O(1)$ であり，
+\eqref{hd:qp-ell} の上界は $m$ の固定冪以内である．
+従って $G_{i\bar j}(p)=\delta_{ij}/2+O(m^{-\theta/5})$ $(i,j\in I)$ より
+\eqref{hd:primal-both} の第一式が従う．ここでは余接部分行列の逆を
+接部分行列と同一視していない．
+
+次に $0<\lambda<\gamma_0$，$\delta=m^{-\lambda}$ を取り，
+$\|F(p)\|<c_0\delta$ の場合を扱う．$c_0$ は $|z(p)|<\delta/2$ が従うように
+小さく固定し，その外では既に示した評価を用いる．
+\Cref{hd:gram} の $D,P,\Psi$ を用いるが，今度は
+$0<\kappa<\kappa_*/4$ を \cref{hd:coarse} に応じて十分小さく\emph{固定}する．
+\[
+ H=\{j\le r:s_j(p)\ge3\kappa L\},\qquad
+ J=\{1,\ldots,r\}\setminus H,\qquad \sigma=m^{-\lambda/(3n)}
+\]
+とすれば $k\in H,\ I\subset J$ である．
+$U=|Z_b|_{\omega_t}^2/2$ として，$D$ 上で
+\[
+ \Delta_{\omega_t} U\ge0,\quad U\le C_0,\quad
+ |\Delta_{\omega_t}P|\le C\sigma^{-2},\quad
+ |\Psi|\le C,\quad \Delta_{\omega_t}\Psi\ge c\delta^{-2/n}
+\]
+が成り立つ．第二の評価は \cref{hd:primal-coarse} による．
+実際 $D$ 上で $\alpha_i\asymp a_i$ $(i\in I)$，$\alpha_k\asymp L$ である．
+他の評価は \cref{hd:gram,hd:quant-mixed} の証明で $\kappa$ を固定したものである．
+座標域はあらかじめ中間のものを挿入し，$D$ の全点で粗評価が使えるように取る．
+
+境界 $|z|=\delta$ では $\|F\|\ge c\delta$，
+$s_k\ge\kappa L$，$m/2\le s_i\le 2L/m$ $(i\in I)$ が成り立つ．
+従って最初の評価を，深度条件で $m/2$，従属添字で $\kappa$ を使い，
+係数を $b_i a_i/s_i$ として適用できる．その結果
+$U\le(1+C m^{-\gamma})(1-\sigma)^{-2}$ である．
+\Cref{hd:gram} と同様に
+\[
+ U-(C_0+1)P+C_1\sigma^{-2}\delta^{2/n}\Psi
+\]
+の最大値を調べる．$C_1$ を十分大きくすると Laplacian は正であり，
+最後の項は $O(m^{-4\lambda/(3n)})$ である．境界評価と合わせて，
+必要なら指数を縮めると中心で $U\le1+O(m^{-\gamma})$ が従う．
+
+一方，\cref{hd:quant-mixed} と $\ell_i-s_i$ の固定微分上界より
+$2|\xi_b|_{\omega_t}^2(p)\le1+O(m^{-\gamma})$ である．
+$\xi_b(Z_{\bar b})=-1$ なので Cauchy--Schwarz 不等式が
+両方の逆向きの評価を与える．最後に $\|F\|$ が固定正数以上なら
+\cref{hd:quant-pure} を使える．それ以外の点は有限個の mixed 座標で覆え，
+最大の $s_k$ は $L/r$ 以上である．そこで \eqref{hd:primal-both} を
+$m/2$ に対して適用し，$\ell_i=s_i+O(1)$ と射影下界を使って
+余接形式を $O(1/m)$ の誤差で戻せば \eqref{hd:all-gram} を得る．
+\end{proof}
+
+\begin{corollary}\label{hd:submersion}
+$m<\ell_i<L/m$ $(i\in I)$ の領域から $\RR^I$ への滑らかな写像
+$p\mapsto(\log\ell_i(p))_{i\in I}$ は，十分大きい $m$ について沈め込み
+（submersion）である．各点で微分の核の直交補空間に制限した微分の特異値は
+全て $1+O(m^{-\gamma})$ である．
+\end{corollary}
+\begin{proof}
+\eqref{hd:all-gram} を実係数に適用すると，微分を $D$ として
+$\RR^I$ 上の $DD^*$ は $1+O(m^{-\gamma})$ の固有値を持つ．
+\end{proof}
+
+\begin{corollary}[水平持上げ]\label{hd:horizontal}
+$1\le |I|\le n$，$m$ を十分大きく $m<\sqrt L$ とする．
+$D_I^t$ を $(\log\ell_i)_{i\in I}$ の値が
+$B_m=(\log m,\log(L/m))^I$ にある開集合とする．
+この写像 $D_I^t\to B_m$ は固有かつ全射で，任意の区分的滑らかな
+道 $\gamma:[0,1]\to B_m$ は始点の任意の逆像から，微分の核に直交する
+一意な持上げを持つ．その長さは $(1+O(m^{-\gamma_*}))\Length(\gamma)$
+である．ここで $\gamma_*$ は \cref{hd:primal} の正の指数である．
+\end{corollary}
+\begin{proof}
+$X_t$ のコンパクト性と深度の上下限から固有である．
+$I$ を $n$ 元集合まで広げ，さらに別の一添字を従属変数として
+\cref{hd:connector} の全射性の証明を使えば，任意の指定深度を実現できる．
+実際，$m\ge e^{b_0}$ とすれば所要深度は固定切断の内部にある．
+\Cref{hd:submersion} により，微分の水平空間への制限を逆にして
+常微分方程式を解ける．道の像の逆像がコンパクトなので途中で解は消滅せず，
+特異値の評価を積分すれば長さの主張を得る．
+\end{proof}
+
+\begin{proposition}[最大個数の深度を固定したときの密度]\label{hd:fibre}
+$|I|=n$ のとき，\cref{hd:horizontal} の写像の各ファイバーは
+$d-n$ 個の実 $n$ 次元トーラスの非交和である．$u_i=\log\ell_i$ とすると
+$B_m$ 上での確率体積の像の密度は
+\[
+ \frac{\mathrm d\,((\log\ell_i)_{i\in I})_*(\nu_t|_{D_I^t})}{\prod_{i\in I}du_i}
+ =
+ \frac{(d-n)n!(4\pi)^n}{\mathcal V}
+ \exp\Big(-\sum_{i\in I}u_i\Big)\big(1+O(m^{-\gamma_*})\big)
+\]
+である．$\gamma_*>0$ は必要なら小さく取り直す．
+\end{proposition}
+\begin{proof}
+積方程式から，$I$ 以外である $k$ が $\ell_k\ge cL$ を満たす．
+従って $m$ が十分大きければ，点は $D_{I\cup\{k\}}$ の固定 pure 座標域内にある．
+実際，そうでない列の射影極限はこの交叉に入る．これら $d-n$ 個の交叉点は互いに異なり，
+座標域は互いに素に取れる．各域で $\prod_{j\in I\cup\{k\}} x_j=t$ として
+$(s_i,\theta_i)_{i\in I}$ を独立変数とし，$\ell_i=s_i+f_i(x)$ と書く．
+$f_i$ は周囲で滑らかである．
+
+指定した $u\in B_m$ と任意の位相に対し，
+$s_i=e^{u_i}-f_i(x)$ は一意に解ける．実際，$A$ を $|f_i|$ の固定上界とすると
+全ての解は $|s_i-e^{u_i}|\le A$ の箱に入る．箱全体で $s_k\ge L/2$，
+$s_i\ge m/2$ であり，
+\[
+ |\partial_{s_j} f_i|+|\partial_{\theta_j}f_i|
+ \le C(|x_j|+|x_k|)\le C e^{-m/4}.
+\]
+ここでは従属変数 $x_k$ も微分した．従って右辺は箱から自身への縮小写像で，
+解は位相と $u$ に滑らかに依存する．これで各交叉点ごとにちょうど
+一つのトーラスを得る．
+
+$m/2\le s_i\le 2L/m$ なので，\cref{hd:qp-top} を $m/2$ で適用すると
+\[
+ \omega_t^n=(1+O(m^{-\gamma_*}))\,n!\prod_{i\in I}
+       \frac{2\,ds_i\,d\theta_i}{s_i^2}
+\]
+である．$|\det(\partial s/\partial u)|=(1+O(e^{-m/4}))\prod_i e^{u_i}$
+かつ $s_i=e^{u_i}(1+O(m^{-1}))$ なので，位相を積分して全交叉点を足し，
+$\mathcal V$ で割れば主張が従う．
+例えば $n=3,d=6$ では各ファイバーは三つのトーラスからなり，
+$\mathcal V=6(2\pi)^3$ より密度の指数関数の前の係数は $24$ となる．
+この記述はトーラスの Lagrangian 性や特異ファイバーへの延長を主張しない．
+\end{proof}
