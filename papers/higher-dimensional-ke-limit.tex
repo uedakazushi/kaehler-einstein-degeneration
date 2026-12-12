@@ -62,7 +62,7 @@
 \hypersetup{pdftitle={Cubical limits of negative KE metrics on hypersurfaces},pdfauthor={}}
 \title{\bfseries 一般型超曲面の全超平面退化における\\負 Kähler--Einstein 計量の距離極限}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.2}
+\date{2026年12月12日\quad 研究草稿 v0.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -74,8 +74,10 @@ $\log(-\log |t|^2)$ で割ったときの全空間の極限を調べる．
 極限の半平面自己同型群による不変性から独立な尖点方向を決める．
 さらに混合領域で同一の障壁から複数の深度の同時評価と短い退出を得る．
 これらを用いて，極限が単位立方体を貼った有限複体になることを示す．
-同じ写像による確率体積の成分頂点への集中についても，輸送費用の上下界を求める．
-また立方体複体の直径と全ての直径点対を決定する．
+さらに，切断幅を固定した写像の距離誤差を拡大前に一様有界に抑え，
+規格化後の Gromov--Hausdorff 距離の最適な次数を求める．
+確率体積の成分頂点への集中について，歪みと輸送費用の関係も示す．
+立方体複体の直径と全ての直径点対を決定し，任意の発散中間尺度での基点付き極限を記述する．
 \end{abstract}
 
 \section{対象と尺度}
@@ -103,10 +105,20 @@ $\asymp$ の比較定数は固定データに依存し，複素パラメータ $
  \mathcal C_{d,N}=\{w\in[0,1]^d:\max_i w_i=1,\ |\supp w|\le N\}.
 \]
 ここで $d_\square$ は単位 Euclid 立方体を共通面で貼った内在距離である．
-具体的には \eqref{hd:map} の写像の歪みと像の稠密性の誤差がともに零に収束する．
+具体的には \eqref{hd:map} の写像 $\Theta_t$ は全射で，その歪みが零に収束する．
 \end{theorem}
 
-この定理は第V篇の予想 \texttt{conj:higher-dimensional-limit} を扱う．
+主定理は次の定量的強化に依存しない．\Cref{hd:quant-pure,hd:quant-mixed} では
+極限に移る前に体積比較と微分評価を行い，深度に関する冪誤差を得る．
+\Cref{hd:additive,hd:optimal} ではこれを使い，\eqref{hd:map} の固定切断写像
+$\Lambda_t$ および辺長 $R$ の複体の距離 $d_R$ について
+\[
+ \sup_{x,y\in X_t}|d_{g_t}(x,y)-d_R(\Lambda_t x,\Lambda_t y)|=O(1),
+ \qquad d_{\GH}\big((X_t,R^{-1}d_{g_t}),\mathcal C_{d,N}\big)\asymp R^{-1}
+\]
+を示す．\Cref{hd:tradeoff} は切断幅による距離と体積の誤差の違いを扱う．
+
+最初の定理は第V篇の予想 \texttt{conj:higher-dimensional-limit} を扱う．
 曲面の直接証明における深度の切断と端点接続を用いるが，
 Lagrangian 射影の構成や，従来の条件付き経路の全解析仮定は用いない．
 証明で重要なのは，深度方向ごとの長さを別々に抑えるだけでは
@@ -133,7 +145,7 @@ Song--Sturm--Wang \cite[Theorem 6.1]{ssw} の安定族の多基点極限は
 および曲面の直接の距離比較 \cite{surface} を出発点とした．
 特に曲面では全空間の距離収束に加えて Lagrangian 射影による実現が別稿にある．
 以下はこれらの解析結果を仮定せず，正次元の残余と混合領域を含めて証明する．
-全ての混合方向の計量漸近や収束の有効速度は主張しない．
+全ての混合方向の計量漸近や，収束の先頭定数の決定は含まない．
 
 体積に関しては，Pille-Schneider \cite[Theorem A]{ps} が半安定還元の仮定で
 標準モデルの成分に交点数を重みとする hybrid 原子極限を得ている．
@@ -147,12 +159,20 @@ $W_p$ の両側の次数を，切断体積比較と部分積分から直接得�
 $d<2N$ では二つの最大立方体が使う超平面番号が少なくとも $2N-d$ 個重なり，
 $d\ge2N$ では互いに素な番号集合が選べる．この違いが直径の式に現れる．
 
+\Cref{hd:pointed} は任意の発散中間尺度での全移動基点極限を扱う．
+曲面では \cite[\texttt{ke:intermediate-moving-classification}]{surface} が
+Lagrangian 射影の歪みで制御される尺度で四型を与える．本稿では
+固定切断の写像を用い，この歪みに関する条件を要しない．
+
 \input{sections/hd_volume_heat}
 \input{sections/hd_pure_limit}
 \input{sections/hd_mixed}
 \input{sections/hd_distances}
 \input{sections/hd_measure}
 \input{sections/hd_diameter}
+\input{sections/hd_intermediate}
+\input{sections/hd_quantitative}
+\input{sections/hd_additive}
 \begin{thebibliography}{99}
 \bibitem{aubin} T.~Aubin, Équations du type Monge--Ampère sur les variétés kählériennes compactes,
 \emph{Bull. Sci. Math.} (2) \textbf{102} (1978), 63--95.

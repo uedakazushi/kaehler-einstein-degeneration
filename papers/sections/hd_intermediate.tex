@@ -1,0 +1,79 @@
+% !TeX root = ../higher-dimensional-ke-limit.tex
+\section{動く基点と全ての発散中間尺度}\label{hd:intermediate}
+
+\Cref{hd:large} の写像 $\Lambda_t$ は尺度に依存しない．そのため
+直径に対する相対誤差が消えるという主張だけからは分からない，
+任意の $1\ll a\ll R$ での基点付き極限も記述できる．
+
+\begin{theorem}\label{hd:pointed}
+任意の列 $t\to0$，$p_t\in X_t$，$a=a_t\to\infty$，$a/R\to0$ を取る．
+$\lambda=R/a$，$y=\Lambda_t(p_t)/a\in\lambda K$ とする．
+部分列に沿って各座標を次の三種類に分ける．
+\[
+ \begin{array}{ll}
+ U:\quad\lambda-y_i\to\xi_i<\infty,&
+ B:\quad y_i\to\eta_i<\infty,\\
+ I:\quad y_i\to\infty,\quad\lambda-y_i\to\infty.&
+ \end{array}
+\]
+すると $U\ne\varnothing$，$k=N-|U|-|I|\ge0$ であり，
+$(X_t,a^{-2}g_t,p_t)$ は基点付き GH の意味で
+\begin{equation}\label{hd:product}
+ \begin{split}
+ E={}&\RR^I\times
+ \{u\in[0,\infty)^U:\min_{i\in U}u_i=0\}\\
+ &\hspace{9mm}\times
+ \{v\in[0,\infty)^B:|\supp v|\le k\},\qquad
+ o=(0,\xi,\eta)
+ \end{split}
+\end{equation}
+に収束する．各因子には内在距離，積には二乗和の平方根による距離を入れる．
+逆に，この分割の条件と $o\in E$ を満たす全てのデータが実現する．
+異なるデータから得られる基点付き空間が互いに非等長であるとは限らない．
+\end{theorem}
+
+\begin{proof}
+拡張半直線のコンパクト性によりこのような部分列を取れる．
+最大座標と台の条件から $U\ne\varnothing$，$k\ge0$ および $o\in E$ が従う．
+まず $\Lambda_t/a$ で actual 空間を $\lambda K$ と比較する．
+任意の固定 $T>0$ に対し，$d_t$ または $D_t$ の一方が $Ta$ 以下の点対では
+\[
+ \sup |d_t-D_t|/a\longrightarrow0 .
+\]
+実際，\cref{hd:large} に $\eps=1/2$ を入れれば双方が $O_T(a)$ であり，
+次に任意の $\eps$ に対して同じ不等式を使い，$t\to0$ の後 $\eps\downarrow0$ とする．
+全射性から目標の半径 $T$ の球の点は全て，始域の半径 $T+o(1)$ の球の点で
+実現される（半径は尺度変更後）．半径の超過は最短線に沿って切り詰められる．
+よって動く空間 $(\lambda K,y)$ の基点付き極限を求めればよい．
+
+周囲の Euclid 等長変換
+\[
+ x\longmapsto (x_I-y_I,\ \lambda\mathbf 1_U-x_U,\ x_B)
+\]
+は $y$ を $o_t=(0,\lambda\mathbf 1_U-y_U,y_B)$ に移す．
+固定 $T$ に対して十分先では，$y$ の周囲の Euclid 半径 $4T$ の球内で
+$\lambda K$ の像は $o_t$ の周囲の同じ球内の $E$ と正確に一致する．
+実際 $I$ の座標には上下端が見えず，$U$ の座標は全て正で，
+値 $\lambda$ を取れるのは $U$ だけである．残る $B$ の正座標は
+高々 $k$ 個となる．この局所的一致は内在半径 $T$ の閉球の等長性を与える．
+両空間は有限個の閉凸多面体を貼った固有長さ空間であり，
+球内の二点を結ぶ最短線は長さが高々 $2T$ なので，基点から $3T$ 以内に留まる．
+また積の内在距離は，成分速度の積分に対する Minkowski 不等式と
+成分ごとの等速最短線の積により，指定した積距離に等しい．
+有限個の閉直交象限の和では部分空間位相と内在位相が一致するから，
+$o_t\to o$ であり結論を得る．
+
+逆に $y_U=\lambda\mathbf 1_U-\xi$，$y_I=(\lambda/2)\mathbf 1_I$，
+$y_B=\eta$ とすれば，十分大きい $\lambda$ で $y\in\lambda K$ である．
+$\Lambda_t/a$ の全射性によりこれを基点として実現できる．
+\end{proof}
+
+\begin{example}[径尺度の写像が区別しない二基点]\label{hd:two-bases}
+$N=3,d=5$，$a=\sqrt{\log R}$ とし，
+$\Lambda_t(p_t)=(R,R/2,ca,0,0)$，$c=1,2$ を実現する．
+両者とも $\Theta_t(p_t)=(1,1/2,0,0,0)$ である．実際，第三座標の
+$\log\ell_3=b_0+(1-2b_0/R)ca$ は $\log R$ 未満となる．
+ところが \eqref{hd:product} は直線と三本の半直線の一点和との積で，
+局所 Euclid でない点のなす直線から基点までの距離が $c$ である．
+二つの基点付き極限は等長でない．有限距離にある面からの変位も必要である．
+\end{example}

@@ -1,12 +1,12 @@
 # Cloud Codexでの任意次元KE–GH研究の実行と再開
 
-2026-12-12 / v1.1
+2026-12-12 / v1.2
 
 研究目標・優先順位は [研究方針](../00_research_plan.md)、保存・研究一般の規則は [AGENTS.md](../AGENTS.md)、技術的な未解決課題は [研究ノート](notes.md) を正本とする。本書は環境・実行と再開を補う。
 
 ## 現在の再開先
 
-[独立稿](../papers/higher-dimensional-ke-limit.tex) と [ノート冒頭](notes.md) を開く。主予想への無条件証明案の検証を優先する。TeX と SymPy を有効化してから `latexmk papers/higher-dimensional-ke-limit.tex`、`python3 research/check_hd_minors_diameter.py` を実行できる。後者は混合小行列式と直径の有限検算である。
+[独立稿](../papers/higher-dimensional-ke-limit.tex) と [ノート冒頭](notes.md) を開く。主予想への無条件証明案の検証を優先する。第5節までの定性版と、第9–10節の定量的強化を別々に点検する。TeX と SymPy を有効化してから `latexmk papers/higher-dimensional-ke-limit.tex`、`python3 research/check_hd_minors_diameter.py` を実行できる。後者は混合小行列式と直径の有限検算である。
 
 ## 開始指示
 
@@ -41,6 +41,6 @@ git diff --check
 
 参照repoは実際のcheckoutまたは読取可能なGitHubの定理本文で確認する。使用する定理・仮定・版をノートに明記する。Cloudでの認証済みpushは別途確認する。
 
-変更した数学本文の組版は `latexmk papers/kaehler-einstein-degeneration.tex` または `latexmk papers/cubical-gh-limit.tex`。現行 .latexmkrc に従い build/ にPDF/SyncTeXを出力する。組版・log・変更頁の表示は別々に確認する。既存の計算証明書の一括検査は `python3 scripts/run_checks.py`、cap前因子は `python3 research/check_capped_prefactor.py`（関連変更時）。一括検査は scripts 以下のPythonを順に実行するため、新しい補助ツールを安易に同じ場所へ置かない。静的検査・有限計算・組版は解析証明の代用ではない。
+独立稿の組版は冒頭を参照。Part IV/V を変更した場合の組版は `latexmk papers/kaehler-einstein-degeneration.tex` または `latexmk papers/cubical-gh-limit.tex`。現行 .latexmkrc に従い build/ にPDF/SyncTeXを出力する。組版・log・変更頁の表示は別々に確認する。既存の計算証明書の一括検査は `python3 scripts/run_checks.py`、cap前因子は `python3 research/check_capped_prefactor.py`（関連変更時）。一括検査は scripts 以下のPythonを順に実行するため、新しい補助ツールを安易に同じ場所へ置かない。静的検査・有限計算・組版は解析証明の代用ではない。
 
 保存は git fetch origin、変更差分確認、自分の変更だけ通常コミット、並行変更を保持して通常push、origin/mainを確認する。実質的な成果・障害・方針変更があれば対象repo保存後にhubを更新する。force push・GitHub Actionsの追加/起動は禁止。毎回の保存のために全計算・全稿組版を要求せず、未実行を明記する。作業制約・push失敗の場合は安全な再開点を確保し理由を報告する。サービスの実行時間制限を超えた継続や自動再起動を保証しない。

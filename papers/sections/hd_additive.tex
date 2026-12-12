@@ -1,0 +1,191 @@
+% !TeX root = ../higher-dimensional-ke-limit.tex
+\section{距離の一様加法誤差と収束の最適な次数}
+
+\begin{theorem}[距離の一様加法誤差]\label{hd:additive}
+ある固定した $C$ に対して
+\[
+ \sup_{p,q\in X_t}\big|d_t(p,q)-d_R(\Lambda_t p,\Lambda_t q)\big|\le C .
+\]
+\end{theorem}
+\begin{proof}
+\Cref{hd:quant-pure,hd:quant-mixed} により，
+固定した $C_*,m_*>0$ と $\gamma>0$ に対し，$m\ge m_*$，
+$m\le L/m$ の範囲で次の二評価が成り立つ．
+\begin{itemize}
+\item $m\le\ell_i\le L/m$ を満たす任意の添字集合 $I$ について
+\[
+  \left|\sum_{i\in I} c_i\,d\log\ell_i\right|_{g_t}^2
+   \le (1+C_*m^{-\gamma})\sum_{i\in I}c_i^2
+   \qquad(c_i\in\RR).
+\]
+\item 各最大交叉の固定 pure 座標 $\prod_{j\in J} x_j=t$ で
+$k\in J$ を従属添字とし，全ての $i\in J\setminus\{k\}$ で
+$m\le s_i\le L/m$，かつ $s_k\ge L/2$ とする．このとき位相を固定した方向で
+\[
+ g_t\le (1+C_*m^{-\gamma})
+           \sum_{i\in J\setminus\{k\}}(d\log s_i)^2 .
+\]
+\end{itemize}
+\emph{下界．}
+$u_i=[\log\ell_i]_{b_0}^{R-b_0}$ と書く．ここで $[\cdot]_a^b$ は区間
+$[a,b]$ への切断である．$\Lambda_{t,i}=R(u_i-b_0)/(R-2b_0)$ なので，
+$|u_i-\Lambda_{t,i}|\le b_0$ である．
+実単位ベクトル $\lambda\in\RR^d$ ごとに，全 $X_t$ 上の関数
+\[
+ \begin{aligned}
+ E(s)&=C_1\exp\big(-\gamma\min\{s,R-s\}\big),\\
+ f_\lambda&=\sum_{i=1}^d\operatorname{sgn}(\lambda_i)
+      \int_{b_0}^{u_i}\sqrt{\big(\lambda_i^2-E(s)\big)_+}\,ds
+ \end{aligned}
+\]
+を取る．$C_1\ge\max\{C_*,m_*^\gamma,e^{\gamma b_0}\}$ を固定すれば，
+各被積分関数は切断の両端で零である．従って $f_\lambda$ は $C^1$ 級である．
+$df_\lambda$ に現れる係数が非零の添字集合を $I$ とする．
+$I\ne\varnothing$ のとき
+\[
+ m=\min_{i\in I}\min\{\ell_i,L/\ell_i\}\ge m_*,
+ \qquad
+ \sum_{i\in I}\big(\lambda_i^2-E(u_i)\big)
+ \le 1-\max_{i\in I}E(u_i)=1-C_1m^{-\gamma}.
+\]
+従って第一の評価から
+$|df_\lambda|_{g_t}^2\le(1+C_*m^{-\gamma})(1-C_1m^{-\gamma})\le1$ である．
+$I=\varnothing$ の場合もこのノルムは $1$ 以下である．
+一方，各成分で
+\[
+ 0\le |\lambda_i|-\sqrt{(\lambda_i^2-E(s))_+}\le\sqrt{E(s)},\qquad
+ \int_{b_0}^{R-b_0}\sqrt{E(s)}\,ds\le 4\sqrt{C_1}/\gamma
+\]
+なので $|f_\lambda-\langle\lambda,\Lambda_t\rangle|\le C$ が
+$\lambda,t$ に一様に成り立つ．特に両端の像の差の方向に $\lambda$ を取って
+\[
+ |\Lambda_t p-\Lambda_t q|_{\RR^d}\le d_t(p,q)+C
+\]
+を得る．これは両端の像が同じ立方体に属するときでも，その外へ出る経路を許す．
+
+$p$ から $q$ への最短線の $\Lambda_t$ による像に，
+\cref{hd:metric} 冒頭の最終訪問時刻による分割を適用する．各部分弧の両端は共通の
+閉立方体に入るので，上式で抑えた Euclid 距離がその両端の $d_R$ に一致する．
+部分弧の数は最大立方体数以下であり，従って
+$d_R(\Lambda_t p,\Lambda_t q)\le d_t(p,q)+C$ となる．
+
+\medskip\noindent
+\emph{上界．}
+一つの最大閉立方体 $R Q_{J,k}$ の二点を結ぶ線分を，自由な $n$ 座標で
+$x:[0,D]\to[0,R]^n$ と表す．$D>0$ では弧長表示とし，
+$D\le\sqrt n R$ である．固定した $A>1/\gamma$ と十分大きい固定 $B$ を用いて
+\[
+ h(s)=B+A\log(1+\min\{s,D-s\}),\qquad
+ y_i(s)=\left(1-\frac{2h(s)}{R}\right)x_i(s)+h(s)
+\]
+とする．大きな $R$ で $h<R/2$ なので，$h\le y_i\le R-h$ である．
+線分が境界面に含まれる場合にも，変形後の各自由座標は両端の値 $0,R$ から距離 $h(s)$ 以上離れる．
+端点での変位は各座標高々 $B$ である．
+
+$D>0$ のとき $v=x'$ は定単位ベクトルである．$a=y-x$ と置くと
+$|a'|\le\sqrt n |h'|+2h/R$ であり，$|y'|\le C$ かつ
+\[
+ \int_0^D|a'|^2\,ds
+ \le C\left(\int_0^D|h'|^2\,ds+
+       R^{-2}D\big(B+A\log(1+D)\big)^2\right)\le C .
+\]
+$|v+a'|\le1+\langle v,a'\rangle+|a'|^2/2$ で，
+一次項の積分は $\langle v,a(D)-a(0)\rangle$ だから
+$\int_0^D |y'|\,ds\le D+C$ を得る．
+
+最大交叉の pure 座標で $s_i=\exp y_i$ $(i\in J\setminus\{k\})$，
+$s_k=L-\sum_{i\in J\setminus\{k\}}s_i$ とし，位相は積条件を満たすように固定する．
+$e^B\ge m_*$，$n e^{-B}\le1/2$ とし，さらに $B$ を大きくすれば，
+全経路は固定座標域内にあり $s_k\ge L/2$ である．
+各時刻で $m=e^{h(s)}$ として第二の評価を使えば，この経路の長さは次式で上から抑えられる．
+\[
+ \int_0^D(1+C e^{-\gamma h(s)})|y'(s)|\,ds
+ \le D+C+C\int_0^\infty(1+s)^{-A\gamma}\,ds\le D+C .
+\]
+$D=0$ なら同じ端点の処方で定値経路を取る．
+$\ell_i=s_i+O(1)$ $(i\in J)$，$\ell_i=O(1)$ $(i\notin J)$ と
+$|u_i-\Lambda_{t,i}|\le b_0$ により，両端の $\Lambda_t$ 像は
+指定した線分の対応する端点から一様有界な Euclid 距離にある．
+
+$\Lambda_t p$ から $\Lambda_t q$ への長さが
+$d_R(\Lambda_t p,\Lambda_t q)+1$ 以下の折れ線を，
+\cref{hd:metric} 冒頭の議論により最大立方体数以下の線分で取る．各線分で上の経路を用い，
+隣り合う経路の端点同士および最初と最後の端点を $p,q$ に
+\cref{hd:connector} で接続すると，各回の費用は一様有界である．
+これで $d_t(p,q)\le d_R(\Lambda_t p,\Lambda_t q)+C$ が従う．
+\end{proof}
+
+
+\begin{corollary}[GH 距離の最適な次数]\label{hd:optimal}
+$0<c<C$ を固定して，十分小さい $|t|>0$ で
+\[
+ \frac cR\le
+ d_{\GH}\big((X_t,R^{-1}d_t),(K,d_\square)\big)\le\frac CR
+\]
+とできる．また $\diam(X_t,g_t)=R\,\diam K+O(1)$ である．
+\end{corollary}
+\begin{proof}
+上界と直径は \cref{hd:additive} と全射性から従う．
+下界では拡大前の $(X_t,d_t)$ と $(K_R,d_R)$ を比較する．
+$D_{\{1\}}^*$ 上の一点の pure 座標 $x_1=t$ で，
+残余座標 $y$ の固定された小閉球を考える．
+\Cref{hd:pure} の上界により，その像の直径は一様に $T$ 以下である．
+一方，\cref{hd:volume} の射影計量下界により，この閉球の任意の二点間の
+全空間の距離は，対応する $y$ の Euclid 距離の固定正定数倍以上である．
+実際，座標関数に滑らかな切断を施して射影空間全体に延ばせばよい．
+従って十分小さい任意の $\delta>0$ について，
+互いに $2\delta$ 以上離れた $c_0\delta^{-2n}$ 個以上の点を取れる．
+
+これに対し $K_R$ の半径 $T+1$ の球には，
+互いに $\delta$ 以上離れた点は高々 $C_0\delta^{-n}$ 個しか入らない．
+各最大閉立方体内で内在距離が Euclid 距離に一致し，
+立方体の総数は $R$ に依らないからである．
+$\delta<1$ を前者の個数が後者を超えるように固定すれば，
+歪みが $\delta$ 未満の対応は存在しない．
+従って拡大前の GH 距離は $\delta/2$ 以上である．
+\end{proof}
+
+\begin{proposition}[距離の歪みと体積輸送]\label{hd:tradeoff}
+$\operatorname{dis}$ は $(X_t,d_t/R)$ から $(K,d_\square)$ への写像の
+全点対での距離誤差の上限を表すとする．固定した $1\le p<\infty$ と
+全ての $b_0\le b\le R/3$ に対して一様に
+\[
+ \operatorname{dis}(P_b/R)\asymp b/R,\qquad
+ W_p((P_b/R)_*\nu_t,\nu_0)\asymp e^{-b/p}/R .
+\]
+また任意の Borel 写像 $\Phi:X_t\to K$ について，
+$A=R\operatorname{dis}(\Phi)\le R/3$ ならば
+\[
+ W_p(\Phi_*\nu_t,\nu_0)\ge c_p e^{-A/p}/R .
+\]
+特に歪みを $O(1/R)$ に保つ写像では $W_p=o(1/R)$ とすることはできない．
+\end{proposition}
+\begin{proof}
+歪みの上界は \cref{hd:additive,hd:width} から従う．
+$b$ が有界なら全射性と \cref{hd:optimal} から下界も得る．
+$b$ が十分大きいときは，$\Lambda_t$ の像が
+$(R,0,\ldots,0)$ と $(R,b/2,0,\ldots,0)$ となる二点を選ぶ．
+両者の $P_b$ 像は一致し，元の距離は $b/2+O(1)$ である．
+輸送の評価は \cref{hd:measure} の証明で $S=R-2b$，
+$Z=\min(S,(\log B-b)_+)$ とする．実際 $\int Z^p\,d\nu_t\le C_p e^{-b}$ で，
+$R/L=o(e^{-b}R^{-p})$ である．下界には $3e^b\le s_j\le4e^b$ を使う．
+$b_0$ はこの固定座標で帯を取れるよう十分大きくしておく．
+
+最後に同じ二重交叉の座標で，固定した十分大きい $H$ と，その後に固定する
+$T>2H$ に対し
+\[
+  H\le s_j\le2H,\qquad T e^A\le s_j\le2T e^A
+\]
+という二つの帯を取る．いずれも同じ固定小球に残余を制限する．
+その質量はそれぞれ $c_H$，$c_T e^{-A}$ 以上である．
+両帯で $\Lambda_t$ の第 $i$ 座標は $R$，第 $j$ 座標は
+$\log s_j+O(1)$，それ以外は $O(1)$ である．従って両帯から一つずつ選んだ
+任意の二点の $d_t$ 距離は \cref{hd:additive} により
+$A+\log(T/H)+O(1)$ である．誤差は $T$ に依らず，必要な $|t|$ の閾値は
+$T$ に依存してよい．そこで $T$ を十分大きく固定すれば，
+二点の $\Phi$ 像の距離は $3/R$ 以上，$2A/R+C_T/R<1$ 以下である．
+異なる成分頂点は少なくとも $\sqrt2$ 離れているので，
+両像がともに成分頂点集合から距離 $1/R$ 未満となることはない．
+従って少なくとも一方の帯の像は全体がこの集合から $1/R$ 以上離れる．
+輸送の $p$ 乗費用の下界 $c e^{-A}R^{-p}$ が従う．
+\end{proof}

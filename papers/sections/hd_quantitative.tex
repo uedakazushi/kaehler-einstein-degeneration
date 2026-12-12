@@ -1,0 +1,353 @@
+% !TeX root = ../higher-dimensional-ke-limit.tex
+\section{半平面方向の定量的な比較}\label{hd:qp-section}
+
+極限を取る前に半平面の移動による体積変化を評価する．
+法線方向には小さい冪を使い，残余の端には射影空間上の対数を使う．
+残余の切断位置に依存する粗比較定数が誤差に入らないようにする．
+
+\subsection{有限領域での体積の比較と微分評価}
+\begin{proposition}\label{hd:quant-pure}
+ある $\gamma_0,\gamma>0$ が存在し，$m$ が十分大きく，
+$p\in X_t$ と空でない $I$ が
+\[
+ \|F(p)\|\ge m^{-\gamma_0},\qquad
+ m\le\ell_i(p)\le L/m\quad(i\in I)
+\]
+を満たせば，任意の $b\in\CC^I$ に対し
+\begin{equation}\label{hd:qp-gram}
+ 2\left|\sum_{i\in I} b_i\frac{\partial\ell_i}{\ell_i}\right|_{\omega_t}^2(p)
+   =(1+O(m^{-\gamma}))\sum_{i\in I}|b_i|^2 .
+\end{equation}
+また最大交叉の固定 pure 座標 $\prod_{i\in J} x_i=t$，$|J|=N$ で
+ある $k\in J$ 以外の全ての $s_i=-\log|x_i|^2$ が $[m,L/m]$ にあれば，
+$\theta_i=\arg x_i$ として
+\begin{equation}\label{hd:qp-top}
+ g_t=(1+O(m^{-\gamma}))\sum_{i\in J\setminus\{k\}}
+                       \frac{ds_i^2+4d\theta_i^2}{s_i^2}
+\end{equation}
+が実二次形式の意味で成立する．
+\end{proposition}
+
+\begin{proof}
+\emph{深度の分離．}
+まず $\|F(p)\|\ge m^{-1}$ で体積を比較する．$L\ge m^2$ である．
+$\ell_k(p)$ を全添字の最大値とすると，積の式から
+$\ell_k(p)\ge (L-C)/d$，特に $k\notin I$ である．
+$\|L_h(p)\|\ge c_*>0$ を満たす $h$ を取り，
+$X_j=L_j/L_h$ $(j\ne h)$ とする．この $c_*$ は一般位置性により固定できる．
+\[
+ S_j=-\log|X_j|^2=\ell_j-\ell_h .
+\]
+十分大きい固定値 $B_0$ に対して $T=\{j:\ell_j(p)\ge B_0\}$ とする．
+$|T|\le N$，$h\notin T$，$S_j(p)>2$ $(j\in T)$ とできる．
+一般位置性から $X_j$ $(j\in T)$ をアフィン座標の一部とし，残りを $y'$ と書ける．
+この座標の選択肢は有限個に固定する．
+
+$(1/8,1/2)$ に閉包が互いに交わらない $d+1$ 個の開区間をあらかじめ取り，
+$m^a<\ell_j(p)<m^e$ を満たす添字がない区間 $(a,e)$ を一つ選ぶ．
+$a<b<c<e$ と三等分し（指数 $b$ は命題の係数ベクトルとは別），
+\[
+ J=\{j:\ell_j(p)\ge m^e\},\qquad I\cup\{k\}\subset J\subset T,\qquad
+ D=J\setminus(I\cup\{k\})
+\]
+とする．残余座標は $y=((X_j)_{j\in T\setminus J},y')$ である．
+$y$ に対応する $D_J$ 上の点を $q_y=(0,y)$ と書く．
+$D_J$ 上でも周囲の射影空間上でも
+\[
+ \rho=C_*-\log\|F\|^2+\sum_{j\notin J}\ell_j\ge1
+\]
+と置く．$C_*$ は固定定数であり，零点を除いた所で
+$\ddc\rho\le C\omega_{\FS}$ である．
+
+\emph{有限の比較領域．}
+$i\in I$ に対し $a_i=S_i(p)$ とし，$\HH$ 上で
+$H(w)=(1+|w|^2)/\Re w$ とする．独立変数を
+$w=(w_i)_{i\in I}$，$(X_j)_{j\in D}$，$y$ とし，
+\[
+ X_i=\exp(-a_i w_i/2)\quad (i\in I),\qquad
+ \tau=L-\sum_{j\in D}S_j .
+\]
+次の閉領域を用いる．
+\begin{equation}\label{hd:qp-region}
+ \rho(q_y)\le m^b,\qquad H(w_i)\le m^{1/8},\qquad
+ S_j\ge m^c\ (j\in D),\qquad \tau\ge Lm^{-1/4}.
+\end{equation}
+各固定 $t,m$ でこれはコンパクトである．実際 $h\notin J$ なので
+$\rho$ がアフィン chart の無限遠を抑え，$\tau$ が各 $S_j$ の上端を抑える．
+$\Psi$ は
+\[
+ w_i\longmapsto \lambda_i w_i+\ii u_i,\qquad
+ 1/2\le\lambda_i\le2,\quad u_i\in\RR,\quad |u_i|\le2
+\]
+とし，それ以外の独立変数を保つ．恒等写像も許す．
+
+ここで \eqref{hd:qp-region} およびその $\Psi$ による像の近傍で，
+$X_k$ を族の方程式から一意な小さい枝に決めることができる．
+実際 $F_{\rm aff}=F/L_h^d$，$X_h=1$ とし，
+\[
+ X_k=P\,U(X,y),\qquad
+ P=\frac{t}{\prod_{j\in J\setminus\{k\}}X_j},\qquad
+ U=-\frac{F_{\rm aff}}{\prod_{j\notin J}X_j}
+\]
+と書く．$X$ はここで $J$ の座標を表す．どちらの像でも
+\[
+ S_i\ge c_1 m^{7/8},\quad S_i\le C Lm^{-7/8}\ (i\in I),
+ \qquad -\log |P|^2=\tau-\sum_{i\in I} S_i=(1+o(1))\tau .
+\]
+$\rho(q_y)\le m^b$ より $|y|\le\exp(Cm^b)$ であり，
+$q_y$ での $F_{\rm aff},X_j$ $(j\notin J)$ の絶対値は
+$\exp(\pm C m^b)$ の間にある．多項式の次数は固定されているので，
+$|X_j|\le\exp(-m^c/4)$ $(j\in J)$ ではこれらの値の相対変化は
+$O(\exp(-m^c/8))$ であり，$|U|,|1/U|,|\partial_{X_k}U|\le\exp(Cm^b)$
+となる．従って $X_k\mapsto P U$ は同じ半径の閉円板内の縮小写像で，
+得られる枝は正則である．特に
+\begin{equation}\label{hd:qp-values}
+ S_k=\tau-\sum_{i\in I} S_i+O(m^b)\asymp\tau,\qquad
+ \rho(X,y)=\rho(q_y)+o(1),\qquad \ell_h(X,y)=O(m^b).
+\end{equation}
+最後の二式では射影ノルムの分母の相対変化も同じく小さいことを用いた．
+元の $p$ では $h$ のノルムは下から離れ，
+$|X_j(p)|\le C\exp(-m^e/2)$ $(j\in J)$ である．従ってその射影 $q_y$ で
+$\rho(q_y)\le C(m^a+\log m)$ となる．また $\tau(p)\ge c_2L$ であり，
+位相の代表を $[-\pi,\pi]$ に取れば $\Re w_i(p)=1$，$|\Im w_i(p)|\le 2\pi/a_i$ である．
+従ってこの領域の内部に $p$ が持ち上がる．
+
+\emph{体積比の有界性．}
+上記の正則局所同型による $\omega_t$ の引戻しを $\mu$，
+変数を $\Psi$ で動かしてから引き戻したものを $\nu=\Psi^*\mu$ と置く．
+\[
+ f=\log\frac{\mu^n}{\nu^n},\qquad \ddc f=\mu-\nu .
+\]
+\Cref{hd:volume} より $|f|\le C$ が一様に成り立つことを確かめる．
+族の式の $X_k$ 微分はファイバー上で
+\[
+ \prod_{j\ne k}X_j\,(1-P\partial_{X_k}U)
+\]
+である．従って随伴体積は
+$\big|\bigwedge_{j\in J\setminus\{k\}}d\log X_j\wedge dy\big|^2$
+に，$\prod_{j\notin J}|X_j|^{-2}$，$|1-P\partial_{X_k}U|^{-2}$ および
+アフィン枠の Hermitian 重みと定数を掛けたものになる．
+いずれの因子も二点間の比は上下有界である．
+$I$ の cap は $a_i\Re w_i$ と比較可能であり，
+$J\setminus I$ の cap は $\min(S_j,L)$ と比較可能，
+特に $k$ では \eqref{hd:qp-values} が使える．残る cap の変化は $o(1)$ である．
+$\Psi$ の Jacobian も上下有界なので両方の $\Om$ を比較できる．
+個々の残余係数に一様な上界を課していない．
+
+\emph{境界の影響の評価．}
+$\xi$ を $\mu$ または $\nu$ とし，$\xi$ を与える側の射影点で評価した量には
+上付き $(\xi)$ を付ける．$0<\kappa<1/8$ を十分小さい固定値とし，
+$\psi(u)$ は $u>0$ で滑らかかつ正，$u\le\kappa$ で $u$，
+$u\ge2\kappa$ で定数，$\psi(u)\asymp\min(u,1)$ とする．
+$b_j=m^c$ $(j\in D)$，$b_k=Lm^{-1/4}$ と書く．
+$0<\beta\le1$ として
+\[
+ P_\xi=\frac{\rho^{(\xi)}}{m^b}
+   +\sum_{i\in I}\left(\frac{H(w_i)}{m^{1/8}}\right)^\beta
+   +\sum_{j\in D\cup\{k\}}
+       \left(\frac{b_j}{L\psi(S_j^{(\xi)}/L)}\right)^\beta .
+\]
+\eqref{hd:qp-values} から各境界面で $P_\xi\ge c_3>0$ である．
+特に $k$ 項では $\tau$ の境界を $S_k^{(\xi)}$ で検出している．
+この二つの異なる関数を用いる理由は，$U$ に含まれる
+$F_{\rm aff}$ の対数微分の評価を避けるためである．
+
+領域全体で，$\beta$ にも一様に
+\begin{equation}\label{hd:qp-hessian}
+ \ddc P_\xi\le C(m^{-b}+\beta P_\xi)\xi .
+\end{equation}
+実際 $\rho^{(\xi)}$ の Hessian 上界は \cref{hd:volume} から従う．
+また \cref{hd:coarse} と射影計量下界は，$\ell_j\le 3\kappa L$ のとき
+$|d\ell_j|_{g_t}\le C\ell_j$ を与える．ここで固定有限被覆の各座標で
+超平面が消えない場合は枠を含めた固定微分上界を，消える場合は
+$s_j-\ell_j$ の固定微分上界を使った．従って $S_j^{(\xi)}\le 2\kappa L$
+のとき，$j\in J$ に対し
+\[
+ |d S_j^{(\xi)}|_{\xi}
+ \le C(S_j^{(\xi)}+2\ell_h^{(\xi)})\le C' S_j^{(\xi)} .
+\]
+最後は $S_j^{(\xi)}\gg m^b$ と \eqref{hd:qp-values} による．
+$S_j^{(\xi)}$ は多重調和なので，$D\cup\{k\}$ の各項について，
+二階微分が生じる範囲で
+$|(\psi^{-\beta})''(u)|\le C\beta\psi(u)^{-\beta}/u^2$
+を使えばよい．$I$ では $S_i^{(\xi)}$ は $a_i\Re w_i$ の定数倍である．
+従って $|dw_i|^2/(\Re w_i)^2\le C\xi$ が成り立ち，
+$\partial\log H$ と $\ddc\log H$ はこの双曲計量で有界である．
+これで \eqref{hd:qp-hessian} を得る．
+
+$K$ を十分大きい固定数に取り，境界で $f-KP_\nu\le0$，
+$-f-KP_\mu\le0$ とする．前者の正の最大点では
+$\mu\le(1+KC(m^{-b}+\beta P_\nu))\nu$ なので，
+$f\le nKC(m^{-b}+\beta P_\nu)$ である．$nC\beta\le1/2$ と固定すると，
+後者にも同じ議論を用いて
+\[
+ |f|\le K(P_\mu+P_\nu)+nKCm^{-b}
+\]
+となる．従って
+\begin{equation}\label{hd:qp-small}
+ \begin{gathered}
+ \rho(q_y)\le C_4(m^a+\log m),\quad S_j\ge c_4m^e\ (j\in D),
+ \quad \tau\ge c_4 L,\quad H(w_i)\le C_4\ (i\in I)\\
+ \Longrightarrow\qquad |f|\le C m^{-\theta}
+ \end{gathered}
+\end{equation}
+である．ここで $C_4,c_4>0$ は固定し，
+$\theta>0$ は $b-a,\ \beta/8,\ \beta(e-c),\ \beta/4$ の最小値より小さく取る．
+指数の選択肢は有限個なので共通の $\theta$ が使える．
+
+\emph{中心での座標と楕円性．}
+$\eta=\min(1,\|F(p)\|)$ とする．$i\in I$ の $w_i$ はそのままとし，
+$r\in T\setminus(I\cup\{k\})$ では
+$X_r=\exp(-S_r(p)\zeta_r/2)$ とする．これらと $y'$ を合わせた
+独立変数を $(w,\zeta,y')$ と書き，中心での実部は全ての対数変数で $1$ とする．
+十分小さい固定 $c_5>0$ について中心の半径 $c_5\eta$ の多重円板上で
+\eqref{hd:qp-small} の条件が満たされる．
+実際，$s\exp(-s/4)$ の有界性より各独立アフィン座標の変化は
+$O(c_5\eta)$ である．$T$ 外の式は中心で零から固定値だけ離れ，
+$T\setminus J$ の $S_r$ は $O(m^a)$ である．
+従って $q_y$ 上で $\|F\|\ge c\eta$，$\rho(q_y)\le C(m^a+\log m)$ となる．
+$D$ の各深度の変化率は $O(c_5)$ で，その和は中心で
+$L-c_2 L$ 以下なので $\tau\ge c_2 L/2$ を保てる．
+これで枝が定義され，像でも $\|F\|\ge c\eta$ を得る．
+$F$ が小さいときに固定半径を主張していない．
+
+この座標で $\mu=\ii G_{\alpha\bar\lambda}dz^\alpha\wedge d\bar z^\lambda$ と書くと
+\begin{equation}\label{hd:qp-ell}
+ c\eta^2\,{\rm Id}\le G\le C\eta^{-2(n-1)}{\rm Id} .
+\end{equation}
+実際，$\omega_t\ge c h_0$ により，各像点の半径 $c'\eta$ の actual 球では
+$\|F\|\ge c''\eta$ であり，全ての $X_j$ が非零となる．
+また $j\in T$ に対して $|X_j|<1$ を保てる．
+従って \cref{hd:coarse} の球上の計算から $|d\log S_j|_{g_t}\le C/\eta$ であり，
+$y'$ の射影座標評価と合わせて下界が得られる．
+一方，留数表示で $T\setminus J$ の各 $dX_r$ を $d\log X_r$ に替えると
+$\prod_{r\in T\setminus J}|X_r|^{-2}$ が相殺される．
+$S_k\asymp L$，$r\in T\setminus\{k\}$ で $\alpha_r\asymp S_r(p)$ より
+\cref{hd:volume} と対数の Jacobian から $\det G\asymp1$ となり，上界が従う．
+
+\emph{内点の一階計量評価．}
+楕円定数への依存を明示するため，平坦背景での Calabi の計算を記す．
+半径 $r_0=c_6\eta$ の座標球で \eqref{hd:qp-ell} の下端と上端を
+$\lambda,\Lambda$ とする．平坦接続との差を
+$B^k_{ij}=G^{k\bar l}\partial_i G_{j\bar l}$ とし，
+$S=|B|_G^2$，$T_0=\tr_{\rm E}G$，$\Delta=\tr_\mu\ddc$ と書く．
+\[
+ \Delta S\ge |\nabla B|_G^2+|\bar\nabla B|_G^2-C_n S,
+ \qquad \Delta T_0\ge T_0+\lambda S .
+\]
+第一式では $\nabla_{\bar q}B^k_{ij}=-R^k{}_{j i\bar q}$，
+従って K\"ahler の Bianchi 恒等式より
+$G^{p\bar q}\nabla_p\nabla_{\bar q}B^k_{ij}=-\nabla_i{\rm Ric}^k_j=0$
+を用いた．ノルムの二階微分で逆順の共変微分を交換する項は，
+三つの添字に作用する Ricci の縮約であり $C_nS$ で抑えられる．
+第二式は $\partial_i\partial_{\bar j}\log\det G=G_{i\bar j}$ を展開して
+Euclid trace を取ったもので，正の二次項は $S$ の一つの下添字の縮約を
+$G^{-1}$ から $\mathrm{Id}$ に替えたものになる．
+半径半分で $1$，境界付近で零の固定形の cutoff $\chi$ について
+$|\partial\chi|_G^2+|\Delta\chi|\le C/(\lambda r_0^2)$ である．
+$|\partial S|_G\le\sqrt S(|\nabla B|_G+|\bar\nabla B|_G)$ と Young の不等式より
+\[
+ \Delta(\chi^2 S)\ge-C(1+1/(\lambda r_0^2))S .
+\]
+従って $A=C\lambda^{-1}(1+1/(\lambda r_0^2))$ を十分大きく取ると
+$\chi^2 S+A T_0$ は劣調和で，内球では $S\le nA\Lambda$ となる．
+特に Euclid 係数で
+\begin{equation}\label{hd:qp-C3}
+ |DG|\le C\Lambda^{3/2}\sqrt S\le C\eta^{-4n}.
+\end{equation}
+
+\emph{体積の差から係数への移行．}
+$u=\log\det G$ とする．$\zeta$ への座標変換の Jacobian は $w$ に依存しない．
+内球の各点においてその $w_i$ を $1$ に移すように
+$\lambda_i=1/\Re w_i$，$u_i=-\Im w_i/\Re w_i$ と定数を選ぶ．
+中心の位相を上で指定した範囲に取っているので，これらの定数は許容される．
+\eqref{hd:qp-small} と体積の変換則から
+\[
+ \left|u(w,\zeta,y')+2\sum_{i\in I}\log\Re w_i-u(\mathbf1,\zeta,y')\right|
+ \le C m^{-\theta}.
+\]
+ここで関数 $u(\mathbf1,\zeta,y')$ は大きい比較領域で定義でき，
+$w$ に依存しない．絶対値内の関数を中心で半径 $h_1<r_0/4$ の
+滑らかな単位質量の核で平均し，$\partial_{w_i}\partial_{\bar z^\lambda}$
+を核に移すと，その平均二階微分は $C m^{-\theta}h_1^{-2}$ 以下である．
+一方，平均前の同じ二階微分は $G$ から
+$\ddc(-2\sum_i\log\Re w_i)$ の行列を引いたものの $i,\bar\lambda$ 成分である．
+従って \eqref{hd:qp-C3} により中心で
+\[
+ \left|G_{i\bar\lambda}-\tfrac12\delta_{i\lambda}\right|
+ \le C\left(m^{-\theta}h_1^{-2}+h_1\eta^{-4n}\right)\qquad(i\in I).
+\]
+$\gamma_0=\theta/(100(n+1))$，$h_1=m^{-\theta/4}$ とし，
+ここで $\eta\ge m^{-\gamma_0}$ を課す．右辺は $O(m^{-\theta/5})$ である．
+この行の評価に $G^{-1}$ を掛け，\eqref{hd:qp-ell} を用いると，
+逆行列の $I$ ブロックは $2\,{\rm Id}+O(m^{-\theta/6})$ である．
+中心では $\partial\log S_i=dw_i/2$ で，
+$\ell_i-S_i=\ell_h$ とその微分は射影下界により有界だから，
+$\partial\log\ell_i$ への置換による誤差は $O(m^{-1})$ である．
+これで $\gamma=\theta/6$ として \eqref{hd:qp-gram} を得る．
+
+最大交叉の主張では $\|F\|$ は零から離れ，$k$ は最大の深度となる．
+$m$ を $m/2$ に替えて $I=J\setminus\{k\}$ に \eqref{hd:qp-gram} を適用する．
+$\ell_i-s_i$ は固定滑らかな関数なので，その微分の評価と同じ置換により
+$\partial\log s_i$ の複素 co-Gram に対しても同じ結論が得られる．
+これらが全余接空間の枠をなすことから逆行列を取れば \eqref{hd:qp-top} が従う．
+\end{proof}
+
+\subsection{混合管における冪評価の保存}
+
+\begin{proposition}\label{hd:quant-mixed}
+ある $\gamma>0$ と $C,m_*>0$ が存在し，
+$m_*\le m\le\sqrt L$，$m\le\ell_i(p)\le L/m$ $(i\in I)$ ならば
+\[
+ 2\left|\sum_{i\in I}b_i\frac{\partial\ell_i}{\ell_i}\right|_{\omega_t}^2(p)
+ \le (1+C m^{-\gamma})\sum_{i\in I}|b_i|^2
+\]
+が $X_t$ の全点で成り立つ．
+\end{proposition}
+\begin{proof}
+\Cref{hd:quant-pure} の $\|F\|$ の下限に現れる正の指数を $\gamma_0$ とし，
+$0<\lambda<\min(1,\gamma_0)$ を固定する．
+$\delta=m^{-\lambda}$ とする．$\|F\|\ge c\delta$ の範囲は
+$m$ を $m/3$ に替えて同命題を使える．以下では $c$ を十分小さい固定定数とし，
+$\|F(p)\|<c\delta$ とする．有限個の内側の mixed 座標域の一つを選べば
+$|z(p)|<\delta/2$ とできる．全ての $i\in I$ は局所方程式の因子である．
+
+\Cref{hd:gram} の証明でパラメータ依存を追う．$|b|=1$ とし，
+\[
+ \eta=\lambda/(10n),\quad \kappa=\sigma=m^{-\eta},\quad
+ H=\{i\le r:s_i(p)\ge3\kappa L\},\qquad
+ J=\{1,\ldots,r\}\setminus H
+\]
+と置く．$H$ は空でなく，$I\subset J$ である．
+同じ $a_i$，固定した小さい $B$ と $D,P,U,\Psi$ を用いる．
+$j\in J$ では $s_j\le4\kappa L$ なので \cref{hd:coarse} が使える．
+$s_j(p)$ が発散しなくても，内外の座標域に余裕があり $\sigma\to0$ なので，
+$D$ は外側の座標域の内部に入る．より正確には内側の半径 $r_0<1$ に対して
+$|x_j|\le r_0^{1-\sigma}$ を使い，粗評価には中間の座標域を使う．
+従って $U\le C_0$，$|\Delta P|\le C\sigma^{-2}$ である．
+特に $\chi$ の微分が現れる所で $s_i/(\kappa L)\le2$ なので，別の $\kappa^{-1}$
+の損失はない．
+
+$j\in J$ では $A_j,\alpha_j\asymp a_j$ であり，
+$h\in H$ では $c'\kappa L\le A_h,\alpha_h\le C L$ である．
+よって $|\Psi|\le C(1+|\log\kappa|)$．
+\Cref{hd:tiny-minors} の小行列式の下界には $A_i\le C a_i$ と
+$A_i\ge1$ しか必要なく，$u_i<\delta|t|$ なら $i\in H$ である．従って
+その式の定数は一様なままである．これに対し actual 体積の上界は
+\[
+ \omega_t^n\le C\kappa^{-2n}L^2\prod_{i=1}^r a_i^{-2}\,|\Omega|^2
+\]
+となる．ゆえに $\Delta\Psi\ge c'\kappa^2\delta^{-2/n}$ である．
+\Cref{hd:gram} の $W$ で $C_3$ を十分大きい固定定数倍の
+$\kappa^{-2}\sigma^{-2}$ に選べば，$\Delta W>0$ かつ
+\[
+ C_3\delta^{2/n}\sup_D|\Psi|
+ \le C m^{4\eta-2\lambda/n}(1+\log m)=O(m^{-\eta})
+\]
+となる．境界 $|z|=\delta$ では $\|F\|\ge c'\delta$，
+$m/3\le\ell_i\le3L/m$ $(i\in I)$ である．
+$m_*$ を大きくすると $c^\prime m^{-\lambda}\ge(m/3)^{-\gamma_0}$ なので，
+ここで \cref{hd:quant-pure} を適用できる．
+分母の変更による因子は $1+O(\sigma)$，枠の誤差は $O(1/m)$ なので，
+中心で所要上界を得る．
+\end{proof}

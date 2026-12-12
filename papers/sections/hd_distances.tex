@@ -16,95 +16,97 @@ $N$ 元集合 $J$ と $k\in J$ に対し
 さらに先まで訪れる立方体がある．同じ操作で時刻は真に進み，一度選んだ立方体は再び
 選ばれない．これで $d_\square$ はこのような折れ線の長さの下限でもある．
 
-\subsection{全曲線での距離下界}
+\subsection{切断幅を変えたときの距離下界}
 
-$m=R$，$M=L/R$，$S=\log(M/m)=R-2\log R$ として
+$b_0>1$ を十分大きい定数とし，$b_0\le b\le R/3$ とする．
+$K_R=RK$ に辺長 $R$ の内在距離 $d_R$ を入れ，
 \begin{equation}\label{hd:map}
- \Theta_t=(\Theta_{i,t})_{i=1}^d,\qquad
- \Theta_{i,t}=\left[\frac{\log(\ell_i/m)}{S}\right]_0^1,
- \qquad [a]_0^1=\max\{0,\min\{1,a\}\}
+ P_{b,i}=R\left[\frac{\log\ell_i-b}{R-2b}\right]_0^1,\qquad
+ P_b=(P_{b,i})_{i=1}^d,\quad
+ \Lambda_t=P_{b_0},\quad \Theta_t=R^{-1}P_{\log R}
 \end{equation}
-と置く．$L_i=0$ では $\Theta_{i,t}=1$ とする．
-零点の開近傍ではその座標は定数なので，固定 $t$ ごとに局所 Lipschitz である．
-全 $L_i\ne0$ のとき積方程式から $\sum_i\ell_i\ge L-C$ であり，
-十分小さい $|t|$ で少なくとも一つの座標が $1$ となる．
+と置く．ここで $[u]_0^1=\max(0,\min(1,u))$ であり，
+$L_i=0$ では $P_{b,i}=R$ とする．零点の近傍ではその座標は定数なので，
+固定した $t$ で局所 Lipschitz である．全 $L_i\ne0$ のとき
+積方程式から $\sum_i\ell_i\ge L-C$ であり，少なくとも一座標が $R$ となる．
 一般位置よりどの $N+1$ 本にも共通零点がなく，対応するノルムの二乗和には
-$\PP^N$ 上で正の下界がある．ゆえに $\ell_i>m$ は高々 $N$ 本であり，
-$\Theta_t(X_t)\subset K$ となる．
+$\PP^N$ 上で正の下界がある．従って $\ell_i>e^{b_0}$ は高々 $N$ 本であり，
+$P_b(X_t)\subset K_R$ となる．
 
-\Cref{hd:gram} を実係数に適用し，
-$|df|_{g_t}^2=2|\partial f|_{\omega_t}^2$ を用いると，
+同一点で $P_b$ と $\Lambda_t$ は一つの最大立方体に入る．実際，$b$ を大きくすると
+台は減少し，値 $R$ の座標集合は増大する．また $P_{b,i}$ と
+$\min(\log\ell_i,R)$ の差は高々 $b$ である．従って
+\begin{equation}\label{hd:width}
+ d_R(P_b,\Lambda_t)\le 2\sqrt N b,\qquad
+ \Lambda_{t,i}=\log\alpha_i+O(1)
+\end{equation}
+であり，後者は $\alpha_i=\min(\ell_i,L/2)+O(1)$ による．
+
+$b\to\infty$，$b=o(R)$ のとき，
+\cref{hd:gram} を $m=e^b,M=L/e^b$ と実係数に適用する．
+$|df|_{g_t}^2=2|\partial f|_{\omega_t}^2$ より，
 $m<\ell_i<M$ を満たす全添字について
 $v\mapsto(d\log\ell_i(v))_i$ の作用素ノルムは一様に $1+o(1)$ 以下である．
 絶対連続曲線に沿って，各座標の導関数はその定値集合上ほとんど至る所零であるから，
 切断値に等しい時刻も含めて
 \[
- |(\Theta_t\circ\gamma)'|_{\RR^d}
- \le \frac{1+o(1)}{S}\,|\gamma'|_{g_t}\qquad\text{a.e.}
+ |(P_b\circ\gamma)'|_{\RR^d}
+ \le (1+o(1))\frac{R}{R-2b}\,|\gamma'|_{g_t}\qquad\text{a.e.}
 \]
-となる．この Euclid 速度の積分は $K$ 内の道の長さであり，
+となる．この Euclid 速度の積分は $K_R$ 内の道の長さであり，
 全曲線について下限を取ると
 \begin{equation}\label{hd:lower}
- d_\square(\Theta_t x,\Theta_t y)
- \le (1+o(1))R^{-1}d_t(x,y)
+ d_R(P_b x,P_b y)\le(1+o(1))d_t(x,y)
 \end{equation}
-を得る．特に経路が source を通過する回数を制限していない．
+を得る．特に source を通過する回数を制限していない．
 
-\subsection{像の極限が一致する二点の接続}
+\subsection{切断幅を固定したときの接続}
 
 \begin{lemma}\label{hd:connector}
-任意の非零列 $t\to0$ と $p_t,q_t\in X_t$ について，
-$\Theta_t p_t,\Theta_t q_t\to w\in K$ なら $d_t(p_t,q_t)=o(R)$ である．
+各 $P_b$ は全射である．一様な定数 $C$ で，全点対に対し
+\[
+ d_t(p,q)\le C\left(1+\|\Lambda_t p-\Lambda_t q\|_\infty\right)
+\]
+が成り立つ．特に $\Lambda_t$ の各ファイバーは全空間の距離で直径が有界である．
 \end{lemma}
 
 \begin{proof}
-任意の部分列からさらに部分列を取って示せばよい．
-\Cref{hd:exit} により，各点を $o(R)$ の費用で $\|F\|\ge\delta>0$ の点へ移せる．
-\Cref{hd:lower} より像の極限は変わらない．以下，移した後の各点が
-$\PP^N$ 内で収束するとしてよい．$I=\supp w$ とし，
+まず $P_b$ の全射性を示す．最大立方体 $R Q_{J,k}$ とその任意の点 $v$ を取る．
+$D_J=\bigcap_{i\in J}H_i$ は一点で，その近傍で $\prod_{i\in J}x_i=t$ と書ける．
+$i\in J\setminus\{k\}$ の位相を固定し，$s_i=-\log|x_i|^2$ を独立変数にして
+$x_k=t/\prod_{i\ne k} x_i$ で補う（積は $J$ 内で取る）．目標深度を
 \[
- D_J^*=\left(\bigcap_{i\in J}\{L_i=0\}\right)
-  \setminus\left(\{F=0\}\cup\bigcup_{i\notin J}\{L_i=0\}\right)
+ u_i=\exp\big(b+(1-2b/R)v_i\big)\in[e^b,L/e^b]
+       \qquad (i\in J\setminus\{k\})
 \]
-と書く．まず一方の点列の極限を $a\in D_J^*$ とする．$I\subset J$ である．
-$a$ の近傍の pure NC 座標 $\prod_{i\in J}x_i=t$ と残余座標 $y$ を取り，
-$s_i=-\log|x_i|^2$，$\theta_i=\arg x_i$ とする．
-ここで $\sum_{i\in J}s_i=L$，$s_i\to\infty$ であり，$\ell_i=s_i+O(1)$ より
-\[
- R^{-1}\log s_i\longrightarrow w_i\qquad(i\in J).
-\]
-実際，$1\le s_i\le L$ での上下の切断と再規格化による差は
-$O(\log R/R)$ である．
+とする．固定した閉座標域で $|\ell_i-s_i|\le A$ となる $A$ を取る．
+$b_0$ を十分大きくすると $|s_i-u_i|\le A$ の箱全体で
+$s_k=L-\sum_{i\ne k}s_i\ge L/2$ となり，対応点はこの座標域内にある．
+$\ell_k>L/e^b$ で，$J$ の外では $\ell_i<e^b$ である．
+箱から自身への連続写像 $s\mapsto(u_i-(\ell_i(s)-s_i))_{i\ne k}$ の
+Brouwer 不動点を取れば，$\ell_i=u_i$ となるので $P_b=v$ を得る．
 
-この座標内の固定された少し小さい多重円板では
-\cref{hd:pure} によって
+次に $\|\Lambda_t p-\Lambda_t q\|_\infty\le1$ なら $d_t(p,q)\le C_1$
+となることを示す．反例列 $t\to0$，$d_t(p_t,q_t)\to\infty$ を仮定する．
+\Cref{hd:exit} により各点を費用 $1$ 以下で $\|F\|\ge\delta>0$ の点へ移す．
+\Cref{hd:heat} と \cref{hd:width} より各座標の変化は $O(1)$ である．
+移した両点列が $\PP^N$ 内で収束するように部分列を取る．
+超平面 $H_i$ が極限点を通る条件は $\Lambda_{t,i}\to\infty$ と同値なので，
+両極限点は同じ集合
+\[
+ D_I^*=\left(\bigcap_{i\in I}H_i\right)
+  \setminus\left(\{F=0\}\cup\bigcup_{i\notin I}H_i\right)
+\]
+に属する．それぞれの近傍で pure 座標 $\prod_{i\in I}x_i=t$ と
+残余座標 $y$ を取り，$s_i=-\log|x_i|^2$，$\theta_i=\arg x_i$ とする．
+$\sum_{i\in I}s_i=L$，$s_i\to\infty$ かつ $s_i=\ell_i+O(1)$ なので
+$\log s_i=\Lambda_{t,i}+O(1)$ である．従って両点列の対応する深度の比は上下有界である．
+\Cref{hd:pure} により
 \begin{equation}\label{hd:coarse-path}
  g_t\le C\left(|dy|^2+
-    \sum_{i\in J}\frac{ds_i^2+4d\theta_i^2}{s_i^2}\right)
+    \sum_{i\in I}\frac{ds_i^2+4d\theta_i^2}{s_i^2}\right).
 \end{equation}
-を使える．$k\in I$ を $w_k=1$ となるように選び，
-十分大きい固定の $A$ に対して
-\[
- s_i^*=\begin{cases}
- L^{w_i}/(2N)& (i\in I\setminus\{k\}),\\
- A & (i\in J\setminus I),
- \end{cases}
- \qquad
- s_k^*=L-\sum_{i\in J\setminus\{k\}}s_i^*
-\]
-とする．$s_k^*\ge L/3$ となり，全添字で
-$R^{-1}\log s_i^*\to w_i$ である．
-位相と残余座標を固定し，全深度を $s_i$ から $s_i^*$ へ同時に線形補間する．
-総和の条件を保ち，各深度は単調なので，費用は
-\[
- C\sum_{i\in J}|\log(s_i^*/s_i)|=o(R)
-\]
-以下である．残余座標と位相も同じ座標内で $O(1)$ の費用で調整できる．
-実際，$k$ 以外の位相をそれぞれ長さ $\pi$ 以下の弧で動かし，
-$k$ 番目を積条件から決めればよい．これで終点を $D_I^*$ の一点に
-収束させることができる．$J=I$ のときもこの議論が使える．
-
-両点列にこの操作を施す．$D_I^*$ は射影空間から有限個の真の代数的閉集合を
+$D_I^*$ は射影空間から有限個の真の代数的閉集合を
 除いたものであり，弧状連結である．実際，異なる二点を通る射影直線上で
 有限個の点を避ければよく，$|I|=N$ なら一点である．
 従って両極限を $D_I^*$ 内の固定された区分的滑らかな道で結べる．
@@ -114,70 +116,77 @@ $k$ 番目を積条件から決めればよい．これで終点を $D_I^*$ の�
 詳しくは，区間の始点に収束する点列の残余座標をまずその始点の残余座標に
 短い線分で合わせ，続いて道の残余座標をたどる．全 $i\in I$ の深度が発散するので，
 終点は指定した重なりの点に収束する．座標の切替えで $x_i$ は非零正則単元倍しか
-変わらず，$s_i$ の差は $O(1)$ である．従って全段階で
-$R^{-1}\log s_i\to w_i$ を保ち，\cref{hd:coarse-path} による総費用は $O(1)$ である．
-最後の共通座標で両点列の深度を線形補間し，位相と残余座標を合わせると，
-同じ計算で $o(R)$ の費用となる．
+変わらず，$s_i$ の差は $O(1)$ である．従って
+対応する深度の比は上下有界のままで，\cref{hd:coarse-path} による総費用は $O(1)$ である．
+最後の共通座標で両点の深度 $s_i,s_i'$ を同時に線形補間する．総和は $L$ に保たれ，
+各深度は単調なので，その費用は $C\sum_{i\in I}|\log(s_i'/s_i)|=O(1)$ 以下である．
+残余座標と位相の調整も有界な費用で済む．実際，一つを除く位相を各々長さ $\pi$
+以下の弧で動かし，残る位相は積条件で決めればよい．これは反例列に矛盾する．
+
+最後に $v,w\in K_R$，$E=\|v-w\|_\infty$ に対し $d_R(v,w)\le C E$ である．
+$E=R$ なら $K$ の有限直径から従う．$E<R$ なら両点の値 $R$ の座標は全て
+共通の台にある．共通の台の外を零とし，その内側ではいずれかの値が $R$ なら $R$，
+他は $v$ の値とした点を経由すれば，各々長さ $\sqrt N E$ 以下の二線分で結べる．
+この道を長さ $1$ 以下の $O(1+E)$ 本の小弧に分け，$\Lambda_t$ の全射性により
+各分点の逆像を選ぶ．指定した始終点とこれらに直前の評価を使えば主張を得る．
 \end{proof}
 
-\subsection{最大立方体内の線分と全域上界}
+\subsection{任意の発散距離での比較}
 
 \begin{lemma}\label{hd:segment}
-一つの最大閉立方体内の任意の固定二点 $p,q$ について，
-$\Theta_t a_t\to p$，$\Theta_t b_t\to q$ かつ
+$b\to\infty$，$b=o(R)$ とする．任意の最大立方体 $RQ_{J,k}$ 内の
+動く二点 $v,w$ に対し $a_t,c_t\in X_t$ が存在し，
 \[
- \limsup_{t\to0}R^{-1}d_t(a_t,b_t)\le |p-q|
+ d_R(P_b a_t,v)+d_R(P_b c_t,w)=o(1),\qquad
+ d_t(a_t,c_t)\le (1+o(1))|v-w| .
 \]
-となる $a_t,b_t\in X_t$ が存在する．
 \end{lemma}
-
 \begin{proof}
-まず $p,q$ を $Q_{J,k}$ の相対内部に取る．
-$D_J^*$ は一点であり，その近傍で $\prod_{i\in J}x_i=t$ と書ける．
-$\lambda\in[0,1]$ に対し $k$ 以外の $n$ 個の位相を固定し，
+\Cref{hd:connector} の全射性の証明と同じ座標を使う．
+$v,w$ を結ぶ線分 $v(\lambda)=(1-\lambda)v+\lambda w$ 上で
+$s_i(\lambda)=\exp(b+(1-2b/R)v_i(\lambda))$ とし，位相を固定する．
+$k$ 番目は積から決まる．$\ell_i=s_i+O(1)$ と $s_i\ge e^b$ により，
+$P_b$ での像は同じ立方体内で $v(\lambda)$ と一様に $O(e^{-b})$ しか違わない．
+$k$ 以外の自由深度は全て発散し $o(L)$ なので，\cref{hd:pure-sharp} により
 \[
- s_i(\lambda)=L^{(1-\lambda)p_i+\lambda q_i}\quad(i\in J\setminus\{k\}),
- \qquad x_k=t\Big/\prod_{i\in J\setminus\{k\}}x_i
+ g_t\le(1+o(1))\sum_{i\in J\setminus\{k\}}
+ \frac{ds_i^2+4d\theta_i^2}{s_i^2}
 \]
-として経路を取る．固定内部二点について，ある $c>0$ により
-$L^c\le s_i\le L^{1-c}$ が全区間で成り立つから，
-$s_k=L-\sum_{i\ne k,\ i\in J}s_i\sim L$ となり，
-この経路は十分小さい $|t|$ で座標の内部に入る．
-$\ell_i=s_i+O(1)$ より両端の像の極限はそれぞれ $p,q$ である．
-\Cref{hd:pure-sharp} より経路上で一様に
-\[
- g_t\le (1+o(1))\sum_{i\in J\setminus\{k\}}
-       \frac{ds_i^2+4d\theta_i^2}{s_i^2}.
-\]
-実際，一様性に反する点列も上の深度条件を満たす．
-$d\log s_i/d\lambda=R(q_i-p_i)$ なので，
-長さは $(1+o(1))R|q-p|$ 以下である．$p=q$ なら定値経路でよい．
+が全経路上一様に成立する．違反点列も同じ深度条件を満たすからである．
+$d\log s_i/d\lambda=(1-2b/R)(w_i-v_i)$ より長さの評価を得る．
+\end{proof}
 
-境界の点を含む場合は，同じ立方体の内部二点 $p_j,q_j$ を $p,q$ に近づける．
-固定 $j$ で上の証明を適用し，両端の像の誤差と正規化した長さの超過を
-$1/j$ 以下にする $|t|$ の閾値を選ぶ．閾値を単調に零へ下げてから
-$j=j(t)\to\infty$ と選べば結論を得る．
+\begin{theorem}\label{hd:large}
+$\Lambda_t$ は全射である．任意の $\eps>0$ に対し，定数 $C_\eps$ が存在し，
+十分小さい全ての非零 $t$ と全点対について
+\[
+ |d_t(x,y)-D_t(x,y)|\le\eps D_t(x,y)+C_\eps,\qquad
+ D_t(x,y)=d_R(\Lambda_t x,\Lambda_t y).
+\]
+従って二距離の一方が発散する任意の列で，両者の比は $1$ に収束する．
+\end{theorem}
+\begin{proof}
+\Cref{hd:connector} より $D=D_t(x,y)\to\infty$ の列を考えれば十分である．
+実際，不等式に違反する列を $C_\eps\to\infty$ として取れば $D\to\infty$ である．
+$D=O(R)$ より $b=\sqrt D$ は $b=o(R)$ を満たす．
+\Cref{hd:width,hd:lower} から $D\le(1+o(1))d_t(x,y)+O(b)$ となる．
+逆に $\Lambda_t x$ と $\Lambda_t y$ を結ぶ長さ $D+1$ 以下の折れ線を取る．
+本節冒頭の操作で線分数は最大立方体の個数以下にできる．
+各線分に \cref{hd:segment} を使い，隣接線分の対応する端点同士と
+両端の指定点との間を結ぶ．これらの接続では \cref{hd:width} より
+$\Lambda_t$ の像の距離が $O(b)$ なので，\cref{hd:connector} から
+総費用も $O(b)$ である．従って $d_t(x,y)\le(1+o(1))(D+1)+O(b)$ となる．
+$b=o(D)$ により結論を得る．
 \end{proof}
 
 \begin{proof}[\Cref{hd:main} の距離収束の証明]
-\Cref{hd:segment} を $p=q$ に適用し，$K$ の任意の固定有限ネットを使うと，
-$\Theta_t(X_t)$ と $K$ の Hausdorff 距離は零へ行く．
-任意の列 $t\to0$ と $x_t,y_t\in X_t$ に対し，部分列を取って
-$\Theta_t x_t\to p$，$\Theta_t y_t\to q$ とする．
-固定した $\eps>0$ に対して，$p$ から $q$ へ各線分が一つの最大閉立方体に入る
-長さ $d_\square(p,q)+\eps$ 以下の有限折れ線を選ぶ．
-各線分に \cref{hd:segment} を適用する．隣接する二本の対応する端点，
-および最初と最後の端点と指定点 $x_t,y_t$ は，
-それぞれ像の極限が一致する．\Cref{hd:connector} によりこれらを合計 $o(R)$ で結べる．
-従って
-\[
- \limsup_{t\to0} R^{-1}d_t(x_t,y_t)\le d_\square(p,q)+\eps
-\]
-がこの部分列上で成り立つ．$\eps\downarrow0$ とし，\cref{hd:lower} と合わせる．
-一様収束に反する点対の列にも同じ部分列論法を適用できるので
+\Cref{hd:large} の評価を $R$ で割り，$D_t/R\le\diam K$ を用いる．
+\Cref{hd:width} より $\Lambda_t/R$ を $\Theta_t$ に替える誤差は
+$O(\log R/R)$ なので，$t\to0$ の後で $\eps\downarrow0$ とすると
 \[
  \sup_{x,y\in X_t}
  \left|R^{-1}d_t(x,y)-d_\square(\Theta_t x,\Theta_t y)\right|\longrightarrow0 .
 \]
-これと稠密性が，非零複素パラメータ全体について主張した Gromov--Hausdorff 収束を与える．
+\Cref{hd:connector} の証明で示した $\Theta_t$ の全射性と合わせると，
+非零複素パラメータ全体について主張した Gromov--Hausdorff 収束が従う．
 \end{proof}
