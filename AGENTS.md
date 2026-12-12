@@ -1,7 +1,14 @@
 # kaehler-einstein-degeneration — 研究・保存指示
-2026-11-23 / v1.12（研究資料v1.30、Part IV v1.17・Part V v1.10）
+2026-12-12 / v1.13（研究資料v1.31、Part IV v1.17・Part V v1.10）
 
-## 公表計画の実行
+## 新規研究の最優先課題と自走の規則
+
+- Part V の `conj:higher-dimensional-limit` の任意次元・固定次数での無条件証明を最優先とする。複素次元3の6次超曲面は一般化の試験例であり、次元固有と確定した課題は原則として優先しない。主予想・実行順序・達成基準は `00_research_plan.md` 冒頭、技術的着手先は `research/notes.md`、Cloud実行手順は `research/cloud-codex.md`。
+- 本repoが高次元 actual KE–GH の証明の正本。曲面repoと固定SNC repoを参照するが、それぞれの成果・証明・公表計画の正本を維持する。高次元GHとKE–Lagrangian同時実現を分ける。CP/PBE/TCの全検証・局所完全漸近・曲面の公表作業を高次元GHの必須条件にしない。
+- 作業は具体的な未解決補題の証明、反例探索、文献調査、必要な計算へ進める。実行可能な間は次の未解決課題へ進み、計画を書いただけで停止しない。失敗した方法は本質的な障害を現行ノートへ統合し代替経路を試す。定理の仮定と量化、actual metric と模型、全域と保護領域の区別を維持する。
+- 数学的な区切りで、前回の成功pushから約15分を目安に現行資料を通常コミットで main に保存する。実行・認証制約で止まる場合は得た成果と次の着手方法を明記する。無期限の実行や自動再起動を保証する指示ではない。変更がなければ空コミット不要。
+
+## 既存成果の独立した公表計画の実行
 
 - 最上位の目的は数学的価値の最大化。現在の公表計画と担当作業は `00_research_plan.md` 冒頭に置く。中心結果の正確性・新規性・読者の検証可能性を優先し、既存の論文順や任意保持集合へのatlas拡張・条件付き解析packageの完成を他の成果の公表条件にしない。
 - 計画をmainへ保存した後、証明・先行研究比較・原稿整理を実行し、実際の点検範囲と残る課題を現行資料へ反映する。計画を書いただけで研究完了とはしない。
@@ -36,7 +43,7 @@
 - `simplex:prop:boundary-floor-sharpness` は固定したexact深度座標と既定のcomplete simplex模型k_Lに対するO(1/m)の最適性である。固定facet shiftを模型へ吸収した後の改善、座標不変の最適性、compact射影的退化族での下限を結論しない。Balancedの正確例と正規化単体の境界へ向かう例を区別する。Zhangの固定normalized compact集合での全phase比較、Ruanの全域coarse比較とtorus-averageへの定量比較を既存成果として認め、canonical simplexへの全深度比一様小誤差・局所境界入力と比較する。
 - Localized Chern–Luの `coarse:eq:localized-chern-lu-radius` と `neck:cor:shrinking-buffer-circle` を用いる際は、actual計量の球半径σを別に確保する。長さ評価C(1+σ⁻¹)/mから、mσ→∞又はRで正規化したRmσ→∞を検査する。この条件付き系をbuffer存在、full tensor比較、flow生存へ格上げしない。
 - 固定endの最小解析入力は `pair:prop:fixed-end-transfer` の固定collarのlog-density収束と極限成分のradial derivativeに分ける。Volume frame変更時には `pair:rem:normal-frame-winding` のnormal windingと残余閉periodを確認する。これらや遅い対角選択をmoving neckのtensor比較・bufferの存在証明と読み替えない。曲面側の `ke:global-volume-measure` を引用するときは確率体積、同じ射影、成分頂点の等重み原子測度と全cubical計量空間を区別し、確認した版・保存commitを明記する。
-- 優先順は、共有する局所入力の仮定・量化の照合、曲面の大域証明の利用箇所の監査、シリーズ総説とIntroductionの同期、公表前の一次文献比較。実質的な訂正は利用側にも反映してからhubを更新し、三次元研究は独立した未完成の課題として保持する。
+- 既存曲面成果の公表作業では、共有局所入力の仮定・量化、曲面大域証明の利用箇所、総説とIntroduction、一次文献比較の順に確認する。新規研究では冒頭の任意次元GHを最優先とする。実質的な訂正は利用側にも反映してからhubを更新し、高次元GHと三次元Lagrangian同時実現を区別する。
 
 - `coarse:lem:small-volume-tensor` はSavin H1/H2/H4への帰着を実対称4×4 HessianからHermitian 2×2 Hessianへの写像で確認する。半正定値増分Pに対するtr_C ℋ(P)=tr_R P/4と、determinantの局所一様楕円性を用いる。記号と符号は混合成分の微分順序に合わせ、H3を追加仮定しない。原稿内の確認を全局所解析の形式検証と混同しない。
 

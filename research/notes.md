@@ -1,6 +1,28 @@
 # 研究ノート：一般型超曲面のKE退化
 
-更新：2026-11-23 / v1.30（Part IV本文はv1.17、Part V本文はv1.10）
+更新：2026-12-12 / v1.31（Part IV本文はv1.17、Part V本文はv1.10）
+
+## 任意次元 actual GH：証明の入口と未解決箇所
+
+本節は新規研究の技術的な着手先であり、証明の追加ではない。主予想と優先順は [研究方針](../00_research_plan.md) の冒頭を正本とする。複素次元 n=N−1、次数 d≥N+2、L=−log|t|²、R=log L に統一する。既存の定理は実際の利用前に仮定・規格化・参照版を確認し、参照版を変更しただけで証明監査済みとしない。
+
+| 入力・研究課題 | 現行の証明・着手先 | 状態と次に確認すること |
+| --- | --- | --- |
+| Pure NC の cap | Part IV `eq:high-dimensional-pure-NC-determinant` と `coarse:cor:degree-d-volume-lower` | 任意次元 pure NC radial determinant は既存証明あり。全域の曲率/frame 吸収、mixed source、残余方向の minor を点検し actual 体積下界への接続を証明する。 |
+| Complete simplex | Part IV `coarse:lem:simplex-model`、`coarse:thm:boundary-to-triple`、`simplex:prop:dominant-product`、`simplex:cor:active-cogram` | 現行 actual 定理は曲面。最大交叉の全 phase・全深度比に一様な境界比較を一般化し、複数 active covectors の co-Gram の係数1を得る。正次元残余因子は別に扱う。 |
+| Mixed source | Part IV `eq:mixed-source-higher-stratum`、曲面の `ke:source-tube-potential`、`ke:source-arm-uniform-tensor`、`ke:source-all-moment-exit` | r≥3 未完成。各 local stratum の cap minors と canonical residue、上下体積障壁、深さ方向の scalar/multi-active 比較、退出費用を個別に定式化する。 |
+| 固定残余 | [Part I](https://github.com/uedakazushi/multiscale-kaehler-einstein) の `lem:SNC-compatible-collars`、`lem:RZ-collar-tensor` | 任意次元固定 SNC の結果を利用可能。固定残余 compact から t 一様の moving chart への移行は未証明。遅い対角選択と固定基点予算を分離する。 |
+| 大域距離 | Part V `thm:abstract-pruning` と曲面 `ke:global-ambient-lower`、`ke:global-ambient-upper`、`ke:global-metric-realization` | 抽象距離定理および曲面直接証明は既存。高次元の解析入力・全域 raw map・短い connector は未完成。GH のための最小十分条件を再抽出する。 |
+
+### 最初の技術的検証
+
+- 一般位置の6平面の交叉は6個の P³、15個の P²、20個の P¹、15個の四重交叉点。一般 F_6 の source は二重交叉 P² 上の滑らかな6次曲線（種数10）、三重交叉 P¹ 上の横断的な6点（計120点）、四重交叉では空。Pure NC と source 模型の出現域を分ける。一般 N の stratum 上では source が残余座標の一つとなる局所模型 x_1⋯x_r=tz を扱う。
+- 最初の具体的な証明課題は、一般 r の cap Hessian を mixed source chart で canonical residue に対して展開し、全 cap 深度 regime の determinant lower を確認すること。曲面 r=2 の既存証明の仮定を再利用し、r=3 の計算を一般 r の minor identity へ結び付ける。候補障壁が失敗するなら具体的な深度列と退化する minor を示す。Pure NC の同時小深度に関する積条件を mixed source にそのまま用いない。
+- Sharp co-Gram は各 covector の norm 上界だけでは得られない。最大交叉の independent active coordinates に対する行列不等式と、残余・source を含む全域への伝播を分ける。Volume bound だけから tensor 比較を主張しない。Savin 適用時は模型の正規化 cover での楕円性・局所小 potential・定数を先に確保する。
+- Upper bound は target の cell gallery の端点を結ぶ actual ambient path と短い同一値/近似値 connector を区別する。Bounded core は O(1) に限らず、GH のために十分な o(R) の予算も検討する。保護領域外の shortcut は lower bound の別問題である。
+- 全域 GH が得られた場合、固定成分の体積と total canonical volume の一致から同じ近似写像の測度極限を検討する。中間尺度は大域歪みの吸収条件を明示する。Lagrangian 同時実現はこの研究の先行条件ではない。
+
+参照先の曲面解析は [ke-dependencies.md](https://github.com/uedakazushi/surface-lagrangian-torus-fibration/blob/main/research/ke-dependencies.md) と各定理の分割節、固定SNCの正本はPart I。既存引用pinを保持する。今回の方針整備時にPart IV/Vの高次元節と曲面依存表を読んだが、新しい解析証明・全既存証明の再監査・組版・計算は行っていない。
 
 ## Savin の最小仮定と実・複素Hessianの対応
 

@@ -1,10 +1,34 @@
 # 現行研究方針：一般型超曲面の負Kähler–Einstein退化
 
-更新：2026-11-23 / v1.30・現行研究方針（Part IV v1.17、Part V v1.10）
+更新：2026-12-12 / v1.31・現行研究方針（Part IV v1.17、Part V v1.10；数学本文は今回変更なし）
 
-## 公表に向けた実行計画
+## 最優先の研究目標：任意次元の actual KE–GH 極限
 
-数学的重要性、新規性、理解の深化、応用可能性、正確性、読者による検証、実現可能性を総合し、研究全体の価値を最大化する。[三研究の公表計画](https://github.com/uedakazushi/surface-lagrangian-torus-fibration/blob/main/00_research_plan.md)に従い、本repoでは曲面P0を支える無条件の局所解析をPart IVの中心に置く。CP/PBE/TCの解決を局所成果の公表条件にしない。
+**新規研究資源は高次元のGH極限予想の解決に最優先で配分する。** 曲面で得た成果とその公表準備は維持するが、曲面固有の補題の精密化や既存証明の反復監査を本研究の中心に戻さない。三研究の公表計画と高次元の新規研究計画は独立した達成基準を持つ。誤りが見つかれば依存する成果を訂正する。
+
+### 主予想と達成基準
+
+Part V の `conj:higher-dimensional-limit` を主予想とする。複素次元 n≥2、固定次数 d≥n+3、一般位置の d 超平面と全交叉 strata に横断的な十分一般の F_d に対し、X_t={∏ L_i+tF_d=0}⊂P^{n+1}、Ric(ω_t)=−ω_t、R_t=log(−log|t|²) とする。十分小さい非零の複素 t 全体で (X_t,R_t^{-2}g_t) が C_{d,n+1}={w∈[0,1]^d:max w_i=1, |supp w|≤n+1} の単位 Euclidean cubes を貼った内在距離へ GH 収束することを、追加の未証明解析 package なしに証明する。必要なら局所模型に応じて予想・一般性条件を検証し修正する。次数・次元に一様な定数や有効 t 速度は初期達成基準としない。
+
+第一の達成基準は、actual ambient 距離に対する全域 GH 近似（または同値な correspondence）の歪みと稠密性を示すこと。局所・protected 距離、固定 compact 収束、補助 Kähler 計量の極限、体積収束だけでは達成としない。複素次元3・次数6を最初の非自明な試験例とするが、常に任意次元への拡張可能性を検査する。次元固有と確定した結果の追究は原則として後回しにし、一般補題・反例・障害へ接続するものを優先する。
+
+### 実行順序（具体的な依存と検証課題は research/notes.md）
+
+1. 曲面の直接 scalar/portal 経路と Part V の抽象 pruning–transport を読み、GH に必要な最小の上界・下界・connector 条件を任意次元で定式化する。曲面の証明から次元非依存部分と曲面固有部分を分離する。必要なら GH 近似を Lagrangian 射影と独立に構成する。
+2. Pure NC 模型 x_1⋯x_r=t の既存行列式評価を出発点に、任意次元の global capped density、complete simplex の境界比較、active co-Gram を必要な範囲で研究する。最大交叉と正次元残余因子のケースを分離し、固定境界入力の成立・全位相・定数の一様性を点検する。
+3. Mixed source 模型 x_1⋯x_r=tz を重点的に研究する。まず r=3、複素次元3の xyz=tw を検証し、r=2 の曲面 source と任意 r の機構を統一する。体積障壁、sharp scalar/multi-active 評価、source からの短い退出と connector を分け、全 tensor の精密漸近を要求し過ぎない。Pure NC と mixed source の全域被覆・移行域を明示する。1–3 は依存に応じて並行し、具体的な証明・反例を作る。
+4. 任意次元の global no-shortcut と endpoint/portal 上界を統合する。元の CP/PBE/TC の全検証は一つの方法に過ぎず、より弱い十分条件や別経路を優先する。固定段階→t の閾値→遅い対角選択の量化を保つ。主予想の達成条件を一つずつ閉じる。
+5. GH の証明と整合する確率体積極限（等重み成分頂点を候補とする）、直径と有限複体の距離幾何、許容中間尺度の pointed GH を研究する。全ての中間尺度や作用座標の極限を既存の大域歪みだけから主張しない。Actual KE–Lagrangian fibration の同時実現は後続の独立課題とし、GH の完成条件から外す。
+
+毎回、最も進展が見込める未解決補題を選び、証明、反例、一次文献調査、必要な計算を実行する。計画・条件付き帰着だけで完了としない。先行研究により主予想が既知と判明した場合は具体的な出典と範囲を確認し、真の未解決・新規部分へ研究を振り替える。成果・障害は現行ノートと原稿へ統合する。初期の証明・実行手順は [Cloud Codex](research/cloud-codex.md)。
+
+### 現時点の状態
+
+Part IV `eq:high-dimensional-pure-NC-determinant` の pure NC 行列式評価、固定 SNC 対の Part I、Part V の抽象距離定理は既存の原稿に証明がある。任意次元の mixed source を含む global capped density、全深度比一様比較、sharp multi-active co-Gram、短い connector と大域 GH の解析的適用は未完成。曲面の直接 GH 証明を高次元の証明と読み替えない。本方針更新では既存の数学的主張の状態を変更しない。
+
+## 曲面と既存局所成果の独立した公表計画
+
+数学的重要性、新規性、理解の深化、応用可能性、正確性、読者による検証、実現可能性を総合し、研究全体の価値を最大化する。[三研究の公表計画](https://github.com/uedakazushi/surface-lagrangian-torus-fibration/blob/main/00_research_plan.md)に従い、本repoでは曲面P0を支える無条件の局所解析をPart IVの中心に置く。CP/PBE/TCの解決を局所成果の公表条件にしない。以下の公表作業は維持するが、高次元の新規研究に先立つ必須作業ではない。
 
 1. Exact triple領域、各固定parameterの滑らかなradial閉包と全phase quotient、固定faceの一様密度下界を入力とする局所安定性定理 `coarse:thm:boundary-to-triple` を抽出した。境界上界にparameter一様性が不要であることを証明の向きとともに明示し、全平面退化への適用を `coarse:thm:full-triple-tensor` に分けた。証明は一回だけ掲載する。
 2. 題名・abstract・主結果を、局所安定性、complete simplexと閉corner、source-free neckと固定end、条件付きexterior/PBEの順に整理した。条件付き結果と必要な証明も保持する。
@@ -31,9 +55,9 @@ Part IV v1.15は、complete simplexの最小存在入力と直接証明を保持
 
 **Actual bufferの半径と円周収縮。** `coarse:lem:localized-chern-lu` は、actual球の半径σとtargetの負曲率κに対して tr_g(F*h)≤C_n κ⁻¹(1+σ⁻²)を与える。正則写像のrank低下、潰れたinjectivity radius、targetの非完備性を許す。`neck:cor:shrinking-buffer-circle` はrank-one下界と体積上界を組み合わせ、normal深度m=min(s,M−s)に対しlength≤C(1+σ⁻¹)/mを得る。0<σ≤1ならmσ→∞が非正規化の収縮、Rmσ→∞がRで割った収縮の十分条件となる。半径は別の幾何的議論で確保する入力であり、bufferの存在、全tensor比較、Moser flow生存、CP/PBE/TCは証明しない。証明は距離cutoffの勾配・Laplacian bounds、正の最大点、mixed coefficientsを含むdeterminant比較を明記する。これは古典的なSchwarz評価の定量的帰結であり、新しいSchwarz lemmaとしての優先権は主張しない。
 
-## 研究固有の目標
+## 既存の曲面解析・公表目標
 
-固定次数d≥5の一般型曲面の全平面退化について、actual KE計量の局所一様解析と、それを大域的な径尺度の極限へ接続するための正確な入力を整える。本稿には全深部三重点のtensor比較、全閉cornerの局所GH収縮、source-freeな固定compact baseの正則normal action・canonical primitive・共通moment intervalの証明がある。全曲面のGH極限とactual Lagrangian射影による実現には曲面repoに別の直接scalar/portal証明があるため、その共有局所入力と量化の接続を最優先で監査する。五次ではさらに `ke:quintic-simultaneous-realization` が、初期marked source葉と全保持近傍を選ぶ範囲で、一つのactual射影に作用atlasとGH実現を同時に与える。六次では別の `ke:sextic-simultaneous-realization` が標準等重みについて同じ三結論を与える。本repoの(CP)/(PBE)/(TC)という強い解析package、Part IIIの(H_loc)/(H_anc)は未解決のまま残る。高次元のmixed source–higher-stratum modelsは後続課題とする。
+固定次数d≥5の一般型曲面の全平面退化について、actual KE計量の局所一様解析と、それを大域的な径尺度の極限へ接続するための正確な入力を整える。本稿には全深部三重点のtensor比較、全閉cornerの局所GH収縮、source-freeな固定compact baseの正則normal action・canonical primitive・共通moment intervalの証明がある。全曲面のGH極限とactual Lagrangian射影による実現には曲面repoに別の直接scalar/portal証明があるため、その共有局所入力と量化の接続を最優先で監査する。五次ではさらに `ke:quintic-simultaneous-realization` が、初期marked source葉と全保持近傍を選ぶ範囲で、一つのactual射影に作用atlasとGH実現を同時に与える。六次では別の `ke:sextic-simultaneous-realization` が標準等重みについて同じ三結論を与える。本repoの(CP)/(PBE)/(TC)という強い解析package、Part IIIの(H_loc)/(H_anc)は未解決のまま残る。高次元のmixed source–higher-stratum modelsは冒頭の最優先研究目標として扱う。
 
 曲面側 `ke:global-volume-measure` は、確率体積を同じGH近似写像およびLagrangian射影で押し出したとき、各成分頂点に重み1/dを置く弱極限を与える。固定成分体積の交点数、固定compact収束と既存全域値比較を用い、moving neckの体積漸近を追加仮定しない。極限測度の台は成分頂点である一方、計量極限は辺とsquareを含む全cubical空間である。証明正本の確認保存版（改訂46）は曲面repoの `46e128e47bd536e577afad24641d6461fe6169e8` である。
 
@@ -176,13 +200,15 @@ Core側は `ke:anchor-liouville-actions`、`ke:anchor-stokes-budget` と `ke:act
 
 **六次の標準Petersen同時実現。** 曲面現行保存版（改訂46）の `ke:petersen-full-moment` と `ke:sextic-simultaneous-realization` は、六つの標準Petersen系の一つ、等重みw_i,j=2/5、各二重線のsource配分(1,1,1,1;2)を固定し、初期source葉を構成中に選ぶ範囲で、同じactual射影に作用atlas・全域GH実現・確率体積極限を与える。内部二端cutの累積位置はbalanced separatorとthin blockで調整し、正marginの後に中央parameterをfreezeしてからfull source annuliを固定する。Core domain・primitiveは先に固定し、anchor葉は全moment構成後に選ぶ。現在の同期では定理の仮定・結論、全開接着・相対GHへの接続を実読し、曲面側の指定独立点検の記録を確認した。全六次証明の新たな包括監査ではない。任意の非等重み、先指定された大きいsource近傍、t方向に滑らかなfibration族、atlasのparameter極限とHessian性は含まない。
 
-## 次の課題
+## 曲面・既存成果の公表に関する次の課題
+
+高次元の新規研究の着手順序は冒頭の主予想の計画を正本とする。以下は並行または後続の公表課題であり、高次元研究の開始条件ではない。
 
 1. 現在の局所安定性と最適性の公表へ向け、指定一次比較と主張範囲を整理する。固定深度座標でのO(1/m)の最適性を踏まえたfacet shiftの選択条件と補正済み模型への剰余の改善は、独立の後続課題とし、公表条件にしない。一般の境界入力が三つの定数shiftだけで記述できるとは仮定しない。Zhangの固定normalized compact集合、Ruanの全域coarse・torus-average比較との違いを保ち、CY1982原文取得と先行比較を続ける。既存のcapped-volume/full-triple/fixed-end監査を一律に反復せず、曲面の固定stage bufferと全域scalar/portal経路の依存を保持する。
 2. 五次の全moment・同時実現を公表範囲に組み込み、有限両端条件、source wallと全tail、初期選択からの二構成、全開overlapの依存を保つ。六次の標準等重みPetersen targetsは曲面現行保存版（改訂46）で全moment・両anchor・全open接着まで証明されている。その仮定と依存の公表上の明確化を優先する。任意に追加した保持annuli・大きいsource tailsの相対可解性も別に検査する。五次の初期葉を選ぶ存在を任意既固定P0への変更へ広げない。既存の共有解析・K2/K3/K5監査を全外部入力の包括的再監査と扱わない。
 3. 曲面改訂38の四型分類は既存P0と有限targetの帰結として保持し、適用する中間尺度でR_t ε_t/a_t→0を確認する。成分錐の頂点を指定する場合はtarget変位も尺度予算へ入れる。Part Iの固定空間の全中心一様性、raw/probability face mass、metric linkと標識付きincidence、Abel極限と有理型延長の入力を使い分け、未確認の退化族への適用は具体的な定理と量化へ戻って点検する。
 4. 独立の解析課題としてsourceを含むexteriorの(TC)_5、(PBE)_dのquantitative terminal trivialization・protected rectangular inclusion・uniform comparison・two-metric escape、および(CP)_dのconnectorsを検証する。固定baseの定理を任意速度のmoving領域へ拡張せず、bounded densityをtensor比較へ読み替えない。これらの強いpackageの解決を曲面global結果の完成条件へ戻さない。
-5. 高次元mixed source modelsと一般のsecondary completionは、現在の固定次数曲面の公表準備と別の優先順位で扱う。
+5. 一般のsecondary completionは独立課題とする。高次元mixed source modelsは冒頭の優先研究へ集約する。
 
 ## 保存・検証
 
