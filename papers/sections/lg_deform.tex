@@ -1,0 +1,237 @@
+% !TeX root = ../ke-lagrangian-realization.tex
+\section{明示模型からの収縮移送と境界から加わる領域}\label{lg:deform-section}
+
+\Cref{lg:cone-domain} の錐を使う場合，先端の全逆像について
+有限の等方的層状化を別に証明する必要がある．
+ここでは actual 側の先端の構造を使わずに，明示的な形式での
+内部の問題と変形中の境界の問題に分離する．
+
+\subsection{全変形に共通の moment と外向き性}
+$s_j$ は引き続き法線深度である．変形時刻を $u\in[0,1]$ とし，
+\[
+ A_j^0=A_0-\log(|x_j|^2+|t|),\qquad
+ U^0=2\log L-2\sum_{j\in J}\log A_j^0+H,\qquad
+ U^1=\bar U+T_w ,
+\]
+\[
+ U^u=(1-u)U^0+u U^1,\qquad
+ \lambda^u=d^c U^u,\qquad \omega^u=d\lambda^u
+\]
+とする．$A_0>1$ は固定する．$U^0$ は滑らかな狭義多重劣調和関数である．
+実際，各 $-\log A_j^0$ は一変数で狭義多重劣調和であり，
+$\ddc H=(\sum w_\alpha)\omega_{\FS}|_{Y_J}>0$ である．
+ここでの模型に actual 計量との両側比較は課していない．
+
+$\mu^u$ は $\lambda^u$ から取る法線 moment，$q^u$ はその最小値零の表示とする．
+$\mu=[q]\in P_M$ に対し，\cref{lg:branch} と同じように
+$\mu^u=\mu$ の軌道上で
+\[
+ \Psi^u_\mu=U^u+\frac1{2\pi}\sum_{q_j>0}q_j s_j
+               -2\log L+2\sum_j\log\tau_j
+\]
+を評価する．$\mathcal K_u$ を $\mu^u\in P_M$，$\Psi^u_{\mu^u}\le c_B$
+の全軌道の合併，$\mathcal N_u$ をそのうち等号の部分とする．
+ここでは $s_j\ge2M$，$y\in W_B$ の範囲を使う．
+
+\begin{lemma}\label{lg:model-uniform}
+パラメータを \cref{lg:residues} の順に取り，必要なら $\delta$ を小さくする．
+全時刻に対し \cref{lg:block,lg:branch} の軌道と被覆の結論，後述する値の式
+\eqref{lg:u-value} と微分評価 \eqref{lg:escape-derivative} は同時に成立する．
+$\mathcal K_u$ は $s_j>2M$，$y\in W_B$ に厳密に含まれ，
+時刻を含めた合併はコンパクトである．
+\end{lemma}
+\begin{proof}
+$A_j^0\asymp\min(s_j,L)$，かつ
+$\sum_{\alpha\notin J}\log\sigma_\alpha=O(\log B)$ である．
+値の式については $U^0$ には残余の $-2\sum\log\sigma_\alpha$ がないため，
+正確には変形版の式は
+\begin{equation}\label{lg:u-value}
+ \Psi^u_\mu=H-2u\sum_{\alpha\notin J}\log\sigma_\alpha+O(1)
+\end{equation}
+である．以下，値の式はこの意味で用いる．
+法線割線では $H$ と残余の対数項は消え，$U^u$ は全時刻に一様に
+同じ差の評価を持つ．従って \cref{lg:moment,lg:block} の証明から
+各 $(u,\mu,y)$ に一意な軌道を得る．
+零座標に関する割算と陰関数定理には不変 Kähler 性だけを使ったので，
+\cref{lg:branch} の証明も時刻を滑らかなパラメータとして通る．
+$\delta+M/L\le1/(4r)$ とすれば同じ試験深度が使え，
+\eqref{lg:u-value} を得る．微分には \cref{lg:residues} と同じ持上げを用い，
+$U^0$ の $x_k$ に関する対数微分が $O(1/M)$，
+$V_\alpha H=w_\alpha+O(|v_\alpha|)$ であることを使う．
+よって微分の式はそのまま成立し，$\partial W_B$ は共通の切断の外側にある．
+コンパクト性は \cref{lg:horizontal-flow} の零延長による同時連続性と
+法線の境界での厳密な不等式から従う．
+\end{proof}
+
+\subsection{模型で同じ葉を全 moment に使うための条件}
+
+\begin{proposition}\label{lg:profile}
+$B,M$ を固定し，十分小さい $t$ を取る．$W_B\setminus\{f=0\}$ 上で
+模型の還元形式は
+\[
+ \omega^0_\mu=(d-N-1)\omega_{\FS}
+       +\ii\,k_\mu(\log|f|^2)\,\partial\log|f|^2\wedge\bar\partial\log|f|^2 ,
+ \qquad k_\mu>0
+\]
+と書ける．$0<\epsilon'<\delta/M$ を固定し，$q=0$ と
+$q_k=0,\ q_j=\epsilon'$ $(j\ne k)$ の二値を比べると，
+後者の $k_\mu$ は前者の $o(1)$ 倍である．これは $0<|f|\le\sup_{W_B}|f|$ に
+一様である．従って両方で同じ実 $a$ 次元の部分多様体を
+Lagrangian にできる必要十分条件は，それが $\omega_{\FS}$ で Lagrangian で，
+そこでの $f$ の制限の実階数が高々一であることとなる．
+この条件なら全 moment で Lagrangian である．
+\end{proposition}
+\begin{proof}
+$T=|t|$，$v_j=|x_j|^2$，$A(v)=A_0-\log(v+T)$ と置く．
+法線の個別の微分から出る値は
+\[
+ m(v)=\frac{4\pi v}{(v+T)A(v)},\qquad
+ D(v)=v m'(v)=4\pi\left(
+ \frac{vT}{(v+T)^2 A(v)}+\frac{v^2}{(v+T)^2 A(v)^2}\right).
+\]
+$m(v_j)=q_j+\eta$ と積 $\prod v_j=T^2|f|^2$ により一つの $\eta$ が決まる．
+還元ポテンシャルから $H$ を除いた部分は $l=\log|f|^2$ だけに依存する．
+$\log v_j$ の係数は停留点で $(m(v_j)-q_j)/(2\pi)$ であり，
+$\sum_jd\log v_j=dl$ なので，この部分の $l$ 微分は $\eta/(2\pi)$，
+二階微分は
+\[
+ k_\mu(l)=\left(2\pi\sum_j D(v_j)^{-1}\right)^{-1}
+\]
+である．これで形式の式を得る．
+
+$q=0$ なら $v_j=v_*=(T|f|)^{2/r}$ であり，
+$k_0\ge c L^{-2}v_* /(v_*+T)$ である．
+一方，第二の値では $m(v_j)\ge\epsilon'$ $(j\ne k)$ により
+$A(v_j)\le4\pi/\epsilon'$，従って $v_j$ は固定正数以上である．
+よって $v_k\le C T^2|f|^2$，$k_\mu\le C D(v_k)\le C'T|f|^2$ となる．
+比は $C L^2(T|f|^2+T^{2-2/r}|f|^{2-2/r})$ 以下で一様に零に行く．
+二つの形式を引けば，制限された実二形式
+$d\Re f\wedge d\Im f$ が零であることが必要となる．逆も明らかである．
+\end{proof}
+
+特に source と横断的に交わる滑らかな残余葉を，
+変えずにこの二値まで使い回すことはできない．実際，横断点に近い
+$f\ne0$ の点で階数二が残る．これは moment に依存する葉や
+source 上の特異葉への障害ではない．
+
+\subsection{移送の構成}
+\begin{theorem}\label{lg:inflow}
+ある $C_0>0$ があり，$0\le u\le v\le1$ に対して連続な埋込み
+$F_{u,v}:\mathcal K_u\to\mathcal K_v$ を次のように取れる．
+\begin{enumerate}
+\item $F_{u,u}=\id$ で合成則が成立し，$T_J$ と可換，
+$\mu^v F_{u,v}=\mu^u$ である．$u<v$ なら
+$F_{u,v}(\mathcal K_u)\cap\mathcal N_v=\varnothing$ である．
+\item 固定 moment のレベル上では，各点の近くで周囲の滑らかな微分同相の
+制限であり，そのレベルに含まれる任意の滑らかな部分多様体への制限として
+\[
+ F_{u,v}^*\omega^v=e^{-C_0(v-u)}\omega^u
+\]
+である．最小添字が一つなら moment 方向も含めて滑らかである．
+\item $\mathcal K_1$ は $\mathcal K_0$ と
+$\{(u,x):0\le u\le1,\ x\in\mathcal N_u\}$ を
+$\mathcal N_0$ で貼った空間に同相である．同相は前者で $F_{0,1}$，
+後者で $(u,x)\mapsto F_{u,1}(x)$ である．$\phi$ で移せば
+actual 領域 $\phi(\mathcal K_1)$ の記述を得る．
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$X_u,Z_u$ を
+\[
+ \iota_{X_u}\omega^u=-\partial_u\lambda^u,\qquad
+ \iota_{Z_u}\omega^u=\alpha^u
+   =\lambda^u-\frac1{2\pi}\sum_j q_j^u\,d\arg x_j
+\]
+で定め，$Y_u=X_u-C_0 Z_u$ を積分する．
+\Cref{lg:horizontal-flow} の証明により，時刻付きで局所 Lipschitz の場である．
+$\lambda^u$ の不変性から
+\[
+ (\partial_u+Y_u)\big(\lambda^u(V_{ij})\big)
+ =(\partial_u\lambda^u)(V_{ij})+\omega^u(Y_u,V_{ij})=0 .
+\]
+従って全ての差と $q^u$ 自身が軌跡上で一定である．
+
+固定 $\mu=[q]$ の軌跡では，
+$\Phi^u_q=U^u+\sum_{q_j>0}q_j s_j/(2\pi)$ と置くと
+$\alpha^u=d^c\Phi^u_q$ が軌跡の各点で成り立つ．
+ただし左辺では動く moment を使い，右辺では係数 $q$ を定数とする．
+$g^u$ を $\omega^u$ の実計量として
+\begin{equation}\label{lg:inward}
+ \frac{d}{du}\Psi^u_\mu
+  =\partial_u U^u+d\Phi_q^u(X_u)-2C_0|Z_u|_{g^u}^2 .
+\end{equation}
+実際，$Z_u$ はその点で $\Phi_q^u$ の勾配の半分である．
+$\mathcal N_u$ で $Z_u$ は消えない．
+これは \cref{lg:model-uniform} の外向き微分による．
+分岐上でもその微分は軸に接する方向なので，上の空間でも検出できる．
+また $q_j^u\,ds_j$ は $q_j^u\,d\arg x_j$ と同じ零延長を持つ．
+従って右辺の最初の二項は時刻付きの全境界で連続有界であり，
+$|Z_u|^2$ は正の下界を持つ．
+$C_0$ を十分大きくすると \eqref{lg:inward} は境界で厳密に負である．
+ここで $C_0$ は固定した $t$ に依存してよい．
+
+moment の側面は保たれ，残余の外側からは厳密に内向きなので，
+コンパクト性により順流は $1$ まで存在し，流の一意性により埋込みとなる．
+固定 moment では上の場の $q_j^u$ を定数 $q_j$ に置き換えられる．
+$q_j=0$ の項は消し，$q_j>0$ の $x_j$ は軌跡上で消えないから，
+この置換で軌跡の周囲の滑らかな場を得る．その場を $\widetilde Y_u$ とすると
+\[
+ \partial_u\omega^u+\mathcal L_{\widetilde Y_u}\omega^u
+ =-C_0\,d\left(\lambda^u-\sum_{q_j>0}q_j\,d\arg x_j/(2\pi)\right)
+ =-C_0\omega^u .
+\]
+積分して第二項を得る．最小添字が一つの開領域では $q_j^u$ 自体が滑らかで，
+消える座標の係数はその近くで恒等的に零である．
+
+逆向きに解くと時刻零まで存在するか，ただ一度 $\mathcal N_u$ に当たって
+領域を出る．この主張は厳密な横断とコンパクト性から従う．
+従って記載の写像はコンパクトから Hausdorff への連続全単射である．
+最小添字が一つの部分では横断と陰関数定理により，時刻を含めた
+境界からの表示は滑らかな座標を与える．
+\end{proof}
+
+\begin{corollary}[内部と境界への分離]\label{lg:separate}
+次の二入力が与えられたとする．
+\begin{enumerate}
+\item 模型 $\mathcal K_0$ 上で $\mu^0$ を基底の一部とする連続全射があり，
+全葉は連結で，内部では開稠密な正則部上の滑らかな Lagrangian $T^n$ 束が
+全体積を持つ．残る葉は有限個の滑らかな等方的層に分かれる．
+$\mathcal N_0$ は全葉の合併である．
+\item 時刻付きの $\mathcal N_u$ に時刻と $\mu^u$ を基底の一部とする
+連続全射があり，時刻零で第一の射影と全葉が一致する．
+各葉は連結で，正則部の葉は時刻 $u$ の $\omega^u$ に対して
+Lagrangian $T^n$，他の葉は同じ形式に対して有限個の滑らかな等方的層に分かれる．
+$0<u<1$ の最小添字が一つの領域では開稠密な正則部で滑らかな束となり，
+その逆像はこの領域で滑らかな体積に関して全測度である．
+\end{enumerate}
+両基底はコンパクト距離化可能で次元 $n$ とし，正則部では時刻
+（第二入力）と独立な moment 座標を滑らかな基底座標の一部に取れるとする．
+このとき $\phi(\mathcal K_1)$ は上記と同じ連結性，層状化，全体積性を持つ
+actual Lagrangian 射影を持つ．外側の $\phi(\mathcal N_1)$ には指定した
+第二入力の終端の葉がそのまま現れる．
+この領域では同じ $p_J$ の値の全葉の合併の ambient 直径は $O_{B,M}(1)$ である．
+\end{corollary}
+\begin{proof}
+\Cref{lg:inflow} の貼合せを基底でも行う．時刻零の同一視は閉部分間の
+同相なので商はコンパクト Hausdorff である．各葉は一時刻の一つの
+moment に入るため，制限形式の等式から全ての等方性が移る．
+特に異なる時刻の接ベクトルの対への共形性は要らない．
+
+最小値が重なる部分は $\mathcal K_1$ で零体積である．
+実際，$f=0$ は零体積で，その外では moment は沈め込みである．
+模型内部の同様の部分を除き，また境界の両時刻端を除けば，
+最小添字が一つの領域での移送は滑らかな微分同相だから
+正則束と全測度性が移る．時刻端はこの開領域では滑らかな超曲面に含まれる．
+これらの開正則部分は全体で稠密である．実際，各領域は内部の閉包である．
+これは軌道商の積，残余方向の厳密な横断およびコンパクト群の商の開性から従う．
+従って商基底でもその像は稠密である．
+$\mathcal K_1$ は \cref{lg:block} の領域の全軌道の合併であるから，
+\cref{lg:value} の直径評価を使える．
+\end{proof}
+
+\Cref{lg:separate} の二入力の存在は未解決である．
+特に，境界で指定した葉との一致は，さらに外側の束と開いた襟で一致することを
+含まない．$\mu$ をまたぐ微分の一様性も得ていない．
+一方，固定段階で全軌跡が保つ moment の小領域を指定でき，
+$C_0$ の増大によって生じる内部の縮小は最後の直径評価に影響しない．

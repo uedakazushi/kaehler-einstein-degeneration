@@ -1,6 +1,6 @@
-"""Finite checks for lg:transport and lg:cohomology and lg:relative. No differential estimates."""
+"""Finite checks for lg:transport, lg:cohomology, lg:relative and lg:profile."""
 from itertools import combinations
-from math import comb
+from math import comb, exp, log, pi
 from fractions import Fraction
 
 
@@ -66,6 +66,38 @@ def check_incidence(n, d):
     return rank
 
 
+def check_profile(r, L, ell, q):
+    # Independent log-depth solve for m(v_j)-m(v_k)=q with all j != k equal.
+    def m_and_D(s):
+        a = min(s, L / 2)
+        x, y = exp(a - s), exp(a - L / 2)
+        A = 2 + a - log(x + y)
+        return (4 * pi * x / ((x + y) * A),
+                4 * pi * (x * y / A + x * x / A**2) / (x + y)**2)
+
+    def solve(z):
+        lo, hi = 1.0, (L - z) / r
+        assert m_and_D(lo)[0] - m_and_D(L - z - (r - 1) * lo)[0] > q
+        for _ in range(80):
+            u = (lo + hi) / 2
+            if m_and_D(u)[0] - m_and_D(L - z - (r - 1) * u)[0] > q:
+                lo = u
+            else:
+                hi = u
+        u = (lo + hi) / 2
+        m, d = m_and_D(u)
+        eta, dk = m_and_D(L - z - (r - 1) * u)
+        assert abs(m - eta - q) < 1e-11
+        return eta, 1 / ((r - 1) / d + 1 / dk)
+
+    step = 1e-3
+    derivative = (solve(ell + step)[0] - solve(ell - step)[0]) / (2 * step)
+    exact = solve(ell)[1]
+    assert abs(derivative / exact - 1) < 2e-6
+    return exact
+
+
+
 if __name__ == "__main__":
     for k in range(1, 33):
         check_weights(k)
@@ -77,3 +109,9 @@ if __name__ == "__main__":
              for d in range(n + 3, n + 7)}
     assert ranks[3, 6] == 26 and comb(5, 2) == 10
     print(f"PASS: {len(ranks)} incidence graphs, sextic joined/remaining ranks 26/10")
+    ratios = []
+    for r in range(2, 7):
+        for ell in (0, -10, -100, -250):
+            for L in (240, 480, 720):
+                ratios.append(check_profile(r, L, ell, 0.8) / check_profile(r, L, ell, 0))
+    print(f"PASS: {2 * len(ratios)} profile derivatives, largest ratio {max(ratios):.4g}")

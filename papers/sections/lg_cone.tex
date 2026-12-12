@@ -1,0 +1,119 @@
+% !TeX root = ../ke-lagrangian-realization.tex
+\section{法線 moment を保つ流と残余の相対充填}\label{lg:cone-section}
+
+還元空間の次元が正のとき，異なる moment の還元を相互に移す代わりに，
+各還元の Liouville 流を同じ空間の上で解く．
+以下，$B,M,t$ は \cref{lg:residues} の順に取り，固定する．
+$\bar\omega=\ddc\bar U$ とし，$T_w$ は $y$ から引き戻す．
+
+\begin{theorem}[全 moment に共通の流]\label{lg:horizontal-flow}
+平均側の軌道商 $P_M\times W_B$ の逆像で，
+\[
+ \alpha=d^c(\bar U+T_w)-\frac1{2\pi}\sum_{i\in J}q_i\,d\arg x_i,
+ \qquad \iota_Z\bar\omega=\alpha
+\]
+と置く．各 $q_i\,d\arg x_i$ の $x_i=0$ での零延長により
+$\alpha,Z$ は局所 Lipschitz となる．$Z$ の流は $T_J$ と可換で，
+全 moment および安定化群を保つ．固定 moment で被覆
+$\widehat W_h$ 上の
+\[
+ \iota_{\widehat Z_\mu}\rho^*\omega_\mu=d^c(\rho^*\Psi_\mu)
+\]
+の流が商に誘導するものと，$Z$ の還元は一致する．ここで被覆上の二形式には
+\cref{lg:branch} の拡張を使う．actual 側では $\phi$ で共役する．
+\end{theorem}
+\begin{proof}
+$q_i=\max_j m_{ij}$，$m_{ij}=d^c\bar U(V_{ij})$ と置き，$m_{ii}=0$ とする．
+$x_i=0$ の点で $x_j\ne0$ なら $m_{ij}<0$ なのでその近くでこの項は
+最大値に関与しない．$x_i=x_j=0$ の近くでは他の法線変数と $y'$ を
+固定し，$(x_i,x_j)$ を同時に実数倍する線分を使う．
+\eqref{lg:axis-limit} と同じ積分で，軸上の計量係数 $g_i,g_j$ に対して
+\[
+ m_{ij}=\pi(g_i|x_i|^2-g_j|x_j|^2)
+         +O((|x_i|+|x_j|)^3),\qquad
+ |dm_{ij}|\le C(|x_i|+|x_j|)
+\]
+である．ここで評価は固定した $t$ の滑らかな座標で行う．
+$m_{ij}\ge0$ なら $|x_j|\le C|x_i|$ となる．
+従って $q_i=O(|x_i|^2)$，ほとんど至る所で $|dq_i|\le C|x_i|$ である．
+$x_i\ne0$ で積の係数の弱微分は局所有界であり，軸上には連続に零で延びる．
+軸を避ける線分で Lipschitz 評価を使い極限を取ると主張を得る．
+また $q_i s_i$ の零延長も連続である．これにより $\Psi_\mu(y)$ は
+$(\mu,y)$ に関して同時に連続である．
+
+$\alpha$ は不変で $\alpha(V_{ij})=0$ だから $dm_{ij}(Z)=0$ である．
+局所解の一意性が同変性を与え，逆流もあるため安定化群が保たれる．
+固定 moment に制限すれば $q_i$ は定数で，係数が正の $x_i$ は消えない．
+従ってこの流はそのレベルの各点で周囲の滑らかな場の流の制限である．
+自由域で $\alpha$ の制限は \cref{lg:branch} の $d^c\Phi$ に $d^c T_w$ を
+加えたもので，還元は $d^c\Psi_\mu$ である．
+$h>1$ の分岐上では，被覆上の場は巡回群不変で分岐因子に接し，
+その制限は $y'$ 方向への還元の式で一意に決まる．
+軸上で $S$ の座標を零とした空間に制限すれば，
+残る自由な回転に同じ証明が使えるので，ここでも二つの流が一致する．
+\end{proof}
+
+$\alpha$ は全空間で $\bar\omega$ の原始形式である必要はない．
+固定 moment 上では制限形式を流が時間 $v$ で $e^v$ 倍する．
+実際，各軌道型で被覆上の Liouville の公式と還元を使えばよい．
+特に固定 moment 内での等方的部分多様体を，軌道型を保って運べる．
+Lipschitz 定数の $t\to0$ での一様性は使わない．
+
+\subsection{共通の切断と錐の先端}
+$w_*=\min w_\alpha$，$c_B=w_* B/2$ として
+\[
+ D_\mu=\{y\in W_B:\Psi_\mu(y)\le c_B\},\quad
+ L_\mu=\{\Psi_\mu=c_B\},
+\]
+\[
+ \mathcal D=\bigcup_{\mu\in P_M}\{\mu\}\times D_\mu,\quad
+ \mathcal L=\bigcup_{\mu\in P_M}\{\mu\}\times L_\mu .
+\]
+商の流を $\varphi_v$ と書く．$D_\mu$ 内で正時間に $L_\mu$ に達しない集合を
+$\Sigma_\mu$ とし，それらの合併を $\mathcal S\subset\mathcal D$ とする．
+
+\begin{proposition}\label{lg:cone-domain}
+$\mathcal D,\mathcal L$ はコンパクトで，$D_\mu$ は連結，
+$L_\mu$ は非空である．固定した任意の残余コンパクト部分は $B$ を
+十分大きく取ると全 $D_\mu$ の内部に入る．被覆上の境界は滑らかな接触型で，
+正時間に流は外向きである．各 $\Sigma_\mu$ は空でない連結コンパクト集合で，
+$\mathcal S$ は閉である．
+\[
+ \mathcal L\times(0,1]\longrightarrow\mathcal D\setminus\mathcal S,
+ \qquad ((\mu,y),r')\longmapsto\varphi_{\log r'}(\mu,y)
+\]
+は同相であり，固定した最小添字集合の各部分では被覆上で滑らかである．
+$\mathcal S$ の全軌道の合併は actual への移送後も体積零である．
+\end{proposition}
+\begin{proof}
+\eqref{lg:escape-value} から $W_B$ の境界で
+$\Psi_\mu\ge w_* B-2p\log B-O(1)>c_B$ であり，固定内側では
+$\Psi_\mu$ は上に有界である．よってコンパクト性と包含を得る．
+境界へ向かう道で中間値を使えば $L_\mu$ は空ではない．
+\Cref{lg:residues} から被覆での臨界点は一つの固定コンパクト部分に入り，
+$c_B$ は正則値である．$d^c\Psi_\mu$ の双対の Liouville 場は被覆で
+$\Psi_\mu$ の勾配の正定数倍であり，従って外向きで接触型である．
+
+全臨界点の像を含む連結コンパクト集合を $Y_J$ に一つ取れる．
+実際 $Y_J$ は道連結なので有限個の閉座標球を弧で結べばよい．
+$B$ を大きくすればこの集合は全 $D_\mu$ の内部に入る．
+被覆でのコンパクトな正則下位集合の各成分は最小点を持つので，
+その各像はこの連結集合と交わる．これで $D_\mu$ の連結性を得た．
+
+負時間の流は各下位集合を保ち全時間存在する．
+$\Sigma_\mu=\bigcap_{m\ge1}\varphi_{-m}(D_\mu)$ は減少する連結コンパクト集合の
+共通部分である．同じ表示を $\mathcal D$ に使えば全体の閉性も従う．
+各軌跡の退出は一意で，境界の少し先までの流の連続性と厳密な横断から
+退出時間は有限なところで連続である．被覆上での滑らかさには
+\cref{lg:branch} と陰関数定理を使う．
+固定 $\mu$ の被覆上では時間 $-m$ で体積が $e^{-am}$ 倍されるので
+$\Sigma_\mu$ の逆像は零体積である．$f\ne0$ の自由部分では
+$(\mu,y)$ が沈め込みだから局所積座標と Fubini の定理が使える．
+$f=0$ 部分は移送前に既に零体積である．
+\end{proof}
+
+この証明により，$\Sigma_\mu$ を各 $\mu$ ごとに一点にした商は，
+$\mathcal L\times[0,1]$ の $r'=0$ を同じ $\mu$ ごとに一点にした商となる．
+実際，$\mathcal S$ と同じ $\mu$ という条件が閉なので前者は Hausdorff であり，
+$r'\to0$ の任意の集積点は全ての $\varphi_{-m}(\mathcal D)$ に入るため
+錐の写像が連続に延長する．

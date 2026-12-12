@@ -1,0 +1,187 @@
+% !TeX root = ../ke-lagrangian-realization.tex
+\section{還元ポテンシャルの全端での正の留数}\label{lg:escape-section}
+
+残余 $Y_J$ は $\PP^a$ から $p=d-r$ 枚の超平面を除いたものである．
+曲面の成分に対する \cite[\texttt{ke:positive-residue-finite-type}]{surf} の
+対数補正を，法線 moment の還元に使う．ここでは還元形式が
+固定配置の KE 形式に近いという仮定は置かない．
+
+\subsection{対数密度の方向微分}
+距離稿の固定した pure または mixed の内側の座標域で，法線座標を
+$u_i$，深度を $b_i=-\log|u_i|^2$ と書く．その本数はここでは任意とする．
+$U_0=\log(\omega_t^n/|\Omega_{\rm loc}|^2)$ とし，枠は pure で
+一因子を省く対数枠，mixed で $\prod u_i=tz$ の留数枠とする
+\cite[\texttt{hd:res}]{hd}．$E_i=u_i\partial_{u_i}$ と書き，
+mixed では $z$ は従属座標である．
+\begin{lemma}\label{lg:log-gradient}
+$D_{ij}=E_i-E_j$，$m_{ij}=\min(b_i,b_j,L)$ とすると
+\[
+ |D_{ij}U_0|\le C/m_{ij}.
+\]
+積に関与しない残余座標方向の一階微分は有界である．
+さらに mixed では軸を含めて
+\[
+ |E_i|_{\omega_t}+|E_i U_0|\le C.
+\]
+\end{lemma}
+\begin{proof}
+$D_{ij}$ の長さは pure では \cite[\texttt{hd:pure}]{hd}，mixed では
+\cite[\texttt{hd:primal-coarse}]{hd} により $C/m_{ij}$ 以下である．
+残余方向も同じ補題で長さが有界である．
+
+mixed の $Z=E_i$ については，$\sum c_i=0$ という後者の補題の仮定を
+外す代わりに発散項を残す．$Zz=z$，局所の正則体積枠に関する発散は $1$，
+従って体積測度に関する発散は $ZU_0+1$ である．
+$\bar Z(ZU_0+1)=|Z|_{\omega_t}^2$ を実関数 $\chi^2$ に対して積分すれば
+\[
+ \int\chi^2|Z|_{\omega_t}^2\,d\nu_t
+ =-\int\{\chi^2|ZU_0+1|^2+
+       2\chi\Re((\bar Z\chi)(ZU_0+1))\}\,d\nu_t
+ \le\int|Z\chi|^2\,d\nu_t .
+\]
+\cite[\texttt{hd:field-energy} の直後]{hd} と同じく，
+固定座標域の切断に各 $\log(A_0-\log(|u_j|^2+|t|))$ の
+中心値の周りの固定幅切断を掛ける．$Zz=z$ は有界で，
+各 $A_0-\log(|u_j|^2+|t|)$ の $Z$ 微分も有界なので $|Z\chi|\le C$．
+\cite[\texttt{hd:heat}]{hd} により中心の小さい固定半径球で $\chi=1$ とでき，
+台と球の体積比は \cite[\texttt{hd:cell-mass}, \texttt{hd:ball}]{hd} から有界である．
+$|Z|^2$ の劣調和性と同じ平均値不等式から長さの上界を得る．
+
+最後に $D_{ij}$ の複素時間 $v$ の流は $u_i,u_j$ を $e^v,e^{-v}$ 倍する．
+$|v|<c m_{ij}$ なら少し広い座標域に留まり，各 $\min(b_l,L)$ は
+もとの値と比較できる．従って \cite[\texttt{hd:volume}, \texttt{hd:res}]{hd} より
+円板へ引き戻した $U_0$ の振幅は一様有界である．単位円板に規格化すると，
+$\ddc U_0=\omega_t$ と長さ評価から Laplacian も有界である．
+Poisson 方程式の内点勾配評価を使い，元の変数へ戻せばよい．
+残余方向と mixed の $E_i$ では固定半径の複素時間を使う．
+後者では $z$ も $e^v$ 倍されるので，同じ振幅評価が成立する．
+\end{proof}
+
+\subsection{残余方向と留数の補正}
+$J$ 外の添字 $o$ をアフィン表示の無限遠とし，
+$y$ として \cref{lg:normal} の $L_o=1$ 上の座標を用いる．
+$D_J$ 上で $l_\alpha=L_\alpha|_{D_J}$，
+$\sigma_\alpha=-\log\|l_\alpha\|_{\FS}^2$ とする．
+\[
+ w_\alpha>0,\quad \sum_{\alpha\notin J}w_\alpha=p-a-1=d-N-1,\qquad
+ T_w(y)=\sum_{\alpha\notin J\cup\{o\}}
+ (1-w_\alpha)\log|l_\alpha(y)/l_o(y)|^2
+\]
+を固定する．$T_w$ は $Y_J$ 上で多重調和である．
+\[
+ \Psi_\mu=P_\mu+T_w-2\log L+2\sum_{j\in J}\log\tau_j,\qquad
+ H=\sum_{\alpha\notin J}w_\alpha\sigma_\alpha .
+\]
+$W_B$ を全ての $\sigma_\alpha<B$ となる開集合とし，座標と
+\cref{lg:block} は $\overline W_{2B}$ の近傍に用意する．
+
+$D_J$ の固定有限被覆を次のように取る．一つの座標域で現れる
+残余境界の集合を $E$ とし，その局所方程式 $v_\alpha$ $(\alpha\in E)$ と
+他の残余座標を使う．$F=0$ の近くでは $F$ の局所表示 $z$ を
+他の座標の一つにする．横断性から可能である．局所方程式は
+非零の同一線形式で割った $l_\alpha$ とし，$b_\alpha=-\log|v_\alpha|^2>1$，
+\[
+ V_\alpha=-\tfrac12(v_\alpha\partial_{v_\alpha}
+                  +\bar v_\alpha\partial_{\bar v_\alpha})
+\]
+とする．$V_\alpha$ は $f=0$ に接し，分岐被覆上にも滑らかに持ち上がる．
+
+\begin{theorem}\label{lg:residues}
+十分大きい $B$，次に十分大きい $M=M(B)$，その後で十分小さい $t$ を取る．
+全 $\mu\in P_M$ と $y\in W_B$ で，$B$ に依存しない定数により
+\begin{align}
+ \Psi_\mu(y)&=H(y)-2\sum_{\alpha\notin J}\log\sigma_\alpha(y)+O(1),
+       \label{lg:escape-value}\\
+ V_\alpha\Psi_\mu(y)&=w_\alpha+O(1/b_\alpha) \qquad(\alpha\in E).
+       \label{lg:escape-derivative}
+\end{align}
+分岐上では第二式は被覆上での接微分とする．
+従って全ての還元の臨界点は一つの固定コンパクト部分にある．
+\end{theorem}
+\begin{proof}
+\emph{枠の変換．}
+残余座標域の中心に対応して，周囲で $J\cup E$ を法線とする
+距離稿の局所座標を選ぶ．積の単元は $J$ の一因子に吸収し，mixed では
+$z$ の周囲への延長として同じ局所表示の $F$ を使う（符号を調整する）．
+局所法線を $u_i$ と書く．$D_J$ への制限は
+$u_\alpha=v_\alpha$ $(\alpha\in E)$ である．
+
+$\Omega$ を \cref{lg:tube-section} の留数枠とする．$L_o=1$ の座標での
+元の方程式に関する随伴枠を $\Omega_{\mathrm{aff}}$ と書けば，
+\cref{lg:normal} の記号で
+\[
+ \Omega=(1+A\tau)\det\frac{\partial(x,y)}{\partial(X,v)}\,\Omega_{\mathrm{aff}} .
+\]
+ここで右辺の $v$ は同補題のアフィン変数である．
+$x=0$ における前因子は定数倍を除き
+$\prod_{\alpha\notin J\cup\{o\}}l_\alpha/l_o$ である．
+一方，局所表示への変更で随伴枠は $l_o$ の局所表示の $d-N-1$ 乗と
+滑らかな非消滅正則因子を伴う．これは周囲の最高次形式に $-(N+1)$，
+方程式の逆に $d$ が現れるためである．
+よって枠の比の周囲の単元としての表示を $x=0$ で評価すると
+\[
+ -\log|\Omega/\Omega_{\rm loc}|^2+T_w
+ =\sum_{\alpha\in E} w_\alpha b_\alpha + G(y)
+\]
+となり，$G$ は固定座標域の境界を越えて滑らかである．
+実際，補正前の係数は有限の超平面で $1$，無限遠で $-a$ である．
+以下，$B$ 固定でコンパクト内の滑らかな単元を $x=0$ での値に置き換えるとき，
+$s_j\ge M$ なら誤差は $O_B(e^{-M/2})$ である．
+この評価は残余微分および $x_j\partial_{x_j}$ 微分を固定有限回施しても成り立つ．
+これは $x$ についての Taylor 展開であり，計量の微分評価ではない．
+
+\medskip\noindent
+\emph{値と極小化．}
+$j\in J$ で $u_j/x_j$ は固定 $B$ について単元だから局所深度は
+$s_j+O_B(1)$ である．$\alpha\in E$ では $u_\alpha/v_\alpha=1+O_B(e^{-M/2})$．
+従って $M$ を十分大きくすると \cite[\texttt{hd:volume}]{hd} と枠の変換から
+\[
+ \bar U+T_w=2\log L-2\sum_{j\in J}\log\min(s_j,L)
+              +H-2\sum_{\alpha\notin J}\log\sigma_\alpha+O(1)
+\]
+を得る．右辺の誤差は $B$ に一様である．実際，$O_B(1)$ の深度差を
+$M/2$ 以下にし，残りには固定有限被覆の定数だけを使える．
+この式の残余項は法線割線を取ると消える．
+$\sup_{W_B}\log^+|f|^2$ を $L/4$ 以下にしておけば，
+\cref{lg:moment} の比較の定数を $B$ に独立に取れる．
+\Cref{lg:branch} の試験点と同じ議論を行うと
+\eqref{lg:escape-value} が得られる．
+
+\medskip\noindent
+\emph{極小値の微分．}
+まず $f\ne0$ として一つの $k\in S$ を選ぶ．
+$V_\alpha$ を $x_j$ $(j\ne k)$ を一定とし，$x_k$ は積条件で動かすように
+持ち上げる．局所的には pure なら $f$ 自身，mixed なら $f/z$ が
+固定 $B$ での非消滅単元であり，$z$ は動かさないので
+$x_k$ の対数微分は $O_B(1)$ である．
+この持上げは $T_J$ と可換である．\Cref{lg:branch} の停留条件から，
+$P_\mu$ の微分はこの持上げによる $\bar U$ の微分に等しい．
+線形項は $q_k=0$ のため直接の寄与もない．
+
+局所枠の密度 $U_0$ に作用させるとき，持上げの $(1,0)$ 部分を
+$E_i=u_i\partial_{u_i}$ と局所残余方向に展開する．係数について
+\begin{enumerate}
+\item $i\in E$ では $-\delta_{i\alpha}/2+O_B(e^{-M/2})$，
+$i\in J$ では $O_B(1)$，積に関与しない局所残余方向では $O_B(e^{-M/2})$ である．
+\item 法線係数の和は pure では零，mixed では $O_B(e^{-M/2})$ である．
+実際，和は周囲での source 座標 $z_{\rm amb}$ の対数微分である．
+\Cref{lg:normal} の $G=(1+A\tau)f(y)$ によって
+$z_{\rm amb}/z$ は $z=0$ を越えて延びる単元で，$x=0$ では $1$ である．
+従って $|z|$ の下界は要らない．
+\end{enumerate}
+最初の項は $v_\alpha$ と他の残余座標が $x=0$ で元の座標に一致すること，
+および $u_j/x_j$ が単元であることから従う．
+$E_i-E_k$ と，mixed でのみ残る $E_k$ の項に分けて
+\cref{lg:log-gradient} を用いると，$U_0$ の微分は
+\[
+ O(1/b_\alpha)+O_B(1/M)+O_B(e^{-M/2})
+\]
+となる．これは平均する全位相で成立する．
+枠の項は $w_\alpha+O(|v_\alpha|)+O_B(e^{-M/2})$ である．
+$B$ の後で $M$ を選び，$B$ に依存する誤差を $1/B$ 以下とする．
+以上で \eqref{lg:escape-derivative} を得る．
+$f=0$ では \cref{lg:branch} の被覆に持ち上げて連続性を使う．
+$V_\alpha$ の持上げは，$\zeta^h=f$ について
+$V_\alpha f/f$ が滑らかに延びるため存在する．
+いずれかの深度が十分大きければ対応する微分が正である．
+\end{proof}
