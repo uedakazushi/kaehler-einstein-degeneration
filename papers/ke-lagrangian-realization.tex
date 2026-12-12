@@ -58,11 +58,11 @@
 \newcommand{\ddvol}{\mathrm{dV}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small 全超平面退化と Lagrangian 射影}
-\fancyhead[R]{\small 同時実現への部分結果}\fancyfoot[C]{\thepage}
+\fancyhead[R]{\small 同時実現の証明案・検証中}\fancyfoot[C]{\thepage}
 \hypersetup{pdftitle={Lagrangian projections in negative KE degenerations},pdfauthor={}}
 \title{\bfseries 負 Kähler--Einstein 退化の距離極限を実現する\\Lagrangian 射影に向けて}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.9}
+\date{2026年12月12日\quad 研究草稿 v0.10}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -84,7 +84,8 @@
 特異葉も含む構成を得る．さらに単項式で法線を移す開襟では，
 巻き数による moment の変換と全葉の一致を示す．全交叉を覆う共通形式を構成し，
 一つの閾値での分割により，強い目標を退化パラメータに依存しない
-角付き残余領域の相対充填へ帰着する．
+角付き残余領域の相対充填へ帰着する．さらに面と source を保つ移送と，
+角を持つ境界からの錐による帰納を使って全域同時実現の証明案を与える．
 \end{abstract}
 
 \section{問題と依存関係}
@@ -120,7 +121,10 @@ $d_{g_t}/R$ の GH 近似と，確率体積の成分頂点への等分を実現�
 ここでの層状化には有限性，滑らかな等方的層と閉包の条件を課し，Whitney 条件は主張しない．本稿の残余領域と切断は固定してから $t$ を小さくする．
 \Cref{lg:tops,lg:curve,lg:local-mixed-block} は各領域の結果であり，
 \cref{lg:joined} ではこれらのうち残余次元が一以下の部分を同時に接着する．
-\Cref{lg:goal} の全域存在は未解決である．
+\Cref{lg:result} がこの問題に対する本稿の証明案であり，内部検証中である．
+直接の経路は \cref{lg:global-energy,lg:tame} と
+\cref{lg:twisted-section,lg:system-section,lg:faces-section,lg:normalize-section,lg:weinstein-section,lg:filling-section}
+である．弱い同時実現や個別の曲面充填はその仮定に含めない．
 
 \subsection*{先行研究との関係}
 Ruan \cite[Theorems 3.1, 4.2]{ruan} は角平均と変形を用い，最大退化点近くの
@@ -148,7 +152,10 @@ source との接触を調整してから全法線 moment で同時に移送す�
 形式と座標の同定を残余の相対充填から切り離す．
 \Cref{lg:system,lg:faces-model} は独立に選んだノルムと接続を使い，
 全交叉にわたる共通の還元と面の同定を与える．
-\Cref{lg:fixed-suffices} の入力のうち残余次元二以上の存在は未解決である．
+\Cref{lg:normalized} で残余の形式を同時に規格化する．
+\Cref{lg:relative-liouville,lg:relative-skeleton,lg:fill} では，
+source に接する場の安定多様体と境界に出る葉を別々に扱い，合わせて
+\cref{lg:fixed-suffices} の入力を構成する．
 
 \input{sections/lg_transfer}
 \input{sections/lg_rank}
@@ -172,6 +179,9 @@ source との接触を調整してから全法線 moment で同時に移送す�
 \input{sections/lg_twisted}
 \input{sections/lg_system}
 \input{sections/lg_faces}
+\input{sections/lg_normalize}
+\input{sections/lg_weinstein}
+\input{sections/lg_filling}
 \begin{thebibliography}{99}
 \bibitem{hd} 同研究の距離稿，『一般型超曲面の全超平面退化における負 Kähler--Einstein 計量の距離極限』，
 \href{https://github.com/uedakazushi/kaehler-einstein-degeneration/tree/3cad4205dc048ac2ae34f9c47ed658b9ae6033e6/papers}{v0.5，3cad420}．

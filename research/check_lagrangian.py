@@ -1,4 +1,4 @@
-"""Finite checks for lg:transport, lg:cohomology, lg:relative, lg:profile, lg:radial, lg:inc, lg:thin, lg:star-leaves and lg:faces-model."""
+"""Finite checks for lg:transport, lg:cohomology, lg:relative, lg:profile, lg:radial, lg:inc, lg:thin, lg:star-leaves, lg:faces-model and lg:normalized."""
 from itertools import combinations
 from math import comb, exp, log, pi, sqrt
 from fractions import Fraction
@@ -294,6 +294,19 @@ def check_splice(L, z):
     return err
 
 
+def check_aggregate_volume(n, d):
+    # In units of the total line area. Integrate the predicted cut volumes
+    # over the min=0 chambers by successive finite differences. Multiply by n!.
+    eps = Fraction(1, 4*d)
+    total = 0
+    for r in range(1, n+2):
+        chamber = sum((-1)**l * comb(r-1, l)*(1-(d-r+l)*eps)**n
+                      for l in range(r))
+        assert chamber > 0
+        total += comb(d, r)*r*chamber
+    assert total == d
+
+
 if __name__ == "__main__":
     for k in range(1, 33):
         check_weights(k)
@@ -333,3 +346,8 @@ if __name__ == "__main__":
     errors = [check_splice(L, k/32) for L in (80, 200, 380, 640)
               for k in range(16, 81)]
     print(f"PASS: {len(errors)} spliced derivatives, max relative error {max(errors):.4g}")
+
+    samples = [(n, d) for n in range(2, 14) for d in range(n+3, n+9)]
+    for n, d in samples:
+        check_aggregate_volume(n, d)
+    print(f"PASS: {len(samples)} total volumes from residual faces")

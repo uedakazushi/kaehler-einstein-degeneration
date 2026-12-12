@@ -1,0 +1,173 @@
+% !TeX root = ../ke-lagrangian-realization.tex
+\section{全ての面と source を保つ残余形式の同時規格化}
+\label{lg:normalize-section}
+
+\Cref{lg:fixed-input} の形式のパラメータを除く．
+$P_J$ の外まで $q$ を動かすことが有効である．
+$k=d-N-1$，$\epsilon$ は \cref{lg:faces-model} の範囲で
+$D=2\pi k-d\epsilon>0$ とする．
+\[
+ \boldsymbol\epsilon_J=(\epsilon)_{j\in J},\quad
+ \sigma_J^*=\sigma_{J,\boldsymbol\epsilon_J},\qquad
+ D_J(q)=D+\sum_{j\in J}(\epsilon-q_j)
+ \quad(q\in[0,\epsilon]^J).
+\]
+$D_J(q)$ はこの節で使う正の数であり，交叉を表す $D_J$ とは引数で区別する．
+$\sigma_{J,q}$ はこの立方体全体で一様に tame である．
+$I=J\sqcup E$ に対し $S_{JI}$ の射影を $r_{JI}:S_{JI}\to B_I$，
+$q$ に全ての $q_e=\epsilon$ を加えたものを $q^I$ とする．
+\Cref{lg:faces-model} の面の計算は最小値の条件を使わないから
+\begin{equation}\label{lg:normalized-face}
+ \sigma_{J,q}|_{S_{JI}}=r_{JI}^*\sigma_{I,q^I},\qquad D_J(q)=D_I(q^I) .
+\end{equation}
+
+\begin{theorem}[残余の同時規格化]\label{lg:normalized}
+全ての $J$ で $q\in[0,\epsilon]^J$ に滑らかに依存する
+角付き多様体 $B_J$ の微分同相 $U_{J,q}$ を同時に選んで，
+\begin{align}
+ U_{J,\boldsymbol\epsilon_J}&=\id,\qquad
+ U_{J,q}^*\sigma_{J,q}=\frac{D_J(q)}{D}\sigma_J^*,\qquad
+ U_{J,q}(C_J)=C_J,\label{lg:scaled-form}\\
+ U_{J,q}(S_{JI})&=S_{JI},\qquad
+ r_{JI}U_{J,q}|_{S_{JI}}=U_{I,q^I}r_{JI}\notag
+\end{align}
+とできる．$C_J$ はここでは $B_J$ 内の部分とする．
+\end{theorem}
+
+\subsection{成分で一度だけ原始形式を選ぶ}
+\begin{lemma}\label{lg:coherent-primitive}
+$j\in J$ に対して，$B_J$ 上の一形式 $\lambda_j^J$ を
+\[
+ d\lambda_j^J=F_j|_{B_J}+\sigma_J^*/D,\qquad
+ \lambda_j^J|_{S_{JI}}=r_{JI}^*\lambda_j^I
+\]
+となるように同時に取れる．
+\end{lemma}
+\begin{proof}
+$\PP^N$ の超平面類を $H$ とし，$[\omega_{\FS}]=2\pi H$ とする．
+$[F_i]=-H$ である．実際，横断直線から交点の小円板を除いて
+Stokes の公式を使うと境界の向きは子午線と逆で，積分は $-1$ に収束する．
+十分小さい $T>0$ を一つ固定すると
+\[
+ \left[\Omega_T+\epsilon\sum_i F_i\right]=D H .
+\]
+よって各 $j$ に対し周囲の滑らかな一形式 $\zeta_j$ で
+$d\zeta_j=F_j+(\Omega_T+\epsilon\sum_i F_i)/D$ を満たすものがある．
+単元集合 $\{j\}$ の添字を $j$ と略記し，その $B_j$ で
+\[
+ \lambda=\zeta_j|_{B_j}-\frac{\epsilon}{D}
+             \sum_{i\ne j}\alpha_i|_{B_j}
+\]
+とする．その微分は所要のものである．
+
+$e\ne j$ の面上の正向きの $e$ 円に沿う $\lambda$ の周期は零である．
+実際，$D_j$ 内でこの円を張る $e$ 法線円板を取る．
+他の $i\ne j,e$ の超平面はこの円板に交わらないので，
+$\alpha_i$ の積分は $F_i$ の面積分と消し合う．
+$F_e,F_j$ は上位の底から来るため円板への制限は零，
+$\alpha_e$ の周期は一である．\Cref{lg:system} の式から
+$\Omega_T$ の円板上の積分は $m_T(V_e)=\epsilon$ であり，
+残る二項も消し合う．ここで $T$ は切断面上で $m_T=m_0$ となるように取った．
+
+各面で $\lambda$ がその円の方向を消すように完全微分で補正する．
+$X_e$ を周期一の回転場，$R_e^s$ をその流とし，面の近くで
+\[
+ g_e=\int_0^1(s-1/2)(R_e^s)^*(\lambda(X_e))\,ds .
+\]
+$X_e g_e$ は $\lambda(X_e)$ とその平均の差なので，
+面上では $\lambda(X_e)$ である．
+$\lambda$ から $d(\xi_e g_e)$ を引く．ここで $\xi_e$ は $m_e$ のみの
+切断で面の近くで一，少し広い襟の外で零とする．
+これを各 $e$ で順に，その時点の $\lambda$ に対して行う．
+
+先に $l$ 面で $\lambda(X_l)=0$ にしてあれば，その面と $e$ 襟との交わりでは
+$X_e$ は $l$ 面に接し，両回転は可換であり，
+$d\lambda(X_l,X_e)=0$ である．最後は \eqref{lg:normalized-face} と
+$F_j$ が底から来ることによる．従って $X_l(\lambda(X_e))=0$，
+$X_l(\xi_e g_e)=0$ がそこで成立し，先の条件は壊れない．
+これらの襟の作用は $B_j$ の角も保つ．実際，別の境界の近くでは
+\cref{lg:faces-model} の同時法線座標が使え，その境界を定める
+半径は回転で不変である．
+
+補正後の一形式は各面に制限すると円方向を消し，その微分も
+円方向を消すので，Lie 微分が零となり底へ降りる．
+高余次元の面でも全ての円について同じことが成り立つ．
+$S_{jJ}$ への制限から降ろしたものを $\lambda_j^J$ とすれば，
+\eqref{lg:normalized-face} と射影の合成則から二つの式を得る．
+ここで $J=\{j\}$ では補正した一形式自身を使う．
+\end{proof}
+
+\subsection{source に接するようにする相対補正}
+\begin{proof}[\cref{lg:normalized} の証明]
+$a_j=q_j-\epsilon$，$q(s)=\boldsymbol\epsilon_J+s a$，
+$D_s=D_J(q(s))$ とする．規格化した形式とその微分の原始形式は
+\[
+ \tau_{J,s}=\frac{\sigma_{J,q(s)}}{D_s},\qquad
+ \beta_{J,s}=\frac{D}{D_s^2}\sum_{j\in J}a_j\lambda_j^J,\qquad
+ \partial_s\tau_{J,s}=d\beta_{J,s}.
+\]
+最後は $D'_s=-\sum a_j$ を代入して得る．
+上位へ移るときに加える添字では $a_e=0$ なので，
+$\tau$ と $\beta$ はともに各面上で上位からの引戻しである．
+以下，時間と $q$ は省略する．
+
+各 $J$ に滑らかな関数 $K_J$ を次のように選ぶ．
+\begin{align}
+ K_J|_{S_{JI}}&=r_{JI}^*K_I,\qquad K_J|_{C_J}=0,\label{lg:normal-jet}\\
+ (\beta_J+dK_J)|_{(TC_J)^{\perp_{\tau_J}}}&=0 .\notag
+\end{align}
+ここで $K_I$ は $q^I$ に対応する関数である．
+$C_J$ は複素超曲面で $\tau_J$ が tame なのでシンプレクティックである．
+また全ての面に横断的である．実際，同時法線座標で $C_J$ は
+上位の source の逆像であり，各 $m_e$ は独立に動く．
+
+$|J|$ の大きい順に作る．既に決めた面の値は角で一致する．
+まず面の値を延ばし，$C_J$ 上で零となる関数 $K^0$ を作る．
+局所的に面を座標超平面，$C_J$ を別の二座標が零の集合にできる．
+各交わりでの関数を該当する面の座標を零にして延ばし，
+包除原理で一面の延長の和から二面の延長の和を引き，以下交代させる．
+これを単位分割で貼ればよい．
+
+$C_J$ 上のシンプレクティック法線は面上ではその面に接し，
+$r_{JI}$ で上位のシンプレクティック法線に写る．
+実際，面の特性方向は全て $TC_J$ に入り，その直交補空間が面の接空間である．
+また $C_J$ と面の交わりから $C_I$ への写像は沈め込みなので，
+\eqref{lg:normalized-face} によって直交性が降りる．
+従って $\beta_J+dK^0$ は面上では既にこの法線を消す．
+$C_J$ 上で $TC_J$ を消し，この法線上で $-(\beta_J+dK^0)$ に一致する
+共変ベクトルを取ると，それは全ての面で零である．
+先の局所座標で $C_J$ を定める二座標の線形結合により，
+これを $C_J$ 上の微分として持ち，各面と $C_J$ で零となる関数を作れる．
+係数は $C_J$ 上の指定値を二座標に依存しないように延ばす．
+単位分割で貼ったものを $K^0$ に加えると \eqref{lg:normal-jet} を得る．
+全ての延長は固定した座標で行え，パラメータについて滑らかで，
+$a=0$ のときは零関数となる．
+
+$\iota_{Y_J}\tau_J=-(\beta_J+dK_J)$ で定めた場は $C_J$ に接する．
+面の特性方向を右辺が消すので各面にも接する．
+各面で射影すると，同じ方程式と非退化性からちょうど上位の場になる．
+よってコンパクトな角付き多様体上で全時間の流が存在し，
+その終点が所要の $U_{J,q}$ となる．
+\end{proof}
+
+\begin{corollary}[一つの形式についての残余問題]\label{lg:one-form}
+各 $B_J$ にコンパクト Hausdorff 空間への連続全射 $\pi_J^*$ があり，
+次の条件を満たせば \cref{lg:goal} が従う．
+\begin{enumerate}
+\item 商の被覆次元は $a=N-|J|$，全葉が連結である．
+内部の飽和開集合で，$a$ 次元多様体上の滑らかな
+$\sigma_J^*$-Lagrangian $T^a$ 束となり，その開集合は全測度を持つ．
+\item 全葉が有限個の滑らかな等方的層に分かれ，閉包条件を満たす．
+$|J|\ge2$ なら各葉で $C_J$ との交わりは層の合併にできる．
+\item 各面は飽和し，面上の全葉が $r_{JI}$ による上位の葉の全逆像である．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+$(q,b)\mapsto(q,\pi_J^*(U_{J,q}^{-1}(b)))$ で
+\cref{lg:fixed-input} の商を定める．\eqref{lg:scaled-form} により
+面の同定，等方性，source との交わりが保たれる．
+一成分では最小値は常に一重なので source 条件は不要である．
+被覆次元は積の上界と正則部から $n$ となる．
+正則部は $q$ の境界と重複最小値を除いて取り，滑らかなパラメータ依存性と
+Fubini の定理から全測度である．\Cref{lg:fixed-suffices} を適用する．
+\end{proof}

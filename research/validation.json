@@ -1141,10 +1141,10 @@
   },
   "lagrangian_draft": {
     "verified_date": "2026-12-12",
-    "version": "0.9",
+    "version": "0.10",
     "command": "latexmk papers/ke-lagrangian-realization.tex",
     "engine": "LuaHBTeX 1.18.0",
-    "pages_visually_reviewed": 75,
+    "pages_visually_reviewed": 83,
     "synctex": true,
     "log_free_of": [
       "Overfull",
@@ -1159,7 +1159,7 @@
     ],
     "warnings": "Japanese font configuration and size substitutions",
     "sha256": {
-      "papers/ke-lagrangian-realization.tex": "fbed115f1af7ee5db3848d083276bc19aae052401e1cabc1bde0c63d7a200fa7",
+      "papers/ke-lagrangian-realization.tex": "38d9d972f19c0de82eb8f06050a612a8047ff744a5720240434febdc9de145f2",
       "papers/sections/lg_transfer.tex": "b7e0be96a9a6e874f66e9cfc6a687f21558520e0d52b3f0b2a3df4980c46e302",
       "papers/sections/lg_rank.tex": "d73d9be64963832af6fdebb3efdde0075a1de2d6152e19a0558f7263e490e17f",
       "papers/sections/lg_transport.tex": "695ae61adcf0189260c5df7a63bc1f9fea7429e1be22c9293db4ab3a0e43fab8",
@@ -1177,24 +1177,27 @@
       "papers/sections/lg_weak.tex": "78f6600d9e8350faa52e9e47c12f6717b685061f90169a4add95ef312e86d004",
       "papers/sections/lg_energy.tex": "b4832665bcf92ed0d59e77026b1d099959a543b2a1ee79c5e6415e9307afda44",
       "papers/sections/lg_simultaneous.tex": "78ac8ef5a306ab8b904b96551b6f7b806ba18badf3ebc073fe846587349476cf",
-      "papers/sections/lg_incidence.tex": "20900298395144c99b04608e5721ee4fa47bdee50bf8a9ef37a4e35ec469f47a",
+      "papers/sections/lg_incidence.tex": "f92990a291d770ed3a7b1c4996282fcad7d8cf9d3e2690f3d0cf63725a9c2466",
       "papers/sections/lg_thin.tex": "f08da1c8826052aa9dc77c1280e35a04d37a0379ba82b412db362fef74740035",
       "papers/sections/lg_twisted.tex": "c3d078ec64f63b247340e388dc6a6e882f17f1d37db55e91c7470a675308a58a",
-      "papers/sections/lg_system.tex": "7d3cdb7d0d058aacf3c8a90e4c5c64be7a15f03b30aa3b5594ff762cedaec381",
+      "papers/sections/lg_system.tex": "a0e1cfdd703c1dc43a7d0c1d877246c9f6049fb936a48ad5e380837742c25a19",
       "papers/sections/lg_faces.tex": "08b5fd10f563f346e67a4836e5ac0d039f29a3f1f13d8fb5bd3de0fbb2af8256",
-      "research/check_lagrangian.py": "bc5570dc36fa58620ceb62f1c5b7176c88c122facb6501e0eb4797df5081889e",
-      "build/ke-lagrangian-realization.pdf": "4b904474989a6f6ece718d55ce255f0c2cef61e1c4545ad0e251a156b74d9d92"
+      "papers/sections/lg_normalize.tex": "25c32dfbda97b9aa9a98779c5bd26236e7e92a36eea048fcdaf37de2e1d10c6f",
+      "papers/sections/lg_weinstein.tex": "4e78d703b2380950fad8aa7ec74cab4f8ae4d17a3c3bf7e13852a1b2f4288bff",
+      "papers/sections/lg_filling.tex": "0758cb720a2bf6b0d84dc3342a1266436c79e8a5671e3be9961eb89b1ef54235",
+      "research/check_lagrangian.py": "d7f68ecbc1507f5f795409563736e5f03b0173da29a7c5dbc00878c371617ef4",
+      "build/ke-lagrangian-realization.pdf": "c8ceb9ac001d6d49524c3db3bcdcf6d034d9fdaceb0a0b65e5bc1f90cd7be96a"
     },
     "checks": {
-      "research/check_lagrangian.py": "32 weight paths and 29253 limiting residue matrix entries, 28 incidence graphs, 120 model derivative tests, 80 radial derivatives, 135 changes of normal variables, 88 rational retractions and affine ranks, 34680 flag angle and moment identities, 260 spliced moment derivatives, exit 0"
+      "research/check_lagrangian.py": "32 weight paths and 29253 limiting residue matrix entries, 28 incidence graphs, 120 model derivative tests, 80 radial derivatives, 135 changes of normal variables, 88 rational retractions and affine ranks, 34680 flag angle and moment identities, 260 spliced moment derivatives, 72 aggregate volume identities, exit 0"
     },
-    "scope": "Internal checks of partial results. Global simultaneous realization open.",
+    "scope": "First full proof draft, internal checks only. Audit of global simultaneous realization pending.",
     "final_checks": {
-      "section_sources": 22,
-      "distinct_tex_labels": 138,
-      "distinct_referenced_labels": 103,
+      "section_sources": 25,
+      "distinct_tex_labels": 153,
+      "distinct_referenced_labels": 122,
       "unresolved_tex_references": 0,
-      "pdf_link_annotations": 431,
+      "pdf_link_annotations": 481,
       "unresolved_internal_pdf_targets": 0,
       "latex_workshop_recipe_via_shell": "latexmk -norc -r \"$PWD/.latexmkrc\" \"$PWD/papers/ke-lagrangian-realization.tex\" confirmed current outputs. No VS Code GUI run."
     }
