@@ -1,10 +1,10 @@
 # kaehler-einstein-degeneration — 研究・保存指示
-2026-12-12 / v1.13（研究資料v1.31、Part IV v1.17・Part V v1.10）
+2026-12-12 / v1.14（研究資料v1.37、Part IV v1.17・Part V v1.10）
 
 ## 新規研究の最優先課題と自走の規則
 
-- Part V の `conj:higher-dimensional-limit` の任意次元・固定次数での無条件証明を最優先とする。複素次元3の6次超曲面は一般化の試験例であり、次元固有と確定した課題は原則として優先しない。主予想・実行順序・達成基準は `00_research_plan.md` 冒頭、技術的着手先は `research/notes.md`、Cloud実行手順は `research/cloud-codex.md`。
-- 本repoが高次元 actual KE–GH の証明の正本。曲面repoと固定SNC repoを参照するが、それぞれの成果・証明・公表計画の正本を維持する。高次元GHとKE–Lagrangian同時実現を分ける。CP/PBE/TCの全検証・局所完全漸近・曲面の公表作業を高次元GHの必須条件にしない。
+- 最優先の最終目標は、任意次元・固定次数での actual KE形式に関する全域 Lagrangian T^n fibration と同じ合成射影による GH 極限の同時実現。Part V の `conj:higher-dimensional-limit` は重要な中間目標であり、GH 単独の証明で終了しない。距離稿の検証と Lagrangian 構成に直ちに並行着手する。複素次元3の6次超曲面は一般化の試験例であり、次元固有と確定した課題は原則として優先しない。主予想・実行順序・達成基準は `00_research_plan.md` 冒頭、技術的着手先は `research/notes.md`、Cloud実行手順は `research/cloud-codex.md`。
+- 本repoが高次元 actual KE–GH およびその Lagrangian 同時実現の証明の正本。曲面・固定SNC・三次元局所模型の各repoを参照し既存の正本を維持する。全域連続全射、連結な全 fiber、actual ω_t に対する全正則 Lagrangian T^n、特異 fiber の isotropic stratification、同じ合成射影の全域 ambient GH と確率測度を達成基準とする。補助形式や生の深度写像、単独の球面存在を同時実現とみなさない。CP/PBE/TC全検証・最適率・局所完全漸近・曲面公表を前提にしない。
 - 作業は具体的な未解決補題の証明、反例探索、文献調査、必要な計算へ進める。実行可能な間は次の未解決課題へ進み、計画を書いただけで停止しない。失敗した方法は本質的な障害を現行ノートへ統合し代替経路を試す。定理の仮定と量化、actual metric と模型、全域と保護領域の区別を維持する。
 - 数学的な区切りで、前回の成功pushから約15分を目安に現行資料を通常コミットで main に保存する。実行・認証制約で止まる場合は得た成果と次の着手方法を明記する。無期限の実行や自動再起動を保証する指示ではない。変更がなければ空コミット不要。
 
@@ -43,7 +43,7 @@
 - `simplex:prop:boundary-floor-sharpness` は固定したexact深度座標と既定のcomplete simplex模型k_Lに対するO(1/m)の最適性である。固定facet shiftを模型へ吸収した後の改善、座標不変の最適性、compact射影的退化族での下限を結論しない。Balancedの正確例と正規化単体の境界へ向かう例を区別する。Zhangの固定normalized compact集合での全phase比較、Ruanの全域coarse比較とtorus-averageへの定量比較を既存成果として認め、canonical simplexへの全深度比一様小誤差・局所境界入力と比較する。
 - Localized Chern–Luの `coarse:eq:localized-chern-lu-radius` と `neck:cor:shrinking-buffer-circle` を用いる際は、actual計量の球半径σを別に確保する。長さ評価C(1+σ⁻¹)/mから、mσ→∞又はRで正規化したRmσ→∞を検査する。この条件付き系をbuffer存在、full tensor比較、flow生存へ格上げしない。
 - 固定endの最小解析入力は `pair:prop:fixed-end-transfer` の固定collarのlog-density収束と極限成分のradial derivativeに分ける。Volume frame変更時には `pair:rem:normal-frame-winding` のnormal windingと残余閉periodを確認する。これらや遅い対角選択をmoving neckのtensor比較・bufferの存在証明と読み替えない。曲面側の `ke:global-volume-measure` を引用するときは確率体積、同じ射影、成分頂点の等重み原子測度と全cubical計量空間を区別し、確認した版・保存commitを明記する。
-- 既存曲面成果の公表作業では、共有局所入力の仮定・量化、曲面大域証明の利用箇所、総説とIntroduction、一次文献比較の順に確認する。新規研究では冒頭の任意次元GHを最優先とする。実質的な訂正は利用側にも反映してからhubを更新し、高次元GHと三次元Lagrangian同時実現を区別する。
+- 既存曲面成果の公表作業では、共有局所入力の仮定・量化、曲面大域証明の利用箇所、総説とIntroduction、一次文献比較の順に確認する。新規研究では冒頭の任意次元KE–Lagrangian–GH同時実現を最優先とする。実質的な訂正は利用側にも反映してからhubを更新し、高次元GHと三次元Lagrangian同時実現を区別する。
 
 - `coarse:lem:small-volume-tensor` はSavin H1/H2/H4への帰着を実対称4×4 HessianからHermitian 2×2 Hessianへの写像で確認する。半正定値増分Pに対するtr_C ℋ(P)=tr_R P/4と、determinantの局所一様楕円性を用いる。記号と符号は混合成分の微分順序に合わせ、H3を追加仮定しない。原稿内の確認を全局所解析の形式検証と混同しない。
 

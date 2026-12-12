@@ -1,16 +1,16 @@
-# Cloud Codexでの任意次元KE–GH研究の実行と再開
+# Cloud Codexでの任意次元KE–Lagrangian–GH研究の実行と再開
 
-2026-12-12 / v1.4
+2026-12-12 / v1.5
 
 研究目標・優先順位は [研究方針](../00_research_plan.md)、保存・研究一般の規則は [AGENTS.md](../AGENTS.md)、技術的な未解決課題は [研究ノート](notes.md) を正本とする。本書は環境・実行と再開を補う。
 
 ## 現在の再開先
 
-[独立稿](../papers/higher-dimensional-ke-limit.tex) と [ノート冒頭](notes.md) を開く。主予想への無条件証明案の検証を優先する。第5節までの定性版と、第9–10節の定量的強化を別々に点検する。第11–12節の球体積、歪み制約下の輸送、混合点での両側評価と正則領域のファイバーは追加の成果である。第13–14節は連結な被約単純正規交叉因子の横断的な鉛筆に関する拡張で、主予想の証明とは分けて確認する。TeX と SymPy を有効化してから `latexmk papers/higher-dimensional-ke-limit.tex`、`python3 research/check_hd_minors_diameter.py` を実行できる。後者は混合小行列式と直径の有限検算である。
+[独立稿](../papers/higher-dimensional-ke-limit.tex) と [ノート冒頭](notes.md) を開く。最優先は actual KE–Lagrangian fibration と同じ射影の GH 同時実現。距離稿の定性証明案の必要な検証と、ノート冒頭の pure NC の相対 Moser・mixed source の作用/reduction・core 接着を直ちに並行して進める。GH 単独の完成で終了しない。第5節までの定性版と、第9–10節の定量的強化を別々に点検する。第11–12節の球体積、歪み制約下の輸送、混合点での両側評価と正則領域のファイバーは追加の成果である。第13–14節は連結な被約単純正規交叉因子の横断的な鉛筆に関する拡張で、主予想の証明とは分けて確認する。TeX と SymPy を有効化してから `latexmk papers/higher-dimensional-ke-limit.tex`、`python3 research/check_hd_minors_diameter.py` を実行できる。後者は混合小行列式と直径の有限検算である。
 
 ## 開始指示
 
-> kaehler-einstein-degeneration の main、research-hub の該当項目、00_research_plan.md、AGENTS.md、research/notes.md を読み、Part V の conj:higher-dimensional-limit の任意次元・固定次数での無条件証明を最優先に研究を進めて下さい。6次三様体は一般化の試験例とし、曲面固有の精密化、CP/PBE/TCの全検証、Lagrangian同時実現をGHの完成条件にしないで下さい。Pure NC と mixed source の解析、sharp co-Gram、短いconnector、大域距離比較に必要な最小条件を抽出し、具体的な証明・反例・文献調査・必要な計算を進めて下さい。数学的な区切りで約15分を目安に現行資料を通常コミットでmainへ保存し、実行可能な間は次の未解決課題へ進んで下さい。研究方針に従い既存成果を保持し、仮定・量化・証明の状態・次の着手方法を明記してresearch-hubも実質的な区切りで更新して下さい。
+> kaehler-einstein-degeneration の main、research-hub の該当項目、00_research_plan.md、AGENTS.md、research/notes.md を読み、任意次元・固定次数で actual 負KE形式に関する全域 Lagrangian torus fibration と、同じ合成射影による径尺度GH・確率測度極限の同時実現を最優先目標に研究を進めて下さい。GH単独は中間目標であり、距離稿の必要な検証とLagrangian構成を直ちに並行して進めて下さい。全fiberの連結性、全正則fiberのactual ω_t に対するLagrangian性、特異fiberのisotropic stratification、全域ambient距離の歪みを達成基準とします。6次三様体を一般次元化の試験例とし、pure NCの相対Moser、mixed sourceの作用・reduction、共通moment・全葉接着、coreの相対充填と深度近似への適合性を具体的に証明して下さい。CP/PBE/TC全検証、最適収束率や一般SNC化を前提にしないで下さい。研究方針に従って既存成果を保持し、未解決の証明・反例探索・文献調査・必要な計算を進め、数学的区切りで約15分を目安に通常コミットでmainに保存し、実行可能な間は次の課題へ進んで下さい。research-hubも実質的な区切りで更新して下さい。
 
 ## 環境
 
@@ -21,7 +21,7 @@
 | [kaehler-einstein-degeneration](https://github.com/uedakazushi/kaehler-einstein-degeneration) | 主作業、mainへの保存 |
 | [surface-lagrangian-torus-fibration](https://github.com/uedakazushi/surface-lagrangian-torus-fibration) | 曲面直接GH証明・依存表の参照 |
 | [multiscale-kaehler-einstein](https://github.com/uedakazushi/multiscale-kaehler-einstein) | 一般固定SNC解析の参照 |
-| [threefold-lagrangian-torus-fibration](https://github.com/uedakazushi/threefold-lagrangian-torus-fibration) | 後続の同時実現（必要時参照） |
+| [threefold-lagrangian-torus-fibration](https://github.com/uedakazushi/threefold-lagrangian-torus-fibration) | 同時実現に用いる局所特異模型・相対充填の参照 |
 | [research-hub](https://github.com/uedakazushi/research-hub) | 入口・実質的な進捗更新、mainへの保存 |
 
 Git、Python 3、LuaLaTeX・LuaTeX-ja（ltjsarticle、Harano Aji）、latexmk、現行原稿が使用する標準TeXパッケージ。計算スクリプトに必要な追加Python依存は実際のimport・再現手順に従って導入する。一次文献とGitHubへのネットワーク・認証は環境側で設定し、トークン等をコミットしない。Cloud側の接続・Publish・タスク起動は本書の整備とは別である。

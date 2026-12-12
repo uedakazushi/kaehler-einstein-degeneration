@@ -1,8 +1,10 @@
 # Kähler–Einstein degeneration
 
-更新：2026-12-12 / v1.36（研究資料。Part IV v1.17、Part V v1.10）
+更新：2026-12-12 / v1.37（研究資料。Part IV v1.17、Part V v1.10）
 
-**最優先の研究**　[一般型超曲面の全超平面退化における負 Kähler–Einstein 計量の距離極限](papers/higher-dimensional-ke-limit.tex)（独立稿 v0.5、`hd:main`）に、Part V `conj:higher-dimensional-limit` の無条件証明案を収録した。一般位置・全交叉への横断性、固定 n≥2、d≥n+3 を仮定する。距離を R=log(−log|t|²) で割ったとき、極限は単位立方体を貼った有限複体。主定理の定性的証明は第5節までで完結する。内部点検中。外部査読・新規性の包括確認は未了。CP/PBE/TC の全検証や Lagrangian 同時実現は含めない。
+**最優先の研究目標**　任意次元・固定次数の actual 負KE形式に対する全域 Lagrangian T^n fibration と、その同じ合成射影による全 ambient GH・確率測度極限の同時実現。全 fiber の連結性、正則部の全体積性、特異 fiber の isotropic stratification を目標に含める。距離稿の検証と並行して、純交叉での相対 Moser、mixed source の作用・reduction、core の相対充填と深度近似への適合性を研究する。高次元での同時実現は未完成。[研究方針](00_research_plan.md) · [Cloud Codex](research/cloud-codex.md)。
+
+**中間目標：距離極限**　[一般型超曲面の全超平面退化における負 Kähler–Einstein 計量の距離極限](papers/higher-dimensional-ke-limit.tex)（独立稿 v0.5、`hd:main`）に、Part V `conj:higher-dimensional-limit` の無条件証明案を収録した。一般位置・全交叉への横断性、固定 n≥2、d≥n+3 を仮定する。距離を R=log(−log|t|²) で割ったとき、極限は単位立方体を貼った有限複体。主定理の定性的証明は第5節までで完結する。内部点検中。外部査読・新規性の包括確認は未了。この距離稿自体は CP/PBE/TC の全検証や Lagrangian 同時実現を含まない。
 
 **定量的な強化**　[半平面方向の冪評価](papers/sections/hd_quantitative.tex) と [距離比較](papers/sections/hd_additive.tex) により、固定切断の全射 Λ_t の歪みは拡大前で O(1)、規格化後の GH 距離は上下とも 1/R の次数となる。全発散中間尺度での動く基点の極限、極限の直径と等号点対、確率体積の成分頂点への等分を記した。六次三様体の直径は √14 R+O(1)。[固定半径の球の体積と最適輸送誤差](papers/sections/hd_ball.tex) では、距離の歪みを A/R 以下に制限したとき、A_*≤A≤R/3 で最小の W_p 誤差が exp(−A/(2p))/R の次数となることを示す。[混合点での両側評価](papers/sections/hd_tangent.tex) は複数の対数深度の微分と水平持上げに適用できる。[研究方針](00_research_plan.md) · [研究ノート](research/notes.md) · [Cloud Codex](research/cloud-codex.md)。組版は `latexmk papers/higher-dimensional-ke-limit.tex`。
 
@@ -10,7 +12,7 @@
 
 **既存成果の独立した公表計画：** 数学的価値の最大化を基準に、曲面P0・Part IVの最小局所解析・Part Iの距離と実球体積漸近を優先する。[研究方針](00_research_plan.md)に実行順序・達成基準・担当を記した。中心定理の構成、入力の範囲、先行研究との差を確定し、五次の同時atlas/GH実現を公表範囲へ加える。六次の標準等重み同時実現も公表範囲へ加え、追加保持集合や条件付き解析拡張は独立した完成基準で進める。
 
-最初に[現行研究方針](00_research_plan.md)、次に[研究ノート](research/notes.md)を読む。任意次元の一般型超曲面の全超平面退化についてactual KEの径尺度GH極限を研究する。既存の局所解析と曲面への適用・Lagrangian同時実現との接続を保持する。正本はGitHubのmain、研究全体の入口は[research-hub](https://github.com/uedakazushi/research-hub)。
+最初に[現行研究方針](00_research_plan.md)、次に[研究ノート](research/notes.md)を読む。任意次元の一般型超曲面の全超平面退化についてactual KE–Lagrangian fibrationと径尺度GH極限の同時実現を研究する。既存の局所解析と曲面への適用・Lagrangian同時実現との接続を保持する。正本はGitHubのmain、研究全体の入口は[research-hub](https://github.com/uedakazushi/research-hub)。
 
 **Capped barrier の前因子は鋭い。** Part IV `coarse:prop:capped-prefactor-sharp` で、同じ α_i と canonical density に対する Ω^(β)=L_t^β∏α_i^(−2)Ω_0 を考えると、h^(β)=dd^c log Ω^(β)=h^low はβに依らず、β≤2では全域 determinant lower が成り立つが、β>2では source中央点で (h^low)^2/Ω^(β)≈L_t^(2−β)→0 のため失敗することを直接証明した。中央rescalingでactive二方向はL_t^(−1)、背景・inactiveはO(|t|)であり、canonical residueは非零である。これはこのcap ansatzの最適性であり、一般の別障壁やactual KE metricそのものに対する最適性を主張しない。Part IVのglobal capped lowerを変更せず、これを利用する曲面稿の仮定も変えない。
 
