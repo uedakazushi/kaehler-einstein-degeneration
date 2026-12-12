@@ -1,0 +1,196 @@
+% !TeX root = ../ke-lagrangian-realization.tex
+\section{一つの全域形式への複数の積模型の埋込み}\label{lg:sim-section}
+
+$k=d-N-1>0$ と置く．\Cref{lg:cap-transfer} の選択の自由を使う．
+以下で $1\le |I|\le N$ とし，一成分だけの場合にも
+\cref{lg:normal} の同じ証明により $x_1=t f(y)$ の座標を使う．
+$Y_I$ の相対コンパクトな部分は，$D_I$ 上の source と交わってよい．
+
+\begin{theorem}[指定した残余形式の同時実現]\label{lg:sim}
+任意の有限個の異なる $I$ についてそれぞれコンパクト集合
+$K_I^0\subset Y_I$ と $D_I$ 上の K\"ahler 形式
+$\omega_I=k\omega_{\FS}|_{D_I}+\ddc g_I$ を指定する．
+零次元のときは零形式とする．ある固定された互いに素な周囲の開近傍
+$U_I\supset K_I^0$，共通の固定 $A$ および十分小さい全ての非零 $t$ について，
+$\PP^N$ 上の $k[\omega_{\FS}]$ に属する一つの K\"ahler 形式
+$\widehat\omega_t$ と全域の微分同相 $F_t:X_t\to X_t$ があり，
+\begin{align}
+ \widehat\omega_t|_{U_I}
+  &= y^*\omega_I+\sum_{i\in I}\ddc h_t(|x_i|^2),&
+ h_t(v)&=-2\log\big(A-\log(v+|t|)\big),\label{lg:sim-form}\\
+ F_t^*\omega_t&=\widehat\omega_t|_{X_t},&
+ \sup_{X_t}d_t(x,F_t x)&\le C .\label{lg:sim-transfer}
+\end{align}
+$U_I$ は \cref{lg:normal} の正規形の中に取る．
+$F_t$ による $\Lambda_t$ の変化も一様有界である．
+\end{theorem}
+
+\begin{proof}
+\emph{零切断での接方向の指定．}
+まず固定された滑らかな $\kappa=k\omega_{\FS}+\ddc g>0$ を，
+各 $K_I^0$ の近くの $D_I$ に制限すると $\omega_I$ となるように選ぶ．
+$|I|$ の小さい順に処理する．既処理の $K_{I'}^0$ は
+$I\setminus I'\ne\varnothing$ だから $D_I$ に交わらない．
+よって以下の変更は既処理のコンパクト集合の近くを避けて行える．
+
+$P$ を $D_I$ を定める線形部分空間への直交射影，$Z$ を斉次ベクトルとし，
+\[
+ b=\frac{\|(1-P)Z\|^2}{\|Z\|^2},\qquad
+ G=k\log(1-b)+g_I([PZ])+b .
+\]
+$k\omega_{\FS}+\ddc G$ は射影 $[Z]\mapsto[PZ]$ による
+$\omega_I$ の引戻しに $\ddc b$ を加えたもので，零切断の近くで正である．
+現在のポテンシャルを $g_{\rm old}$ とし，$b$ の小さい固定範囲内で
+$g_{\rm old}+\epsilon\chi(b)\log(b+\tau)$ を使う．
+$\chi$ は零の近くで一で，固定範囲の外では零の滑らかな切断である．
+$\ddc\log(b+\tau)\ge-\omega_{\FS}$ は二次式の対数から従う．
+切断の遷移域では二階まで一様有界だから，固定した十分小さい $\epsilon>0$
+で $0<\tau<1$ に一様に正値性を保つ．
+$G$ から十分大きい定数を引いて外縁でこの変更後の関数より
+$2$ 以上小さくし，次に $\tau$ を十分小さくすれば $D_I$ 上では
+逆に $2$ 以上大きい．二関数の滑らかな最大値を使う．
+これは最大値を各変数で台が $(-1/2,1/2)$ の偶な確率密度で畳み込むもので，
+凸で各偏微分が非負，和が一だから正値性を保つ．
+差の絶対値が $2$ 以上なら大きい方に一致する．これで帰納が進む．
+
+\emph{深い管での法線項．}
+指定したコンパクト集合は互いに素である．各々を含む互いに素な少し広い
+固定正規形の上で $\|L_i\|_i=|x_i|$ $(i\in I)$，
+$\|L_i\|_i=1$ $(i\notin I)$ とできる．前者では $x_i$ が
+$H_i$ の定義関数，後者では零点がないから，ノルムの比の対数を滑らかに
+切断して全域の固定 Hermitian ノルムを得る．
+この選択で \cref{lg:cap-transfer} の $A$ を十分大きく固定する．
+この段階の形式を $\omega'_t$ と書く．
+
+正規形のアフィン枠で $\kappa$ のポテンシャルを $P_0(x,y)$ と書く．
+$P_0(0,y)$ は指定した残余形式のポテンシャルである．$K_I^0$ の周りの
+コンパクト台を持ちその近くで一の切断 $\chi_I(y)$ を選び，
+台全体で接方向の指定とノルムの選択を有効にする．
+$\chi_0$ は $[0,1/4]$ で一，$[1,\infty)$ で零の滑らかな切断とする．
+$\omega'_t$ から各
+\[
+ \ddc\left(\chi_I(y)\chi_0(|x|^2/\rho^2)
+         (P_0(x,y)-P_0(0,y))\right)
+\]
+を引く．括弧内は零延長する．二階微分の法線・法線，法線・残余，
+残余・残余の各成分は順に $O(1/\rho),O(1),O(\rho)$ である．
+一方，$|t|\le\rho^2$ なら各法線の $\ddc h_t$ の係数は
+$v=|x_i|^2$，$\alpha=A-\log(v+|t|)$ として
+\[
+ \frac{2(|t|\alpha+v)}{(v+|t|)^2\alpha^2}
+ \ \ge\ \frac{2}{(v+|t|)\alpha^2}
+ \ \ge\ \frac{1}{\rho^2(A-\log(2\rho^2))^2}.
+\]
+最後に $\alpha>2$ を使った．従って $A$ を固定した後で $\rho$ を
+十分小さく固定すれば，誤差は $\omega'_t/2$ 以下に吸収できる．
+全域で正値性が保たれ，切断が一の所で \eqref{lg:sim-form} が成り立つ．
+加えた関数は有界であり，深度微分の上界も残るから，
+\cref{lg:global-energy} から \eqref{lg:sim-transfer} を得る．
+\end{proof}
+
+この定理で共通になったのは周囲の形式と移送である．
+$K_I^0$ ごとに取った $U_I$ は互いに素なので，
+異なる $I$ の間の領域を埋めたとはいえない．
+
+
+
+\subsection{同じ複素構造を正にする閉形式への変更}
+\begin{lemma}\label{lg:tame}
+\eqref{lg:sim-transfer} の $\widehat\omega_t|_{X_t}$ を $\omega^0$ とし，
+$\omega^1=\omega^0+d\beta$ が $X_t$ の複素構造 $\mathcal J$ を tame する，
+すなわち $v\ne0$ に対し $\omega^1(v,\mathcal J v)>0$ とする．
+$|v|_i^2=\omega^i(v,\mathcal J v)$ と書き，
+$|\beta(v)|\le C|v|_1$ が一様に成り立てば，$\omega^1$ を
+actual 形式へ移す全域微分同相で，\eqref{lg:sim-transfer} と同じ
+変位評価と $\Lambda_t$ の変化の上界を満たすものがある．
+\end{lemma}
+\begin{proof}
+凸結合 $\omega^u$ も tame で非退化である．
+$\iota_{X_u}\omega^u=-\beta$ に対して
+\[
+ (1-u)|X_u|_0^2+u|X_u|_1^2
+ =-\beta(\mathcal J X_u)\le C|X_u|_1,\qquad
+ |X_u|_0\le\frac C{2\sqrt{u(1-u)}} .
+\]
+最後は $Cz-uz^2\le C^2/(4u)$ による．従って順逆とも
+$\omega^0$ の計量による軌跡長は $\pi C/2$ 以下である．
+\Cref{lg:sim} の深度微分の上界から $\Lambda_t$ の変化が抑えられ，
+\cite[\texttt{hd:connector}]{hd} から actual 変位が抑えられる．
+逆流に $F_t$ を後合成すればよい．
+\end{proof}
+
+例えば周囲の固定形式の完全な変更を制限する場合，
+変更後も射影計量の正の固定倍が残れば原始形式の評価は自動的である．
+動く襟での変更には正値性と原始形式の両方の点検を要する．
+
+
+\subsection{有限個の領域での漸近全体積と距離}
+\begin{corollary}\label{lg:large-volume}
+任意の $\epsilon>0$ に対し，十分小さい全ての非零 $t$ で，
+各 $I$ $(1\le |I|\le N)$ につき一個の連結コンパクト領域からなる
+互いに素な和 $Z'_t\subset X_t$ を次のように取れる．
+\begin{enumerate}
+\item $\nu_t(Z'_t)>1-\epsilon$．$Z'_t$ 上にコンパクトな $n$ 次元基底への
+連続全射 $\pi'_t$ があり，全葉は連結，開稠密な正則部の逆像は領域内で
+全体積を持つ actual Lagrangian $T^n$ 束，残る各葉は有限の滑らかな
+等方的層に分かれる．
+\item 基底から $K$ への連続全射 $p'_t$ により，$p'_t\pi'_t$ が
+$I$ の領域から $K_I$ へ全射し，$Z'_t$ 全体で $A_t$ との差は
+$O_\epsilon(1/R)$，同じ値の全葉の合併径は $O_\epsilon(1)$ となる．
+\item 残余次元一，二で $|I|\ge2$ の各々においては
+\cref{lg:curve,lg:circle-hits} の source と各端を持つ領域を使える．
+\end{enumerate}
+従って $\epsilon$ を十分遅く零に送る選択では，
+$Z'_t$ に制限した ambient 距離と制限後に確率化した体積について，
+同じ合成で GH 極限と確率測度極限を得る．
+\end{corollary}
+\begin{proof}
+\emph{成分上の大きい部分．}
+$|I|=1$ ごとに $Y_I$ 上で $f\ne0$ の点を中心とするアフィン座標 $y$ を取り，
+閉球 $|y|\le r$ がこの開集合に入るようにする．
+$\omega_I$ として $k\ddc\log(1+c^2|y|^2)$ を使う．これは射影自己同型で戻した
+$k\omega_{\FS}$ である．閉球の $\omega_I^n$ 体積は
+\[
+ (2\pi k)^n\left(\frac{c^2 r^2}{1+c^2 r^2}\right)^n
+\]
+で，$c$ を大きくすれば $(1-\epsilon)(2\pi k)^n$ を超える．
+実際，位相回転の周期 $2\pi$ の moment は
+$k c^2|y_j|^2/(1+c^2|y|^2)$ で，像の単体の体積に $n!(2\pi)^n$ を掛けた
+値が上式である．
+この残余球の射影は moment そのものとし，境界では和一定のトーラス，
+零座標では低次元トーラスを使う．
+
+\emph{残りの選択と同時移送．}
+$|I|\ge2$ の残余次元一では \cref{lg:curve} の曲面とグラフ，
+二では \cref{lg:circle-hits} の曲面と錐を使う．三以上では
+$Y_I\setminus D_f$ の小閉球と上と同様の射影でよい．残余次元零では一点とする．
+これらの選択を先に終え，それぞれの残余領域を少し拡げたコンパクト集合に
+\cref{lg:sim} を適用する．
+
+各積模型で残余集合を \cref{lg:radial} の $G_\mu$ で移し，
+$P_M$ 上の全軌道を取り，残余射影に $\mu$ を加える．
+$M$ は全ての管に収まるよう $A$ と近傍の後に選ぶ．
+$|I|\ge2$ での証明は \cref{lg:surface-block} の模型内の議論と同じである．
+曲線では各葉と source の交点は有限で，三次元以上の残余球では空だから，
+層状化にも同じ議論を使える．
+$|I|=1$ では群は自明で，$x_1=tf$ を代入した形式は
+$\omega_I+\ddc h_t(|tf|^2)$ である．ここでも
+$\eta=m(|tf|^2)$ とすれば \cref{lg:radial} の式と変位評価がそのまま成立し，
+$G$ は拡げた残余球上のシンプレクティック埋込みになる．
+従ってこれら $d$ 個の領域だけで上記体積の和を確保する．
+
+全ての領域を共通の $F_t$ で移す．
+全体積は $d(2\pi k)^n$ であるから第一の主張を得る．
+各部分で \cref{lg:value} の $p_I$ を使う．模型側でも同じ
+\cref{lg:moment} の割線評価があり，一成分では直接 $x_1=tf$ から
+その頂点に対応する．$F_t$ の変位評価と \cite[\texttt{hd:connector}]{hd}
+から異なる領域をまたぐ同値の葉にも合併径の主張が従う．
+全ての最大交叉で既に $K$ を覆う．
+最後に $\epsilon=1/j$ の各段階で値の誤差と $R$ で割った合併径が
+$1/j$ 未満になるよう閾値を順次下げる．制限による確率測度の
+全変動距離は捨てた質量以下だから，\eqref{lg:distance-input} が使える．
+\end{proof}
+
+ここでは第16節のように球面を一葉に潰していない．
+残る部分の体積が零に近づくことから，各 $t$ での全空間上の
+連続全射や全測度性は出ない．

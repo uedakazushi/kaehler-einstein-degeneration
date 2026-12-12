@@ -1,4 +1,4 @@
-"""Finite checks for lg:transport, lg:cohomology, lg:relative, lg:profile and lg:radial."""
+"""Finite checks for lg:transport, lg:cohomology, lg:relative, lg:profile, lg:radial and lg:inc."""
 from itertools import combinations
 from math import comb, exp, log, pi, sqrt
 from fractions import Fraction
@@ -143,6 +143,62 @@ def check_radial(r, h, rho):
 
 
 
+def check_incidence_transport(r, e, h, winding):
+    # f(y)=y, primitive Im(conj(y)*dy). In the u phases the full moments
+    # include 2*pi*|y|^2. Check both endpoint maps against these moments.
+    A = 4.0
+    rho = 0.2
+    annuli = [-2.0 - i / 3 for i in range(e)]
+    logs = [-33.0] * h + [-31.0 + i / 2 for i in range(r - h)] + annuli
+    L = 2 * log(rho) - sum(logs)
+    T = exp(-L / 2)
+    matrix = [[0 for _ in range(e)] for _ in range(r)]
+    for k in range(e):
+        matrix[k % r][k] += 1 + winding
+        matrix[(k + 1) % r][k] -= winding
+
+    def moment(w):
+        v = exp(w)
+        return 4 * pi * v / ((v + T) * (A - log(v + T)))
+
+    def inverse(m):
+        lo, hi = -150., 0.
+        assert moment(lo) < m < moment(hi)
+        for _ in range(65):
+            w = (lo + hi) / 2
+            if moment(w) < m:
+                lo = w
+            else:
+                hi = w
+        return (lo + hi) / 2
+
+    initial = [moment(w) for w in logs]
+    eta0 = min(initial)
+    q = [z - eta0 for z in initial]
+    nu = [q[r+k] - sum(matrix[i][k]*q[i] for i in range(r)) for k in range(e)]
+    v = [inverse(z) for z in nu]
+    conserved = eta0 + 2 * pi * rho**2
+    lo, hi = 0., conserved
+    for _ in range(65):
+        eta1 = (lo + hi) / 2
+        x = [inverse(z + eta1) for z in q[:r]]
+        y2 = exp(L + sum(x))
+        if eta1 + 2 * pi * y2 < conserved:
+            lo = eta1
+        else:
+            hi = eta1
+    new_logs = [x[i] - sum(matrix[i][k]*v[k] for k in range(e))
+                for i in range(r)] + v
+    new_area = 2 * pi * exp(L + sum(new_logs))
+    target = [moment(w) for w in x]
+    target += [moment(v[k]) + sum(matrix[i][k]*target[i] for i in range(r))
+               for k in range(e)]
+    err = max(abs(m1 + new_area - m0 - 2*pi*rho**2)
+              for m0, m1 in zip(initial, target))
+    assert err < 1e-10, (r, e, h, winding, err)
+    return err
+
+
 if __name__ == "__main__":
     for k in range(1, 33):
         check_weights(k)
@@ -165,3 +221,8 @@ if __name__ == "__main__":
     for data in tests:
         check_radial(*data)
     print(f"PASS: {len(tests)} radial area derivatives over all tie multiplicities r=2..6")
+
+    errors = [check_incidence_transport(r, e, h, winding)
+              for r in range(1, 6) for e in (1, 2, 3)
+              for h in range(1, r+1) for winding in (-2, 0, 1)]
+    print(f"PASS: {len(errors)} changes of normal variables, max full moment error {max(errors):.4g}")

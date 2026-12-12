@@ -1,10 +1,10 @@
 # 研究ノート：一般型超曲面のKE退化
 
-更新：2026-12-12 / v1.42（Part IV本文はv1.17、Part V本文はv1.10）
+更新：2026-12-12 / v1.43（Part IV本文はv1.17、Part V本文はv1.10）
 
 ## 任意次元 actual KE–Lagrangian–GH 同時実現：部分結果と未解決点
 
-[同時実現稿 v0.5](../papers/ke-lagrangian-realization.tex) の `lg:goal` は未解決。距離稿の定性版を並行して検証する。
+[同時実現稿 v0.6](../papers/ke-lagrangian-realization.tex) の `lg:goal` は未解決。距離稿の定性版を並行して検証する。
 
 | 論点 | 結果と制限 |
 | --- | --- |
@@ -24,8 +24,11 @@
 | 全域の弱い同時実現 | `lg:weak`・`lg:packing`。第8節の境界まで全葉を保持し、外側は極限複体の台の大きさ n−1 以下の部分に写す。Darboux 球を全体積まで入れ、単体を付け加えて連結成分商を取る。基底次元 n、全葉連結、全測度の開稠密正則部、同じ合成射影の全域距離・測度、合併径 O(1)。各球面は次元 2n−1 で一葉に入り有限等方的層状化は不可能。主予想の反例ではない。 |
 | 全域の無収縮移送 | `lg:global-energy`・`lg:cap-transfer`。全空間の明示 cap 形式で強い目標の束と全葉の深度振幅 o(1) を得ればよい。ポテンシャル差の降下量が流のエネルギーの2倍。前半を模型、後半を actual で測り全域の変位 O(1) を得る。全軌跡の actual 長は不要。 |
 | 固定残余の両側被覆 | `lg:no-shrink`・`lg:surface-cover`。同じエネルギーと平均の中の一回転で順流の残余退出を防ぐ。逆流では Q=∑log σα の上昇が一様有界。各残余曲面で任意の指定コンパクトの固定近傍を覆え、前記周期で C₀=0。異なる交叉での一致は未証明。 |
+| 共通の積模型 | `lg:sim`・`lg:tame`。交叉の本数の昇順で零切断上の Kähler 形式を滑らかな最大値で指定し、深い法線項で一次の誤差を吸収する。各固定残余の互いに素な近傍で一つの全域形式と actual への共通の移送を得る。tame な変更には原始形式の評価が必要。 |
+| 漸近全体積 | `lg:large-volume`。成分ごとに射影自己同型で大きな体積を一つの moment 球に入れ、全交叉を同時に扱う。第16節と異なり境界の葉も等方的であるが、領域の間に未被覆部が残る。制限した ambient 距離と制限確率体積で同じ極限を得る。 |
+| 法線の移行 | `lg:inc`・`lg:unit-change`。I=J∪E、x_j=u_j∏v_e^{B_je} で列和一。新しい円の周期1の moment は ν_e=q_e−∑B_je q_j。全位相を保つ移送は還元上で G^J(G^I)⁻¹ になり開襟で全葉が一致する。単元の変更後は追加の円作用を共役する。 |
 
-次は第17節の明示形式で全葉を保つ接着を行う。各交叉での模型を、正の法線項を残したまま周囲の射影空間の Kähler 形式に同時に入れられるかを調べる。固定残余の上では法線の一次誤差を深い対数項で吸収できる可能性がある。外側の追加の円作用と全周期の開襟での整合を要する。別経路として第17節の順逆の流を、端で指定した exact 同変移送と Hamilton 関数の切断でつなぐ。第13節の固定切断での二入力は未解決だが第17節の固定近傍には不要。第16節の弱い解では球を小さくするだけで特異葉を直すことはできない。曲面の [依存表](https://github.com/uedakazushi/surface-lagrangian-torus-fibration/blob/main/research/ke-dependencies.md) と三次元の [相対問題](https://github.com/uedakazushi/threefold-lagrangian-torus-fibration/blob/main/00_research_plan.md) を参照。強い目標には高次残余と成分の相対充填、全域被覆、特異葉の有限 isotropic stratification と Hausdorff 性を同時に要する。固定段階→小さい t→遅い対角選択の順を守る。
+次は一つの下位交叉 J で、上位 I の各開襟の全葉を保って内部まで延長する。まず全端の座標変換を第19節の単項式・単元と、零切断に沿って恒等に近い残余変換に分ける。開襟の残余形式を同じ類の大域形式から同時に誘導し、複数の端が交わるときの位相と周期の整合を点検する。第18節の指定は互いに素な部分だけであり、接着の量化を入れ替えられない。第16節の補強には球の外面を一点に潰さず moment のまま残して、迫る同心球面の像を外面と分離する案がある。ただし残った零体積集合での有限層状化が必要である。曲面の [依存表](https://github.com/uedakazushi/surface-lagrangian-torus-fibration/blob/main/research/ke-dependencies.md) と三次元の [相対問題](https://github.com/uedakazushi/threefold-lagrangian-torus-fibration/blob/main/00_research_plan.md) を参照。強い目標には高次残余と成分の相対充填、全域被覆、特異葉の有限 isotropic stratification と Hausdorff 性を同時に要する。固定段階→小さい t→遅い対角選択の順を守る。
 
 ## 任意次元 actual GH の証明案と点検箇所
 

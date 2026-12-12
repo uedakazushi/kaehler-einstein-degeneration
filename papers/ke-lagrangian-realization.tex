@@ -62,7 +62,7 @@
 \hypersetup{pdftitle={Lagrangian projections in negative KE degenerations},pdfauthor={}}
 \title{\bfseries 負 Kähler--Einstein 退化の距離極限を実現する\\Lagrangian 射影に向けて}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.5}
+\date{2026年12月12日\quad 研究草稿 v0.6}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -79,6 +79,9 @@
 内部領域で実際の形式に関する束を構成する．さらに全域で特異葉の層状化を除く
 同時実現を得る．この構成の特異葉が含む球面は等方的層状化を妨げる．
 強い目標に向け，ポテンシャル差のエネルギーで周期を保つ移送を与える．
+複数の積模型を一つの形式に入れ，漸近全体積を持つ有限個の領域で
+特異葉も含む構成を得る．さらに単項式で法線を移す開襟では，
+巻き数による moment の変換と全葉の一致を示す．
 \end{abstract}
 
 \section{問題と依存関係}
@@ -134,6 +137,8 @@ source との接触を調整してから全法線 moment で同時に移送す�
 指定領域と値を保つ問題に用いる．一つの多面体の境界を潰す球面基底の構成
 \cite[§6]{hypersurf} と異なり，基底を多様体と仮定しない．
 \Cref{lg:global-energy,lg:surface-cover} は特異葉を保つ移送を扱う．
+\Cref{lg:sim,lg:large-volume} での漸近全体積は，固定 $t$ における
+全体積とは異なる．\Cref{lg:inc} は積模型間での同定の定理である．
 
 \input{sections/lg_transfer}
 \input{sections/lg_rank}
@@ -151,6 +156,8 @@ source との接触を調整してから全法線 moment で同時に移送す�
 \input{sections/lg_marked_surface}
 \input{sections/lg_weak}
 \input{sections/lg_energy}
+\input{sections/lg_simultaneous}
+\input{sections/lg_incidence}
 \begin{thebibliography}{99}
 \bibitem{hd} 同研究の距離稿，『一般型超曲面の全超平面退化における負 Kähler--Einstein 計量の距離極限』，
 \href{https://github.com/uedakazushi/kaehler-einstein-degeneration/tree/3cad4205dc048ac2ae34f9c47ed658b9ae6033e6/papers}{v0.5，3cad420}．

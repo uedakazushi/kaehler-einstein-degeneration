@@ -1,0 +1,253 @@
+% !TeX root = ../ke-lagrangian-realization.tex
+\section{複数の法線を残余側に移すときの開領域での全葉一致}
+\label{lg:inc-section}
+
+\Cref{lg:sim} で一つの $I$ を選んだ管の中を考える．
+$I=J\sqcup E$，$J,E$ とも空でないとし，法線座標を
+$u_i$，特に $v_e=u_e$ $(e\in E)$ と書く．
+正規形と残余側の形式は
+\[
+  \prod_{i\in I}u_i=t f(y),\qquad \omega_b=\omega_I .
+\]
+法線の一部を残余側に移すとき，消去する単元には巻き数がありうる．
+ここでは整数行列 $B=(B_{je})_{j\in J,e\in E}$ で
+$\sum_j B_{je}=1$ を満たす任意のものを扱う．
+$v_e$ が固定した小さい開環帯に動くとき，
+\begin{equation}\label{lg:monomial}
+ x_j=u_j\prod_e v_e^{B_{je}},\qquad
+ \prod_{j\in J}x_j=t f(y)
+\end{equation}
+と書く．$h_t$ は \eqref{lg:sim-form} の関数であり，
+次の両形式を同じ開集合上で比べる．
+\begin{align*}
+ \Omega_0&=\omega_b+\ddc H_0,&
+ H_0&=\sum_{i\in I}h_t(|u_i|^2),\\
+ \Omega_1&=\omega_b+\ddc H_1,&
+ H_1&=\sum_{e\in E}h_t(|v_e|^2)+\sum_{j\in J}h_t(|x_j|^2).
+\end{align*}
+引戻しは省略し，$\Omega_1$ は残余 $(v,y)$ に関する積模型である．
+\Cref{lg:radial} の移送はこの模型では $v$ を固定する．
+
+\begin{theorem}[巻き数を含む積模型の移行]\label{lg:inc}
+残余の相対コンパクト部分と，各 $v_e$ の原点を避けるコンパクトな閉環帯を
+少し広い積座標域内に固定する．$q$ は $I$ の moment のうち
+$\min_{j\in J}q_j=0$ とした表示とする．
+$m$ は \cref{lg:profile} の $A_0=A$ とした関数とする．
+$q_e$ は各々 $m(|v_e|^2)$ の閉環帯上の値域に取り，
+$0\le q_j\le\delta/M$ とする．十分小さい固定 $\delta>0$，
+十分大きい固定 $M$，十分小さい全ての非零 $t$ に対し，
+次が成り立つ．
+\begin{enumerate}
+\item $T_I$ と可換なシンプレクティック同定
+$\Phi:(X_t,\Omega_0)\to(X_t,\Omega_1)$ がこれら moment と残余に
+対応する深い軌道の開近傍で順逆とも存在する．
+$y$ の局所原始形式 $\lambda_b$ に対して
+$\Phi^*(\lambda_b+d^cH_1)=\lambda_b+d^cH_0+dS$ である．
+$\Omega_1$ 側の $T_J$ の moment は $(q_j)_{j\in J}$，
+$x$ を固定して $v_e$ を回す円の周期 $1$ の moment は
+\begin{equation}\label{lg:moment-shear}
+ \nu_e=q_e-\sum_{j\in J}B_{je}q_j=m(|v_e|^2).
+\end{equation}
+ここで右端は移送後の点で評価する．
+\item 固定 $q$ で，$\Omega_0$ 側の \cref{lg:radial} の写像を
+$G^I_q$，$\Omega_1$ 側で $J$ のみを法線とした同じ写像を
+$G^J_{q_J}$ とする（後者では $v$ 成分を省略する）．
+$\Phi$ が $T_I$ の軌道商に誘導する写像は
+\begin{equation}\label{lg:radial-match}
+              G^J_{q_J}\circ(G^I_q)^{-1}
+\end{equation}
+である．特に全ての残余葉を同じ $y$ 空間で選んでから
+それぞれの $G$ と全軌道で持ち上げれば，$\Omega_1$ 側で
+$v_e$ の各 moment 円を使う構成と $\Omega_0$ 側の葉が，
+開領域で全葉として一致する．最小値の同点，$f=0$，
+残余側の特異葉も含む．
+\item $f\ne0$ では全ての $\arg u_i$ が移送中一定である．
+同じ $u$ の位相と $I$ の moment で比較するこれらの同定は，
+異なる $B$ を経由しても共通の定義域で合成が一致する．
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{全時間の存在．}
+$H_s=(1-s)H_0+sH_1$，$\Omega_s=\omega_b+\ddc H_s$ とし，
+$\iota_{X_s}\Omega_s=-d^c(H_1-H_0)$ を積分する．
+各形式は滑らかな K\"ahler 形式で，場は $T_I$ 不変である．
+個別の位相の係数を周期 $1$ の規約で書くと
+\begin{align}
+ m_j^s&=(1-s)m(|u_j|^2)+s m(|x_j|^2),\notag\\
+ m_e^s&=m(|v_e|^2)+s\sum_j B_{je}m(|x_j|^2),\qquad
+ d^cH_s=\frac1{2\pi}\sum_i m_i^s\,d\arg u_i .
+ \label{lg:angle-coefficients}
+\end{align}
+角度の表示は非零部分で用い，一形式自身は軸を越えて滑らかである．
+不変性から全ての差が流に沿って保たれる．従ってある共通加数 $\eta_s$ で
+$m_i^s=q_i+\eta_s$ となる．$s=1$ で列和が一であることから
+\eqref{lg:moment-shear} を得る．原始形式の等式も Cartan の公式から従う．
+
+各端での軌道の存在を先に確認する．$s=0$ では $f(y)\ne0$ のとき
+$m(|u_i|^2)=q_i+\eta$ を解き，積の二乗絶対値を
+$|t|^2|f|^2$ に合わせる．積は $\eta=0$ で零，$\eta=C_*/L$ で
+$C_*$ を十分大きく取れば目標より大きい．実際，
+$m(\exp(-L/(2|I|)))\le C_*/L$ とでき，積は少なくとも
+$\exp(-L/2)$ となる．$q_e$ に加える $O(1/L)$ は環帯の固定の余裕内にある．
+単調性から解は一意である．
+この範囲では $q_e$ が $\delta/M$ 以下であることは要求していない．
+$G^I_q$ について必要な \cref{lg:radial} の証明は，
+この一意解と最小因子による $\eta=O(1/L)$ だけでそのまま成立する．$f=0$ では $\eta=0$ とすればよい．
+$s=1$ ではまず \eqref{lg:moment-shear} を解く．
+$B$ は固定で，$\nu_e=q_e+O(1/M)$ だから
+$m$ の固定環帯での正の微分下界より少し広い環帯で解ける．
+そして $x_j$ の積について同じ議論を使う．
+$|J|=1$ なら単に $x_j=tf(y)$ である．
+いずれの端でも位相の選択はちょうど一つの $T_I$ 軌道となる．
+
+少し広い環帯と残余領域にある限り
+$\prod_{j\in J}|u_j|^2\le C|t|^2$ であり，
+$|x_j/u_j|$ は上下に有界である（単元として評価する）．
+最小因子を使えば \eqref{lg:angle-coefficients} から全時刻で
+\[
+ 0\le\eta_s=\min_{j\in J}m_j^s\le C/L,\qquad
+ |m(|v_e|^2)-q_e|\le C_B(1/M+1/L).
+\]
+後者では $s m(|x_j|^2)\le m_j^s$ を使った．これで環帯からの退出はない．
+また $-\log|u_j|^2=2M$ なら $m_j^s\ge c/M$ であるのに対し，
+$q_j+\eta_s\le\delta/M+C/L$ なので，端の解は全てこれより深く，
+流もその境界に到達しない．ここで $M$ は $A$ と単元の対数の固定上界より
+十分大きくしてある．
+$|H_1-H_0|\le C/M$ は $\log(|x_j|^2+|t|)$ と
+$\log(|u_j|^2+|t|)$ の差が有界なことから従う．
+\eqref{lg:action-energy} と $g^s\ge y^*g_b$ から
+残余軌跡長は $O(M^{-1/2})$ である．
+各退出を防ぐこれらの評価は順逆とも有効で，固定 $t$ のコンパクト性と
+解の初期値依存性から，開近傍での同定を得る．
+
+
+\emph{還元軌跡の計算．}
+$f\ne0$ で $l_i=\log|u_i|^2$，$\theta_i=\arg u_i$ とする．
+$\mathcal H_s=(\partial m_i^s/\partial l_k)_{i,k\in I}$ は
+周囲の独立変数について取る．これは対称正定値である．
+実際，対角な正定値行列と，単項式の可逆な指数行列による
+正定値対角行列の合同変換との凸結合である．
+固定 moment で $m_i^s=q_i+\eta$ として
+$\sum_i l_i=\log|tf(y)|^2$ を解くと，
+$\partial_\eta\sum_i l_i=\mathbf1^t\mathcal H_s^{-1}\mathbf1>0$ なので，
+各軌跡の近くで $l_i$ と $\eta$ は $(s,|f(y)|)$ の滑らかな関数である．
+
+時刻を含む空間で
+$\mathcal D=d_{s,X}(\lambda_b+d^cH_s)$ を考える．
+$\partial_s+X_s$ はその核に入る．実際，空間方向への縮約は
+Moser 方程式で零で，時刻方向についても交代性から従う．
+時刻ごとの同じ moment の集合に制限し，$d\theta=d\arg f$ と書くと
+$\sum_i d\theta_i=d\theta$ だから
+\[
+ \mathcal D|_{q}=\omega_b+\frac1{2\pi}d_{s,y}\eta\wedge d\theta .
+\]
+したがって投影した軌跡 $y_s$ について，$\dot\eta$ を全微分として
+\[
+ \iota_{\dot y_s}\omega_b+
+ \frac1{2\pi}\big(\dot\eta\,d\theta-d\theta(\dot y_s)d_y\eta\big)=0 .
+\]
+$W$ を $\iota_W\omega_b=-d\theta/(2\pi)$ で定める．
+$W$ は $-\nabla^{g_b}\log|f|/(2\pi)$ であり，
+$d\theta(W)=0$，$d_y\eta(W)\le0$ である．
+実際，$\eta$ は $|f|$ の増加関数である．
+式を $W$ に適用して $(1-d_y\eta(W))d\theta(\dot y_s)=0$ を得るので
+\begin{equation}\label{lg:radial-clock}
+ d\theta(\dot y_s)=0,\qquad \dot y_s=\dot\eta\,W(y_s) .
+\end{equation}
+従って $f\ne0$ の軌跡は軸に向かう場合にも，その開区間内で
+$\eta$ の変化量だけ $W$ の流を辿る．
+さらに $\sum_i\dot\theta_i=0$ である．元の Moser 方程式を
+$\sum_i\delta l_i=0$ の半径変分に適用すると，
+$\mathcal H_s\dot\theta_{\rm vec}$ は $\mathbf1$ の倍数でなければならない．
+正定値性と和が零であることから $\dot\theta_i=0$ である．
+
+\emph{軸と端点．}
+$f=0$ では $u_j=0$ となる添字の集合を固定する．
+このとき $X_s$ はその部分に接し $y$ を動かさない．
+実際，消える $u_j$ の速度を零とし，残る $u_i$ は位相を保って
+$m_i^s$ を一定にする半径速度を取る．非零添字の対数微分行列は先と
+同様に正定値である．この速度は積方程式に接し，Moser 方程式を
+周囲の全接方向について満たす．零添字の項については
+$|u_j|^2$ に正の滑らかな単元を掛けたものに $h_t$ を施した項であり，
+軸では原始形式が零で二形式はその法線成分しか持たないことを使った．
+一意性から主張を得る．逆向きも同じなので $f\ne0$ の軌跡は軸を横切らない．
+
+$W$ の流を $\varphi_W^\tau$ と書く．\Cref{lg:radial} での
+$\omega_b+s\,d\beta$ の移送にも同じ計算を適用すると，
+$\eta$ の代わりに $s\eta_\mu$ が入り，
+\[
+ G_\mu^{-1}(y)=\varphi_W^{-\eta_\mu(|f(y)|)}(y)
+\]
+となる．これは移送の逆軌跡上での等式である．
+\eqref{lg:radial-clock} から $\varphi_W^{-\eta_s}(y_s)$ は一定である．
+実際，軌跡の始点でこの負時間の流は上の逆写像から存在し，
+以後は同じ積分曲線の時間区間を軌跡で延ばせばよい．
+$s=0,1$ の共通加数はそれぞれ $I,q$ と $J,q_J$ のものだから
+\eqref{lg:radial-match} を得る．軸では両端の写像とも恒等である．
+
+\eqref{lg:moment-shear} は $q$ の共通平行移動に依存せず，
+$x$ 固定の各円と $T_J$ が全 $T_I$ を生成する．
+従って持ち上げた全葉が一致する．また $f\ne0$ では同定前後で
+$q$，全位相および $G^{-1}(y)$ が共通であり，
+これらは各端の一点を決定する．軸では $q,y$ と非零成分の位相で同じである．
+従って共通の定義域での合成則も従う．
+\end{proof}
+
+
+\begin{example}[六次三様体の三重交叉から二重交叉へ]\label{lg:sextic-inc}
+$I=\{1,2,3\}$，$J=\{1,2\}$ とし，$u_3=v$，
+$x_1=u_1,\ x_2=u_2v$ と取る．三重交叉の残余は
+三穿孔の射影直線であり，六つの source を全て含むコンパクト部分を取れる．
+その上で \cref{lg:curve} の葉をあらかじめ選ぶ．
+$v$ を環帯に取り，二重交叉側ではこの円と残余曲線上の葉の積を
+$G^J$ で移す．このとき
+\[
+  q_1-q_2\ \text{が共通の法線 moment},\qquad \nu_3=q_3-q_2 .
+\]
+従って二重交叉側からこの開襟を $\Phi^{-1}$，次に
+\cref{lg:sim} の $F_t$ で移せば，三重交叉側で
+$G^I$ と $F_t$ を使った actual の全葉と一致する．
+$q_1=q_2=0$ のとき，各 source を通る円周葉の上では
+$T_J$ の非自由部分の商が $v$ の一円周となる．
+これは \cref{lg:circle-hits} の条件にも合っている．
+同じ三重交叉の他の二つの端も添字を替えて扱える．
+\end{example}
+
+この開領域の同定は $I$ の正規形で定めた下位側の積模型を使う．
+一般の $D_J$ 全体の残余座標をここへ制限したとき，
+$f$ が $v$ に依存せず，残余形式が $\omega_b+\sum_e\ddc h_t(|v_e|^2)$ であり，
+法線変換が \eqref{lg:monomial} そのものであるとは仮定できない．
+下位の一つの残余領域の全端でこれらの同定を同時に延長する問題，
+および高次の残余と成分での等方的な充填は未解決である．
+
+\subsection{固定環帯での単元の変更}
+\begin{proposition}\label{lg:unit-change}
+\eqref{lg:monomial} の固定環帯と固定残余の少し広い近傍で
+$c_j(v,y)$ を非消滅正則関数とする．$H_1$ の $x_j$ を
+$c_j(v,y)x_j$ に替えた関数を $H_c$，対応する形式を $\Omega_c$ とする．
+この場合も $\Omega_1$ から $\Omega_c$ へ原始形式を完全微分を除いて保つ
+$T_J$ 同変な移送が，十分深い $J$ 側で固定部分の上を順逆に覆う．
+$J$ の moment の差は同じで，$(v,y)$ の変位は $O(M^{-1/2})$ である．
+従って \cref{lg:inc} の全葉と追加の円作用をこの同定で共役移送できる．
+$c_j$ の一価の対数は仮定しない．
+\end{proposition}
+\begin{proof}
+$(1-s)H_1+sH_c$ による同じ流を用いる．各端は正則単元による
+可逆な周囲の座標変換であり，$J$ 方向の係数は
+$(1-s)m(|x_j|^2)+s m(|c_j x_j|^2)$ である．
+$\prod_j |x_j|^2=|tf(y)|^2$ と単元の上下界により，
+最小係数は $O(1/L)$ 以下，深度 $2M$ の境界の係数は $c/M$ 以上である．
+よって同じ moment の選択で両端からの法線退出が防げる．
+$|H_c-H_1|\le C/M$ で，流の全時間で
+$\omega_b+\sum_e\ddc h_t(|v_e|^2)$ が残り，
+固定環帯の各 $v_e$ に一様な正の下界を与える．
+\eqref{lg:action-energy} で $(v,y)$ の退出もない．
+原始形式と moment については前と同じ Cartan の公式を使う．
+実際，移送に使うのは $\log|c_j|^2$ を含む一価関数である．
+\end{proof}
+
+この変更は $T_J$ のみを予め固定する．
+$\Omega_c$ 側で共役した追加の円作用が元の $v_e$ 回転になるとは限らない．
+特に，還元で角成分を引く際の $d\arg(c_jx_j)-d\arg x_j$ の周期は
+$c_j$ の巻き数の $2\pi$ 倍であり，それを零と置くことはできない．
