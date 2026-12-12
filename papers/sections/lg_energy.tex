@@ -1,0 +1,160 @@
+% !TeX root = ../ke-lagrangian-realization.tex
+\section{ポテンシャル差のエネルギーと無収縮の移送}\label{lg:energy-section}
+
+\Cref{lg:weak} の球面の問題を避けるため，全葉を等方的に作る問題に戻る．
+以下の方法では固定した境界への厳密な流入を要求しない．
+代わりに，移送時の周期を保ちながら，指定した固定残余集合を両側で覆う．
+
+\subsection{全空間での同時実現の保存}
+共通の複素構造で $\omega^1-\omega^0=\ddc D$ とし，
+$\omega^u=(1-u)\omega^0+u\omega^1$，$g^u$ をその実計量とする．
+\[
+ \iota_{X_u}\omega^u=-d^c D,\qquad X_u=-\tfrac12\nabla^{g^u}D .
+\]
+この符号は $d^c D=-dD\circ J/2$ による．任意の軌跡 $x_u$ で
+\begin{equation}\label{lg:action-energy}
+ D(x_v)-D(x_w)=2\int_v^w|\dot x_u|_{g^u}^2\,du\qquad(v\le w)
+\end{equation}
+となる．微分の上界を先に仮定する必要はない．
+
+\begin{theorem}[全域での移送]\label{lg:global-energy}
+$X_t$ 上で $\omega^1=\omega_t$ とし，同じ類の K\"ahler 形式 $\omega^0$
+について，$\Lambda_t$ の各成分が $g^0$ に関し一様 Lipschitz とする．
+$D=D_t$ とし，時刻零から一までの流を $F$ とする．
+$F^*\omega_t=\omega^0$ で，途中の任意の二時刻の間にも
+\[
+ \|\Lambda_t(x_v)-\Lambda_t(x_w)\|_\infty+
+ d_t(x_v,x_w)\le C(1+\sqrt{\osc_{X_t} D_t}) .
+\]
+特に $\osc D_t=o(R^2)$ ならば，\cref{lg:goal} は
+$\omega^0$ について同じ位相・束・等方性の条件を満たし，
+全葉の $A_t$ の振幅が一様に零に行く射影の存在と同値である．
+\end{theorem}
+\begin{proof}
+コンパクト性から全時間の流があり，Cartan の公式で形式の等式を得る．
+前半は $g^u\ge g^0/2$ なので，\eqref{lg:action-energy} と
+Cauchy--Schwarz から $g^0$ 長が $C\sqrt{\osc D_t}$ 以下となる．
+従って $\Lambda_t$ の変化が抑えられ，
+\cite[\texttt{hd:connector}]{hd} で両端の actual 距離も抑えられる．
+後半は $g^u\ge g_t/2$ で actual 長を直接抑え，
+\cite[\texttt{hd:heat}, \texttt{hd:width}]{hd} を使う．
+結合すれば主張を得る．前半の actual 軌跡長を仮定していない．
+微分同相 $F$ とその逆で射影を移せば，正則束，全測度性，
+特異葉の各層の等方性が保たれる．各葉での規格化振幅の変化は
+$o(1)$ なので \cref{lg:transfer-equivalence} を適用できる．
+\end{proof}
+
+\begin{corollary}[明示的な全域形式]\label{lg:cap-transfer}
+$h_0=(d-N-1)\omega_{\FS}$ とし，$\PP^N$ 上の同じ類の任意の固定
+K\"ahler 形式 $\kappa=h_0+\ddc g$ と各 $\mathcal O(1)$ の固定滑らかな
+Hermitian ノルム $\|\cdot\|_i$ を使う．十分大きい固定 $A$ で
+\[
+ \omega^0=\left.\left(\kappa-2\sum_i\ddc\log
+ (A-\log(\|L_i\|_i^2+|t|))\right)\right|_{X_t}
+\]
+は \cref{lg:global-energy} の仮定を満たし，移送による変位は $O(1)$ である．
+\end{corollary}
+\begin{proof}
+\cite[\texttt{hd:cap}]{hd} で各枠の曲率は固定有界なので，$A$ を大きくすれば
+$\kappa/2$ と各半正項が残る．固定有限座標で $L_i$ の表示を $x$ とすれば，
+$\Lambda_{t,i}$ が動く範囲では $\ell_i\le Le^{-b_0}$ ゆえ $|x|^2\gg |t|$ で，
+残した項と $\kappa/2$ から $|d\log\ell_i|_{g^0}\le C$ が従う．
+切断による傾き $R/(R-2b_0)$ も有界である．
+ノルムと定数の変更で括弧内の深度は有界量しか変わらず，
+$\omega_t$ のポテンシャルは \cite[\texttt{hd:volume}]{hd} により
+$2\log L-2\sum_i\log\alpha_i+O(1)$ である．従って $\osc D_t=O(1)$ である．
+\end{proof}
+
+\subsection{一つの交叉に沿う固定部分の両側被覆}
+\Cref{lg:radial} の $g$ を含む \cref{lg:deform-section} の $U^0,U^1$ に戻る．
+$D=U^1-U^0$，$Q(y)=\sum_{\alpha\notin J}\log\sigma_\alpha(y)$ と置き，
+$\sigma_\alpha>1$ とする．$Q$ は $Y_J$ 上の非負の固有関数である．
+
+\begin{theorem}[全 moment での無収縮移送]\label{lg:no-shrink}
+任意の固定 $A_1>0$ について十分大きい $B$，次に十分大きい $M$，
+最後に十分小さい全ての非零 $t$ を取る．各端の形式で
+$\mu\in P_M$，$Q\le A_1$ の全軌道から，対応する向きの流は
+$s_j>2M$，$y\in W_B$ の中で反対の時刻まで存在する．
+順流 $F$ は定義域上で滑らかな同変微分同相を像の上に与え，
+\[
+ F^*\omega^1=\omega^0,\qquad
+ F^*\lambda^1=\lambda^0+dS,\qquad \mu^1 F=\mu^0 .
+\]
+逆流の残余座標では全時刻で $Q(y_u)\le Q(y_1)+C$ であり，
+$C$ は $A_1,B$ に依存しない．
+\end{theorem}
+\begin{proof}
+\Cref{lg:residues} の極小化前の値の式と
+$A_j^0\asymp\min(s_j,L)$ から，上の空間で一様に
+\[
+ |D+2Q|\le C .
+\]
+ここで $g$ は射影空間上で固定有界，$M$ は $B$ に依存してよい．
+流の場は \cref{lg:inflow} の $X_u$ であり，moment を保つ．
+法線の退出は \cref{lg:model-uniform} の共通の割線評価で排除される．
+実際，$s_j=2M$ では $q_j+1/L\ge c/(2M)$ だから
+$\delta$ を小さくして $L/M$ を十分大きくすれば矛盾する．
+\eqref{lg:action-energy} により逆流の主張が直ちに従う．
+
+順流で初めて $Q=A_1+1$ となる時刻までは，エネルギーは
+$1+C$ 以下である．前半では $g^u\ge y^*g_b/2$ であり，
+$Q\le A_1$ と $Q=A_1+1$ の間には固定正距離がある．
+従って $B$ に独立な $0<\delta_1<1/2$ があり，
+時刻 $\delta_1$ まで $Q\le A_1+1$ である．空の水準なら退出はない．
+残りの任意の時刻 $v$ で，まだ領域にある限り
+\[
+ \int_{T_J}\int_{\delta_1}^v
+  \left|\tfrac{d}{du}(a x_u)\right|_{g_t}^2\,du\,da
+ \le \delta_1^{-1}(C+Q(y_v))
+\]
+となる．実際，$g^1$ は actual 計量の群平均である．一つの固定した
+$a\in T_J$ を選べば，その回転後の actual 長は右辺の平方根以下になる．
+
+
+全位相で $\log\alpha_\alpha(a x)=\log\sigma_\alpha(y)+O(1)$
+$(\alpha\notin J)$ である．実際，$\overline W_B$ 上で対応する超平面の
+ノルムは正の下界を持ち，法線変位は $O_B(e^{-M})$ である．
+先に $M$ を大きくし次に $|t|$ を小さくすれば，対数を取る前の
+二乗ノルムを固定倍率で比較でき，最後の $O(1)$ は $B$ と独立である．
+従って \cite[\texttt{hd:heat}]{hd} をこの一つの回転後の両端に使うと
+\[
+ Q(y_v)\le A_1+1+C'\left(1+\sqrt{(C+Q(y_v))/\delta_1}\right) .
+\]
+これは $B$ と独立な上界を与える．$\partial W_B$ で $Q\ge\log B$ なので，
+$B$ の選択で順逆の残余退出を排除できる．固定 $t$ のコンパクト性で延長でき，
+$(\partial_u+\mathcal L_{X_u})\lambda^u=d(\lambda^u(X_u))$ を積分すればよい．
+\end{proof}
+
+\begin{corollary}\label{lg:surface-cover}
+\Cref{lg:surface-block,lg:circle-hits} で任意の固定コンパクト
+$K_*\subset Y_J$ を全ての $K_{\mu,t}$ の内部に含められる．
+この選択で \cref{lg:surface-period} の両式は $C_0=0$ で成立する．
+さらに actual 側の $Z_{J,t}$ は $K_*\subset D_J$ の固定開近傍と
+$X_t$ の交わりを含むように取れる．
+\end{corollary}
+\begin{proof}
+$K_*$ を $\{Q<A_*\}$ に入れ，
+$\{Q\le A_*+C+2\}$ を \cref{lg:surface-core} の $K$ の内部に取る．
+$C$ は逆流の定数である．この $K$ とその少し広い襟を
+$\{Q<A_1\}$ に入れ，上の定理を使う．
+\Cref{lg:radial} の順逆の変位は固定コンパクト上で零に行く．
+よって $G_\mu(K)$ を出発域とする順流が使え，
+終端の $Q\le A_*$ からの逆流は $G_\mu(K)$ の内部に入る．
+\Cref{lg:surface-block} の証明で $F_{0,1}$ をこの $F$ に替えればよい．
+途中の軌道商も $Y_J$ にありホモトピーの証明は変わらない．
+原始形式については \cref{lg:surface-period} の固定 moment での微分式で
+収縮項が零となる．
+
+最後に \cref{lg:tube-flow} の $\phi$ の逆移送を考える．
+$t\to0$ で $K_*$ に近づく点列は全法線深度が発散する．
+逆移送が存在し，射影計量での移動は $O_B(1/M)$ だから，
+$M$ を十分大きくしてあれば残余は $Q<A_*$ にある．
+\cite[\texttt{hd:heat}, \texttt{hd:width}]{hd} により逆移送後も
+全ての法線深度は発散する．従って \cref{lg:moment} で
+$\mu$ は $P_M$ の内部に入る．固定近傍を取れないとすれば
+これに反する列を作れる．
+\end{proof}
+
+各 $J$ の固定部分の被覆と周期はこれで得られるが，
+その端で \cref{lg:joined} の既存の追加の円作用と全葉が
+開領域で一致するとはまだいえない．

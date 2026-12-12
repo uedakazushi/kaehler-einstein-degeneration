@@ -1,10 +1,10 @@
 # 研究ノート：一般型超曲面のKE退化
 
-更新：2026-12-12 / v1.41（Part IV本文はv1.17、Part V本文はv1.10）
+更新：2026-12-12 / v1.42（Part IV本文はv1.17、Part V本文はv1.10）
 
 ## 任意次元 actual KE–Lagrangian–GH 同時実現：部分結果と未解決点
 
-[同時実現稿 v0.4](../papers/ke-lagrangian-realization.tex) の `lg:goal` は未解決。距離稿の定性版を並行して検証する。
+[同時実現稿 v0.5](../papers/ke-lagrangian-realization.tex) の `lg:goal` は未解決。距離稿の定性版を並行して検証する。
 
 | 論点 | 結果と制限 |
 | --- | --- |
@@ -21,8 +21,11 @@
 | 模型の還元 | `lg:profile` で固定葉が全 moment で使える条件は基準形式に関して Lagrangian かつ f の実階数が高々一。`lg:radial` では葉を動かし、水平に持ち上げた半径方向の面積と moment の和を保って source を固定する。移動域での同定。 |
 | 二次元残余 | `lg:finite-hits`–`lg:surface-block`。曲面稿の境界付き錐の葉を Hamilton 変形し各葉の source との交わりを有限にする。r=n−1≥2 の各交叉で全 moment、全端を持つ内部領域の actual の束と制限 ambient GH。六次三様体では四直線を除く平面、非自由部分の商は種数10から24枚の開円板を除いた曲面。 |
 | 接着の条件 | `lg:circle-hits`・`lg:surface-period`。指定した開襟で source と円周で交わる葉を残せる。正の子午線の周期は 2π exp(−C₀)(mα−wα)。流の収縮と切断の選択が接着に影響する。 |
+| 全域の弱い同時実現 | `lg:weak`・`lg:packing`。第8節の境界まで全葉を保持し、外側は極限複体の台の大きさ n−1 以下の部分に写す。Darboux 球を全体積まで入れ、単体を付け加えて連結成分商を取る。基底次元 n、全葉連結、全測度の開稠密正則部、同じ合成射影の全域距離・測度、合併径 O(1)。各球面は次元 2n−1 で一葉に入り有限等方的層状化は不可能。主予想の反例ではない。 |
+| 全域の無収縮移送 | `lg:global-energy`・`lg:cap-transfer`。全空間の明示 cap 形式で強い目標の束と全葉の深度振幅 o(1) を得ればよい。ポテンシャル差の降下量が流のエネルギーの2倍。前半を模型、後半を actual で測り全域の変位 O(1) を得る。全軌跡の actual 長は不要。 |
+| 固定残余の両側被覆 | `lg:no-shrink`・`lg:surface-cover`。同じエネルギーと平均の中の一回転で順流の残余退出を防ぐ。逆流では Q=∑log σα の上昇が一様有界。各残余曲面で任意の指定コンパクトの固定近傍を覆え、前記周期で C₀=0。異なる交叉での一致は未証明。 |
 
-次は第8節の外側と同じ全葉を開襟で得る問題。第15節の領域は第13節の K₀ 全体を覆わず、`lg:separate` の二入力は未解決。変形する境界での接触同型の共形因子を Liouville 方向の変位で補正し、固定した外側の法線作用、全周期、非自由部分での円周交叉と両立するかを調べる。曲面の [依存表](https://github.com/uedakazushi/surface-lagrangian-torus-fibration/blob/main/research/ke-dependencies.md) と三次元の [相対問題](https://github.com/uedakazushi/threefold-lagrangian-torus-fibration/blob/main/00_research_plan.md) を参照。高次残余の充填、全域被覆、特異葉の有限 isotropic stratification と Hausdorff 性を残す。固定段階→小さい t→遅い対角選択の順を守る。
+次は第17節の明示形式で全葉を保つ接着を行う。各交叉での模型を、正の法線項を残したまま周囲の射影空間の Kähler 形式に同時に入れられるかを調べる。固定残余の上では法線の一次誤差を深い対数項で吸収できる可能性がある。外側の追加の円作用と全周期の開襟での整合を要する。別経路として第17節の順逆の流を、端で指定した exact 同変移送と Hamilton 関数の切断でつなぐ。第13節の固定切断での二入力は未解決だが第17節の固定近傍には不要。第16節の弱い解では球を小さくするだけで特異葉を直すことはできない。曲面の [依存表](https://github.com/uedakazushi/surface-lagrangian-torus-fibration/blob/main/research/ke-dependencies.md) と三次元の [相対問題](https://github.com/uedakazushi/threefold-lagrangian-torus-fibration/blob/main/00_research_plan.md) を参照。強い目標には高次残余と成分の相対充填、全域被覆、特異葉の有限 isotropic stratification と Hausdorff 性を同時に要する。固定段階→小さい t→遅い対角選択の順を守る。
 
 ## 任意次元 actual GH の証明案と点検箇所
 

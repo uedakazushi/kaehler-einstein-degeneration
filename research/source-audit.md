@@ -1,10 +1,10 @@
 # 現行原稿の証明状態と監査範囲
 
-2026-12-12 / v1.14。研究資料v1.41、Part IV v1.17・Part V v1.10。
+2026-12-12 / v1.15。研究資料v1.42、Part IV v1.17・Part V v1.10。
 
 本書は現在有効な主張と、実際に確認した範囲をまとめる。原資料の回収元・版・hashは `source-manifest.json` と `migration.md`、組版・計算・表示の実行記録は `validation.json` が正本である。原稿に証明があること、今回その証明を読んだこと、計算・形式証明による確認を区別する。
 
-## 同時実現の独立稿 v0.4
+## 同時実現の独立稿 v0.5
 
 [部分結果](../papers/ke-lagrangian-realization.tex) の局所 Thom 類と留数、正則値の選択、重み付き移送、pure の周期と原始形式、mixed の軸・moment・局所還元を内部点検。全域同時実現は未証明。曲面稿 df3fcaa の `ke:circle-exact-transport`、`ke:relative-fiber-preserving` と比較。Ruan math/0309177v2 §3・定理4.2、Fernández de Bobadilla–Pełka 2312.13248v4 例5.1・定理6.14、Abouzaid–Auroux–Katzarkov 1205.0053v4 §4、Evans–Mauri 1905.09229v3 定義2.5・補題2.16, 2.22 で適用領域と形式を確認。新規性の網羅調査・外部査読は未了。
 
@@ -13,6 +13,8 @@
 第11–13節で距離稿の発散零の仮定、発散1での部分積分、無限遠の枠変換、軸での水平形式、moment を固定した共形性、境界の横断を点検。模型の一変数係数は対数変数での二分法と差分120例で照合した。有限検算に用いる q は係数式を試す数値であり、実際の共通領域の定数を決定するものではない。内部と境界の束の存在は証明していない。
 
 第14–15節で半径方向の面積座標と同点での延長、Hamilton 変形のジェット条件、非自由軌道と端の周期を点検。半径微分80例を検算。曲面稿 df3fcaa の relative_compactification.tex の snc:main、comp:finite、snc:time と ke_component_core_geometry.tex の ke:compact-relative-morse-smale で適用条件と端の扱いを照合。引用先全証明の独立監査は未了。AAK 1205.0053v4 の補題4.1と台の外の比較を扱う命題4.5を区別した。距離稿 hd:primal-coarse で発散項の符号、切断、BDS 定理4.1の球体積因子を点検し、lg:log-gradient と lg:residues の段階選択に照合した。
+
+第16節の球充填では各段の残余体積、既存の全葉の保護、連結成分商の次元、球面上の障害を点検した。Bolsinov–Jovanović math-ph/0109031v2 pp.5–6 の Brailov への帰属と定理1.2の可換関数の貼合せを確認。帰属元の1995年の書籍本文は未確認。hypersurface-torus-fibrations 7120b6f の第6–7節、境界縮約と閉単体の違いを照合。第17節のエネルギーの符号・係数、固定時刻区間の回転の選び方とパラメータの順序を点検。距離稿 hd:connector の退出後の深度、固定経路の座標変換、全点対への拡張と第8・15節の制限 ambient 径への適用も再確認した。新しい証明案の外部査読は未了。
 
 距離稿 v0.5 第2–5節では混合小行列式、熱平均、拡大被覆と正則性、密度の二段極限、余接の任意線形結合、退出・接続の量化を再点検。cap の切替域では補助形式の係数が L の逆数の次数となり得るため、actual の逆二乗評価への直接の微分転用を避ける。balanced 深度に `hd:pure-top` の o(L) 仮定を適用せず、同時実現稿では粗い比較から始める。
 

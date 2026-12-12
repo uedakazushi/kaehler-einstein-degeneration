@@ -62,7 +62,7 @@
 \hypersetup{pdftitle={Lagrangian projections in negative KE degenerations},pdfauthor={}}
 \title{\bfseries 負 Kähler--Einstein 退化の距離極限を実現する\\Lagrangian 射影に向けて}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.4}
+\date{2026年12月12日\quad 研究草稿 v0.5}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -76,7 +76,9 @@
 高次の残余では還元形式が滑らかになる巡回被覆を決定する．
 全 moment を保つ流を用いて，残余内部の明示模型と境界での構成に問題を分ける．
 残余が曲面なら，法線 moment の壁を含む同時還元により，残余のホモトピー型を持つ
-内部領域で実際の形式に関する束を構成する．全空間への延長は未解決である．
+内部領域で実際の形式に関する束を構成する．さらに全域で特異葉の層状化を除く
+同時実現を得る．この構成の特異葉が含む球面は等方的層状化を妨げる．
+強い目標に向け，ポテンシャル差のエネルギーで周期を保つ移送を与える．
 \end{abstract}
 
 \section{問題と依存関係}
@@ -128,7 +130,10 @@ Abouzaid--Auroux--Katzarkov \cite[§4]{aak} では開 conic bundle の
 曲面の actual 構成 \cite{surf} から円平均，primitive と全葉の相対化を参照する．
 残余が曲面の \cref{lg:surface-block} では同稿の多直線配置の錐射影を使い，
 source との接触を調整してから全法線 moment で同時に移送する．
-これらの構成を高次元での全域接着定理としては用いない．
+全域の弱い結果 \cref{lg:weak} は \cite{bj} に見られる小球の充填を
+指定領域と値を保つ問題に用いる．一つの多面体の境界を潰す球面基底の構成
+\cite[§6]{hypersurf} と異なり，基底を多様体と仮定しない．
+\Cref{lg:global-energy,lg:surface-cover} は特異葉を保つ移送を扱う．
 
 \input{sections/lg_transfer}
 \input{sections/lg_rank}
@@ -144,6 +149,8 @@ source との接触を調整してから全法線 moment で同時に移送す�
 \input{sections/lg_deform}
 \input{sections/lg_radial}
 \input{sections/lg_marked_surface}
+\input{sections/lg_weak}
+\input{sections/lg_energy}
 \begin{thebibliography}{99}
 \bibitem{hd} 同研究の距離稿，『一般型超曲面の全超平面退化における負 Kähler--Einstein 計量の距離極限』，
 \href{https://github.com/uedakazushi/kaehler-einstein-degeneration/tree/3cad4205dc048ac2ae34f9c47ed658b9ae6033e6/papers}{v0.5，3cad420}．
@@ -155,5 +162,7 @@ source との接触を調整してから全法線 moment で同時に移送す�
 \bibitem{fp} J. Fernández de Bobadilla and T. Pełka, Fibrations by Lagrangian tori for maximal Calabi--Yau degenerations and beyond, \href{https://arxiv.org/abs/2312.13248v4}{arXiv:2312.13248v4}.
 \bibitem{aak} M. Abouzaid, D. Auroux and L. Katzarkov, Lagrangian fibrations on blowups of toric varieties and mirror symmetry for hypersurfaces, \href{https://arxiv.org/abs/1205.0053v4}{arXiv:1205.0053v4}.
 \bibitem{em} J. D. Evans and M. Mauri, Constructing local models for Lagrangian torus fibrations, \href{https://arxiv.org/abs/1905.09229v3}{arXiv:1905.09229v3}.
+\bibitem{bj} A. V. Bolsinov and B. Jovanovi\'c, Non-commutative integrability, moment map and geodesic flows, \href{https://arxiv.org/abs/math-ph/0109031v2}{math-ph/0109031v2}.
+\bibitem{hypersurf} 超曲面上の Lagrangian 射影の研究稿，\href{https://github.com/uedakazushi/hypersurface-torus-fibrations/blob/7120b6f5b51b7a05e2cacc8daf8c478ff117e4de/papers/hypersurface-torus-fibrations.tex}{7120b6f}，\texttt{prop:weak-existence}．
 \end{thebibliography}
 \end{document}
