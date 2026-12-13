@@ -38,7 +38,7 @@
 \crefname{definition}{定義}{定義}\crefname{assumption}{仮定}{仮定}\crefname{hypothesis}{仮定}{仮定}
 \crefname{example}{例}{例}\crefname{remark}{注意}{注意}\crefname{section}{節}{節}\crefname{table}{表}{表}\crefname{equation}{式}{式}
 
-\newcommand{\PP}{\mathbf P}\newcommand{\CC}{\mathbf C}\newcommand{\RR}{\mathbf R}\newcommand{\ZZ}{\mathbf Z}\newcommand{\NN}{\mathbf N}
+\newcommand{\PP}{\mathbf P}\newcommand{\CC}{\mathbf C}\newcommand{\RR}{\mathbf R}\newcommand{\ZZ}{\mathbf Z}\newcommand{\NN}{\mathbf N}\newcommand{\QQ}{\mathbf Q}
 \newcommand{\cC}{\mathcal C}\newcommand{\cK}{\mathcal K}\newcommand{\cT}{\mathcal T}\newcommand{\cD}{\mathcal D}
 \newcommand{\cF}{\mathcal F}\newcommand{\cN}{\mathcal N}\newcommand{\cL}{\mathcal L}\newcommand{\cP}{\mathcal P}
 \newcommand{\cA}{\mathcal A}\newcommand{\cM}{\mathcal M}\newcommand{\cE}{\mathcal E}\newcommand{\cU}{\mathcal U}\newcommand{\cR}{\mathcal R}
@@ -57,29 +57,30 @@
 \newcommand{\Om}{\Omega_{\mathrm{cap}}}
 \newcommand{\ddvol}{\mathrm{dV}}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small 全超平面退化の距離極限}
+\fancyhead[L]{\small 横断的 SNC 鉛筆の距離極限}
 \fancyhead[R]{\small 負 Kähler--Einstein 計量}\fancyfoot[C]{\thepage}
-\hypersetup{pdftitle={Cubical limits of negative KE metrics on hypersurfaces},pdfauthor={}}
-\title{\bfseries 一般型超曲面の全超平面退化における\\負 Kähler--Einstein 計量の距離極限}
+\hypersetup{pdftitle={Cubical limits of negative KE metrics for transverse SNC pencils},pdfauthor={}}
+\title{\bfseries 単純正規交叉因子の横断的平滑化における\\負 Kähler--Einstein 計量の距離極限}
 \author{}
-\date{2026年12月13日\quad 公表準備稿 v0.10（証明検証中）}
+\date{2026年12月14日\quad 公表準備稿 v0.11（証明検証中）}
 \begin{document}
 \maketitle
 \begin{abstract}
-一般位置の $d$ 超平面の和を横断的な次数 $d$ の多項式で平滑化する，
-複素 $n$ 次元の一般型超曲面の族を考える．$n\ge2$ と $d\ge n+3$ を固定し，
-$\Ric(\omega_t)=-\omega_t$ と規格化した実 Kähler--Einstein 計量を $g_t$ とする．
-本稿では，距離を $R_t=\log(-\log|t|^2)$ で割った全空間の極限が
-\[
- \{w\in[0,1]^d:\max_i w_i=1,\ |\supp w|\le n+1\}
-\]
-に単位 Euclid 立方体を貼った内在距離を入れた空間となる，という主張の証明案を与える．
+滑らかな射影多様体 $M$ 上の連結な被約単純正規交叉因子 $D=\sum_iD_i$ を，
+全交叉層に横断的な切断 $F$ によって平滑化する鉛筆
+$X_t=\{\prod_i\sigma_i+tF=0\}$ を考える．$\dim_{\CC}X_t=n\ge2$ とし，
+$K_M+D$ は豊富と仮定する．$\Ric(\omega_t)=-\omega_t$ と規格化した
+Kähler--Einstein 距離を $R_t=\log(-\log|t|^2)$ で割ると，
+全コンパクト空間の極限は，交叉の各連結成分から作る単位立方体を
+その包含関係で貼った内在距離空間となる，という主張の証明案を与える．
+確率化した体積は，成分頂点上の対数標準交点数を重みとする原子測度へ収束する．
 中心となる解析は，混合方程式 $x_1\cdots x_r=tz$ でも成り立つ切断体積比較，
 複数の二重対数深度の同時評価，および残余を変える短い接続である．
 固定切断による拡大前の一様加法誤差，規格化した GH 距離の $R_t^{-1}$ の両側評価，
-同じ射影での成分頂点上の等重み原子測度への収束も扱う．
-定性的距離定理と定量的強化の依存関係を分け，
-動く基点の中間尺度と横断的 SNC 鉛筆への拡張を記す．
+動く基点の中間尺度も扱い，定性的距離定理と定量的強化の依存関係を分ける．
+全超平面退化では極限の位相と距離を明示し，曲面の場合には，
+同じ深度射影の引き戻しが極限混合 Hodge 構造の重み $0$ を実現することを示す．
+この最後の比較は KE 距離評価から独立である．
 主要な解析的主張は独立検証中であり，確定した結果としての公表前に検証を要する．
 \end{abstract}
 
@@ -98,6 +99,7 @@ $\Ric(\omega_t)=-\omega_t$ と規格化した実 Kähler--Einstein 計量を $g_
 \input{sections/hd_tangent}
 \input{sections/hd_snc}
 \input{sections/hd_snc_rates}
+\input{sections/hd_hodge}
 \clearpage
 \begin{thebibliography}{99}
 \bibitem{aubin} T.~Aubin, Équations du type Monge--Ampère sur les variétés kählériennes compactes,
@@ -135,5 +137,18 @@ Definition~3.2 and Theorem~3.4, pp.~15--16.
 \bibitem{bds} F.~Berger, G.~M.~Dall'Ara and D.~N.~Son,
 Exponential decay of Bergman kernels on complete Hermitian manifolds with Ricci curvature bounded from below,
 \href{https://arxiv.org/abs/1804.07540v2}{arXiv:1804.07540v2}.
+\bibitem{abw} D.~Arapura, P.~Bakhtary and J.~W\l odarczyk,
+Weights on cohomology, invariants of singularities, and dual complexes,
+\href{https://arxiv.org/abs/1102.4370v4}{arXiv:1102.4370v4},
+\S2, Corollary~2.13 and Remark~2.14.
+\bibitem{klsv} J.~Koll\'ar, R.~Laza, G.~Sacc\`a and C.~Voisin,
+Remarks on degenerations of hyper-Kähler manifolds,
+\emph{Ann. Inst. Fourier} \textbf{68} (2018), 2837--2882,
+\href{https://webusers.imj-prg.fr/~claire.voisin/Articlesweb/AIF_2018__68_7_2837_0.pdf}{\S7.1, (7.1)}.
+\bibitem{morrison-cs} D.~R.~Morrison,
+The Clemens--Schmid exact sequence and applications,
+in \emph{Topics in Transcendental Algebraic Geometry} (P.~Griffiths, ed.),
+Annals of Math. Studies \textbf{106}, Princeton University Press, 1984, 101--119,
+\href{https://web.math.ucsb.edu/~drm/papers/clemens-schmid.pdf}{\S\S1--3, 5}.
 \end{thebibliography}
 \end{document}

@@ -1,15 +1,19 @@
 # 現行原稿の証明状態と監査範囲
 
-2026-12-13 / v1.26。研究資料v1.53、Part IV v1.17・Part V v1.10。
+2026-12-14 / v1.27。研究資料v1.54、Part IV v1.17・Part V v1.10。
 
 本書は現在有効な主張と、実際に確認した範囲をまとめる。原資料の回収元・版・hashは `source-manifest.json` と `migration.md`、組版・計算・表示の実行記録は `validation.json` が正本である。原稿に証明があること、今回その証明を読んだこと、計算・形式証明による確認を区別する。
 
-## 公表準備稿の確認範囲（2026-12-13）
+## 公表準備稿の確認範囲（2026-12-14）
 
-A v0.10では固定球体積と対数的正則場を読解し、任意の係数和を持つ場の評価へ統合した。B v0.16では局所円平均と全域エネルギーの依存を分離し、tame移送・共通管系の帰納・最終射影と全底での質量積分を読解した。下表は累積して保持する現在の内部点検範囲であり、各上流定理や外部文献の全証明を含む形式検証・外部査読ではない。
+A v0.11では一般SNC化に固有の法線座標・残余・成分ラベル・定量評価を点検し、同じ深度射影の重み0実現を新たに証明・内部クロスレビューした。B v0.17では既存の固定標識での近接評価を照合して同じactual射影への適用を加えた。下表は現在の内部点検範囲であり、各上流定理や外部文献の全証明を含む形式検証・外部査読ではない。
 
 | 対象 | 実際の点検 | 適用限界・別途の入力 |
 | --- | --- | --- |
+| Aの一般SNC定性拡張 | 別担当が `hd_snc.tex` とvolume/pure/mixed/distanceの指定依存を読解し、主担当が変更箇所を照合。負になり得る曲率の吸収、非自明法線束の極限cocycle、成分付き射影の連続性・全射性・接続、Hermitian補助選択の影響を補強。 | 個々のD_iの正値性・法線束自明性・交叉連結性を追加せずに処理。横断的鉛筆とK_M+D ampleは保持。共通解析基盤全体の外部原典との全面照合ではない。 |
+| Aの一般SNC定量拡張 | 別担当が `hd_snc_rates.tex` と指定依存を読解し、主担当が変更箇所を照合。残余点Qを保持する逆枝、比較領域のcompactness、大域深度の障壁微分、成分付き複体の輸送、正次元残余の球体積を確認。 | 基礎のvolume/coarse/exit・Calabi/mixed評価を入力とする。これらの全証明を今回独立に再証明したものではない。輸送の非零両側評価はq≥2。 |
+| Aの深度射影とHodge | 執筆担当・別担当・主担当が `hd_hodge.tex` を読解。xy=tzの小解消、一般次数の節点・成分数、ambient分割と半単体的実現の共通台ホモトピー、特殊化、Hodge–Tate性、Tate捻り、Jordan型、明示的retractionを確認。 | KE距離評価に依存しない。有理係数の写像同定。ABW・Morrison・KLSVの指定箇所を一次資料で照合。整数飽和性・LMHS拡大類・分裂は結論しない。外部査読・形式証明ではない。 |
+| Bの同じ射影へのHodge適用 | 別担当と主担当が `lg:direct-coordinates`・`lg:fixed-suffices`・`lg:system`・`lg:direct` の固定標識と近接の移行を追跡。`lg:hodge-same-projection` にAのホモトピー系を適用。 | 連続なactual射影の構成はBの主証明を入力とし、その検証状態を引き継ぐ。任意のBorel GH近似には適用しない。 |
 | Aの定性GH経路 | 主担当が第2–5節の `hd_volume_heat.tex`・`hd_pure_limit.tex`・`hd_mixed.tex`・`hd_distances.tex` を通読。全軸体積、熱平均とactual球、粗比較、pure極限、mixed、固定窓接続、有限cubical経路、全点対への移行を追った。 | 全文の形式証明・外部確認ではない。測度・定量版とその外部依存の確認は別。 |
 | Aのpureと二段階比較 | `hd:two-stage-comparison`・`hd:pure-sharp` を執筆担当と主担当が読解。全域volume ratio、残余compact K_εを先に固定するδ→0→ε→0、凹な実作用素への正則性適用、co-Gramのoperator normを確認。 | balanced領域や定量誤差へ自動的に延ばさない。 |
 | Aのmixed障壁と退出 | `hd:window-barrier`・`hd:gram`・`hd:exit` 全文を執筆担当・独立担当・主担当が読解。小行列式二場合、δ独立定数、ΔU=2|∇ξ|²−U、cut locusでの支持方向を照合。退出と固定窓接続はvolume/coarseから閉じ、pure-sharpはco-Gramの固定source境界だけに使う。 | 定量版のδ・深度に関する有効率の点検は別。 |
@@ -29,6 +33,8 @@ A v0.10では固定球体積と対数的正則場を読解し、任意の係数�
 
 上の実読範囲で新たな結論撤回の要因は見いだしていない。中心経路の局所場、全域移送、共通管系、最終積分について入力と量化を明示した。各主要ブロックを指定入力の下で内部読解した状態であり、外部依存まで含む独立した正しさの証明書ではない。形式証明器・外部査読は未実施。
 
+Hodge比較では、Arapura–Bakhtary–Włodarczyk, [arXiv:1102.4370v4](https://arxiv.org/abs/1102.4370v4), Examples 2.1–2.2・Theorem 2.8・Lemma 2.11・Corollary 2.13・Remark 2.14の標準射影と重み濾過を確認した。Morrison, *The Clemens–Schmid exact sequence and applications*, Ann. Math. Studies 106 (1984), 101–119, [著者PDF](https://web.math.ucsb.edu/~drm/papers/clemens-schmid.pdf)のp.102（retraction）、pp.108–109（特殊化・重み零）、pp.115–116（MHSの完全系列）を画像を含め確認した。Kollár–Laza–Saccà–Voisin, *Remarks on degenerations of hyper-Kähler manifolds*, AIF 68 (2018), 2837–2882, [著者PDF](https://webusers.imj-prg.fr/~claire.voisin/Articlesweb/AIF_2018__68_7_2837_0.pdf) §7.1 (7.1)は一般の半安定退化に関する重み零の特殊化同型として使用し、hyper-Kählerに固有の結論を曲面へ流用していない。これらの原典の全証明を再証明したという意味ではない。
+
 一次資料は、Ruan I math/0303112v2 Theorem 4.2（全域coarse比較）、Zhang 1505.04728v2 Theorem 2.4（simple toroidal・Q-factorial・選択基点）、Song–Sturm–Wang 2003.04709v1 Theorem 6.1（無拡大多基点）、Pille-Schneider 1911.03357v3 Theorem A（半安定還元のhybrid測度）を原文で再確認してAの序論へ反映した。BではMikhalkin math/0205011v3 Theorem 1（各最大cellの選ばれたLagrangian fiber）、Evans–Mauri 1905.09229v3 Definition 2.5・Lemmas 2.16,2.22（Liouville充填・曲率条件）、Fernández de Bobadilla–Pełka 2312.13248v4 Example 5.1・Theorem 6.14（部分射影とproperな全fiberのGH）を確認した。原典URLと書誌は各論文の文献表に置く。Odaka・Sunの指定定理、RuanのH-minimal論文・AAKの全原文を今回再点検したとは扱わない。新規性の網羅的確認は未了。
 
 Farajzadeh Tehrani–McLean–Zinger, *Normal crossings singularities for symplectic topology*, Adv. Math. 339 (2018), 672–748, DOI: [10.1016/j.aim.2018.09.035](https://doi.org/10.1016/j.aim.2018.09.035), [arXiv:1410.0609v3](https://arxiv.org/abs/1410.0609v3)を追加確認した。[著者PDF](https://www.math.stonybrook.edu/~azinger/research/SympDivConf.pdf)のDefinition 2.12・Theorem 2.13（pp.16–17）を読解し、SC-compatible形式を変形する相対regularizationと、指定鉛筆・元の複素構造への一様tameness・KE距離変位を保持する本稿の条件をBの序論で区別した。これを本稿の全共通形式定理の直接の引用証明とはしない。
@@ -39,7 +45,7 @@ Abbondandolo–Majer [arXiv:2003.07134](https://arxiv.org/pdf/2003.07134) §2 Pr
 
 次は中心証明を主線とする本文配置、読者用の依存表、先行研究との最終比較を進める。具体的な外部入力・未確認の引用・反例の可能性を対象にし、既読の中心ブロック全体を再び未確認とは記さない。組版、参照検査、表示、有限計算の実行範囲は `validation.json` に記す。
 
-## 同時実現稿B v0.16：保持する限定点検
+## 同時実現稿B：保持する限定点検
 
 [証明案](../papers/ke-lagrangian-realization.tex) の局所 Thom 類と留数、正則値の選択、重み付き移送、pure の周期と原始形式、mixed の軸・moment・局所還元を内部点検。全域同時実現の証明案は内部検証中。曲面稿 df3fcaa の `ke:circle-exact-transport`、`ke:relative-fiber-preserving` と比較。Ruan math/0309177v2 §3・定理4.2、Fernández de Bobadilla–Pełka 2312.13248v4 例5.1・定理6.14、Abouzaid–Auroux–Katzarkov 1205.0053v4 §4、Evans–Mauri 1905.09229v3 定義2.5・補題2.16, 2.22 で適用領域と形式を確認。新規性の網羅調査・外部査読は未了。
 
@@ -67,7 +73,7 @@ Abbondandolo–Majer [arXiv:2003.07134](https://arxiv.org/pdf/2003.07134) §2 Pr
 
 距離稿 v0.5 第2–5節では混合小行列式、熱平均、拡大被覆と正則性、密度の二段極限、余接の任意線形結合、退出・接続の量化を再点検。cap の切替域では補助形式の係数が L の逆数の次数となり得るため、actual の逆二乗評価への直接の微分転用を避ける。balanced 深度に `hd:pure-top` の o(L) 仮定を適用せず、同時実現稿では粗い比較から始める。
 
-## 距離稿A v0.10：保持する限定点検
+## 距離稿A：保持する限定点検
 
 [独立稿](../papers/kaehler-einstein-degeneration.tex) の全域距離・確率体積・直径は原稿内の無条件証明案。混合点の小行列式、熱平均、純交叉の拡大と二段階最大値原理、混合管の境界と障壁、線分の接続、第二深度の尾と成分重み、直径の偶奇と等号点対を内部点検した。純交叉行列式の係数、座標枠の誤差、実 Hessian の楕円定数の記述を補った。形式証明・外部査読は未了。
 
@@ -192,4 +198,4 @@ ZhangのQ-factorial/simple toroidalな退化定理をsource方程式xy=tzへ直�
 
 ## 未了の公表前確認
 
-全原稿・全一次資料の包括監査、外部査読、形式証明、定量的新規性の網羅的確認は未了。現在は高次元の距離稿Aと同時実現稿Bの中心証明を検証・補修し、公表用に整える。AはBの完成を待たず独立に準備する。最優先の未確認入力は `hd:connector` と `lg:system` を含む大域的な接続・整合性である。局所成果と曲面の独立した公表準備は維持し、CP/PBE/TCの全検証、任意に先指定した追加保持集合、さらに一般の退化への拡張はA/Bの開始条件にしない。組版・表示・計算の実施範囲は `validation.json` を参照する。
+全原稿・全一次資料の包括監査、外部査読、形式証明、定量的新規性の網羅的確認は未了。現在は高次元の距離稿Aと同時実現稿Bを公表用に整える。AはBの完成を待たず独立に準備する。`hd:connector` と `lg:system` を含む大域的な接続・整合性の内部点検は上記の範囲で済んでおり、次は共通解析入力の原典との照合、読者用依存表、新規性の具体的比較を優先する。新しい曲面Hodge比較はKE解析に独立で、整数像・飽和性・整数モノドロミーを限定した次の検討対象とする。局所成果と曲面の独立した公表準備は維持し、CP/PBE/TCの全検証、任意に先指定した追加保持集合、さらに一般の退化への拡張はA/Bの開始条件にしない。組版・表示・計算の実施範囲は `validation.json` を参照する。

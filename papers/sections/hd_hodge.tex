@@ -1,0 +1,357 @@
+% !TeX root = ../kaehler-einstein-degeneration.tex
+\section{曲面退化の深度射影と極限混合 Hodge 構造}
+\label{hd:hodge}
+
+本節では $n=2$，$N=3$，$d\ge5$ とし，一般位置の平面
+$H_i=(L_i=0)\subset\PP^3$ の横断的平滑化
+\begin{equation}\label{hd:hodge-family}
+ \pi:\mathcal X=\left\{\prod_{i=1}^dL_i+tF=0\right\}
+ \longrightarrow\Delta
+\end{equation}
+を扱う．$F$ は次数 $d$ で，各正次元交叉に横断的であり，
+三重交点では零でないとする．$\Delta$ は必要に応じて縮小する．
+係数はすべて $\mathbf Q$ とする．立方体複体 $K=\mathcal C_{d,3}$ と
+その単体表示を
+\[
+ \Sigma=(\Delta^{d-1})^{(2)}
+ =\left\{u\in\RR_{\ge0}^d:\sum_i u_i=1,\ |\supp u|\le3\right\},
+ \qquad h:K\longrightarrow\Sigma,\quad h(w)=\frac{w}{\sum_iw_i}
+\]
+と書く．$h^{-1}(u)=u/\max_i u_i$ である．
+\eqref{hd:map} の連続写像 $A_t=R^{-1}\Lambda_t:X_t\to K$ を固定する．
+
+半安定退化の双対複体のコホモロジーが極限混合 Hodge 構造の重み零部分に
+一致することは標準理論である
+\cite[Corollary~2.13 and Remark~2.14]{abw},
+\cite[\S7.1, (7.1)]{klsv}．
+以下では，その標準的な包含と特殊化の合成が，実際に上の $A_t$ の
+引き戻しであることを証明する．証明に必要なのは切断深度の定義と族の位相であり，
+Kähler--Einstein 計量の距離評価には依存しない．
+
+\subsection{双対複体を変えない射影的半安定モデル}
+
+\begin{proposition}\label{hd:hodge-semistable}
+\eqref{hd:hodge-family} は底変換を行わずに射影的な小解消
+$\rho:\mathcal Y\to\mathcal X$ を持ち，
+$\pi\circ\rho:\mathcal Y\to\Delta$ は半安定族となる．
+中心ファイバー $Y=\bigcup_{i=1}^dY_i$ の成分は元の $H_i$ と対応し，
+双対複体は頂点の標識を保って $\Sigma$ と一致する．
+成分を $1,\ldots,d$ の順に用いる構成では
+\[
+ Y_i\simeq\operatorname{Bl}_{d(d-i)\text{ points}}\PP^2,
+ \qquad Y_i\cap Y_j\simeq\PP^1\quad(i\ne j),
+\]
+であり，各三重交叉は一点である．
+\end{proposition}
+
+\begin{proof}
+中心ファイバー上の全空間の特異点は，ちょうど
+$H_i\cap H_j\cap(F=0)$ にある．実際，一成分だけを通る点では
+$\prod_iL_i$ の空間方向微分が非零であり，三重交点では $F\ne0$ により
+$t$ 方向微分が非零である．各二重直線上の $F$ の零点は横断性により
+$d$ 個の相異なる点であり，三重交点を避ける．従って特異点の個数は
+$d\binom d2$ である．その各点で，二つの平面の局所方程式と
+$F$ に由来する横断座標を取ると，全空間と族は
+\[
+ xy=tz,\qquad \pi(x,y,z,t)=t
+\]
+となる．
+
+この局所モデルで成分 $\{x=t=0\}$ のイデアル $(x,t)$ を吹き上げる．
+二つのアフィンチャートは
+\[
+ (t,y,u),\quad x=tu,\ z=uy,\quad\pi=t,
+ \qquad
+ (x,z,v),\quad t=xv,\ y=zv,\quad\pi=xv
+\]
+である．これらはともに滑らかで，中心ファイバーは被約正規交叉である．
+原点の逆像は $\PP^1$ であり，例外因子は生じない．
+成分 $\{x=t=0\}$ の狭義変換は原点での吹上げ，
+もう一方の成分 $\{y=t=0\}$ の狭義変換は元の成分と同型である．
+両者の交叉は $(x,v)=(0,0)$ の直線であり，元の二重直線へ同型に写る．
+
+大域的には $D_i=H_i\times\{0\}\subset\mathcal X$ の狭義変換の
+被約イデアルを $i=1,\ldots,d-1$ の順に吹き上げる．
+ここで成分の狭義変換とは，変更が同型である一般点の逆像の閉包をいう．
+各段階で，まだ解消されていない特異点以外の全空間は滑らかであり，
+中心ファイバーの各成分は局所 Cartier 因子である．従ってその部分で
+吹上げは恒等である．三重交点近くの方程式 $xyz=t$ でも
+$(x,t)=(x)$ なので同じことが成り立つ．
+二つの添字 $i<j$ を持つ特異点は，第 $i$ 成分を吹き上げた段階で
+上のチャートによって解消され，以後の吹上げでは変化しない．
+したがって $Y_i$ だけが，$j>i$ に対応する $d(d-i)$ 個の点で
+吹き上げられる．これらの点は相異なる．
+
+この操作は coherent なイデアルの吹上げの有限合成なので射影的であり，
+中心ファイバーの外では同型である．局所計算により新しい因子は生じず，
+二重直線は同型を保ち，三重交点の近傍は変わらない．
+四重交叉も生じないので，双対複体は主張のとおりである．
+全空間が滑らかで，族の局所式が $t$，$xv$，または $xyz$ となることから，
+中心ファイバーは被約 SNC である．射影性を用いて $\Delta$ を縮小すれば
+これらの近傍が全小ファイバーを覆い，非零ファイバーも滑らかとなる．
+\end{proof}
+
+\subsection{固定された ambient 写像による特殊化との比較}
+
+\begin{lemma}\label{hd:hodge-carrier}
+$b_0$ を \eqref{hd:map} で許された十分大きい定数とする．
+$D=\bigcup_iH_i$ の固定された開近傍 $U\subset\PP^3$ と
+連続写像 $q:U\to\Sigma$ が存在して，小さい $t\ne0$ について
+\[
+ h\circ A_t\simeq q|_{X_t}
+\]
+が成り立つ．さらに $p:\mathcal Y\to\PP^3$ を $\rho$ と射影の合成とすると，
+$q\circ p$ は $\mathcal Y$ 全体に定義され，その中心ファイバーへの制限
+$q_Y:Y\to\Sigma$ は標準的な包含
+\[
+ \iota_\Sigma:H^k(\Sigma,\mathbf Q)
+ \xrightarrow{\ \sim\ }W_0H^k(Y,\mathbf Q)
+ \hookrightarrow H^k(Y,\mathbf Q)
+\]
+を引き戻しとして与える．
+\end{lemma}
+
+\begin{proof}
+\eqref{hd:map} で用いた Hermite ノルムに関して
+\[
+ \epsilon=\exp(-e^{b_0}/2),\qquad
+ U_i=\{\|L_i\|<\epsilon\},\qquad
+ \chi_i(x)=\max\{0,\epsilon^2-\|L_i(x)\|^2\}
+\]
+と置く．一般位置とコンパクト性により，$b_0$ を十分大きく取ると
+相異なる四つの $U_i$ の交叉は空である．
+$U=\bigcup_iU_i$ 上で
+\begin{equation}\label{hd:hodge-partition}
+ q(x)=\frac{(\chi_1(x),\ldots,\chi_d(x))}{\sum_i\chi_i(x)}
+\end{equation}
+と定める．その台の大きさは高々三つなので $q(U)\subset\Sigma$ である．
+$D\subset U$ であり，族の式とコンパクト性から $X_t\subset U$ が
+十分小さい $t$ で成り立つ．例えば $\PP^3\setminus U$ では
+すべての $\|L_i\|\ge\epsilon$ である一方，族の式の右辺
+$|t|^2\|F\|^2$ は一様に零へ向かう．
+
+固定した $t$ について
+\[
+ (A_t)_i(x)>0\quad\Longleftrightarrow\quad
+ \ell_i(x)>e^{b_0}\quad\Longleftrightarrow\quad x\in U_i
+ \quad\Longleftrightarrow\quad q_i(x)>0.
+\]
+従って $h(A_t(x))$ と $q(x)$ は常に $\Sigma$ の同じ閉単体に属する．
+両者を結ぶ直線は連続なホモトピーを与える．
+$\Delta$ を上の範囲に縮めれば $p(\mathcal Y)\subset U$ となるので，
+$q\circ p$ は全空間に延長する．
+
+中心ファイバー上の引き戻しを同定するため，
+$Y_J=\bigcap_{i\in J}Y_i$ とし，成分交叉の半単体的実現
+\[
+ Z=\left(\coprod_{\varnothing\ne J\subset\{1,\ldots,d\}}
+              Y_J\times\Delta^J\right)\big/\sim
+\]
+を取る．空の交叉に対応する項は除き，$\sim$ は面に沿う標準的な同一視である．
+写像 $a:Z\to Y$，$a([y,u])=y$ はホモトピー同値であり，
+$r:Z\to\Sigma$，$r([y,u])=u$ が標準的な双対複体への射影である
+\cite[Examples~2.1--2.2]{abw}．
+全交叉が連結なので，その頂点・辺・三角形は上で固定した $\Sigma$ のものと一致する．
+
+$y\in Y_J$ なら $p(y)\in\bigcap_{i\in J}H_i$ であるから
+$J\subset\supp q_Y(y)$ である．従って $u$ と $q_Y(y)$ は
+$\Sigma$ の一つの閉単体に入り，
+\[
+ ([y,u],s)\longmapsto (1-s)u+s q_Y(y),\qquad 0\le s\le1,
+\]
+は $r$ と $q_Y\circ a$ のホモトピーを与える．この式は面の同一視と両立する．
+よって $a^*q_Y^*=r^*$ である．
+標準的な包含 $\iota_\Sigma=(a^*)^{-1}r^*$ の像が
+$W_0H^k(Y,\mathbf Q)$ に等しく，かつ単射であることは
+\cite[Corollary~2.13]{abw} である．
+具体的には，成分交叉の Mayer--Vietoris スペクトル系列
+\[
+ E_1^{p,q}=\bigoplus_{|J|=p+1}H^q(Y_J,\mathbf Q)
+ \Longrightarrow H^{p+q}(Y,\mathbf Q)
+\]
+の $q=0$ 行が $\Sigma$ のコチェイン複体となり，その行の像が重み零部分となる．
+これで $q_Y^*=\iota_\Sigma$ が従う．
+\end{proof}
+
+\begin{theorem}[深度射影による重み零部分の実現]\label{hd:hodge-map}
+\eqref{hd:hodge-family} の仮定のもとで，十分小さい $t\ne0$ に対して
+\begin{equation}\label{hd:hodge-map-identity}
+ (h\circ A_t)^*
+ =\operatorname{sp}_t\circ\iota_\Sigma:
+ H^2(\Sigma,\mathbf Q)\longrightarrow H^2(X_t,\mathbf Q)
+\end{equation}
+が成り立つ．ここで $\operatorname{sp}_t$ は半安定モデルの特殊化写像である．
+極限混合 Hodge 構造の有理ベクトル空間を近傍ファイバーの
+$H^2(X_t,\mathbf Q)$ と同定すると，$A_t^*$ は単射であり，
+\begin{equation}\label{hd:hodge-image}
+ \operatorname{im}A_t^*=W_0H^2_{\lim},\qquad
+ \dim W_0H^2_{\lim}=\binom{d-1}{3}.
+\end{equation}
+同じ結論は，\eqref{hd:map} の任意の切断幅
+$b_0\le b\le R/3$ による $R^{-1}P_b$ にも成り立つ．
+特に $\Theta_t$ の引き戻しも $A_t^*$ と一致する．
+\end{theorem}
+
+\begin{proof}
+包含を $j_0:Y\hookrightarrow\mathcal Y$，
+$j_t:X_t\simeq\mathcal Y_t\hookrightarrow\mathcal Y$ と書く．
+半安定族の Clemens retraction により $j_0^*$ はコホモロジーの同型であり，
+特殊化は
+\[
+ \operatorname{sp}_t=j_t^*(j_0^*)^{-1}
+\]
+で与えられる \cite[\S1, p.~102 and \S3]{morrison-cs}．
+\Cref{hd:hodge-carrier} の全空間上の写像 $\widetilde q=q\circ p$ を用いると
+\[
+ (h\circ A_t)^*=j_t^*\widetilde q^*
+ =\operatorname{sp}_t\,j_0^*\widetilde q^*
+ =\operatorname{sp}_t\,q_Y^*
+ =\operatorname{sp}_t\,\iota_\Sigma
+\]
+となる．これが，抽象的な同型だけでなく指定された射影の引き戻しを
+同定する等式である．
+さらに Clemens--Schmid 完全系列の重み零部分により
+\[
+ \operatorname{sp}_t:W_0H^2(Y,\mathbf Q)
+ \xrightarrow{\ \sim\ }W_0H^2_{\lim}
+\]
+である \cite[\S3, Corollary~1]{morrison-cs},
+\cite[\S7.1, (7.1)]{klsv}．
+極限コホモロジーとの同定には穿孔円板の普遍被覆上の平行移動を用いればよい．
+重み零部分ではモノドロミーが恒等なので，この部分の同定は経路の周回で変わらない．
+
+$\Sigma$ は単体の二次骨格なので連結であり，一次ホモロジーは零である．
+実際，すべての辺の閉路は三角形の境界で生成される．
+頂点・辺・三角形の個数を数えると
+\[
+ \dim H^2(\Sigma,\mathbf Q)
+ =d-\binom d2+\binom d3-1=\binom{d-1}{3}
+\]
+となる．最後に，$R^{-1}P_b$ の正の座標の台は $A_t$ の台に含まれるから，
+\Cref{hd:hodge-carrier} と同じ直線ホモトピーを適用できる．
+\end{proof}
+
+\begin{corollary}[近接する連続射影への移行]\label{hd:hodge-close}
+連続写像 $f_t:X_t\to K$ が
+\[
+ \sup_{x\in X_t}d_\square(f_t(x),A_t(x))\longrightarrow0
+ \qquad(t\to0)
+\]
+を満たすなら，十分小さい $t$ で $f_t\simeq A_t$ であり，
+$f_t^*=A_t^*$ となる．従って $f_t^*$ も単射で，像は
+$W_0H^2_{\lim}$ に等しい．
+\end{corollary}
+
+\begin{proof}
+$h$ の一様連続性により，$\alpha_t=h\circ f_t$ と
+$\beta_t=h\circ A_t$ の一様 $\ell^\infty$ 距離は零へ向かう．
+有限複体の近傍 retract の代わりに，この場合は次の具体式を使える．
+$v\in\Delta^{d-1}$ の四番目に大きい座標を $m_4(v)$ とし，
+\[
+ \mathcal R(v)_i=
+ \frac{\max\{v_i-m_4(v),0\}}
+      {\sum_j\max\{v_j-m_4(v),0\}}
+\]
+と置く．これは $\max_i v_i>m_4(v)$ の領域で定義された連続写像であり，
+値は $\Sigma$ に入り，$\Sigma$ 上では恒等である．
+$\|\alpha_t-\beta_t\|_\infty<1/6$ なら，
+両者の線分上の各点 $v$ は
+$\max_i v_i\ge1/3-\|\alpha_t-\beta_t\|_\infty$
+および $m_4(v)\le\|\alpha_t-\beta_t\|_\infty$ を満たす．
+従って $\mathcal R((1-s)\alpha_t+s\beta_t)$ が所要のホモトピーを与える．
+最後に $h^{-1}$ を合成する．
+\end{proof}
+
+\subsection{重みの次数別次元とモノドロミー}
+
+\begin{proposition}\label{hd:hodge-tate}
+$\beta_d=\binom{d-1}{3}$，$B_d=d(d^2-4d+6)-2$ と置く．
+\eqref{hd:hodge-family} の $H^2_{\lim}$ は Hodge--Tate であり，
+その非零の重み次数別部分は
+\[
+ \operatorname{Gr}_0^WH^2_{\lim}\simeq\mathbf Q(0)^{\beta_d},\qquad
+ \operatorname{Gr}_2^WH^2_{\lim}\simeq\mathbf Q(-1)^{B_d-2\beta_d},\qquad
+ \operatorname{Gr}_4^WH^2_{\lim}\simeq\mathbf Q(-2)^{\beta_d}
+\]
+である．モノドロミー $T$ は冪単であり，$\mathcal N=\log T$ は
+\[
+ \mathcal N^3=0,\qquad
+ \rank\mathcal N^2=\beta_d,\qquad \rank\mathcal N=2\beta_d
+\]
+を満たす．その Jordan ブロックは，大きさ三のもの $\beta_d$ 個と
+大きさ一のもの $B_d-3\beta_d$ 個からなる．
+\end{proposition}
+
+\begin{proof}
+\Cref{hd:hodge-semistable} の各成分は平面の点吹上げであり，
+二重曲線は $\PP^1$，三重交叉は点である．これらのコホモロジーはすべて
+純粋な Tate 型である．成分交叉の Mayer--Vietoris スペクトル系列と
+混合 Hodge 構造との両立により，$H^2(Y,\mathbf Q)$ は Hodge--Tate となる
+\cite[Theorem~2.8 and Lemma~2.11]{abw},
+\cite[\S5, pp.~115--116]{morrison-cs}．
+ここで Hodge--Tate とは，重みの奇数次数別部分が零で，
+$\operatorname{Gr}_{2p}^W$ が $\mathbf Q(-p)$ の直和であることをいう．
+
+Clemens--Schmid 完全系列は混合 Hodge 構造の射の完全系列であり，
+\[
+ \operatorname{im}\bigl(H^2(Y,\mathbf Q)\xrightarrow{\operatorname{sp}}
+ H^2_{\lim}\bigr)=\ker\mathcal N
+\]
+である \cite[\S3 and \S5]{morrison-cs}．
+従って $\ker\mathcal N$ は Hodge--Tate である．
+$\mathcal N$ の冪による核の濾過には，混合 Hodge 構造の単射
+\[
+ \ker\mathcal N^r/\ker\mathcal N^{r-1}
+ \lhook\joinrel\longrightarrow
+ (\ker\mathcal N)(-(r-1))
+\]
+がある．これは $\mathcal N^{r-1}$ による写像である．
+Hodge--Tate 構造は部分対象・商・拡大および Tate 捻りで閉じているので，
+$H^2_{\lim}$ 自身も Hodge--Tate となる．
+
+半安定性により $T$ は冪単であり，重み濾過は中心二の
+モノドロミー重み濾過である．特に重みは $0,\ldots,4$ の範囲にあり，
+$\mathcal N^3=0$，$\mathcal N^j:
+\operatorname{Gr}_{2+j}^W\to\operatorname{Gr}_{2-j}^W(-j)$ は同型である
+\cite[\S2 and \S5]{morrison-cs}．
+上の Hodge--Tate 性により重み一と三は消え，
+\Cref{hd:hodge-map} から重み零と四の次元はともに $\beta_d$ である．
+
+滑らかな次数 $d$ の曲面の全 Chern 類は
+$c(TX_t)=(1+H)^4/(1+dH)$ であるから，
+\[
+ \chi_{\mathrm{top}}(X_t)=\int_{X_t}c_2(TX_t)
+ =d(d^2-4d+6).
+\]
+Lefschetz の超平面定理と Poincaré 双対性から
+$b_1(X_t)=b_3(X_t)=0$，$b_0(X_t)=b_4(X_t)=1$ なので，
+$b_2(X_t)=B_d$ である．従って重み二の次元は $B_d-2\beta_d$ となる．
+中心二のモノドロミー重み濾過において，大きさ三の Jordan ブロックは
+重み $0,2,4$ に各一次元を，大きさ二のものは重み $1,3$ に各一次元を，
+大きさ一のものは重み二に一次元を与える．
+すでに得た次数別次元から主張の Jordan 型と階数が従う．
+\end{proof}
+
+\begin{corollary}[五平面への五次曲面退化]\label{hd:hodge-quintic}
+$d=5$ の場合，小解消は全空間の $50$ 個の通常二重点を解消し，
+中心成分は順に $20,15,10,5,0$ 点で吹き上げた平面となる．
+$A_t^*$ は $H^2(K,\mathbf Q)\simeq\mathbf Q^4$ を
+$W_0H^2_{\lim}$ として実現する．さらに $b_2(X_t)=53$ であり，
+\[
+ \bigl(\dim\operatorname{Gr}_0^W,
+       \dim\operatorname{Gr}_2^W,
+       \dim\operatorname{Gr}_4^W\bigr)=(4,45,4),\qquad
+ \mathcal N\sim J_3(0)^{\oplus4}\oplus J_1(0)^{\oplus41}.
+\]
+\end{corollary}
+
+\begin{remark}\label{hd:hodge-scope}
+\Cref{hd:hodge-map} の内容は，固定した深度射影が標準的な重み零の
+特殊化を実現するという写像の同定である．
+\Cref{hd:hodge-tate,hd:hodge-quintic} は，その明示的半安定モデルに
+古典的な混合 Hodge 理論を適用した帰結であり，それ自体の新規性は主張しない．
+これらの次数別次元と Jordan 型は，極限混合 Hodge 構造の拡大類や
+有理分裂を決定しない．また，別の GH 射影または Lagrangian 射影へ
+引き戻しの同一性を移す際には，\Cref{hd:hodge-close} の連続性と
+一様近接をその射影について確認する必要がある．
+\end{remark}

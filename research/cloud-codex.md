@@ -1,13 +1,14 @@
 # 二本の公表用原稿：実行と再開
 
-2026-12-13 / v1.21
+2026-12-14 / v1.22
 
 研究の目標は [研究方針](../00_research_plan.md)、保存・一般規則は [AGENTS.md](../AGENTS.md)、数学的な再開先は [ノート](notes.md) と [証明の確認範囲](source-audit.md)。新しい一般化より、主結果の検証・補修と執筆を優先する。
 
 ## 現在の着手先
 
-- A：`papers/kaehler-einstein-degeneration.tex`。定性GH、測度、定量誤差に続き、固定球体積と一般対数場の評価を指定範囲で読解した。零和の場→Bの局所円平均、一般係数→Bの対数密度微分を区別する。定性・測度の公表構成と一次比較を仕上げる。
-- B：`papers/ke-lagrangian-realization.tex`。全域エネルギーとtame移送、共通管系、固定残余、規格化、相対骨格・充填、Kへの同定と全底での体積積分を指定入力の下で読解。次は直接経路を主線とする本文配置を整え、補助構成を読み分けられるようにする。外部入力を含む独立検証・外部査読は未了。
+- A：`papers/kaehler-einstein-degeneration.tex`。一般SNC化に固有の入力を点検し、横断的SNC鉛筆を主対象へ整理した。次は共通解析の外部入力と一般主定理の引用・新規性比較を詰める。`hd:hodge-map` の曲面における重み0比較はKE解析から独立して証明・内部クロスレビュー済み。
+- B：`papers/ke-lagrangian-realization.tex`。全域エネルギーとtame移送、共通管系、固定残余、規格化、相対骨格・充填、Kへの同定と全底での体積積分を指定入力の下で読解。同じactual射影の重み0実現は `lg:hodge-same-projection` に置いた。次は直接経路を主線とする本文配置を整える。外部入力を含む独立検証・外部査読は未了。
+- Hodgeの次課題：同じ射影の整数像の飽和性、整数モノドロミー、続いて周期・拡大類。既知の双対複体–W₀同型、今回の具体的射影の同定、LMHS全体の復元を区別する。
 - Part IV：`papers/ke-local-stability.tex`。既存の局所解析の正本。Part Vは `papers/cubical-gh-limit.tex`。Aの直接証明とCP/PBE/TC package自体の検証を混同しない。
 
 ## 継続時の指示

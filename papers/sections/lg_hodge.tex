@@ -1,0 +1,74 @@
+% !TeX root = ../ke-lagrangian-realization.tex
+\section{同じ Lagrangian 射影による重み零部分の実現}
+\label{lg:hodge-section}
+
+本節では $n=2$，$N=3$，$d\ge5$ とする．一般位置の平面
+$H_i=(L_i=0)\subset\PP^3$ と次数 $d$ の $F$ による
+$X_t=(\prod_iL_i+tF=0)$ を考える．$F$ は各正次元交叉上で横断的で，
+三重交点では零でないとする．頂点 $e_i$ を成分 $H_i$ に対応させた
+同じ標識付き空間 $K=\mathcal C_{d,3}$ を用い，
+\[
+ \Sigma=(\Delta^{d-1})^{(2)},\qquad
+ h:K\longrightarrow\Sigma,\quad h(w)=\frac{w}{\sum_iw_i}
+\]
+と置く．距離稿 \cite[\texttt{hd:hodge-map}, \texttt{hd:hodge-close}]{hd} は，
+固定深度射影 $A_t=\Lambda_t/R$ の引き戻しと，それに一様に近い連続写像の
+引き戻しを同定する．ここでは \cref{lg:direct} の actual KE 形式に関する
+Lagrangian 射影そのものにこれを適用する．
+
+\begin{corollary}\label{lg:hodge-same-projection}
+\Cref{lg:result,lg:direct} の構成による連続全射
+$\pi_t:X_t\to K$ に対し，十分小さい非零の $t$ で
+\[
+ \pi_t\simeq A_t,
+ \qquad
+ (h\circ\pi_t)^*=\operatorname{sp}_t\circ\iota_\Sigma:
+ H^2(\Sigma,\mathbf Q)\longrightarrow H^2(X_t,\mathbf Q)
+\]
+が成り立つ．ここで $\iota_\Sigma$ と $\operatorname{sp}_t$ は
+距離稿の半安定小解消における双対複体の標準的包含と特殊化である．
+従って極限混合 Hodge 構造の有理ベクトル空間を近傍ファイバーの
+$H^2(X_t,\mathbf Q)$ と同定すれば，
+\[
+ \pi_t^*=A_t^*,\qquad
+ \pi_t^*\text{ は単射},\qquad
+ \operatorname{im}\pi_t^*=W_0H^2_{\lim},\qquad
+ \dim\operatorname{im}\pi_t^*=\binom{d-1}{3}.
+\]
+とくに $d=5$ では，同じ射影の引き戻しが四次元の重み零部分を実現する．
+\end{corollary}
+\begin{proof}
+必要な比較が固定された標識を保つことを確認する．移送前の点を $y$ とし，
+$y\in Z_{J,t}$ での \eqref{lg:direct-coordinates} の座標を $w(y)$ と書く．
+閾値 $\epsilon$ は $t$ によらず固定されており，$j\in J$ では
+\[
+ Rw_j(y)=-\log(q_j(y)+1/L)+O_\epsilon(1)
+         =\Lambda_{t,j}(y)+O_\epsilon(1).
+\]
+第二の等式は \cref{lg:fixed-suffices} の証明の
+$q_j+1/L\asymp1/\min(\ell_j,L)$ と固定切断の定義による．
+$i\notin J$ では $q_i\ge\epsilon$ なので $\Lambda_{t,i}(y)=O_\epsilon(1)$ であり，
+残余錐の座標も $0\le Rw_i(y)\le1$ を満たす．
+全ての $J$ に共通の定数を取れる．
+
+\Cref{lg:system} の移送 $P_t$ は
+$\|\Lambda_t(P_ty)-\Lambda_t(y)\|_\infty\le C$ を満たす．
+actual 射影は $\pi_t(P_ty)=w(y)$ だから，全点で
+\[
+ \|\pi_t(x)-A_t(x)\|_\infty\le C_\epsilon/R.
+\]
+この比較の各座標は一貫して同じ $H_i$ に対応する．十分小さい $t$ では右辺が
+$1$ 未満となるので，\cref{lg:direct} の共通の台を経由する二線分の評価から
+\[
+ \sup_{x\in X_t}d_\square(\pi_t(x),A_t(x))
+ \le 2\sqrt2\,C_\epsilon/R\longrightarrow0
+\]
+を得る．ここでは極限空間の座標置換を選び直していない．
+\Cref{lg:direct} による $\pi_t$ の連続性と
+\cite[\texttt{hd:hodge-close}]{hd} から $\pi_t\simeq A_t$ が従い，
+\cite[\texttt{hd:hodge-map}]{hd} により全ての等式と単射性を得る．
+\end{proof}
+
+この系は，本稿の検証中の全域 Lagrangian 構成と固定標識での一様比較を
+入力とする帰結であり，その構成の証明の確認状態を変更しない．
+引き戻しの同定は，極限混合 Hodge 構造の拡大類や有理分裂を定める主張ではない．
