@@ -1,0 +1,272 @@
+% !TeX root = ../ke-lagrangian-realization.tex
+\section{序論}\label{lg:introduction}
+
+一般型多様体の負 Kähler--Einstein 計量の崩壊を，
+シンプレクティック幾何でどのように実現できるかを考える．
+距離空間の極限を記述する写像と，Lagrangian トーラスをファイバーとする写像を
+同時に構成できれば，極限の組合せ構造を実際のシンプレクティック分解へ結び付けられる．
+ここでは超平面配置への退化を対象とし，距離極限の立方体複体そのものを
+全域射影の基底に取ることを目指す．
+問題は最大交叉の近くのトーラスの存在に加えて，
+下位交叉の残余部分，補助超曲面との交点，成分の内部を含む
+全ファイバーを一つの写像で扱うことである．
+
+本稿と距離稿 \cite{hd} は別の役割を持つ．
+距離稿は Kähler--Einstein 計量の解析と距離・測度の極限を扱い，
+本稿はその深度座標に適合するシンプレクティックな射影を構成する．
+以下では，主たる存在主張，必要な解析入力，定量的な帰結を分けて述べる．
+
+\subsection{退化族，尺度，基底}
+
+整数 $n\ge2$，$N=n+1$，$d\ge n+3$ を固定する．
+$H_i=\{L_i=0\}\subset\PP^N$ $(1\le i\le d)$ を一般位置の超平面とし，
+$d$ 次斉次式 $F$ は，各正次元交叉 $\bigcap_{i\in I}H_i$ への制限の零点が
+横断的で，零次元交叉上では非零とする．
+十分小さい $t_0>0$ に対し
+\begin{equation}\label{lg:family}
+ X_t=\left\{\prod_{i=1}^dL_i+tF=0\right\}\subset\PP^N,
+ \qquad 0<|t|<t_0
+\end{equation}
+は滑らかであり，$K_{X_t}\cong\mathcal O_{X_t}(d-n-2)$ は豊富である．
+$\Ric(\omega_t)=-\omega_t$ と規格化した Kähler--Einstein 形式を $\omega_t$ とする．
+$d^c=\ii(\bar\partial-\partial)/2$，$dd^c=\ii\partial\bar\partial$ とし，
+$\omega_t=\ii g_{a\bar b}\,dz^a\wedge d\bar z^b$ に対応する実計量は
+$g_t=2\operatorname{Re}(g_{a\bar b}\,dz^a\otimes d\bar z^b)$ とする．
+以下の尺度と確率測度を用いる．
+\begin{equation}\label{lg:normalizations}
+ L=-\log|t|^2,\qquad R=\log L,\qquad
+ \nu_t=\frac{\omega_t^n}{\int_{X_t}\omega_t^n}.
+\end{equation}
+全ての主張で $n,d,(H_i),F$ は固定する．
+定数はこれらと構成中に固定する補助データに依存してよいが，
+$0<|t|<t_0$ の全ての複素 $t$ に共通であり，位相を固定した部分列には限らない．
+
+基底となる空間は
+\begin{equation}\label{lg:cubical-target}
+ K=\mathcal C_{d,N}
+   =\{w\in[0,1]^d:\max_iw_i=1,\ |\supp w|\le N\}
+\end{equation}
+である．$|J|=N$，$j\in J$ に対する最大閉立方体
+\[
+ Q_{J,j}=\{w:w_j=1,\ w_i=0\ (i\notin J),\ 0\le w_i\le1\}
+\]
+を単位 Euclid 立方体として貼り合わせた内在距離を $d_\square$ と書く．
+この距離は周囲の $\RR^d$ からの制限距離とは区別する．
+標準基底ベクトルを $e_j$ とし，極限確率測度を
+$\nu_0=d^{-1}\sum_{j=1}^d\delta_{e_j}$ とする．
+
+\subsection{全域射影に要求するファイバーの性質}
+
+\begin{definition}\label{lg:strong-fibration}
+$(X,\omega)$ を実 $2n$ 次元のコンパクトシンプレクティック多様体とする．
+本稿で扱う全域 Lagrangian トーラス射影とは，$n$ 次元のコンパクト
+Hausdorff 空間 $B$ への連続全射 $\pi:X\to B$ であって，次を満たすものである．
+\begin{enumerate}
+\item 全ファイバーは連結である．
+\item $B$ に開稠密な $n$ 次元滑らかな多様体 $B^{\rm reg}$ があり，
+$\pi^{-1}(B^{\rm reg})\to B^{\rm reg}$ は滑らかな
+$\omega$-Lagrangian $T^n$ 束である．その定義域は $X$ で全体積を持つ．
+\item 各ファイバーは有限個の滑らかな局所閉埋込み部分多様体の非交和であり，
+各層上で $\omega$ は零となる．ある層が別の層の閉包に交われば，
+その層全体が閉包に入り，異なる層の間では次元が狭義に下がる．
+\end{enumerate}
+空間の次元は被覆次元である．層について Whitney 条件は要求しない．
+層の個数が全ファイバーで一様であることも定義の一部ではない．
+\end{definition}
+
+正則部の全体積性は各 $t$ での主張である．
+$t\to0$ のときだけ欠損体積が零に近づく部分射影とは区別する．
+また，全ファイバーの Hausdorff 次元が高々 $n$ であることだけでは
+\cref{lg:strong-fibration} の第三条件は従わない．
+その違いを \cref{lg:weak,lg:thin} で具体的に説明する．
+特異ファイバーの有限等方的層は，正則部における Lagrangian 性とは別の証明を要する．
+
+\begin{conjecture}[全域同時実現の目標]\label{lg:goal}
+\eqref{lg:family} の十分小さい全ての非零複素 $t$ について，
+\cref{lg:strong-fibration} の射影 $\pi_t:X_t\to B_t$ と
+連続全射 $p_t:B_t\to K$ が存在し，同じ写像 $p_t\pi_t$ が
+$(X_t,R^{-1}d_{g_t})$ の GH 極限 $(K,d_\square)$ と
+確率測度の極限 $\nu_0$ を実現する．
+\end{conjecture}
+
+以下はこの目標に対して本稿が提示する主定理案である．
+補助形式についての存在だけでなく，$\omega_t$ に関する各ファイバーの性質と
+同じ射影の距離制御をまとめている．
+
+\begin{theorem}[主定理案：立方体複体への同時実現]\label{lg:publication-main}
+\eqref{lg:family} の仮定の下で，十分小さい全ての非零複素 $t$ に対し
+\[
+                 \pi_t:X_t\longrightarrow K
+\]
+を \cref{lg:strong-fibration} の全域 Lagrangian トーラス射影に取れる．
+さらに次が成り立つ．
+\begin{enumerate}
+\item 各ファイバーは $n$ 次元の滑らかな Lagrangian 層を少なくとも一つ持ち，
+その Hausdorff 次元は厳密に $n$ である．
+\item \Cref{lg:transfer-section} の固定切断深度写像 $A_t:X_t\to K$ に対し
+\begin{equation}\label{lg:publication-depth}
+ \sup_{x\in X_t}d_\square(\pi_t(x),A_t(x))\le C/R.
+\end{equation}
+全ファイバーの ambient 直径は $C$ 以下である．ここでファイバーの距離は
+$X_t$ 全体の計量 $d_{g_t}$ によって測る．
+\item 同じ $\pi_t$ に対し
+\begin{equation}\label{lg:publication-gh}
+ \sup_{x,y\in X_t}
+ \left|R^{-1}d_{g_t}(x,y)-d_\square(\pi_t(x),\pi_t(y))\right|
+       \longrightarrow0.
+\end{equation}
+\item $K^{(j)}=\{w\in K:w_j=1,\ w_l<1\ (l\ne j)\}$ とすると，
+各 $t$ で $\nu_t(\pi_t^{-1}(K^{(j)}))=1/d$ である．
+各固定 $1\le p<\infty$ について，正の定数 $c_p,C_p$ があり
+\begin{equation}\label{lg:publication-mass}
+ \frac{c_p}{R}\le
+ W_p((\pi_t)_*\nu_t,\nu_0)\le\frac{C_p}{R}.
+\end{equation}
+ここで $W_p$ は $(K,d_\square)$ 上の Wasserstein 距離である．
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[主定理案を与える証明の所在]
+\Cref{lg:system} の全交叉に共通の形式と移送を用い，
+\cref{lg:faces-model} で各法線 moment の商を固定残余領域に同定する．
+\Cref{lg:normalized,lg:relative-liouville,lg:relative-skeleton,lg:fill}
+を \cref{lg:fixed-suffices} に適用すると \cref{lg:result} を得る．
+\Cref{lg:direct} でその商を $K$ と同定し，
+\cref{lg:all-dimension} から第一項，\cref{lg:direct} から第二・第三項，
+\cref{lg:direct-mass} から第四項が従う．
+この依存順序は，以下の検証状態の注意の下で読む．
+\end{proof}
+
+\begin{remark}[主定理案の検証状態]\label{lg:publication-status}
+\Cref{lg:publication-main} とその参照先には証明案を記したが，
+全証明鎖の独立検証，外部査読および先行研究との網羅的比較は未了である．
+特に，全交叉の共通形式と距離変位，面上で整合する相対原始形式，
+source を保つ Liouville 場の構成，Morse--Smale 摂動と有限層の閉包条件は，
+公表までに重点的に検証する箇所である．
+この注意は未知の仮定を追加して定理を成立させるためのものではなく，
+記載された証明とその検証済み範囲を区別するためのものである．
+\end{remark}
+
+有限 $t$ での $1/d$ は，構成した $\pi_t$ が定める領域の質量である．
+一般の超平面配置に置換対称性を仮定せず，$\nu_t$ 自体が原子的だとも主張しない．
+また本稿は special Lagrangian 性，極限計量の Hessian 性，
+$t$ に滑らかに依存する射影族，任意に先指定した保持集合の保存を結論に含めない．
+
+\begin{corollary}[同じ写像による定量的帰結]\label{lg:publication-rate}
+距離稿 \cite[\texttt{hd:additive}]{hd} の一様加法誤差と
+\eqref{lg:publication-depth} を合わせると，主定理案の同じ射影について
+\[
+ \sup_{x,y\in X_t}
+ \left|d_{g_t}(x,y)-R\,d_\square(\pi_t(x),\pi_t(y))\right|\le C
+\]
+を得る．従ってそのグラフが与える対応の歪みは規格化後に $O(R^{-1})$ である．
+\end{corollary}
+\begin{proof}
+距離稿の $\Lambda_t=R A_t$ に対する一様加法誤差に，
+\eqref{lg:publication-depth} を両端で用いた三角不等式を加える．
+\end{proof}
+この系では距離稿の定量版を用いる．主定理案の定性的な GH 収束のための
+解析入力とは区別する．また，射影の歪みの上界だけから
+GH 距離そのものの下界を推論しない．
+
+\subsection{構成の要点と解析入力}
+
+最大交叉の近くでは円作用と moment を使えるが，それだけでは成分内部を覆えない．
+さらに $F=0$ と複数の $H_i$ が交わる所では局所方程式が
+$x_1\cdots x_r=tz$ となる．本稿では $C_J=D_J\cap\{F=0\}$ を
+残余交叉 $D_J=\bigcap_{j\in J}H_j$ 上の source と呼ぶ．
+法線トーラスの階数が落ちるこの集合を，還元・移送・充填の全てで保つ必要がある．
+
+証明の直接の経路は次の通りである．
+\begin{enumerate}
+\item \Cref{lg:global-energy,lg:tame} で，補助形式から $\omega_t$ への移送を
+深度変位および actual 距離変位とともに制御する．
+シンプレクティック同型の存在だけでは距離の適合性は従わないため，
+この段階で移送の費用を見積もる．
+\item \Cref{lg:twisted-section,lg:system-section,lg:faces-section} で
+全交叉の法線座標，円接続，形式を同時に選ぶ．
+共通閾値による有限分割の商を $P_J\times B_J$ と書き，
+交叉面の同定を「上位残余への全円束の引戻し」として記述する．
+部分的な葉の一致ではなく全葉の一致を用いる．
+\item \Cref{lg:normalize-section} で，全ての面と $C_J$ を保つ
+Moser 移送により，還元形式の moment 依存を正のスカラー倍にする．
+これによって各固定残余 $B_J$ 上の一つの形式についての充填へ帰着する．
+\item \Cref{lg:weinstein-section,lg:filling-section} で
+$C_J$ に接し各境界面で外向きな Liouville 場を作る．
+境界の全葉を固定時間だけ逆流し，退出しない骨格を一つの錐の頂点へ写す．
+骨格の有限等方的層と境界の全葉の整合性を使い，
+残余次元 $N-|J|$ の昇順に帰納を閉じる．
+\item \Cref{lg:direct-section} で全ての残余錐を座標表示し，商を $K$ と同定する．
+法線 moment の対数から \eqref{lg:publication-depth} を得る．
+切断した残余体積を積分して，各 $K^{(j)}$ の有限 $t$ の質量を計算する．
+\end{enumerate}
+
+この経路で使う距離稿の入力は，固定切断の距離比較
+\cite[\texttt{hd:main}, \texttt{hd:connector}]{hd}，
+全域体積評価 \cite[\texttt{hd:volume}]{hd}，および必要な局所場の評価である．
+混合点を含む \cref{lg:tube-flow} は
+\cite[\texttt{hd:primal-coarse}]{hd} を使い，その平均値評価は
+固定半径の球の体積 \cite[\texttt{hd:ball}]{hd} に依存する．
+定性的な距離主定理だけが存在すれば全てのシンプレクティック構成が従う，
+という依存関係ではない．これらの解析入力は距離稿で検証する．
+確率測度の収束には距離稿の測度定理も利用できるが，
+\cref{lg:direct-mass} は構成した射影に対して直接計算する別の経路を与える．
+
+\subsection{先行研究との比較}
+
+Mikhalkin \cite[Theorem 1]{mikhalkin} は任意の次数・次元の滑らかな射影超曲面に
+多面体を基底とする層状化された位相的トーラス射影を構成した．
+同定理の Lagrangian 性は各最高次元 cell の選ばれた一つのファイバーについて述べられる．
+本稿で比較するのは，全正則ファイバーの $\omega_t$-Lagrangian 性と，
+その同じ全域射影の負 KE 距離への適合性である．
+基底が球面の bouquet 型を持つことや，位相的トーラス射影の存在自体を
+本研究の新規性として扱わない．
+
+Ruan \cite[Theorems 3.1, 4.2]{ruan} は角平均と変形によって
+最大退化点付近の指定された領域で H-minimal トーラスを扱う．
+本稿は H-minimal 性を課さず，混合点と成分内部も含めた全葉の接着を扱う．
+Abouzaid--Auroux--Katzarkov \cite[§4]{aak} の conic bundle における
+円作用と還元は，局所構成の背景を与える．
+
+Evans--Mauri \cite[Definition 2.5, Lemmas 2.16, 2.22]{em} は
+等方的な特異層を持つ Lagrangian トーラス射影を定義し，
+接触リンクの射影から Liouville 流で内部の錐射影を作る方法を与えた．
+また，円束への Lagrangian 持上げには接続曲率の制限条件が必要であることを明示する．
+本稿の錐の操作はこの既存の方法を用いる．本稿で確認すべき追加部分は，
+全ての残余の面での整合性，source を保つ相対構成，
+および KE 深度と actual 距離に対する一様制御である．
+
+Fernández de Bobadilla--Pełka \cite[Example 5.1, Theorem 6.14]{fp} は，
+滑らかな全空間の単純正規交叉退化について，
+構成した Kähler 形式に関する余次元零の部分領域上のトーラス射影を与える．
+一般の場合には残余曲線の Reeb 空間による分岐を基底に許す．
+同定理には，proper な場合のファイバー全体と例外部分の対の GH 収束も含まれる．
+その全域距離結論を部分領域だけの結論と読み替えない．
+本稿の比較対象は，特定の負 KE 形式を用い，
+全ファイバーを連結な有限等方的層へ分ける全域射影を同じ GH 近似にすることである．
+鉛筆の全空間に現れる $x_1\cdots x_r=tz$ も直接扱う必要がある．
+
+本研究の曲面稿 \cite{surf} は，円平均，相対移送，作用周期，
+残余曲線と曲面の構成を与える．それらを使う局所結果は後続の各節で入力を明記する．
+独立稿 \cite{hypersurf} の球面基底上の弱い存在と，本稿の KE 適合性を持つ
+全域射影も区別する．これらの比較は指定した結果の範囲に基づくものであり，
+主定理案の新規性全体を確定するものではない．
+
+\subsection{補助結果の位置付けと読み方}
+
+\Cref{lg:transfer-section,lg:restriction-section} は，
+ファイバー内の深度振幅から距離極限への連続全射を得る判定と，基底の位相的制約を与える．
+これらは候補となる別の構成を検査するためにも使える．
+\Cref{lg:tops,lg:curve,lg:local-mixed-block,lg:joined} は局所および部分領域の構成であり，
+\cref{lg:surface-block} では曲面稿の多直線配置の錐射影を使う．
+\Cref{lg:sim,lg:large-volume} の漸近全体積，
+\cref{lg:inc} の積模型間の全葉一致，
+\cref{lg:star,lg:star-leaves} の上位管を保つ相対構成は，
+大域証明の必要条件を理解するための補助結果として保持する．
+
+\Cref{lg:weak} の小球を用いる弱い全域構成には
+\cite{bj} の可積分系構成に関連する充填方法を使う．
+\Cref{lg:weak,lg:thin} は有限等方的層状化の証明に代わるものではなく，
+\cref{lg:publication-main} の仮定にも入れない．
+中心結果の証明を読む際は，前節の直接の経路を先に追い，
+これらの補助構成は各々の主張範囲に従って参照できる．

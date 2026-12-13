@@ -1,10 +1,20 @@
 # 研究ノート：一般型超曲面のKE退化
 
-更新：2026-12-12 / v1.48（Part IV本文はv1.17、Part V本文はv1.10）
+更新：2026-12-13 / v1.49（Part IV本文はv1.17、Part V本文はv1.10）
+
+## 公表用二稿の読み順と次の証明点検
+
+現在は [方針](../00_research_plan.md) に従い、距離稿Aと同時実現稿Bの中心証明の検証・補修と執筆を優先する。Aは `../papers/kaehler-einstein-degeneration.tex`、Bは `../papers/ke-lagrangian-realization.tex`。各序論に正確な主結果案・規格化・一次比較・証明の依存順を置いた。以下の技術的知識と有効な補助結果は保持する。
+
+Aでは `hd:volume` → `hd:heat` → `hd:pure-sharp` → `hd:gram`・`hd:exit` → `hd:connector`・`hd:large` を先に確認する。Bでは `lg:global-energy` → `lg:system` → `lg:faces-model` → `lg:normalized` → `lg:relative-liouville` → `lg:relative-skeleton`・`lg:fill` → `lg:direct` が直接の経路。定性的距離結果だけではBの全入力は揃わず、混合点の場と球体積の入力も明示して使う。
+
+公表前の最優先点検は、全ての包含鎖で鉛筆方程式・個々の法線半径・円作用を保つ同時座標と tame 形式（`lg:system`）および actual 距離の全域接続（`hd:connector`）。前者に不足があれば固定残余商、相対原始形式、残余体積の多重円板積分へ波及する。後者はMoser移送の深度変位から actual 変位O(1)を得る入力である。終端の充填と体積代数のみの確認を主定理全体の検証にしない。
+
+指定範囲の別担当による点検では、規格化Moserの微分式、source法線の正値性、接触流れ箱の変分、骨格での錐写像の連続性、閾値面の座標接着、有限差分による体積式に明白な矛盾は見いだしていない。検証の詳細と不足は [source-audit.md](source-audit.md)。これは全依存鎖の独立証明・外部査読・形式検証ではない。
 
 ## 任意次元 actual KE–Lagrangian–GH 同時実現：全域の証明案と要検証箇所
 
-[同時実現稿 v0.11](../papers/ke-lagrangian-realization.tex) の `lg:result`（定理26.3）に `lg:goal` の無条件証明案がある。内部検証中。第17–18節および第21–27節が直接の経路。定理27.1では B_t=K、p_t=id。距離稿の定性版を並行して検証する。
+[同時実現稿 v0.12](../papers/ke-lagrangian-realization.tex) の `lg:result`（定理26.3）に `lg:goal` の無条件証明案がある。内部検証中。第17–18節および第21–27節が直接の経路。定理27.1では B_t=K、p_t=id。距離稿の定性版を並行して検証する。
 
 | 論点 | 結果と制限 |
 | --- | --- |
@@ -42,11 +52,11 @@
 
 第22–27節で座標と面、相対構成、閉包条件、立方体複体への同定と残余体積を内部点検した。点検の範囲は [出典と検証](source-audit.md) を参照。次は定理27.1からの依存を中心に公表用に再構成し、一次文献と外部検証で反例・追加仮定の有無を調べる。作用 atlas は独立の強化目標である。
 
-第20節の球配置は強い目標に使えない。別の配置でも球外の全ての葉を n 次元測度零にすることはできず、正次元の等方的な部分を設計する必要がある。第27節では多面体の基底を構成できた。曲面の [依存表](https://github.com/uedakazushi/surface-lagrangian-torus-fibration/blob/main/research/ke-dependencies.md) と三次元の [相対問題](https://github.com/uedakazushi/threefold-lagrangian-torus-fibration/blob/main/00_research_plan.md) を参照。強い目標には高次残余と成分の相対充填、全域被覆、特異葉の有限 isotropic stratification と Hausdorff 性を同時に要する。固定段階→小さい t→遅い対角選択の順を守る。
+第20節の球配置は強い目標に使えない。別の配置でも球外の全ての葉を n 次元測度零にすることはできず、正次元の等方的な部分を設計する必要がある。第27節には多面体の基底を構成する証明案がある。曲面の [依存表](https://github.com/uedakazushi/surface-lagrangian-torus-fibration/blob/main/research/ke-dependencies.md) と三次元の [相対問題](https://github.com/uedakazushi/threefold-lagrangian-torus-fibration/blob/main/00_research_plan.md) を参照。強い目標には高次残余と成分の相対充填、全域被覆、特異葉の有限 isotropic stratification と Hausdorff 性を同時に要する。固定段階→小さい t→遅い対角選択の順を守る。
 
 ## 任意次元 actual GH の証明案と点検箇所
 
-[高次元独立稿](../papers/higher-dimensional-ke-limit.tex) の `hd:main` が正本。複素次元 n=N−1≥2、固定 d≥N+2、一般位置と全交叉上での横断性を仮定する。L=−log|t|²、R=log L。従来のPart Vで予想とした全複素パラメータでの全域距離収束に対し、追加の未証明解析仮定を置かない証明を記した。内部検証段階である。
+[高次元独立稿](../papers/kaehler-einstein-degeneration.tex) の `hd:main` が正本。複素次元 n=N−1≥2、固定 d≥N+2、一般位置と全交叉上での横断性を仮定する。L=−log|t|²、R=log L。従来のPart Vで予想とした全複素パラメータでの全域距離収束に対し、追加の未証明解析仮定を置かない証明を記した。内部検証段階である。
 
 | 証明箇所 | 入力と検証の要点 |
 | --- | --- |
@@ -82,7 +92,7 @@
 
 背景の複素HessianをHとし，P≥0を実対称4×4増分とすれば，B_s=H+ℋ(N+sP)に対してd/ds det(B_s)/det H=[det B_s/det H] tr(B_s^{-1}ℋ(P))。小さい近傍でB_sとdet比が上下から正に抑えられ，tr ℋ(P)=(1/4)tr P、||P||≤tr P≤4||P||なのでH2の一様λ,Λが得られる。H1/H4も原著の実際の定義と照合した。数学的な先行成果はSavin 2007であり，今回新規なのは本稿の使用箇所の明示的検証である。
 
-固定模型の固有値を `λI ≤ H ≤ ΛI` とし、実対称増分の `||N||,||P|| ≤ λ/4`、`P ≥ 0` を取れば、`||ℋ(Q)|| ≤ ||Q||/2` により `λI/2 ≤ B_s ≤ 2ΛI`。従って H2 の PSD 増分定数を明示的に `λ²/(32Λ³)`、`8Λ²/λ³` と取れる（`papers/sections/moving_triple_comparison.tex` の `coarse:lem:small-volume-tensor`）。これはモデルの一様楕円性から計算され、未知の actual tensor 上下界を入力にしない。`P` と `N` の小ささは固定した Savin の原点近傍に限る。**今回追加したのはこの定数の代数的再点検であり、Part IV 全局所解析の再証明・LuaLaTeX 再組版ではない。**
+固定模型の固有値を `λI ≤ H ≤ ΛI` とし、実対称増分の `||N||,||P|| ≤ λ/4`、`P ≥ 0` を取れば、`||ℋ(Q)|| ≤ ||Q||/2` により `λI/2 ≤ B_s ≤ 2ΛI`。従って H2 の PSD 増分定数を明示的に `λ²/(32Λ³)`、`8Λ²/λ³` と取れる（`papers/sections/moving_triple_comparison.tex` の `coarse:lem:small-volume-tensor`）。これはモデルの一様楕円性から計算され、未知の actual tensor 上下界を入力にしない。`P` と `N` の小ささは固定した Savin の原点近傍に限る。**この確認は定数の代数的な点検であり、Part IV の全局所解析の証明を検証したことは意味しない。**
 
 ## Capped density の最大前因子と検証資産
 
@@ -599,13 +609,13 @@ $\mathcal C_6$ は全 $S_6$ の座標置換で不変だが、六つの同時Pete
 
 ## 再現性
 
-保存された16本の旧原稿由来の検算と統合稿の5本は、2026-11-20に再実行され、元入力のSHA-256も照合されている。現在も有効な再現資産を保持するが、現行の研究資料v1.27では再実行していない。出典・ハッシュは `source-manifest.json`、実行状態は `validation.json` に記す。
+局所解析に付随する21本の有限検算と、高次元距離・Lagrangian構成の有限公式を検算するコードを保持する。各々の実行日・入力hash・確認範囲は `validation.json`、出典は `source-manifest.json` に記す。今回の公表準備ではこれらの有限計算を再実行していない。有限公式の成功を解析的収束や全域接着の証明とは扱わない。
 
 保持する局所解析には、独立した局所安定性定理、全平面への適用、公表入口の四入力表と大域volume入力の証明がある。Capped positivityからpair/triple比較、六つの局所型のdeterminant、compact最小値原理、固定次数系までをPart IV v1.11の改訂時に実読した。追加したChern恒等式、曲率とframe errorの吸収予算、pair/tripleの定数、sourceのcapとresidue、有限coverから定数を選ぶ順序、大域potentialの範囲は別の読み手も独立に確認した。この第二点検が既存の全capped証明や全原著を再監査したことは意味しない。局所安定性核の既存内部点検も保持する。Part IV v1.12の固定end移送とframe windingについては、式・符号・半径差・固定段階の量化を作成担当と統合担当が点検した。曲面・固定補空間の既存理論はその正本へ参照を保ち、全てを再検証したとはしない。全原稿・全外部入力の包括的監査、新規性の網羅的確認、外部査読、形式証明は未了である。
 
-Part IV v1.14は124頁に組版し、未定義参照・引用、重複label、欠字、LaTeX error、overfull/underfullの六分類は全て0。1・7–8・49–53・123頁の9頁を150dpiで実表示し、表題、Introduction、simplex模型の全証明とCheng–Yau書誌に欠字・重なり・切断・数式のはみ出しを認めない。全124頁の逐頁表示ではない。内容不変のPart V v1.10は既存37頁・指定5頁表示の記録を保持し、今回は再組版・再表示していない。有限計算証明書も今回再実行していない。各source/PDF hashと実行環境はvalidation.jsonに記す。
+現行の距離稿A v0.6（44頁）、同時実現稿B v0.12（89頁）、局所解析稿Part IV v1.17（128頁）をLuaLaTeX・latexmkで組版した。未定義参照・引用、重複label、欠字、LaTeX error、overfull/underfullは0。A/Bの表題・仮定・主張・文献の指定頁とPart IVの表題頁を実表示した。全頁の逐頁表示ではない。本文不変のPart IV主ファイルは改名前とバイト単位で同一であり、Part V v1.10の組版は今回繰り返していない。現行source/PDF hash、表示頁、実行環境は `validation.json` に集約する。
 
-研究資料v1.27は、曲面改訂44の等重みPetersen同時実現と測度系の適用範囲を同期する。確認した保存commitは曲面 `d39270ec79ad973551f67c740682dbb06bac48e5`、固定側 `2926300c2425c7e68550ac08ee81a2afa639a0c6`（Part I v1.10・総説v1.14・資料v1.19）である。曲面側の既存の組版・表示記録と、本repoで今回行った確認を区別する。IV/Vの既存の科学引用pin（曲面改訂37・`32c67aefe6beb47c2955923e2b6eb2471d48af31`）は維持し、新しい六次の証明は曲面側を正本とする。保存・hub更新は別に確認する。
+関連入力として、曲面改訂44の等重みPetersen同時実現と測度系の適用範囲を記録している。確認版は曲面 `d39270ec79ad973551f67c740682dbb06bac48e5`、固定側 `2926300c2425c7e68550ac08ee81a2afa639a0c6`（Part I v1.10・総説v1.14・資料v1.19）である。曲面側の既存の組版・表示記録と、本repoで今回行った確認を区別する。IV/Vの既存の科学引用pin（曲面改訂37・`32c67aefe6beb47c2955923e2b6eb2471d48af31`）は維持し、新しい六次の証明は曲面側を正本とする。保存・hub更新は別に確認する。
 
 実行環境にはLuaTeX-ja、Harano Aji、CM/AMS/RSFSのvector font mapを含むuser-local TeX設定を用いた。通常のLuaLaTeX/latexmk・SyncTeXのrepo設定は保持し、PDFとcacheはGit追跡しない。現行source/PDFのSHA-256、頁と実行範囲は検証JSONに集約する。GitHubへの反映とhub更新は組版から独立に確認する。
 

@@ -1,0 +1,248 @@
+% !TeX root = ../kaehler-einstein-degeneration.tex
+\section{序論}\label{hd:introduction}
+
+負 Kähler--Einstein 計量を持つ射影多様体が正規交叉因子へ退化するとき，
+成分の内部に残る幾何と，成分を隔てる長い領域の幾何は異なる尺度で現れる．
+本稿は，一般型超曲面を一般位置の超平面の和へ退化させる族について，
+距離を二重対数で規格化した\emph{全コンパクト空間}の極限を扱う．
+中心となる主張は，極限の位相だけでなく，各胞体の Euclid 計量と
+胞体間の内在距離まで，超平面の交叉組合せから決まるというものである．
+確率化した Kähler--Einstein 体積の極限は，この空間の成分頂点に集中する．
+
+\paragraph{原稿の状態．}
+以下は公表に向けた証明検証中の原稿である．
+主定理には幾何学的仮定だけからの証明案を記し，追加の未証明の解析仮定を
+定理の仮定に置いていない．ただし，混合領域の一様評価から全域距離を回収する
+論証，および定量的強化の全依存関係についての独立した検証は完了していない．
+したがって，ここに証明案が存在することと，主定理が検証済みであることを区別する．
+\Cref{hd:topology} の有限複体の記述は，解析的主張とは独立である．
+
+\subsection{退化族，計量，極限空間}
+
+$N=n+1$，$n\ge2$，$d\ge N+2$ を固定する．
+$\PP^N$ の一般位置の超平面 $H_i=(L_i=0)$，$1\le i\le d$ を取る．
+ここで一般位置とは，$r\le N$ 本の交叉が余次元 $r$ の射影空間となり，
+$N+1$ 本以上には共通点がないことをいう．
+$d$ 次同次式 $F$ は，全ての非空交叉
+$D_J=\bigcap_{j\in J}H_j$ について，$\dim D_J>0$ なら
+$F|_{D_J}$ の零点が横断的であり，$\dim D_J=0$ なら
+$F|_{D_J}\ne0$ を満たすものとする．退化族を
+\begin{equation}\label{hd:family}
+ X_t=\left\{\prod_{i=1}^dL_i+tF=0\right\}\subset\PP^N,
+ \qquad L=-\log|t|^2,\qquad R=\log L
+\end{equation}
+と定める．$0<|t|$ が十分小さければ $X_t$ は滑らかであり，
+$K_{X_t}=\mathcal O_{X_t}(d-N-1)$ は豊富である．
+Aubin--Yau の定理 \cite{aubin,yau} による一意な
+$\Ric(\omega_t)=-\omega_t$ の Kähler 形式とその実計量 $g_t$ を使う．
+規格化は
+\[
+ \omega=\ii g_{a\bar b}dz^a\wedge d\bar z^b,
+ \qquad g=2\Re(g_{a\bar b}dz^a\otimes d\bar z^b),
+ \qquad dd^c=\ii\partial\bar\partial,
+ \qquad\Delta_\omega=\Delta_g/2
+\]
+である．全ての漸近は，超平面配置と $F$，$n$，$d$ を固定した上で
+$t\to0$ とする．$t$ の偏角は制限しない．定数の配置・次数に関する
+一様性や有効性は主張しない．
+
+極限候補は有限立方体複体
+\begin{equation}\label{hd:limit-complex}
+ K=\mathcal C_{d,N}
+ =\{w\in[0,1]^d:\max_i w_i=1,\ |\supp w|\le N\}
+\end{equation}
+である．$N$ 元集合 $J$ と $k\in J$ に対し
+\[
+ Q_{J,k}=\{w\in[0,1]^d:w_k=1,\ w_i=0\ (i\notin J)\}
+\]
+は $n$ 次元の単位立方体であり，これらの共通面を貼った内在長さ距離を
+$d_\square$ とする．以下の距離極限はこの計量を指定する主張である．
+
+\begin{proposition}[極限候補の位相]\label{hd:topology}
+$K$ は $(d-1)$ 次元単体の $n$ 次元骨格と同相であり，
+\[
+ K\simeq\bigvee^{\binom{d-1}{n+1}}S^n .
+\]
+その最大立方体の個数は $(n+1)\binom d{n+1}$ である．
+\end{proposition}
+\begin{proof}
+$w\mapsto w/(\sum_iw_i)$ は，$K$ から
+$\{u_i\ge0,\ \sum_i u_i=1,\ |\supp u|\le n+1\}$ への同相写像である．
+逆写像は $u\mapsto u/\max_i u_i$ で与えられる．
+単体の一つの頂点を $v$ とし，残りの頂点上の $(n-1)$ 次元骨格を
+$S_{n-1}$ とする．$v*S_{n-1}$ は $n$ 次元骨格内の可縮な部分複体である．
+これを一点へ潰すと，$v$ を含まない各 $n$ 次元単体の境界が一点に潰れ，
+$\binom{d-1}{n+1}$ 個の $S^n$ の一点和となる．
+可縮な CW 部分複体の縮約はホモトピー型を保つので主張を得る．
+最大立方体は対 $(J,k)$ と一対一に対応するため，その個数も従う．
+\end{proof}
+
+この同相写像は単体骨格に Euclid 計量を移す等長写像ではない．
+例えば五次曲面では $30$ 枚の正方形からなる空間が $4$ 個の $S^2$ の一点和の
+ホモトピー型を持ち，六次三様体では $60$ 個の立方体からなる空間が
+$5$ 個の $S^3$ の一点和のホモトピー型を持つ．
+胞体数と最上次 Betti 数は異なる量である．
+
+\subsection{主結果の定式化}
+
+二重対数深度を切断した連続全射
+$\Theta_t:X_t\to K$ と，固定切断による
+$\Lambda_t:X_t\to K_R=RK$ を \eqref{hd:map} で構成する．
+$K_R$ の辺長 $R$ の内在距離を $d_R$ とし，$A_t=R^{-1}\Lambda_t$ と書く．
+写像 $f:(X,d_X)\to(Y,d_Y)$ の歪みは
+\[
+ \operatorname{dis}(f)=
+ \sup_{x,x'\in X}|d_X(x,x')-d_Y(f(x),f(x'))|
+\]
+である．本稿では，全域の距離極限，その定量的強化，確率体積を次の順に扱う．
+
+\begin{theorem}[全域距離極限の証明案]\label{hd:main}
+\eqref{hd:family} の仮定の下で
+\[
+ (X_t,R^{-2}g_t)\xrightarrow{\GH}(K,d_\square).
+\]
+具体的には，\eqref{hd:map} の $\Theta_t$ は全射であり，
+$(X_t,R^{-1}d_{g_t})$ から $(K,d_\square)$ への写像として
+$\operatorname{dis}(\Theta_t)\to0$ となる．
+\end{theorem}
+
+\begin{theorem}[定量的強化の証明案]\label{hd:main-quantitative}
+同じ仮定の下で，固定切断写像 $\Lambda_t$ は全射であり，
+$t$ に依存しない $C>0$ に対し
+\begin{equation}\label{hd:intro-additive}
+ \sup_{x,y\in X_t}
+ |d_{g_t}(x,y)-d_R(\Lambda_t x,\Lambda_t y)|\le C
+\end{equation}
+となる．また正定数 $c,C'$ により，十分小さい全ての $0<|t|$ について
+\[
+ \frac cR\le
+ d_{\GH}\big((X_t,R^{-1}d_{g_t}),(K,d_\square)\big)
+ \le\frac{C'}R
+\]
+である．特に $\Lambda_t$ の各ファイバーの全空間内の直径は一様有界である．
+\end{theorem}
+
+定性的な \cref{hd:main} の証明は，\cref{hd:main-quantitative} を用いない．
+後者の上界には深度に関する冪誤差の積分可能性を使い，
+GH 距離の下界には成分内部の実 $2n$ 次元の packing と極限複体の
+$n$ 次元の packing の差を使う（\cref{hd:additive,hd:optimal}）．
+ここで $O(1)$ は拡大前の距離誤差，$O(R^{-1})$ は規格化後の誤差である．
+
+\begin{theorem}[同じ距離近似による体積極限の証明案]\label{hd:main-measure}
+確率測度と頂点測度を
+\[
+ \nu_t=\frac{\omega_t^n}{\int_{X_t}\omega_t^n},
+ \qquad \nu_0=\frac1d\sum_{i=1}^d\delta_{e_i}
+\]
+とする．同じ $\Theta_t$ と $A_t$ について
+$(\Theta_t)_*\nu_t\rightharpoonup\nu_0$ および
+$(A_t)_*\nu_t\rightharpoonup\nu_0$ である．さらに固定した
+$1\le p<\infty$ に対し，$d_\square$ に関する Wasserstein 距離は
+\[
+ W_p((\Theta_t)_*\nu_t,\nu_0)\asymp R^{-1-1/p},
+ \qquad W_p((A_t)_*\nu_t,\nu_0)\asymp R^{-1}
+\]
+となる．
+\end{theorem}
+
+これは \cref{hd:measure,hd:tradeoff} の主張を同じ記号でまとめたものである．
+極限の距離空間は $n$ 次元だが，極限測度の台は $d$ 点である．
+また輸送誤差の次数は距離近似の切断幅に依存する．したがって二つの次数の差を，
+同じ射影に関する異なる結論と解釈してはならない．
+生の深度写像のファイバーを Lagrangian とする主張は含めない．
+実際の $\omega_t$ に関するファイブレーションで同じ距離極限を実現する問題は
+別稿で扱い，本稿の証明ではその構成を入力にしない．
+
+\subsection{証明の構造と必要な一様性}
+
+尖点の半直線方向では $s=-\log|x|^2$ に対する線素が $ds/s$ となるため，
+深度 $s$ に対応する長さ座標は $\log s$ である．
+積方程式 $x_1\cdots x_r=t$ は最大深度を $L$ の次数に固定するので，
+長さ尺度は $R=\log L$ になる．この観察だけでは，複数方向の対角の長さや
+混合領域を通る近道を排除できない．そこで証明は次の四段階を用いる．
+
+\begin{enumerate}
+\item 随伴体積密度を全超平面の深度で切断し，通常交叉
+$x_1\cdots x_r=t$ と混合方程式 $x_1\cdots x_r=tz$ の双方で二側体積比較を得る
+（\cref{hd:volume}）．混合軸では $dz$ を用いる小行列式と全ての $dx_i$ を用いる
+小行列式を使い分ける．熱平均による深度の粗い局在
+（\cref{hd:heat,hd:coarse}）を先に得るので，正則対数の定義域を実計量の球上で確保できる．
+\item $F=0$ から離れた領域で，$1\ll s_i\ll L$ の各方向を別々に拡大する．
+極限密度の全域二側比較と，残余方向・法線方向の二段階の最大値原理により
+半平面自己同型群の不変性を示す（\cref{hd:pure-sharp}）．
+完備性の未確認な極限への一意性定理の適用は行わない．
+\item 混合管で，任意の複素係数 $b_i$ に対する
+$\sum b_i\partial\ell_i/\ell_i$ のノルムを係数 $1+o(1)$ で抑える
+（\cref{hd:gram}）．これが全方向の距離下界を与える．
+同じ障壁で source 管からの短い退出を得る（\cref{hd:exit}）．
+極限の順序は，管の幅を固定して $t\to0$，次にその幅を零へ，最後に深度窓の相対幅を零へ，である．
+\item 通常交叉領域内の線分の持上げと，残余を変える有界な接続を組み合わせる
+（\cref{hd:segment,hd:connector}）．これにより始点・終点を任意に選べる
+全域距離上界が得られる．下界と合わせた \cref{hd:large} から
+\cref{hd:main} が従う．
+\end{enumerate}
+
+定量版では，\cref{hd:quant-pure,hd:quant-mixed} を別に証明した上で
+\cref{hd:additive,hd:optimal} へ進む．測度の論証は切断体積比較，第二深度の尾，
+部分積分による成分重みからなり，最適 GH 下界に依存しない．
+公表前の検証では，とくに混合軸上の行列式，残余の端での最大値原理の量化，
+退出後の端点接続を先に確認し，定性的主定理と定量的強化を分けて判定する．
+
+\subsection{先行研究との関係}
+
+Ruan の通常交叉退化の研究 \cite[Theorem 4.2]{ruan} は，
+滑らかな全空間の下で明示的な近似計量と Kähler--Einstein 計量の
+$t$ に一様な\emph{全域}二側比較を与える．
+従って粗比較そのものや全域性だけを本稿の新規性とはしない．
+Toroidal 退化への展開も \cite{ruanII} にある．
+本稿で検証すべき差分は，指定した超平面鉛筆の混合 source を含む領域から，
+係数 $1$ の全方向の距離比較と，固定された立方体複体への全点対の誤差を取り出すことである．
+
+Zhang \cite[Theorem 2.4]{zhang} は，simple toroidal な canonically polarized
+退化と全空間の $\mathbf Q$-factorial 性を仮定し，交叉層に向かう適切な基点を選んだ
+基点付き崩壊を証明した．零次元交叉では complete affine Kähler 計量と，
+それから作る semi-flat 計量への滑らかな局所収束を得る．
+本稿の局所式 $xy=tz$ をこの定理の仮定へ直接代入することはできない．
+また $s_i=L^\lambda$，$0<\lambda<1$ の領域は $s_i/L\to0$ を満たし，
+通常の正規化された単体内部の固定コンパクト集合を出る．
+この領域を含む二重対数尺度の全域距離の同定が，本稿の対象である．
+
+Song--Sturm--Wang \cite[Theorem 6.1]{ssw} は安定族の canonical model に対し，
+規格化前の計量の多基点極限を，体積損失なしに中心ファイバーの
+適切な開部分と同定する．これは各成分に残る計量幾何を記述するものであり，
+本稿の $R^{-1}d_{g_t}$ の全コンパクト極限とは尺度が異なる．
+曲線では，Odaka \cite[Proposition 3.10, Lemma 3.12, Corollary 3.13]{odaka} が
+直径を $1$ にした双曲計量の極限と等辺双対グラフを扱っている．
+Sun \cite[Theorems 1.1--1.2]{sun} の通常交叉退化の Bergman 像の結果とも，
+比較する対象と規格化を区別する．
+
+Pille-Schneider \cite[Theorem A]{ps} は半安定還元を持つ一般型の退化について，
+canonical model の成分に対応する付値上の hybrid 原子測度を，交点数による重みとともに決定した．
+原子性は既知の現象であり，本稿での比較点は二重対数の距離射影と同じ写像での
+収束，およびその輸送誤差である．例えば $\ell_j=\sqrt L$ は
+$\ell_j/L\to0$ を満たす一方，二重対数射影の第 $j$ 座標は $1/2$ に近づく．
+したがって hybrid 位相の収束だけで \cref{hd:main-measure} を代用しない．
+
+関連する局所解析および有限複体の距離論は研究稿 \cite{parts}，
+曲面の直接距離比較と Lagrangian 射影による実現は \cite{surface} に記されている．
+これらとの重複を明示し，本稿では高次元の正次元残余と混合 source に必要な
+解析を本文中に置く．以上は指定した一次資料との比較であり，
+関連文献全体についての新規性の包括確認は公表前の課題として残る．
+
+\subsection{付随する結果と適用範囲}
+
+極限複体の直径と全ての直径点対を \cref{hd:diam} で求める．
+$d<2N$ と $d\ge2N$ では，最大立方体の添字集合を互いに素に選べるかどうかが異なる．
+\Cref{hd:pointed} は任意の発散中間尺度 $1\ll a_t\ll R$ での動く基点の極限を扱う．
+曲面の \cite[\texttt{ke:intermediate-moving-classification}]{surface} との比較では，
+用いる射影の歪みの予算を区別する．
+\Cref{hd:ball,hd:best-transport} は固定半径の球の体積と，許容歪みを固定したときの
+輸送誤差を扱う．\Cref{hd:primal} は混合点の接・余接両方向を評価する．
+いずれも定性的主定理の入力にはしない．
+
+\Cref{hd:snc,hd:snc-rate} では，滑らかな射影多様体 $M$ 上の連結な被約 SNC 因子 $D$，
+$K_M+D$ の豊富性，全交叉層への切断の横断性を仮定する鉛筆へ拡張する．
+この場合，交叉の連結成分を別々に記録する必要がある
+（\cref{hd:snc-counter}）．横断性を失う局所例で同じ障壁が破れることは
+\cref{hd:tangency} に記す．任意の特異な中心ファイバーや任意の平滑化への
+一般化，次数一様な評価，収束の先頭定数，極限距離の Hessian 性は本稿の結論に含めない．

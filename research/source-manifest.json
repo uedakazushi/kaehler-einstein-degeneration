@@ -5,19 +5,19 @@
   "files": [
     {
       "source": "04_hyperplane_degenerations_local_ja.tex",
-      "destination": "papers/kaehler-einstein-degeneration.tex",
-      "sha256": "f3910ae0db6906adc8fa52fa902a066a5cd5e888a370f7237372feed15c63064",
-      "bytes": 252104,
+      "destination": "papers/ke-local-stability.tex",
+      "sha256": "66046576ef26f8740ccd1566cccfb836388ac61596228137efa2813793b35cc1",
+      "bytes": 255802,
       "source_sha256": "cc0343cf295d26321d9c19e979c0181db34bd93de25673967c649b31cf13be3b",
-      "current_blob_sha": "0998b312146e101436273065009bcfdb29cb3464"
+      "current_blob_sha": "098d170f661d8caca225c2448fe9251f9e6c95c4"
     },
     {
       "source": "05_hyperplane_degenerations_global_ja.tex",
       "destination": "papers/cubical-gh-limit.tex",
-      "sha256": "cf0f06e7d268876153d44b293ae47ad5ad980d927cc54a4d3a4124e53c91886c",
-      "bytes": 111235,
+      "sha256": "c193d36a758845f86b1a93897f5d36b52a1780e6405e578945729b0910e9ee78",
+      "bytes": 111259,
       "source_sha256": "fb14a1c2e4a7ee0f699a56c98e23ebe96ef4b1abac12a01d8f379c1ea25b4d4e",
-      "current_blob_sha": "e26e4fd14886a0e93ed5d58dca11fa90493bf637"
+      "current_blob_sha": "a2db35533c07d2b1cc8817cafe0fc8b04fbda8c1"
     },
     {
       "source": "supplementary/intrinsic_complete_window_audit_definitive_v1.py",
@@ -61,7 +61,7 @@
       "library_url": "https://chatgpt.com/space/file/libfile_a26dd5d3af148191ba9c54bef1823793",
       "destination": "papers/punctured-neck-scattering.tex",
       "source_sha256": "b2ce5b1481b9484abcecb8b506a4e8f90f59cbc7872972eab7138a6872fe9367",
-      "sha256": "612312bb88e7e720c23cbade8104a9fb7f8486fd13e31d3fa5c680d72e0c1fe8",
+      "sha256": "03a3008fe4953ccdfde6409588c9f4b7dfa7ca81949d446d014d1be0f6e234c6",
       "original_manifest_match": true,
       "changes": "Converted upLaTeX-specific class/font/hyperref setup to LuaLaTeX; added scope/status preface; complete mathematical body retained."
     }
@@ -180,48 +180,48 @@
   "current_post_migration_sources": [
     {
       "destination": "papers/sections/moving_triple_comparison.tex",
-      "sha256": "75d4a0c54749d99e627dc5922d07e3f89e7707edd0084b0160251791caa05ad0",
-      "bytes": 17389,
-      "current_blob_sha": "c0f7e485283843f9f422b52dcf46e2f6efee7122"
+      "sha256": "bbe95aeb184781b2d3fb42ea10177b36b0d3cb38859d30d99fca43d4076ecd5f",
+      "bytes": 19164,
+      "current_blob_sha": "c311baf797fb8e56491f9a7ffca5471405c37aa5"
     },
     {
       "destination": "papers/sections/triple_windows.tex",
-      "sha256": "df1efa6bd3acc22a0535bd84b8abc5a528920160c9626b348261855277092852",
-      "bytes": 18329,
-      "current_blob_sha": "1837e9f1d3479897680f8cf8d423ff1d28da0057"
+      "sha256": "05b58d1a219dfa784a4f3a6d291942040666b509e7ce25134f3b40f0d252f9d9",
+      "bytes": 18318,
+      "current_blob_sha": "d2a31d2933e3e56775bfcc5e3c2e56bc52df544a"
     },
     {
       "destination": "papers/sections/full_triple_comparison.tex",
-      "sha256": "4a2061ae8a978a4e48ffc7420b8819e780ca6136923979fc4d893a6b0d9b6291",
-      "bytes": 25935,
-      "current_blob_sha": "12014ea43e2cc038a1917c41eec93e1e7c28daad"
+      "sha256": "074b5fc78d936693c2dd5bfc093fc8755974f586ca0cbd4cb662c1fe35235651",
+      "bytes": 25924,
+      "current_blob_sha": "23b4184eafd58dc973a57f98264fb95b7987637d"
     },
     {
       "destination": "papers/sections/simplex_boundary_geometry.tex",
-      "sha256": "2ff645e6da3a9fab5fc1b14b9c0e9ffbd547a04dbef38a37d3df8644fbdaac15",
-      "bytes": 26806,
-      "current_blob_sha": "88a698898d8b2c42be80aeeac2ba18ab2559e2d6"
+      "sha256": "ac5cdc5051e7ca61ef8092404ab70f6dc03c37cf4dd3f1b9f2dffaac024b9f1b",
+      "bytes": 26795,
+      "current_blob_sha": "2e1576ada4797217e4caa2e644545ad23d650139"
     },
     {
       "destination": "papers/sections/closed_triple_metric.tex",
-      "sha256": "61ba5eb77e28e604178d57c90a5ea96e533458f2baeb8d3471253851422f1d51",
-      "bytes": 20380,
-      "current_blob_sha": "b58868d811cbccdedd31581ff7819042e14a777c"
+      "sha256": "ab11841ad3c4328e25bbcff7687abd6e3a1b179ac258f32ba6591b59b41663cb",
+      "bytes": 20369,
+      "current_blob_sha": "294a8af87b592893e811bf905f7648ee7a488144"
     },
     {
       "destination": "papers/sections/source_free_neck_coordinates.tex",
-      "sha256": "b318a5b81d96a33da5258188ef53d287b92920d918dba889c5ffa3e7b197cf30",
-      "bytes": 29264,
-      "current_blob_sha": "1ac23bfe2e81d3673a6fdbfecef6e0b1e9797571"
+      "sha256": "49ceef0e45ef898bf44345747498c5d74533ce3a34829bbd6d953a5b31da25bd",
+      "bytes": 29253,
+      "current_blob_sha": "b78f4f39e29478d1965e3e78497c2edf27b295c3"
     },
     {
       "destination": "papers/sections/source_free_neck_comparison.tex",
-      "sha256": "3b9193de6771858909a53ed6cbf121ee09f2dec7ecc36592fc0fff30e298aa43",
-      "bytes": 19386,
-      "current_blob_sha": "e677b060d649ac3e5fe697f88403930beeebb879"
+      "sha256": "5ab127724e2424d64989652111ce221b052b4cf23711a1b25b2fd9082ee00d3b",
+      "bytes": 19375,
+      "current_blob_sha": "55f2d0955ea7bc71d8310c227d725d847188e8da"
     }
   ],
-  "current_content_verified_date": "2026-11-23",
-  "hash_scope": "source_sha256 and source bundle identities are immutable recovery provenance. sha256, bytes and current_blob_sha describe the current destination contents verified on the stated date; regenerated PDFs are recorded in validation.json.",
-  "current_materials_version": "1.28"
+  "current_content_verified_date": "2026-12-13",
+  "hash_scope": "Current destination hashes and sizes recalculated from the present worktree. Original source and bundle hashes are retained separately; no historical source content is required to resume current research.",
+  "current_materials_version": "1.49"
 }
