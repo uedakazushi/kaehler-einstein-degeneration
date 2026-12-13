@@ -1,0 +1,163 @@
+% !TeX root = ../kaehler-einstein-degeneration.tex
+\section{最下重み格子とモノドロミーの二乗}
+\label{hd:integral-monodromy}
+\Cref{hd:hodge-family} の曲面族と，\cref{hd:hodge-integral-map} の整数同定を用いる．
+本節では $(T-1)^2$ の像と最下重み格子との指数を決定する．
+有理 Jordan 型からはこの指数は得られない．
+
+\subsection{Poincar\'e 双対と三重点の対合}
+\[
+ L=H^2(X_t,\mathbf Z),\quad
+ U=A_t^*H^2(K,\mathbf Z)=L\cap W_0H^2_{\lim},\quad C=H_2(\Sigma,\mathbf Z)
+\]
+と置き，$L$ の交叉形式を $\langle\ ,\ \rangle$ とする．
+\Cref{hd:hodge-carrier} を通した包含を $i:H^2(\Sigma,\mathbf Z)\to L$ と書く．
+$H_1(\Sigma,\mathbf Z)=0$ より $H^2(\Sigma,\mathbf Z)=C^\vee$ なので，随伴を
+\begin{equation}\label{hd:monodromy-edge}
+ \lambda:L\to C,\qquad \alpha(\lambda(x))=\langle i(\alpha),x\rangle
+ \quad(\alpha\in C^\vee)
+\end{equation}
+と定める．
+\begin{lemma}\label{hd:monodromy-dual-lattice}
+$L$ は自由なユニモジュラー格子，$U$ は原始的な等方部分格子である．
+$\lambda$ は全射で，$\ker\lambda=U^\perp=L\cap W_2H^2_{\lim}$ となる．
+\end{lemma}
+\begin{proof}
+Lefschetz の超平面定理から $H_1(X_t,\mathbf Z)=0$ である．
+普遍係数定理と Poincar\'e 双対性より $L$ は自由でユニモジュラーとなる．
+$U$ は \cref{hd:hodge-integral-map} により原始的である．
+$H^4(\Sigma,\mathbf Z)=0$ とカップ積の自然性から $\langle U,U\rangle=0$ となる．
+原始部分群 $i(C^\vee)$ 上の整数値準同型は $L$ に延長し，ユニモジュラー性により
+ある $x\in L$ との交叉で表される．従って $\lambda$ は全射である．
+有理上で $U_{\mathbf Q}=\operatorname{im}\mathcal N^2$ であり，
+$\mathcal N$ は交叉形式に関して反対称だから
+$(\operatorname{im}\mathcal N^2)^\perp=\ker\mathcal N^2$ となる．
+\Cref{hd:hodge-tate} の Jordan 型から $\ker\mathcal N^2=W_2H^2_{\lim}$ である．
+\end{proof}
+
+三角形に頂点順の向きを入れ，その鎖群で標準三角形を正規直交とする．
+この内積をサイクル群 $C\subset C_2(\Sigma,\mathbf Z)$ に制限し，
+\begin{equation}\label{hd:triangle-gram}
+ G:C\to C^\vee,\qquad G(c)(c')=\sum_{\sigma\in\Sigma^{(2)}}c_\sigma c'_\sigma
+\end{equation}
+を得る．$G$ は単射で有限余核を持つ．
+
+\begin{proposition}\label{hd:monodromy-square-gram}
+$S=(T-1)^2:L\to L$ と置く．通常の複素向きと Picard--Lefschetz の規約では
+\begin{equation}\label{hd:monodromy-square-factorization}
+ S=-i\circ G\circ\lambda.
+\end{equation}
+従って $U/S(L)\simeq C^\vee/G(C)$ となる．この余核は符号規約に依存しない．
+\end{proposition}
+\begin{proof}
+$\mathcal N^3=0$ より $T-1=\mathcal N+\mathcal N^2/2$，従って $S=\mathcal N^2$ である．
+この等式は有理上で得られるが，$S$ は整数準同型であり，
+$S(L)\subset L\cap\operatorname{im}\mathcal N^2=U$ となる．
+
+一般の射影的半安定族に対する Picard--Lefschetz 公式
+\cite[\S2.2, (2.13)]{sv} を用いる．これは K3 曲面に限らない．
+重みスペクトル系列の最下行は $\Sigma$ の単体コチェイン複体で，
+特殊化を通じた edge は $i$ である．最上行は逆順の単体チェイン複体で，
+その有理係数での端は $E_2^{-2,4}(\mathbf Q)(2)=H_2(\Sigma,\mathbf Q)$ となる．
+各交叉の Poincar\'e 双対と三重点の $H^0$ の trace により両行は双対である．
+各三重点の trace は $1$ で，境界は同じ頂点順の incidence 符号を持つ．
+よって有理上の上端 edge は，totalization の共通符号を除いて
+$\lambda_{\mathbf Q}$ と一致する．この共通符号を変えても以下の二次式は不変である．
+ここでは整数重みスペクトル系列の $E_2$ 退化や上端の全射性を仮定しない．
+整数の全射性は \cref{hd:monodromy-dual-lattice} で別に証明した．
+
+相対次元二の上記公式から，任意の $x,y\in L$ に対して
+\[
+ -\langle Sx,y\rangle
+ =\sum_{\sigma\in\Sigma^{(2)}}(\lambda x)_\sigma(\lambda y)_\sigma
+ =G(\lambda x)(\lambda y)=\langle iG\lambda(x),y\rangle
+\]
+を得る．交叉形式の非退化性から \eqref{hd:monodromy-square-factorization} が従う．
+$\lambda(L)=C$ と $i(C^\vee)=U$ により余核の記述も従う．
+\end{proof}
+
+\subsection{単体の二次骨格の整数行列}
+ここで現れる $C^\vee/G(C)$ はサイクル格子の判別群である．
+一般の cut/flow 格子と critical/cocritical 群との関係は
+\cite[Theorems~7.6--7.7]{dkm-flow}，完全単体骨格の具体的群構造は
+\cite[Remark~4.7]{dkm-critical} に先行する．以下の短い証明は，
+本稿の鎖群と格子の規約で計算を自己完結させるために記す．
+\begin{lemma}\label{hd:triangle-lattice-smith}
+$\Sigma=(\Delta^{d-1})^{(2)}$ に対する $G$ の Smith 標準形は
+\begin{equation}\label{hd:triangle-smith}
+ \operatorname{diag}\left(1^{[\binom{d-2}{3}]},\ d^{[\binom{d-2}{2}]}\right)
+\end{equation}
+である．角括弧内の数は対角成分の重複度を表す．
+\end{lemma}
+\begin{proof}
+$E=\mathbf Z^d$ の基底を $e_1,\ldots,e_d$，$\varepsilon(e_i)=1$ とする．
+単体の augmented 鎖複体では $C_r=\bigwedge^{r+1}E$，境界は
+$\iota_\varepsilon$ である．$V=\ker\varepsilon$ と置くと
+$E=\mathbf Ze_1\oplus V$ より
+\[
+ C=\ker(\iota_\varepsilon:\textstyle\bigwedge^3E\to\bigwedge^2E)=\bigwedge^3V.
+\]
+これはサイクル群の計算であり，$\Sigma$ に三次元単体を加えてはいない．
+$V$ は根格子 $A_{d-1}$ であり，基底 $v_i=e_i-e_1$（$2\le i\le d$）の
+Gram 行列は $B=I_{d-1}+J_{d-1}$ となる．$J_{d-1}$ は全成分が $1$ の行列である．
+三角形鎖の内積は誘導外冪内積なので，$G$ の行列は第三複合行列
+$\bigwedge^3B$ である．
+
+$B$ の余核の生成元 $z_i$ は $z_i+\sum_jz_j=0$ を満たす．
+全生成元は一致し，残る関係は $dz_1=0$ である．$\det B=d$ なので
+$B$ の Smith 標準形は $\operatorname{diag}(1,\ldots,1,d)$ となる．
+左右の整数ユニモジュラー変換の第三外冪も整数ユニモジュラーだから，
+$\bigwedge^3B$ はこの対角行列の第三外冪と整数同値である．
+$d$ を含まない三元集合は $\binom{d-2}{3}$ 個，含む三元集合は
+$\binom{d-2}{2}$ 個あり，主張を得る．
+\end{proof}
+
+\begin{theorem}[モノドロミーの二乗の整数指数]\label{hd:monodromy-integral-index}
+\Cref{hd:hodge-family} の任意の固定次数 $d\ge5$ について
+\begin{equation}\label{hd:monodromy-integral-cokernel}
+ \frac{W_0H^2_{\lim}\cap H^2(X_t,\mathbf Z)}{(T-1)^2H^2(X_t,\mathbf Z)}
+ \simeq(\mathbf Z/d\mathbf Z)^{\binom{d-2}{2}}.
+\end{equation}
+従ってその指数は $d^{\binom{d-2}{2}}$ である．
+五次では余核は $(\mathbf Z/5\mathbf Z)^3$ で，指数は $125$ となる．
+\end{theorem}
+\begin{proof}
+\Cref{hd:monodromy-square-gram,hd:triangle-lattice-smith} を合わせる．
+五次では，$[1,2,3,4,5]$ の境界に誘導される向きで，頂点 $1$ を含む
+四つの四面体の境界を $C$ の基底に取れる．各境界は四つの三角形を含み，
+異なる二つは一つの三角形を逆向きに共有するので
+\[
+ G=5I_4-J_4=
+ \begin{pmatrix}
+ 4&-1&-1&-1\\ -1&4&-1&-1\\ -1&-1&4&-1\\ -1&-1&-1&4
+ \end{pmatrix}.
+\]
+その Smith 標準形は $\operatorname{diag}(1,5,5,5)$ である．
+\end{proof}
+
+\begin{corollary}[対数モノドロミーの分母]\label{hd:log-monodromy-denominator}
+全ての $d\ge5$ に対して
+\[
+ 2\mathcal N\in\operatorname{End}_{\ZZ}(L),\qquad
+ \mathcal N\notin\operatorname{End}_{\ZZ}(L).
+\]
+すなわち $\mathcal N=\log T$ の最小の正の整数分母は $2$ である．
+\end{corollary}
+\begin{proof}
+$c=\partial[1,2,3,4]$ と $c'=\partial[1,2,3,5]$ は $C$ の整数サイクルで，
+共通する三角形は $[1,2,3]$ だけなので $G(c)(c')=\pm1$ となる．
+従って $G(c)\notin2C^\vee$ である．$\lambda$ の全射性から
+$\lambda(x)=c$ となる $x\in L$ を取ると，$i(C^\vee)$ の原始性により
+$Sx=-iG(c)\notin2L$ となる．一方，$(T-1)^3=0$ なので
+$\mathcal N=(T-1)-S/2$ である．$2\mathcal N$ は整数準同型だが，
+選んだ $x$ に対して $\mathcal N x\notin L$ である．
+\end{proof}
+
+\begin{remark}\label{hd:integral-monodromy-scope}
+整数で飽和するのは深度射影の像 $U$ であり，$(T-1)^2$ の像は
+\eqref{hd:monodromy-integral-cokernel} の有限指数の部分群である．両者を同一視しない．
+$\log T$ の分母は上の系で決定したが，$T$ の全整数共役類，重み濾過の整数分裂，
+極限混合 Hodge 構造の拡大類は本節では決定しない．
+一般的な Picard--Lefschetz 対合は \cite{sv} の既知結果であり，
+本節は指定した退化の具体的な整数包含と三角形鎖への適用を示す．
+\end{remark}

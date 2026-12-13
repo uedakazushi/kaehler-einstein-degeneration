@@ -1,6 +1,6 @@
 # 現行研究方針：横断的 SNC 鉛筆の負 Kähler–Einstein 退化
 
-更新：2026-12-14 / v1.54。主稿A v0.11、同時実現稿B v0.17。局所解析稿 Part IV v1.17、条件付き距離稿 Part V v1.10。
+更新：2026-12-14 / v1.55。主稿A v0.12、同時実現稿B v0.18。局所解析稿 Part IV v1.17、条件付き距離稿 Part V v1.10。
 
 ## 1. 現在の目標と公表の順序
 
@@ -10,11 +10,11 @@
 
 [KE/GH/Lagrangian研究群の方針](https://github.com/uedakazushi/research-hub/blob/main/research-groups/ke-gh-lagrangian.md)に従い、Aの既存の一般SNC拡張を限定して点検した。成分の非正曲率、非自明な法線束、非連結交叉を扱う論証を補強できたため、Aの主対象を横断的SNC鉛筆へ整理した。全超平面退化の有効な距離・測度・最適率・局所場の証明は全て保持し、明示例と解析の展開の中心とする。これは一般SNCに関する全ての退化への拡張ではなく、共通の解析基盤の独立検証完了も意味しない。
 
-Hodgeとの最初の橋として、次数d≥5の曲面で、Aの具体的な深度射影による引き戻しがW₀H²_limを実現する証明を置く。既知の双対複体–重み0同型と、選ばれた射影がそれを実現することを区別する。後者はKE解析から独立した位相的比較であり、Bには射影の一様近接性を通して接続する。LMHS全体、整数格子、積分アフィン構造を復元したとはしない。
+Hodgeとの橋として、次数d≥5の曲面で、Aの具体的な深度射影の整数像が U=H²(X_t,Z)∩W₀H²_lim に一致し原始的であること、および U/(T−1)²H²(X_t,Z)≅(Z/d)^{binom(d−2,2)} を示す。既知の双対複体–重み0同型・Picard–Lefschetz対合・単体格子の群構造と、実際の射影による整数同定を区別する。KE解析から独立した証明であり、Bには射影の一様近接性を通して接続する。log Tの最小整数分母は2と決定した。LMHS全体、Tの整数共役類、積分アフィン構造の復元は未解決とし、この適用の新規性の網羅確認も必要である。
 
 | 原稿 | 中心結果と役割 | 証明の状態 |
 | --- | --- | --- |
-| **A・主稿** [kaehler-einstein-degeneration.tex](papers/kaehler-einstein-degeneration.tex) | 横断的SNC鉛筆の径尺度の立方体極限と交点数重み。全超平面退化の明示的幾何、曲面の同じ射影による重み0の実現。 | `hd:main-snc` 以下の解析は証明案を内部点検中。`hd:hodge-map` はKE距離評価から独立した証明。定性・定量・Hodgeの依存を分ける。 |
+| **A・主稿** [kaehler-einstein-degeneration.tex](papers/kaehler-einstein-degeneration.tex) | 横断的SNC鉛筆の径尺度の立方体極限と交点数重み。全超平面退化の明示的幾何、曲面の同じ射影による重み0整数格子とモノドロミー平方の商。 | `hd:main-snc` 以下の解析は証明案を内部点検中。`hd:hodge-integral-map`・`hd:monodromy-integral-index` はKE距離評価から独立した証明と限定的な内部点検。定性・定量・Hodgeの依存を分ける。 |
 | **B** [ke-lagrangian-realization.tex](papers/ke-lagrangian-realization.tex) | actual KE形式での全域射影、連結な全葉、全体積の正則トーラス束、有限等方的層状化、Aと同じ距離・測度極限。曲面では同じ射影による重み0実現。 | `lg:result`・`lg:direct` 以下に証明案。`lg:hodge-same-projection` は構成と固定標識での近接評価を入力とする系。外部査読・形式検証は未了。 |
 | 局所解析稿 [ke-local-stability.tex](papers/ke-local-stability.tex) | Part IV：全深部三重点、閉corner、source-free neck、固定endの周期。 | 既存の限定された内部点検を保持。A・Bの全証明の検証とは別。 |
 | [cubical-gh-limit.tex](papers/cubical-gh-limit.tex) | Part V：有限複体と条件付き pruning–transport。 | actual曲面への適用は CP/PBE 付き。Aの直接証明をこれらの仮定自体の検証としない。 |
@@ -37,11 +37,11 @@ Bの証明案は基底K、全葉の径O(1)、各葉のn次元Lagrangian層、唯
 
 ### 論文A
 
-1. 第2–5節の定性経路に続き、`hd_measure.tex`・`hd_quantitative.tex`・`hd_additive.tex` を主担当と別担当が読解した。成分重みのStokes計算、全ての小さいtに一様なsource質量上界、成分内部のcompact exhaustion、W_pの上下界、有限領域の冪誤差と加法誤差O(1)への積分を確認した。これは本文と指定入力の内部点検であり、外部査読・形式証明ではない。
+1. volume→pure/mixed→distancesの定性経路に続き、`hd_measure.tex`・`hd_quantitative.tex`・`hd_additive.tex` を主担当と別担当が読解した。成分重みのStokes計算、全ての小さいtに一様なsource質量上界、成分内部のcompact exhaustion、W_pの上下界、有限領域の冪誤差と加法誤差O(1)への積分を確認した。これは本文と指定入力の内部点検であり、外部査読・形式証明ではない。
 2. 可変切断Θ_tのW_p≍R^(−1−1/p)と固定切断A_t=Λ_t/RのW_p≍R^(−1)を区別する。source質量上界と成分重みだけから弱収束を導く経路を、定量距離の証明に依存させない。
 3. `hd:primal-coarse`・`hd:ball` を主担当と別担当が読解し、Bへの入力を整理した。一般係数の対数場は係数和aの項を加えて統一できる。零和の場は `lg:tube-flow`、一般係数は `lg:log-gradient` に用いる。全域の `lg:global-energy` は別にconnector・heat・widthから閉じ、球体積・場の評価を直接使わない。
 4. `hd_snc.tex`・`hd_snc_rates.tex` の一般化に固有の入力を点検した。固定大域Hermitian深度、局所座標の単元、残余点を保持する逆枝、交叉成分付き接続、球体積と輸送の有限複体幾何を補強した。定量評価は共通のvolume/coarse/exit・Calabi/mixed評価を入力とすることを明記し、全解析の独立検証と区別する。
-5. `hd_hodge.tex` に、曲面の節点の小解消、固定近傍の分割写像、半単体的実現を介するホモトピー、特殊化写像との一致を置く。Hodge–Tate性とモノドロミーのJordan型は標準Hodge理論からの帰結として扱い、既知の理論や数値自体を新規性としない。
+5. `hd_hodge.tex`・`hd_hodge_integral.tex`・`hd_hodge_monodromy.tex` が曲面の同じ射影の有理比較、整数飽和性、モノドロミー平方の余核を与える。例外曲線による支持Gysin写像の分裂、整数Wang列、成分因子の直和分離、Poincaré随伴と三角形Gramを主担当・別担当が読解した。標準Hodge理論・PL公式・単体格子の群構造は既知として扱い、全整数重みスペクトル系列の退化を仮定しない。
 
 ### 論文B
 
@@ -52,7 +52,7 @@ Bの証明案は基底K、全葉の径O(1)、各葉のn次元Lagrangian層、唯
 
 ### 次の具体的な一手
 
-第一に、Aの一般SNC主結果の仮定と、共通解析の外部入力を一対一に照合し、公表前の引用・新規性比較を詰める。SNC化に固有の問題を解いたことを、全証明検証済みという表示に置き換えない。第二に、Bの全域移送・共通管系・固定残余・相対充填・直接射影を主線とする本文再配置を進める。固定標識でのA_tへの近接は `lg:hodge-same-projection` で照合し、同じactual射影の重み0実現への適用を閉じた。第三に、Hodge側は有理係数から整数格子へ進む際の飽和性・モノドロミーの整数構造を最小の次課題とし、周期やLMHSの拡大類の復元はその後に置く。
+第一に、Aの外部入力表 `hd_analytic_inputs.tex` を基準に、定量Calabi/mixed評価までの一次比較と新規性確認を詰める。xy=tzは非Q-factorialで、小解消後の相対標準束は例外曲線上で次数零になるため、Ruan/Zhangの定理をそのまま適用できない。Aの直接証明が担う範囲を維持し、全証明検証済みとは表示しない。第二に、Bの `lg_proof_guide.tex` が示す全域移送・共通管系・固定残余・相対充填・直接射影の主線に沿い、各結論の最小入力を読者が追える形へ整える。第三に、整数重み零格子とモノドロミー平方の余核を出発点として、Tの全整数共役類・LMHS拡大類と周期に必要な追加データを特定する。単体格子のSmith標準形は既知のcritical/cocritical群理論と比較し、それだけを新規性としない。
 
 点検では仮定・入力・実際に読んだ証明・不足を [source-audit.md](research/source-audit.md) に統合する。六次三様体は一般機構の試験例。有限計算・組版の成功は解析や接着の証明検証を代替しない。
 

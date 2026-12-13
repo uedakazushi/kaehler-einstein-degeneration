@@ -11,7 +11,7 @@ $X_t=(\prod_iL_i+tF=0)$ を考える．$F$ は各正次元交叉上で横断的�
  \Sigma=(\Delta^{d-1})^{(2)},\qquad
  h:K\longrightarrow\Sigma,\quad h(w)=\frac{w}{\sum_iw_i}
 \]
-と置く．距離稿 \cite[\texttt{hd:hodge-map}, \texttt{hd:hodge-close}]{hd} は，
+と置く．距離稿 \cite[\texttt{hd:hodge-integral-map}, \texttt{hd:hodge-close}]{hd} は，
 固定深度射影 $A_t=\Lambda_t/R$ の引き戻しと，それに一様に近い連続写像の
 引き戻しを同定する．ここでは \cref{lg:direct} の actual KE 形式に関する
 Lagrangian 射影そのものにこれを適用する．
@@ -22,20 +22,22 @@ $\pi_t:X_t\to K$ に対し，十分小さい非零の $t$ で
 \[
  \pi_t\simeq A_t,
  \qquad
- (h\circ\pi_t)^*=\operatorname{sp}_t\circ\iota_\Sigma:
- H^2(\Sigma,\mathbf Q)\longrightarrow H^2(X_t,\mathbf Q)
+ (h\circ\pi_t)^*=\operatorname{sp}_t\circ\iota_\Sigma^{\ZZ}:
+ H^2(\Sigma,\ZZ)\longrightarrow H^2(X_t,\ZZ)
 \]
-が成り立つ．ここで $\iota_\Sigma$ と $\operatorname{sp}_t$ は
+が成り立つ．ここで $\iota_\Sigma^{\ZZ}$ と $\operatorname{sp}_t$ は
 距離稿の半安定小解消における双対複体の標準的包含と特殊化である．
 従って極限混合 Hodge 構造の有理ベクトル空間を近傍ファイバーの
 $H^2(X_t,\mathbf Q)$ と同定すれば，
 \[
  \pi_t^*=A_t^*,\qquad
  \pi_t^*\text{ は単射},\qquad
- \operatorname{im}\pi_t^*=W_0H^2_{\lim},\qquad
- \dim\operatorname{im}\pi_t^*=\binom{d-1}{3}.
+ \operatorname{im}\pi_t^*=H^2(X_t,\ZZ)\cap W_0H^2_{\lim},\qquad
+ \rank\operatorname{im}\pi_t^*=\binom{d-1}{3}.
 \]
-とくに $d=5$ では，同じ射影の引き戻しが四次元の重み零部分を実現する．
+像は原始的な等方部分格子であり，任意の素数 $p$ に対する係数 $\mathbf F_p$ の
+引き戻しも単射である．とくに $d=5$ では，同じ射影の引き戻しが
+階数四の重み零整数格子全体を実現する．
 \end{corollary}
 \begin{proof}
 必要な比較が固定された標識を保つことを確認する．移送前の点を $y$ とし，
@@ -66,7 +68,8 @@ $1$ 未満となるので，\cref{lg:direct} の共通の台を経由する二�
 を得る．ここでは極限空間の座標置換を選び直していない．
 \Cref{lg:direct} による $\pi_t$ の連続性と
 \cite[\texttt{hd:hodge-close}]{hd} から $\pi_t\simeq A_t$ が従い，
-\cite[\texttt{hd:hodge-map}]{hd} により全ての等式と単射性を得る．
+\cite[\texttt{hd:hodge-integral-map}, \texttt{hd:hodge-integral-modp}]{hd} により
+全ての等式，原始性と係数 $\mathbf F_p$ での単射性を得る．
 \end{proof}
 
 この系は，本稿の検証中の全域 Lagrangian 構成と固定標識での一様比較を

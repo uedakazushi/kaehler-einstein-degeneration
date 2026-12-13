@@ -1,0 +1,210 @@
+% !TeX root = ../ke-lagrangian-realization.tex
+\section{主定理の写像と証明の組立て}
+\label{lg:proof-guide}
+
+\Cref{lg:publication-main} の各結論を，同じ写像について得る順序を記す．
+ここで用いる結果の証明は後続の節に置く．この節はその証明を置き換えるものではなく，
+どの段階でどの仮定を満たし，最後の射影へ何を引き継ぐかを明示する．
+特に，全体積を持つ部分領域の構成，全葉の次元上界，有限等方的層状化は
+別の結論として扱う．
+
+\subsection{補助形式から actual 射影までの一つの写像}
+
+族と標識を \eqref{lg:family} のものに固定し，$N=n+1$，$k=d-N-1>0$ とする．
+最初に \cref{lg:system} の形式 $\Omega_T$ と移送 $P_t$ を作る．
+ここで $T=|t|$ であり，
+\begin{equation}\label{lg:guide-transfer}
+ P_t^*\omega_t=\Omega_T|_{X_t},\qquad
+ \sup_{y\in X_t}
+ \bigl(d_t(y,P_ty)+\|\Lambda_t(y)-\Lambda_t(P_ty)\|_\infty\bigr)\le C .
+\end{equation}
+以下，$y$ は補助形式側の点，$x=P_ty$ は actual 形式側の点とする．
+基底への写像を作った後に \eqref{lg:guide-transfer} で移すので，
+Lagrangian 性と体積の移送にはこの形式の等式を使う．
+深度の近接性だけから Lagrangian 性を結論するのではない．
+
+補助形式側では
+\[
+ q_i=m_T(V_i)-\min_l m_T(V_l),\qquad
+ Z_{J,t}/T_J\simeq P_J\times B_J
+\]
+を \cref{lg:faces-model} で得る．この同相の下で $y$ の像を $(q,b)$ と書く．
+\Cref{lg:normalized} の $U_{J,q}$ と
+\cref{lg:fill} の $\pi_J^*:B_J\to M_J$ を使い，局所の商を
+\begin{equation}\label{lg:guide-local-map}
+ y\longmapsto\bigl(q,\pi_J^*(U_{J,q}^{-1}b)\bigr)
+ \in P_J\times M_J
+\end{equation}
+と定める．面上の全葉の一致により，これらは一つの連続商写像
+$\widehat\pi_t:X_t\to\mathcal B_t$ に貼り合う．
+$\mathcal B_t$ はここではまだ抽象的なコンパクト Hausdorff 商である．
+\Cref{lg:direct} がその同相 $\iota_t:\mathcal B_t\to K$ を与え，最終写像は
+\begin{equation}\label{lg:guide-final-map}
+             \pi_t=\iota_t\circ\widehat\pi_t\circ P_t^{-1}:X_t\longrightarrow K
+\end{equation}
+となる．以下の距離，測度，曲面の Hodge 比較は，全てこの $\pi_t$ に対する結論である．
+
+\subsection{残余の帰納を閉じるための入力}
+
+\paragraph{共通形式と固定残余．}
+\Cref{lg:cap-transfer} は初期 cap 形式と actual 形式とのポテンシャル差の
+振幅を $O(1)$ に抑え，各 $\Lambda_{t,i}$ の初期計量での
+一様 Lipschitz 評価も与える．この二条件から
+\cref{lg:global-energy} は全域の移送を与える．
+\Cref{lg:tame} は，共通の複素構造を tame する閉形式へ変更した場合も，
+差を $d\beta$ として $|\beta(v)|\le C\sqrt{\omega^1(v,\mathcal Jv)}$
+という一様上界があればこの移送を継続できることを示す．
+\Cref{lg:system} はこれらを用い，鉛筆を保つ正確な座標変更
+\cref{lg:coordinate-exactness} を全交叉で整合させて
+\eqref{lg:guide-transfer} を得る．互いに素な管の形式を指定する
+\cref{lg:sim} の結論だけでは，全域の被覆や管の重なりの整合性は得られない．
+
+\Cref{lg:faces-model} は，単に moment の値を合わせる結果ではない．
+各 $B_J$ は固定した角付き領域であり，$I=J\sqcup E$ に対する面
+$S_{JI}\to B_I$ は全ての位相を含む主 $(S^1)^E$ 束となる．
+その面で下位の全 $T_J$ 軌道を取ることは，上位の全 $T_I$ 軌道を取ることと一致する．
+同じ補題が，source $C_J$ での軌道次元の減少，還元形式の制限，
+包含鎖に沿う合成則も与える．これらが後の葉の貼合せの仮定である．
+
+\paragraph{Moment 依存の除去．}
+固定した残余上でも還元形式 $\sigma_{J,q}$ は $q$ に依存する．
+$D=2\pi k-d\epsilon>0$ とし，
+$D_J(q)=D+\sum_{j\in J}(\epsilon-q_j)$，
+$\sigma_J^*=\sigma_{J,\boldsymbol\epsilon_J}$ と置く．
+\Cref{lg:coherent-primitive} は全ての面で降りる原始形式を作り，
+\cref{lg:normalized} は
+\[
+ U_{J,q}^*\sigma_{J,q}=\frac{D_J(q)}{D}\sigma_J^*,\qquad
+ U_{J,q}(C_J)=C_J,\qquad
+ r_{JI}U_{J,q}=U_{I,q^I}r_{JI}\quad\text{on }S_{JI}
+\]
+を同時に満たす．$D_J(q)/D>0$ なので，一つの形式 $\sigma_J^*$ に対する
+等方的葉を \eqref{lg:guide-local-map} によって全ての $q$ へ移せる．
+この段階ではまだ残余の葉そのものは作っていない．
+\Cref{lg:one-form} の三条件は，その残る構成を正確に定める十分条件である．
+
+\paragraph{Source を保つ全域充填．}
+残余次元 $a=N-|J|$ の昇順に進める．$a=0$ では一点を一点へ送る．
+$a>0$ の段階で上位の葉が既に作られていれば，
+\cref{lg:faces-model} の全円束による引戻しが $\partial B_J$ の葉を定める．
+多重の面では同じ上位葉の全逆像となるため，一つの閉同値関係を得る．
+
+\Cref{lg:relative-liouville} の場は各境界面で厳密に外向きで，$C_J$ に接する．
+この場の面上の値を上位の場と一致させる必要はない．
+帰納で一致させるのは境界の全葉であり，内側では各 $B_J$ の流を用いる．
+\Cref{lg:relative-skeleton} が，退出しない骨格の連結性と
+有限等方的層状化，frontier 条件，$C_J$ との両立を与える．
+\Cref{lg:fill} は境界葉の固定時間の逆流像を錐の非頂点の葉とし，
+骨格を頂点の葉とする．退出時刻の連続性が錐の頂点も含む連続性を与え，
+骨格と境界例外集合の零測度性が全体積の正則部分を与える．
+これで \cref{lg:one-form} の三条件を同時に満たす．
+
+\paragraph{全ファイバーの貼合せと立方体への同定．}
+\Cref{lg:one-form} から \cref{lg:fixed-input} を満たし，
+\cref{lg:fixed-suffices} により \eqref{lg:guide-local-map} の葉の全逆像が
+全域で連結な葉に貼り合う．一重最小値の内部では法線主束の自明化と
+残余の $T^a$ 束を合わせて $T^{|J|-1}\times T^a=T^n$ を得る．
+重複最小値と source では，それぞれの層を対応する軌道で持ち上げる．
+有限層の条件をここでも保持するために，残余葉と $C_J$ の交わりを
+あらかじめ層の合併にしておく必要がある．
+
+\Cref{lg:fixed-suffices} の $p_t$ は残余の錐を縮約する補助写像である．
+\Cref{lg:direct} は残余錐を
+\[
+ M_J=\{z\in[0,1]^{J^c}:|\supp z|\le N-|J|\}
+\]
+と座標表示し，その情報も \eqref{lg:direct-coordinates} に残す．
+この表示で面の $z_e=1$ と上位の $q_e=\epsilon$ が同じ
+$w_e=1/R$ に対応し，全体の商が $K$ に同相となる．
+したがって \cref{lg:result} の合成射影を得た後，葉をさらに同一視することなく
+\eqref{lg:guide-final-map} を得る．
+
+\subsection{最終定理の結論とその証明箇所}
+
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}p{.22\textwidth}p{.34\textwidth}p{.38\textwidth}@{}}
+\toprule
+結論 & 用いる結果 & その入力が与える内容\\
+\midrule
+\endfirsthead
+\toprule
+結論 & 用いる結果 & その入力が与える内容\\
+\midrule
+\endhead
+連続全射，連結な全葉，基底 $K$
+& \Cref{lg:faces-model,lg:fill,lg:fixed-suffices,lg:direct}
+& 閉同値関係の有限貼合せ，連結軌道の全逆像，残余錐を含む商の同相．\\
+全体積の滑らかな Lagrangian $T^n$ 束
+& \Cref{lg:normalized,lg:one-form,lg:fill,lg:fixed-suffices}
+& 還元形式の正のスカラー規格化，一重最小値での自由作用，残余の正則束と
+Fubini による零測度集合の持上げ．\\
+全葉の有限等方的層と frontier 条件
+& \Cref{lg:relative-skeleton,lg:fill,lg:fixed-suffices}
+& 骨格の安定多様体，固定時間の逆流，source 内外に分けたトーラス軌道の持上げ．\\
+各葉に $n$ 次元の層が存在
+& \Cref{lg:all-dimension}
+& 残余の位相トーラスの次数を骨格まで保ち，Sard の定理で $a$ 次元の層を得る．
+その層は $C_J$ の外にあり，自由な法線軌道を加えると次元は $a+|J|-1=n$．\\
+$A_t$ への $O(R^{-1})$ 近接と全葉の ambient 径 $O(1)$
+& \Cref{lg:system,lg:fixed-suffices,lg:direct}，
+\cite[\texttt{hd:connector}]{hd}
+& $q_i+L^{-1}\asymp1/\min(\ell_i,L)$ と移送前後の有界な深度差．
+径の結論には規格化前の固定深度窓の接続を使う．\\
+同じ射影の全点対 GH 比較
+& \eqref{lg:distance-input} と \cref{lg:direct}
+& $\operatorname{dis}_t(\pi_t)\le
+\operatorname{dis}_t(A_t)+2\sup_x d_\square(\pi_t(x),A_t(x))$．
+加法誤差 $O(1)$ の強化には別途 \cref{lg:publication-rate} を使う．\\
+各 $t$ の成分質量 $1/d$ と $W_p\asymp R^{-1}$
+& \Cref{lg:full-normal-disks,lg:direct-mass}
+& 全交叉上の円板束での還元体積，包除公式，周期一の角積分．
+actual 側へは \eqref{lg:guide-transfer} で体積を移す．\\
+曲面で同じ射影が $H^2(X_t,\ZZ)\cap W_0H^2_{\lim}$ を実現
+& \Cref{lg:hodge-same-projection}，
+\cite[\texttt{hd:hodge-integral-map}, \texttt{hd:hodge-close}]{hd}
+& $n=2$ と固定標識での連続な一様近接から $\pi_t\simeq A_t$ を得て，
+既に同定された深度射影の整数引き戻しと原始性を移す．\\
+\bottomrule
+\end{longtable}
+\renewcommand{\arraystretch}{1}
+
+\subsection{選択の順序と，この証明で使わない存在結果}
+
+形式の選択には自由があるが，後の葉を見て解析の閾値を変更しない．
+\Cref{lg:system} の有限帰納では，上位の保護領域とその余裕を先に固定し，
+各段階の深度切断をその段階以前の定数の後に選ぶ．
+この選択を \cref{lg:relative-liouville} の端の評価も満たすように行う．
+次に共通の $\epsilon$ を固定し，$B_J,P_J,\sigma_J^*$ と
+相対規格化・Liouville 充填を選ぶ．全ての残余次元と面は有限個であり，
+最後に $T=|t|$ を共通の閾値より小さくする．
+\Cref{lg:relative-liouville} の内部で一時的に形式を変更する部分は，
+境界を固定し source を保つ Moser 移送で元の $\sigma_J^*$ へ戻す．
+従って既に選んだ面の還元形式を後から変更する手順ではない．
+
+距離稿からの入力も役割ごとに区別する．
+\Cref{lg:global-energy,lg:cap-transfer} には
+\cite[\texttt{hd:volume}, \texttt{hd:cap}, \texttt{hd:connector},
+\texttt{hd:heat}, \texttt{hd:width}]{hd} を用いる．
+\Cref{lg:system} の最終移送は，初期 cap に \cref{lg:tame} を適用する経路である．
+一方，局所の actual 円平均を扱う \cref{lg:tube-flow,lg:log-gradient} の
+\cite[\texttt{hd:primal-coarse}, \texttt{hd:ball}]{hd} は，その局所評価の入力である．
+固定残余の経路で再利用する \cref{lg:normal} の座標構成や
+\cref{lg:twisted} の還元計算と，その actual 円平均の評価を区別する．
+
+\Cref{lg:fixed-suffices} の最後で \eqref{lg:distance-input} を使うと，
+距離稿の測度収束から同じ射影の弱収束も得られる．
+これに対し \cref{lg:direct-mass} は，既に構成した写像の還元体積を直接積分する．
+この直接積分に，距離稿の測度収束や一般配置の置換対称性は入力しない．
+曲面の Hodge 比較には固定標識での近接を使い，
+\cref{lg:any-measure} の座標置換を許す近似で代用しない．
+
+\Cref{lg:weak,lg:thin} は全葉の有限等方的層状化を与えず，
+\cref{lg:large-volume} は残る領域の全葉を構成しない．
+これらを \cref{lg:fixed-input} の代わりに用いる箇所はない．
+\Cref{lg:inc,lg:star-leaves} の開襟での照合と
+\cref{lg:relative,lg:three-boundary} の位相条件は，
+別の候補構成や保持条件を調べるためにも有効である．
+主定理では \cref{lg:faces-model} の固定面の全葉一致を用いるため，
+任意に先指定した開襟の葉をそのまま保持することを仮定していない．
+このように補助結果の内容を保持した上で，最終定理への入力を
+\eqref{lg:guide-local-map}--\eqref{lg:guide-final-map} の構成に限定する．

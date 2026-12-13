@@ -1,0 +1,101 @@
+% !TeX root = ../kaehler-einstein-degeneration.tex
+\section{解析入力と既存の退化定理の適用範囲}
+\label{hd:analytic-inputs}
+
+本稿の横断的 SNC 鉛筆では，中心ファイバーが SNC であっても全空間は
+滑らかとは限らない．Ruan の大域比較 \cite[Theorems~1.1 and~4.2]{ruan}
+は，滑らかな全空間，正規交叉中心ファイバー，および中心双対化層の豊富性を
+仮定した構成に基づく．Zhang の退化定理 \cite[Theorem~2.4]{zhang} は，
+相対標準束が豊富な simple toroidal 退化と全空間の
+$\mathbf Q$-factorial 性を仮定する．従って，本稿の一般仮定だけからは
+これらの比較を混合領域へ直接適用できない．その障害は，最も簡単な source に
+既に現れる．
+
+\begin{lemma}[source の小解消と標準束の次数]
+\label{hd:source-input-obstruction}
+$V=\{xy=tz\}\subset\CC^4$ を原点の近傍で考え，$\pi:V\to\Delta$ を
+$t$ による射影とする．$V$ は $\mathbf Q$-factorial でない．
+イデアル $(x,t)$ の吹上げ $\rho:\widetilde V\to V$ は滑らかな小解消であり，
+$\pi\circ\rho$ の中心ファイバーは被約 SNC であるが，例外曲線
+$E\simeq\PP^1$ に対して
+\[
+ \deg\bigl(K_{\widetilde V/\Delta}|_E\bigr)=0.
+\]
+従ってこの解消後の相対標準束は相対豊富でなく，中心双対化層も豊富でない．
+同じ結論は $V\times\CC^{n-2}$ の対応する例外曲線についても成り立つ．
+\end{lemma}
+
+\begin{proof}
+二つのチャートは
+\[
+ (t,y,u),\quad x=tu,\ z=uy,
+ \qquad
+ (x,z,v),\quad t=xv,\ y=zv
+\]
+であり，重なりでは $u=v^{-1}$ である．原点の逆像は第一チャートで
+$t=y=0$，第二チャートで $x=z=0$ となる $\PP^1$ であり，
+例外因子はない．族の式はそれぞれ $\pi=t$，$\pi=xv$ なので
+全空間は滑らかで中心ファイバーは被約 SNC である．
+
+Weil 因子 $B=\{y=t=0\}\subset V$ の狭義変換は第二チャートの
+$v=0$ であり，$E$ と一点で横断的に交わる．従って
+$\deg\mathcal O_{\widetilde V}(\widetilde B)|_E=1$ である．
+もし正の整数 $m$ に対して $mB$ が原点近傍で Cartier なら，
+その逆像の線束は $E$ 上で次数 $0$ を持つ．一方，$\rho$ は小解消なので
+Cartier 因子の逆像には例外因子がなく，その線束は
+$\mathcal O_{\widetilde V}(m\widetilde B)$ である．次数 $m$ との矛盾から
+$B$ は $\mathbf Q$-Cartier でない．
+
+超曲面 $V$ の双対化層の局所生成元を，符号を除いて
+$\Omega=dx\wedge dz\wedge dt/x$ と取る．これは二つのチャートで
+それぞれ
+\[
+ \rho^*\Omega=du\wedge dy\wedge dt,
+ \qquad
+ \rho^*\Omega=dx\wedge dz\wedge dv
+\]
+となり，零も極も持たない．従って小解消は crepant で，
+$K_{\widetilde V/\Delta}=\rho^*K_{V/\Delta}$ である．
+$E$ は一点へ縮約されるので主張の次数は $0$ となる．
+中心ファイバーの双対化層は相対双対化層の制限であるから，
+こちらも $E$ 上で次数 $0$ を持つ．豊富な線束の曲線上の次数は正なので，
+いずれも豊富でない．余分な滑らかな因子を加えた場合も，その座標を固定した
+$E$ 上で同じ計算を行えばよい．
+\end{proof}
+
+横断的な二重交叉の source は，滑らかな因子を除いてこの局所式を持つ．
+曲面の場合の大域的な小解消は \cref{hd:hodge-semistable} に構成する．
+上の補題は，その半安定モデルを取るだけでは Ruan と Zhang の豊富性の仮定を
+満たすモデルにならないことを示す．これは本稿の距離極限への反例ではなく，
+既存の比較定理を使う際の仮定の区別である．
+
+本稿の定性的な距離証明では，これらの退化比較定理を入力にせず，次の経路を使う．
+\begin{enumerate}
+\item \Cref{hd:volume} の切断体積比較は，随伴体積の二つの小行列式と
+ 多重円板上の最大値原理から導く．固定背景への下界には
+ Chern--Lu の局所 Bochner 計算 \cite[\S1]{schwarz} を使う．
+ 必要なのは固定背景の正則双断面曲率の上界であり，その負性ではない．
+ 一般 SNC の場合には $K_M+D$ の正の曲率を背景とし，
+ 各 $\mathcal O(D_i)$ の曲率項を吸収する
+ （\cref{hd:snc-section}）．個々の $D_i$ の豊富性は用いない．
+\item \Cref{hd:pure-sharp} の局所極限には，\cref{hd:pure} から得る
+ 対数被覆上の一様楕円性と，
+ \cite[Definition~3.2, Theorem~3.4]{twwy} の内点評価を使う．
+ 本文の接平面包絡作用素は全実対称行列上で凹かつ一様楕円で，位置に依存しない．
+ 右辺 $u=\log\det G$ の Hölder 評価を先に得ているため，
+ 同定理の仮定を満たす．実 Hessian 全体の事前上界は必要ない．
+ 続く二段階の最大値原理と半平面自己同型による分離は本文で証明する．
+\item 混合領域の \cref{hd:gram} は \cref{hd:volume,hd:coarse} と
+ 上記の純粋領域の極限を使う．短い退出 \cref{hd:exit} は
+ \cref{hd:volume,hd:coarse} から直接導き，\cref{hd:gram} に依存しない．
+ 全域の距離比較は，これらの評価と，層の連結成分を
+ 記録する接続および線分の持上げから導く
+ （\cref{hd:snc}）．
+\end{enumerate}
+
+Cheng--Yau 型の完備実 Monge--Amp\`ere 模型についての
+\cite[Theorem~2.1]{zhang} は，退化族への適用を述べる同文献の
+Theorem~2.4 とは別の結果である．本稿の \cref{hd:pure-sharp} では
+残余を含む極限の完備性も，その極限があらかじめ指定した完備単体模型で
+あることも仮定しない．従って完備単体模型の存在定理は，ここでの定性的な
+SNC 距離極限の外部入力ではない．

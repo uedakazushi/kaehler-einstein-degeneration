@@ -1,6 +1,6 @@
 # 研究ノート：横断的SNC鉛筆と一般型超曲面のKE退化
 
-更新：2026-12-14 / v1.54（Part IV本文はv1.17、Part V本文はv1.10）
+更新：2026-12-14 / v1.55（A v0.12、B v0.18、Part IV本文はv1.17、Part V本文はv1.10）
 
 ## 公表用二稿の読み順と次の証明点検
 
@@ -14,7 +14,7 @@ Aの一般SNC主定理は `hd:main-snc`、詳細は `hd:snc`・`hd:snc-weight`�
 
 定量pure評価では、補助座標の残余値だけでなく実際の残余点Qを保持して逆枝Ξ(Q,Z_J)を作る。大域単射性を要せず、このパラメータ空間で最大値原理を使う。障壁を微分するのは固定大域深度であり、遠方で増大し得る局所単元の対数微分を一様有界と仮定しない。`hd:snc-vertex-geometry` と残余小球込みの体積下界により、零次元交叉なしでも球体積・輸送の議論を移せる。共通のCalabi/mixed等の解析基盤は依然として明示した入力である。
 
-### 同じ深度射影による重み0の実現
+### 同じ深度射影による重み0の実現と整数格子
 
 証明の正本は `hd_hodge.tex`。d≥5の曲面の全平面退化で、全空間のd·binom(d,2)個の節点は局所式xy=tzを持つ。中心成分のイデアル(x,t)の吹上げを順に行うと、底変換も新しい中心成分も必要とせず、射影的半安定模型を得る。第i成分はP²のd(d−i)点吹上げ、二重曲線はP¹、三重点は点で、双対複体は同じ単体2骨格となる。
 
@@ -24,11 +24,17 @@ Aの一般SNC主定理は `hd:main-snc`、詳細は `hd:snc`・`hd:snc-weight`�
 
 全strataがTate型なので、中心H²、ker𝒩、ker𝒩^rの濾過を通してH²_limもHodge–Tateとなる。β_d=binom(d−1,3)、B_d=d(d²−4d+6)−2とすると、重み0,2,4の次元は(β_d,B_d−2β_d,β_d)、Jordan型は3のブロックβ_d個と1のブロックB_d−3β_d個。五次は(4,45,4)と3^4 1^41。数値や標準理論自体の新規性を主張しない。
 
-Bの `lg:hodge-same-projection` では `lg:direct-coordinates` の Rw_j=−log(q_j+1/L)+O(1)、`lg:fixed-suffices` の深度比較、`lg:system` のΛ_t変位O(1)から、同じ平面標識を固定したπ_tとA_tのO(1/R)近接を確認した。従って同じactual Lagrangian射影がW₀を実現する。ただし全域構成自体はBの証明案を入力とし、この短い適用で全構成の独立検証を代替しない。
+Bの `lg:hodge-same-projection` では `lg:direct-coordinates` の Rw_j=−log(q_j+1/L)+O(1)、`lg:fixed-suffices` の深度比較、`lg:system` のΛ_t変位O(1)から、同じ平面標識を固定したπ_tとA_tのO(1/R)近接を確認した。このホモトピーにより、下記の整数像も同じactual Lagrangian射影で実現する。ただし全域構成自体はBの証明案を入力とし、この適用で全構成の独立検証を代替しない。
 
-**残る問題。** 有理係数の重み0の同定は、整数像の飽和性、整数モノドロミー、LMHSの拡大類、Hodge周期、積分アフィン構造の復元を与えない。次は同じ射影の整数引き戻しの像と、モノドロミー不変格子内の位置を調べる。曲面の作用atlas・Bohr–Sommerfeld条件との比較には、この整数情報とsymplectic areaを区別して入力する必要がある。
+**整数像の飽和性。** [整数節](../papers/sections/hd_hodge_integral.tex) の `hd:hodge-integral-map` は、L=H²(X_t,ℤ) に対し U=A_t*H²(K,ℤ)=L∩W₀H²_lim(ℚ) を証明する。Uは階数binom(d−1,3)の飽和等方格子で、全ての素数pについて引き戻しも単射である。小解消の各二重曲線に対する交叉数一の例外曲線が、支持Gysin写像と成分因子類の評価を整数係数で分裂させる。`hd:hodge-integral-specialization` は整数MV・Thom同型・Wang列から H²(Y,ℤ)/⟨D₂,…,D_d⟩≅Lᵀ を与える。中心への強変形retractはBerkovichのTheorem 4.1の証明Step 3で確認した。有理重みスペクトル系列の整数退化は仮定しない。五次ではH²(Y,ℤ)≅ℤ⁴⁹、Lᵀ≅ℤ⁴⁵、U≅ℤ⁴である。
 
-Aでは `hd:volume`・`hd:heat`・`hd:coarse` から二つの経路が分かれる。`hd:window-barrier` → `hd:exit` → `hd:window-connector` は粗比較だけを使い、`hd:pure-sharp` → `hd:gram` が係数1を供給する。両者を `hd:large` で合わせて定性GH収束に至る。第2–5節を通読し、pure・mixedの指定部分を独立照合した。Bでは `lg:global-energy` → `lg:system` → `lg:faces-model` → `lg:normalized` → `lg:relative-liouville` → `lg:relative-skeleton`・`lg:fill` → `lg:direct` が直接の経路。定性的距離結果だけではBの全入力は揃わず、混合点の場・球体積・定量歪みを明示して使う。
+**モノドロミーの二乗。** [整数モノドロミー節](../papers/sections/hd_hodge_monodromy.tex) の `hd:monodromy-square-gram`・`hd:monodromy-integral-index` は、Stewart–Vologodsky §2.2 (2.11)–(2.13)と上の原始性から (T−1)²=−iGλ を得る。三角形サイクル格子はΛ³A_{d−1}であり、U/(T−1)²L≅(ℤ/dℤ)^{binom(d−2,2)}。五次ではG=5I₄−J₄、余核は(ℤ/5ℤ)³、指数は125である。一般のPL対合自体は既知であり、指定退化の整数包含と実際の射影への適用として扱う。整数二節は執筆担当・別担当・主担当が読解し、一次資料の確認範囲は `source-audit.md` に置く。新規性の網羅的比較、外部査読、形式証明は未了である。
+
+`hd:log-monodromy-denominator` は全てのd≥5で2 log Tが整数準同型、log T自身は非整数であることを示す。二つの四面体境界が共有する唯一の三角形によりGram値が±1となり、原始性と随伴の全射性を使う。
+
+**残る問題と次の重点。** Aの共通解析入力の原典比較を継続し、Bは直接証明の主線と依存関係を読みやすく整える。整数側ではTの全整数共役類、重み濾過の整数分裂、LMHSの拡大類とHodge周期が残る。作用atlas・Bohr–Sommerfeld条件との比較では、今回の整数格子とsymplectic areaを区別する。積分アフィン構造の復元は結論していない。
+
+Aでは `hd:volume`・`hd:heat`・`hd:coarse` から二つの経路が分かれる。`hd:window-barrier` → `hd:exit` → `hd:window-connector` は粗比較だけを使い、`hd:pure-sharp` → `hd:gram` が係数1を供給する。両者を `hd:large` で合わせて定性GH収束に至る。定性経路を通読し、pure・mixedの指定部分を独立照合した。Bでは `lg:global-energy` → `lg:system` → `lg:faces-model` → `lg:normalized` → `lg:relative-liouville` → `lg:relative-skeleton`・`lg:fill` → `lg:direct` が直接の経路。定性的距離結果だけではBの全入力は揃わず、混合点の場・球体積・定量歪みを明示して使う。
 
 ### 比較原理・接続・固定残余商の現在の論証
 
@@ -63,7 +69,7 @@ Aでは `hd:volume`・`hd:heat`・`hd:coarse` から二つの経路が分かれ�
 
 ## 任意次元 actual KE–Lagrangian–GH 同時実現：全域の証明案と要検証箇所
 
-[同時実現稿 v0.16](../papers/ke-lagrangian-realization.tex) の `lg:result`（定理26.3）に `lg:goal` の無条件証明案がある。内部検証中。第17–18節および第21–27節が直接の経路。定理27.1では B_t=K、p_t=id。距離稿の定性版を並行して検証する。
+[同時実現稿 v0.18](../papers/ke-lagrangian-realization.tex) の `lg:result` に `lg:goal` の無条件証明案がある。内部検証中。全域エネルギー、共通管系、固定残余、規格化、相対骨格・充填、`lg:direct` が直接の経路であり、B_t=K、p_t=idを実現する。主線の読解性と外部入力の一次比較を引き続き整える。
 
 | 論点 | 結果と制限 |
 | --- | --- |
@@ -662,7 +668,7 @@ $\mathcal C_6$ は全 $S_6$ の座標置換で不変だが、六つの同時Pete
 
 保持する局所解析には、独立した局所安定性定理、全平面への適用、公表入口の四入力表と大域volume入力の証明がある。Capped positivityからpair/triple比較、六つの局所型のdeterminant、compact最小値原理、固定次数系までをPart IV v1.11の改訂時に実読した。追加したChern恒等式、曲率とframe errorの吸収予算、pair/tripleの定数、sourceのcapとresidue、有限coverから定数を選ぶ順序、大域potentialの範囲は別の読み手も独立に確認した。この第二点検が既存の全capped証明や全原著を再監査したことは意味しない。局所安定性核の既存内部点検も保持する。Part IV v1.12の固定end移送とframe windingについては、式・符号・半径差・固定段階の量化を作成担当と統合担当が点検した。曲面・固定補空間の既存理論はその正本へ参照を保ち、全てを再検証したとはしない。全原稿・全外部入力の包括的監査、新規性の網羅的確認、外部査読、形式証明は未了である。
 
-現行の距離稿A v0.10（48頁）と同時実現稿B v0.16（96頁）をLuaLaTeX・latexmkで組版した。最終ログの未定義参照・引用、重複label、欠字、LaTeX error、overfull/underfullは0。フォント設定・サイズと既存の旧フォント命令の警告は残る。Aの34・36–37頁、Bの52・55–56・77–78・94–95頁を実表示し、球体積・一般正則場、全域エネルギー・tame移送・共通primitive・法線円板束・質量積分の表示に欠落や数式のはみ出しがないことを確認した。全頁の逐頁表示ではない。本文不変のPart IV v1.17（128頁）の同日の組版記録は保持し、今回繰り返していない。Part V v1.10と有限計算も再実行していない。現行source/PDF hash、表示頁、実行環境は `validation.json` に集約する。
+現行原稿は距離稿A v0.12、同時実現稿B v0.18である。LuaLaTeX・latexmkによる組版、参照・引用検査、表示した頁、有限計算の実施範囲は `validation.json` を正本とする。原稿への証明の実装・内部読解と、組版・表示の成功は別に確認する。
 
 関連入力として、曲面改訂44の等重みPetersen同時実現と測度系の適用範囲を記録している。確認版は曲面 `d39270ec79ad973551f67c740682dbb06bac48e5`、固定側 `2926300c2425c7e68550ac08ee81a2afa639a0c6`（Part I v1.10・総説v1.14・資料v1.19）である。曲面側の既存の組版・表示記録と、本repoで今回行った確認を区別する。IV/Vの既存の科学引用pin（曲面改訂37・`32c67aefe6beb47c2955923e2b6eb2471d48af31`）は維持し、新しい六次の証明は曲面側を正本とする。保存・hub更新は別に確認する。
 

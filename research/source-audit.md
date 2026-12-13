@@ -1,20 +1,23 @@
 # 現行原稿の証明状態と監査範囲
 
-2026-12-14 / v1.27。研究資料v1.54、Part IV v1.17・Part V v1.10。
+2026-12-14 / v1.28。研究資料v1.55、Part IV v1.17・Part V v1.10。
 
 本書は現在有効な主張と、実際に確認した範囲をまとめる。原資料の回収元・版・hashは `source-manifest.json` と `migration.md`、組版・計算・表示の実行記録は `validation.json` が正本である。原稿に証明があること、今回その証明を読んだこと、計算・形式証明による確認を区別する。
 
 ## 公表準備稿の確認範囲（2026-12-14）
 
-A v0.11では一般SNC化に固有の法線座標・残余・成分ラベル・定量評価を点検し、同じ深度射影の重み0実現を新たに証明・内部クロスレビューした。B v0.17では既存の固定標識での近接評価を照合して同じactual射影への適用を加えた。下表は現在の内部点検範囲であり、各上流定理や外部文献の全証明を含む形式検証・外部査読ではない。
+A v0.12では、一般SNC化と有理Hodge比較の限定点検に加え、同じ深度射影の整数像の飽和性、モノドロミー平方の余核、log Tの最小分母2を証明・内部クロスレビューした。解析の外部入力も原典の仮定と照合した。B v0.18では同じactual射影への整数Hodge適用と、直接証明の経路・各結論の入力を示す案内節を置いた。下表は現在の内部点検範囲であり、各上流定理や外部文献の全証明を含む形式検証・外部査読ではない。
 
 | 対象 | 実際の点検 | 適用限界・別途の入力 |
 | --- | --- | --- |
 | Aの一般SNC定性拡張 | 別担当が `hd_snc.tex` とvolume/pure/mixed/distanceの指定依存を読解し、主担当が変更箇所を照合。負になり得る曲率の吸収、非自明法線束の極限cocycle、成分付き射影の連続性・全射性・接続、Hermitian補助選択の影響を補強。 | 個々のD_iの正値性・法線束自明性・交叉連結性を追加せずに処理。横断的鉛筆とK_M+D ampleは保持。共通解析基盤全体の外部原典との全面照合ではない。 |
 | Aの一般SNC定量拡張 | 別担当が `hd_snc_rates.tex` と指定依存を読解し、主担当が変更箇所を照合。残余点Qを保持する逆枝、比較領域のcompactness、大域深度の障壁微分、成分付き複体の輸送、正次元残余の球体積を確認。 | 基礎のvolume/coarse/exit・Calabi/mixed評価を入力とする。これらの全証明を今回独立に再証明したものではない。輸送の非零両側評価はq≥2。 |
-| Aの深度射影とHodge | 執筆担当・別担当・主担当が `hd_hodge.tex` を読解。xy=tzの小解消、一般次数の節点・成分数、ambient分割と半単体的実現の共通台ホモトピー、特殊化、Hodge–Tate性、Tate捻り、Jordan型、明示的retractionを確認。 | KE距離評価に依存しない。有理係数の写像同定。ABW・Morrison・KLSVの指定箇所を一次資料で照合。整数飽和性・LMHS拡大類・分裂は結論しない。外部査読・形式証明ではない。 |
+| Aの深度射影とHodge | 執筆担当・別担当・主担当が `hd_hodge.tex` を読解。xy=tzの小解消、一般次数の節点・成分数、ambient分割と半単体的実現の共通台ホモトピー、特殊化、Hodge–Tate性、Tate捻り、Jordan型、明示的retractionを確認。 | KE距離評価に依存しない。有理係数の写像同定。ABW・Morrison・KLSVの指定箇所を一次資料で照合。この有理節だけでは整数飽和性を結論しない。整数強化は次の二行、LMHS拡大類・分裂は未解決。外部査読・形式証明ではない。 |
+| Aの整数重み零格子 | 執筆担当・別担当・主担当が `hd_hodge_integral.tex` を全文読解。例外曲線の単位交叉、中心の整数MV、支持MVの総次数、Thom同型、Gysinの整数左逆、Wang列、成分因子類の直和分離から原始性まで確認。 | 指定した全平面退化の小解消を使用。整数重みスペクトル系列の退化を仮定しない。一般の半安定族への無条件の拡張ではない。 |
+| Aのモノドロミー平方 | 主担当が執筆し別の二担当が全文を読解。PL対合の係数、edgeの双対性、整数随伴の全射性、Λ³A_{d−1}、Smith標準形を照合。余核(Z/d)^{binom(d−2,2)}とlog Tの分母2を確認。 | SVの一般PL公式を使い、K3固有の整数定理を流用しない。T全体の整数共役類やLMHS拡大類は未決定。d=5,6,7の境界行列による有限検算は一般証明を代替しない。 |
+| Bの証明案内 | `lg_proof_guide.tex` と参照される指定入力を執筆担当・主担当が読解。actual射影の合成、局所射影、選択順序、全域移送と局所円平均の依存の違い、各結論の証明場所を整理。 | 本体の既存の指定範囲での内部点検を見通しよくする編集。全外部入力を再検証したことではない。 |
 | Bの同じ射影へのHodge適用 | 別担当と主担当が `lg:direct-coordinates`・`lg:fixed-suffices`・`lg:system`・`lg:direct` の固定標識と近接の移行を追跡。`lg:hodge-same-projection` にAのホモトピー系を適用。 | 連続なactual射影の構成はBの主証明を入力とし、その検証状態を引き継ぐ。任意のBorel GH近似には適用しない。 |
-| Aの定性GH経路 | 主担当が第2–5節の `hd_volume_heat.tex`・`hd_pure_limit.tex`・`hd_mixed.tex`・`hd_distances.tex` を通読。全軸体積、熱平均とactual球、粗比較、pure極限、mixed、固定窓接続、有限cubical経路、全点対への移行を追った。 | 全文の形式証明・外部確認ではない。測度・定量版とその外部依存の確認は別。 |
+| Aの定性GH経路 | 主担当が定性経路の `hd_volume_heat.tex`・`hd_pure_limit.tex`・`hd_mixed.tex`・`hd_distances.tex` を通読。全軸体積、熱平均とactual球、粗比較、pure極限、mixed、固定窓接続、有限cubical経路、全点対への移行を追った。 | 全文の形式証明・外部確認ではない。測度・定量版とその外部依存の確認は別。 |
 | Aのpureと二段階比較 | `hd:two-stage-comparison`・`hd:pure-sharp` を執筆担当と主担当が読解。全域volume ratio、残余compact K_εを先に固定するδ→0→ε→0、凹な実作用素への正則性適用、co-Gramのoperator normを確認。 | balanced領域や定量誤差へ自動的に延ばさない。 |
 | Aのmixed障壁と退出 | `hd:window-barrier`・`hd:gram`・`hd:exit` 全文を執筆担当・独立担当・主担当が読解。小行列式二場合、δ独立定数、ΔU=2|∇ξ|²−U、cut locusでの支持方向を照合。退出と固定窓接続はvolume/coarseから閉じ、pure-sharpはco-Gramの固定source境界だけに使う。 | 定量版のδ・深度に関する有効率の点検は別。 |
 | Bの正確な鉛筆座標 | `lg:coordinate-exactness` の二係数の共通単元、分母を払ったsource上の恒等式、三段の射影・単元の合成、法線引数だけを切る相対補間を、執筆担当・独立担当・主担当が読解。 | この局所補題だけでは全管系の帰納・共通形式定理全体を証明しない。 |
@@ -35,11 +38,21 @@ A v0.11では一般SNC化に固有の法線座標・残余・成分ラベル・�
 
 Hodge比較では、Arapura–Bakhtary–Włodarczyk, [arXiv:1102.4370v4](https://arxiv.org/abs/1102.4370v4), Examples 2.1–2.2・Theorem 2.8・Lemma 2.11・Corollary 2.13・Remark 2.14の標準射影と重み濾過を確認した。Morrison, *The Clemens–Schmid exact sequence and applications*, Ann. Math. Studies 106 (1984), 101–119, [著者PDF](https://web.math.ucsb.edu/~drm/papers/clemens-schmid.pdf)のp.102（retraction）、pp.108–109（特殊化・重み零）、pp.115–116（MHSの完全系列）を画像を含め確認した。Kollár–Laza–Saccà–Voisin, *Remarks on degenerations of hyper-Kähler manifolds*, AIF 68 (2018), 2837–2882, [著者PDF](https://webusers.imj-prg.fr/~claire.voisin/Articlesweb/AIF_2018__68_7_2837_0.pdf) §7.1 (7.1)は一般の半安定退化に関する重み零の特殊化同型として使用し、hyper-Kählerに固有の結論を曲面へ流用していない。これらの原典の全証明を再証明したという意味ではない。
 
-一次資料は、Ruan I math/0303112v2 Theorem 4.2（全域coarse比較）、Zhang 1505.04728v2 Theorem 2.4（simple toroidal・Q-factorial・選択基点）、Song–Sturm–Wang 2003.04709v1 Theorem 6.1（無拡大多基点）、Pille-Schneider 1911.03357v3 Theorem A（半安定還元のhybrid測度）を原文で再確認してAの序論へ反映した。BではMikhalkin math/0205011v3 Theorem 1（各最大cellの選ばれたLagrangian fiber）、Evans–Mauri 1905.09229v3 Definition 2.5・Lemmas 2.16,2.22（Liouville充填・曲率条件）、Fernández de Bobadilla–Pełka 2312.13248v4 Example 5.1・Theorem 6.14（部分射影とproperな全fiberのGH）を確認した。原典URLと書誌は各論文の文献表に置く。Odaka・Sunの指定定理、RuanのH-minimal論文・AAKの全原文を今回再点検したとは扱わない。新規性の網羅的確認は未了。
+一般SNC主結果の入力照合では、Ruan I [math/0303112v2](https://arxiv.org/pdf/math/0303112v2) のTheorem 1.1（p.3）・§2（p.4）・Theorem 4.2（p.9）、Zhang [1505.04728v2](https://arxiv.org/pdf/1505.04728v2) の§2.2（p.7）・Theorem 2.4（p.8）・直後のremark（p.9）を再読した。Ruanの大域quasi-isometryは滑らかな全空間と中心双対化層の豊富性を伴う構成に基づき、Zhangはsimple toroidal・全空間Q-factorial・相対canonical ampleを仮定する。Aの横断的鉛筆の仮定だけでは両者を適用できない。`hd:source-input-obstruction` に、xy=tzの非Q-factorial性と小解消後の標準束の次数による障害を直接証明した。既知定理の適用範囲の確認であり、その標準的局所計算自体の新規性は主張しない。
+
+保持する一次資料の確認には、Song–Sturm–Wang 2003.04709v1 Theorem 6.1（無拡大多基点）、Pille-Schneider 1911.03357v3 Theorem A（半安定還元のhybrid測度）、BのMikhalkin math/0205011v3 Theorem 1（各最大cellの選ばれたLagrangian fiber）、Evans–Mauri 1905.09229v3 Definition 2.5・Lemmas 2.16,2.22（Liouville充填・曲率条件）、Fernández de Bobadilla–Pełka 2312.13248v4 Example 5.1・Theorem 6.14（部分射影とproperな全fiberのGH）がある。このRuan I/Zhang/TWWY照合でこれらを再読したものではない。Ruan IIも今回は再取得できず、下表の既存確認を保持する。原典URLと書誌は各論文の文献表に置く。Odaka・Sunの指定定理、RuanのH-minimal論文・AAKの全原文の再点検、新規性の網羅的確認は未了。
+
+整数特殊化にはBerkovich, *A non-Archimedean interpretation of the weight zero subspaces of limit mixed Hodge structures*, Progress in Mathematics 269 (2009), 49–67, [著者最終稿](https://math.nyu.edu/~tschinke/.manin/final/berkovich/berkovich.pdf), Theorem 4.1の証明Step 3（印刷62頁）の強変形retractを使う。Morrisonの有理同型から整数同型を推論していない。Stewart–Vologodsky, *Motivic integral of K3 surfaces over a non-archimedean field*, Adv. Math. 228 (2011), 2688–2730, [arXiv:1101.0874v4](https://arxiv.org/abs/1101.0874v4), §2.2 (2.13)の一般PL対合、Remark 4.3の整数比較が一般には全単射でないという注意を原典で照合した。原始性は本稿で別に証明する。(2.11)の印刷添字を転記せず、曲面の上端E₂^{−2,4}を用いた。Saitoの[2003-06-09著者版](https://www.ms.u-tokyo.ac.jp/~t-saito/pp/wmr2r.pdf) Corollary 2.2.4(2)・Proposition 2.3.5のモノドロミーとtrace双対性も指定範囲で照合した。SV v4の訂正に関わるK3固有のKulikov模型の結論は使わない。
+
+単体の格子計算は Duval–Klivans–Martin, [Critical groups of simplicial complexes](https://jeremymartinmath.github.io/papers/critical.pdf), Remark 4.7、および [Cuts and flows of cell complexes](https://www.dam.brown.edu/people/cklivans/cutflow.pdf), 2012-06-26著者版Theorems 7.6–7.7と比較した。完全単体骨格の群構造やcycle格子の判別群自体を新規性とせず、指定退化の実際の整数射影とモノドロミーへの適用として扱う。この適用の網羅的な先行性確認は未了である。
 
 Farajzadeh Tehrani–McLean–Zinger, *Normal crossings singularities for symplectic topology*, Adv. Math. 339 (2018), 672–748, DOI: [10.1016/j.aim.2018.09.035](https://doi.org/10.1016/j.aim.2018.09.035), [arXiv:1410.0609v3](https://arxiv.org/abs/1410.0609v3)を追加確認した。[著者PDF](https://www.math.stonybrook.edu/~azinger/research/SympDivConf.pdf)のDefinition 2.12・Theorem 2.13（pp.16–17）を読解し、SC-compatible形式を変形する相対regularizationと、指定鉛筆・元の複素構造への一様tameness・KE距離変位を保持する本稿の条件をBの序論で区別した。これを本稿の全共通形式定理の直接の引用証明とはしない。
 
-Tosatti–Wang–Weinkove–Yang, *C²α estimates for nonlinear elliptic equations in complex and almost complex geometry*, [arXiv:1402.0554v2](https://arxiv.org/pdf/1402.0554v2), Definition 3.2・Theorem 3.4（pp.15–16）を原文で確認した。全実対称行列上の凹・一様楕円作用素とHölder右辺の条件を、`hd_pure_limit.tex` の拡張作用素に照合した。Yau, *A General Schwarz Lemma for Kähler Manifolds*, Amer. J. Math. 100 (1978), 197–203, [著者公開PDF](https://archive.ymsc.tsinghua.edu.cn/pacm_download/59/11034-Shing-Tung_Yau_30.pdf), §1, (16)（p.199）のChern–Lu計算も確認した。本稿のΔと実計量の規約で係数を直接計算し、原典の異なる規約の数値を移していない。原典全証明の再検証ではない。
+Tosatti–Wang–Weinkove–Yang, *C²α estimates for nonlinear elliptic equations in complex and almost complex geometry*, [arXiv:1402.0554v2](https://arxiv.org/pdf/1402.0554v2), Definition 3.2・Theorem 3.4（pp.15–16）を再読し、`hd_pure_limit.tex` の接平面包絡作用素に照合した。全実対称行列上の凹性、半正定値増分に対する一様楕円性、位置非依存性、適用前に得る右辺u=log det GのHölder評価が原典の条件を満たす。実Hessian全体の事前上界や極限計量の完備性は入力でない。原典全証明の再検証ではない。
+
+Yau, *A General Schwarz Lemma for Kähler Manifolds*, Amer. J. Math. 100 (1978), 197–203, [著者公開PDF](https://archive.ymsc.tsinghua.edu.cn/pacm_download/59/11034-Shing-Tung_Yau_30.pdf), §1, (16)（p.199）の既存の確認記録は保持するが、今回のPDF再取得は失敗し、原典再読済みとはしない。Aで用いるのは局所Bochner計算であり、固定背景の正則双断面曲率の上界を使う。負曲率標的への距離減少定理を適用するものではない。本稿のΔと実計量の規約で係数を直接計算し、原典の異なる規約の数値を移していない。
+
+`hd:analytic-inputs` は、volumeの小行列式・最大値原理、heat/coarse、上記の局所内点評価、本文の二段階比較、mixed障壁、成分を記録する接続の依存を区別する。`hd:exit` はvolume/coarseから閉じ、pure-sharpとco-Gramに依存しない。Ruanの大域quasi-isometryとCheng–Yauの完備単体模型の存在は、Aの定性的SNC距離証明の外部入力ではない。この照合を共通解析基盤全体の独立検証と同一視しない。
 
 Abbondandolo–Majer [arXiv:2003.07134](https://arxiv.org/pdf/2003.07134) §2 Proposition 2.1(ii)–(iv)（印刷頁13–14）と§3 (MS-1)（閉多様体）、Weber [公開刊行版](https://arxiv.org/pdf/math/0411465) §3.3 Theorem 3.9の証明Step 2（pp.141–142）、Evans–Mauri [刊行版](https://ahl.centre-mersenne.org/item/10.5802/ahl.80.pdf) Lemma 2.16（pp.543–544）を再照合した。Abbondandolo–Majerの局所graph transformとWeberの正逆の傾斜補題は背景であり、閉多様体の全結論を角付き領域へ直接適用しない。Evans–MauriのLiouville錐充填を先行構成として明示し、本稿はsource・全交叉面との相対整合とactual距離を個別に扱う。原典全証明の独立監査やPalis–de Melo書籍原典の照合はしていない。Weberの刊行書誌を文献表に補った。
 
@@ -118,7 +131,7 @@ O. Savin, [*Small Perturbation Solutions for Elliptic Equations*](https://www.ma
 
 ## Complete simplexの現在の確認範囲
 
-**Complete simplex模型の最小入力。** Part IV `coarse:lem:simplex-model` は、Zhang Theorem 2.1に明記されたCheng–Yauの標準実単体上の凸解存在・境界発散・実Hessian完備性を入力とする。一意性は内側homothety比較、tube完備性は有限長曲線の実射影、格子商の完備性は等長作用から直接証明する。w/Lはuniversal cover上の等長写像だが、4πの角度格子を4π/Lへ変える。固定周期商のinjectivity radius下界は結論しない。全深度比の正規化窓でpotentialとtensorの規格化を明示した。Zhangの定理文と適用条件は実読済みだが、CY1982 Theorem 4.4の原文・証明は未取得であり、原典確認済みとはしない。正確な書誌・係数点検・確認範囲は `research/source-audit.md`、直接証明は現行本文が正本である。
+**Complete simplex模型の最小入力。** Part IV `coarse:lem:simplex-model` は、Zhang Theorem 2.1に明記されたCheng–Yauの標準実単体上の凸解存在・境界発散・実Hessian完備性を入力とする。一意性は内側homothety比較、tube完備性は有限長曲線の実射影、格子商の完備性は等長作用から直接証明する。w/Lはuniversal cover上の等長写像だが、4πの角度格子を4π/Lへ変える。固定周期商のinjectivity radius下界は結論しない。全深度比の正規化窓でpotentialとtensorの規格化を明示した。Zhang Theorem 2.1（p.5）は今回も再読したが、CY1982 Theorem 4.4の原文・証明は未取得であり、原典確認済みとはしない。模型存在のTheorem 2.1と退化族のTheorem 2.4を区別し、Aの `hd:pure-sharp` はこの完備模型の存在を入力にしない。以下はPart IVに対する確認範囲であり、直接証明は現行本文が正本である。
 
 - Zhang, arXiv:1505.04728v2, p.4のB_σの定義、p.5 Theorem 2.1と(2.1)、p.6 (2.2)・Proposition 2.2を実読した。σ=R_{≥0}³、u_σ=(1,1,1)でΔ_1そのものであり、多面体境界による適用条件の欠落は認めない。Lの有理性は不要。
 - 1982年の原著は著者公式書誌でpp.339–370、公式再録目次で *Selected Works of Shing-Tung Yau*, Part I, Vol.4, Kähler Geometry I (2019), pp.301–332と確認した。Theorem 4.4の原典頁・本文・証明は未確認。この文献確認の状態を、Zhangの明示定理に追加の数学的仮定が必要であることと混同しない。
@@ -134,7 +147,7 @@ O. Savin, [*Small Perturbation Solutions for Elliptic Equations*](https://www.ma
 | 一次資料・確認箇所 | 確認した内容 | 本稿の局所定理との関係 |
 | --- | --- | --- |
 | Zhang, *Collapsing of negative Kähler–Einstein metrics*, [arXiv:1505.04728v2](https://arxiv.org/pdf/1505.04728v2), Theorem 2.4(ii), p.8; (3.7)–(3.9), Lemma 3.2, p.13; Lemma 3.3, Proposition 3.4, pp.16–17; Lemma 3.5, pp.18–19 | Simple toroidal・Q-factorial全空間・相対canonical ampleの下で、最深stratumのcanonical semi-flat模型へのC∞loc収束。証明の領域はx_i=ell_i/Lの固定K⊂⊂B_Iで、最深stratumの一意性で部分列を除く。 | 指定模型への比較誤差の有効率はこの証明鎖では与えない。固定Kはmin ell_i≥δ_K Lを要求し、min ell_i→∞かつmin ell_i/L→0の点列を含まない。 |
-| Ruan I, *Degeneration of Kähler–Einstein manifolds I: the normal crossing case*, [arXiv:math/0303112v2](https://arxiv.org/pdf/math/0303112), Theorems 4.1–4.2, p.9 | 固定exhaustion compactのC^k収束と、全域でC₁g_app,t≤g_KE,t≤C₂g_app,t。 | Moving点・深度比・全phaseを除外していない。比較相手は構成したapproximate metricであり、比較定数が1へ近づく率ではない。 |
+| Ruan I, *Degeneration of Kähler–Einstein manifolds I: the normal crossing case*, [arXiv:math/0303112v2](https://arxiv.org/pdf/math/0303112v2), Theorem 1.1, p.3; §2, p.4; Theorems 4.1–4.2, pp.8–9 | 滑らかな全空間・正規交叉中心ファイバー・中心双対化層の豊富性を伴う構成で、固定exhaustion compactのC^k収束と全域のC₁g_app,t≤g_KE,t≤C₂g_app,t。 | Moving点・深度比・全phaseを除外していない。比較相手は構成したapproximate metricであり、比較定数が1へ近づく率ではない。sourceを許すAの一般仮定だけでは適用できない。 |
 | Ruan II, *Degeneration of Kähler–Einstein manifolds II: the toroidal case*, [arXiv:math/0303113v4](https://arxiv.org/pdf/math/0303113), Theorems 5.1–5.2, p.15 | Toroidal canonical degenerationで同種の収束と全域の一様quasi-isometry。 | Ruanの結果全体を固定normalized compact上の定性的収束だけと記述しない。 |
 | Ruan, *H-minimal Lagrangian fibrations in Kähler manifolds and minimal Lagrangian vanishing tori in Kähler–Einstein manifolds*, [arXiv:math/0309177v2](https://arxiv.org/pdf/math/0309177), Lemma 3.1, p.6; Proposition 3.1, Corollary 3.1, p.7; Theorem 3.1, p.9 | 一様C∞ quasi-isometryの下で、固定c<1のΔ_(cτ)上のpotentialの角度振動成分に任意多項式率。H-minimal fibrationの変形にはO(1/τ)。 | 比較相手はactual potentialのτ依存のtorus平均。定数C(N,c,I)はcに依存し、指定されたcomplete simplex解との小誤差ではない。c→1への一様性をこの定数だけから推論しない。 |
 | Ruan, *Degeneration of Kähler–Einstein hypersurfaces in complex torus to generalized pair of pants decomposition*, [arXiv:math/0311098v2](https://arxiv.org/pdf/math/0311098), Theorems 6.2–6.3, pp.15–16; Lemma 8.1, pp.18–19 | 非compact hypersurfaceのcomplete KE収束と一様C∞ quasi-isometry、固定raw cutoff Δ_(τ−μ)の領域。 | Ruanの議論がmoving領域を扱わないとは述べない。本稿はcanonical simplexへの全深度比一様な消失誤差を比較する。 |
@@ -171,7 +184,9 @@ Zhangの(3.9)の角度基本領域は幅2π/|log|t||であり、固定の有界i
 - Fixed-end transferのlog-densityの固定collar収束、Rochon–Zhangのradial remainder、period 1の係数4π、Hermitian深度差O(1)、normal frame windingと残余closed periods。
 - 固定stageの後にt閾値を取る遅い対角選択。固定stageで未証明のbuffer、matching、費用の有効成長率を対角操作で補わない。
 
-ZhangのQ-factorial/simple toroidalな退化定理をsource方程式xy=tzへ直接適用しない。Complete envelopeの上比較ではlog-volume ratioの上有界性を別に検証する。Fixed residual discのvolume boundだけでは指定productへの収束を導けず、fixed tame gaugeだけではgrowing chart chainsのproduct exhaustionを構成できない。詳細と反例は `research/notes.md` と現行本文に置く。
+Source方程式xy=tzは非Q-factorialである。`hd:source-input-obstruction` では、(x,t)の小解消の二チャートを用い、中心成分の狭義変換が例外曲線E≅P¹と次数1で交わることから示した。さらにresidue生成元の引戻しが零も極も持たないので小解消はcrepantで、K_{Y/Δ}·E=0となる。従って小解消によって全空間を滑らかにしても、Ruan/Zhangに必要な標準束の豊富性は回復しない。これは既知定理の適用障害であり、Aの距離結論への反例ではない。証明は [hd_analytic_inputs.tex](../papers/sections/hd_analytic_inputs.tex) を正本とする。
+
+Complete envelopeの上比較ではlog-volume ratioの上有界性を別に検証する。Fixed residual discのvolume boundだけでは指定productへの収束を導けず、fixed tame gaugeだけではgrowing chart chainsのproduct exhaustionを構成できない。詳細と反例は `research/notes.md` と現行本文に置く。
 
 ## 六次の現行到達点の同期
 
@@ -198,4 +213,4 @@ ZhangのQ-factorial/simple toroidalな退化定理をsource方程式xy=tzへ直�
 
 ## 未了の公表前確認
 
-全原稿・全一次資料の包括監査、外部査読、形式証明、定量的新規性の網羅的確認は未了。現在は高次元の距離稿Aと同時実現稿Bを公表用に整える。AはBの完成を待たず独立に準備する。`hd:connector` と `lg:system` を含む大域的な接続・整合性の内部点検は上記の範囲で済んでおり、次は共通解析入力の原典との照合、読者用依存表、新規性の具体的比較を優先する。新しい曲面Hodge比較はKE解析に独立で、整数像・飽和性・整数モノドロミーを限定した次の検討対象とする。局所成果と曲面の独立した公表準備は維持し、CP/PBE/TCの全検証、任意に先指定した追加保持集合、さらに一般の退化への拡張はA/Bの開始条件にしない。組版・表示・計算の実施範囲は `validation.json` を参照する。
+全原稿・全一次資料の包括監査、外部査読、形式証明、定量的新規性の網羅的確認は未了。現在は高次元の距離稿Aと同時実現稿Bを公表用に整える。AはBの完成を待たず独立に準備する。`hd:connector` と `lg:system` を含む大域的な接続・整合性の内部点検は上記の範囲で済んでおり、次は共通解析入力の原典との照合、読者用依存表、新規性の具体的比較を優先する。曲面Hodge比較はKE解析に独立であり、整数飽和性・モノドロミー平方の余核・log Tの最小分母2まで証明と内部点検がある。次はTの全整数共役類とLMHS拡大類・周期の追加データを特定する。局所成果と曲面の独立した公表準備は維持し、CP/PBE/TCの全検証、任意に先指定した追加保持集合、さらに一般の退化への拡張はA/Bの開始条件にしない。組版・表示・計算の実施範囲は `validation.json` を参照する。

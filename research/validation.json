@@ -4,11 +4,12 @@
   "manuscripts": [
     {
       "source": "papers/kaehler-einstein-degeneration.tex",
-      "version": "0.11",
+      "version": "0.12",
       "verified_date": "2026-12-14",
-      "source_sha256": "fb78f90a0e8549152904b7358f0f9fa5e34ac22b339076891668f2ca013085d1",
+      "source_sha256": "e86516f4cd394e778b163a11c4bbe657175110a7a3e6c219d104bffc8f1f1db3",
       "source_includes_sha256": {
-        "papers/sections/hd_publication_intro.tex": "dd03f5ab4938119177f24a17bd606b81a343b64f7b57f2006af9d5dd003498e0",
+        "papers/sections/hd_publication_intro.tex": "3c1daee40872506cc71860ea356fba6ed3dc12fb38de0122cbfb89ad362c7d3e",
+        "papers/sections/hd_analytic_inputs.tex": "80d94c2ef9193e6f35b58442e704d7ae75b0b83f5a2ee31f9baa64b411dc2628",
         "papers/sections/hd_volume_heat.tex": "6c993b76547515a7c0382f4f8bc8f5248c4c13d993419bcc7b43932bf228cc13",
         "papers/sections/hd_pure_limit.tex": "1de02125d2799717eba2251c69a187f7a209c1f92017c39401b3648801bd0e03",
         "papers/sections/hd_mixed.tex": "f1c83ff86f93fed7332b746bb049bbe9e24264ac4952a77697665aae2edca168",
@@ -20,13 +21,15 @@
         "papers/sections/hd_additive.tex": "eb9eabf9697aec90a55f47ef551059a403c08c433f4251842a96093eecfd1f2a",
         "papers/sections/hd_ball.tex": "3d61c1bc181a8c219cfb8f049f51ccbf88ef6991a52431b47077ece12b0b9ac6",
         "papers/sections/hd_tangent.tex": "cae2ace7fa719d624432e45d535bd5405a6e83957d89796b803239eeaa6d2cfd",
-        "papers/sections/hd_snc.tex": "e5ef211bbbbfeec27cedc5fd0e19525bfb573db5a2f1e4c44184a7b114d9f95a",
+        "papers/sections/hd_snc.tex": "5ed7ef15f56bde6f0808260f0b193b752a3e8779803fe08287614889b659af60",
         "papers/sections/hd_snc_rates.tex": "65c9ca462c0fae3cfc18b76c992db17f48d5d5e1ff0eec1c623008f940e92f5b",
-        "papers/sections/hd_hodge.tex": "1c61415949075c3ea703893f5eb361982693e62810fcf41640fd2107d8d6077e"
+        "papers/sections/hd_hodge.tex": "1c61415949075c3ea703893f5eb361982693e62810fcf41640fd2107d8d6077e",
+        "papers/sections/hd_hodge_integral.tex": "6f45ae756359a45c6b2909c10927f193d0c9006ea9d0aa59a72ee5000a47d2a8",
+        "papers/sections/hd_hodge_monodromy.tex": "15264c68b2978b3a6941f8cb10dd4ad1aece2e32fb244253d933fd49d10e5b8b"
       },
-      "pages": 56,
-      "pdf_sha256": "e4223bc555fc0a62cfac00dd45acb07ca4e02fdb15d8e24953722a4ba2924b61",
-      "pdf_bytes": 876462,
+      "pages": 65,
+      "pdf_sha256": "c9a55e3c5dec7ea4ca8beaa727571dac6d2a26a0d8b0785f0171f67f907450a9",
+      "pdf_bytes": 944509,
       "engine": "LuaHBTeX 1.18.0 with matching TeX Live 2024 final LuaTeX-ja and Harano Aji packages",
       "build_command": "latexmk papers/kaehler-einstein-degeneration.tex",
       "runtime_note": "The ordinary repository latexmk recipe ran after repair of a scratch TeX environment (search paths, LuaLaTeX format, LuaTeX-ja/Harano Aji packages and vector font maps). No environment-specific paths were written to the repository; no VS Code GUI run.",
@@ -45,25 +48,26 @@
       "other_warnings": "Japanese font scaling/configuration, ignored addjfontfeature and small mathematics font-size substitutions remain.",
       "visual_review_current_pdf": {
         "pages": [
-          2,
-          53,
-          55
+          7,
+          57,
+          63
         ],
         "dpi": 82.8,
         "actual_display": true,
         "full_page_review": false,
-        "result": "Selected new SNC main statement, actual-map Hodge theorem and quintic/Tate proof pages (A), and the same-projection corollary with its proof and bibliography start (B), actually displayed. No visible omission, clipping, overlap or equation overflow."
+        "result": "Selected analytic-input, primitive lattice, monodromy square and log-denominator pages (A), proof-guide and integer same-projection pages (B), actually displayed. No visible omission, clipping, overlap or equation overflow."
       },
-      "pdf_link_annotations": 369,
+      "pdf_link_annotations": 445,
       "unresolved_internal_pdf_targets": 0
     },
     {
       "source": "papers/ke-lagrangian-realization.tex",
-      "version": "0.17",
+      "version": "0.18",
       "verified_date": "2026-12-14",
-      "source_sha256": "dc372a743c980712a1efdb3709ed60b16444e7c2492931b4e6c96ddec4a12379",
+      "source_sha256": "37107efd293d66456f1edfe0159041bf673edb4d8808434ad03bad2552085904",
       "source_includes_sha256": {
-        "papers/sections/lg_publication_intro.tex": "2071eb224308d7027260d84a212736413597da1f905dee8035bfac3596cc8ba8",
+        "papers/sections/lg_publication_intro.tex": "9cd8ce0605e88eefab2d7016300adcc1f6f9172553a459fe4809bcfe4a7af50a",
+        "papers/sections/lg_proof_guide.tex": "b5b3812455a640ea43d544dbd6a09794f00b77ec1c9ea840ec736918637552c6",
         "papers/sections/lg_transfer.tex": "b7e0be96a9a6e874f66e9cfc6a687f21558520e0d52b3f0b2a3df4980c46e302",
         "papers/sections/lg_rank.tex": "d73d9be64963832af6fdebb3efdde0075a1de2d6152e19a0558f7263e490e17f",
         "papers/sections/lg_transport.tex": "695ae61adcf0189260c5df7a63bc1f9fea7429e1be22c9293db4ab3a0e43fab8",
@@ -90,11 +94,11 @@
         "papers/sections/lg_weinstein.tex": "0cb8ec0eb24983683b3490679468cc2c3ab7f42783ed5f3268d2158c8019d023",
         "papers/sections/lg_filling.tex": "69a080141fbd185739d88a8f9277a1925da9232646f01f58dd6c583551bace51",
         "papers/sections/lg_direct.tex": "995e6d91b64201361cd2c537bc89c42a8b45ac45831c3493df5d22f130f78c2c",
-        "papers/sections/lg_hodge.tex": "cab3c4c2cba039cb558b08b53503b7c204af5c125d6beca3998fa15af2bec164"
+        "papers/sections/lg_hodge.tex": "3e98a81f01cc87d5d0926daa0fba41ea2d95c35cbf7be49f6792f01f1f78ecf7"
       },
-      "pages": 98,
-      "pdf_sha256": "bc7a1ee9903bacf8c097add96ba2ef3b3bd7ddd8bc22202bf439294c132c822e",
-      "pdf_bytes": 1163088,
+      "pages": 101,
+      "pdf_sha256": "778f088de8e28f9f0bcd142fc6e3ef24f3478cba3dde3a37c18e529760a28d5d",
+      "pdf_bytes": 1189400,
       "engine": "LuaHBTeX 1.18.0 with matching TeX Live 2024 final LuaTeX-ja and Harano Aji packages",
       "build_command": "latexmk papers/ke-lagrangian-realization.tex",
       "runtime_note": "The ordinary repository latexmk recipe ran after repair of a scratch TeX environment (search paths, LuaLaTeX format, LuaTeX-ja/Harano Aji packages and vector font maps). No environment-specific paths were written to the repository; no VS Code GUI run.",
@@ -113,15 +117,17 @@
       "other_warnings": "Japanese font scaling/configuration, ignored addjfontfeature and small mathematics font-size substitutions remain.",
       "visual_review_current_pdf": {
         "pages": [
-          96,
-          97
+          6,
+          7,
+          8,
+          100
         ],
         "dpi": 82.8,
         "actual_display": true,
         "full_page_review": false,
-        "result": "Selected new SNC main statement, actual-map Hodge theorem and quintic/Tate proof pages (A), and the same-projection corollary with its proof and bibliography start (B), actually displayed. No visible omission, clipping, overlap or equation overflow."
+        "result": "Selected analytic-input, primitive lattice, monodromy square and log-denominator pages (A), proof-guide and integer same-projection pages (B), actually displayed. No visible omission, clipping, overlap or equation overflow."
       },
-      "pdf_link_annotations": 560,
+      "pdf_link_annotations": 649,
       "unresolved_internal_pdf_targets": 0
     },
     {
@@ -216,7 +222,7 @@
       "current_revision_rebuilt": false
     }
   ],
-  "scope": "Scoped internal review of the transverse reduced SNC extension: nonpositive component curvature is absorbed by the positive metric on K_M+D; connected intersection labels, connector paths, positive-dimensional residual strata, noninjective local inverse branches and global Hermitian depth barriers are kept explicit. This is not a new complete review of shared volume/coarse/exit/Calabi/mixed analytic inputs. The new surface Hodge section and a separate internal cross-review identify the actual clipped depth map with specialization onto rational W_0 for every fixed d>=5, using an explicit semistable small resolution and a common-simplex homotopy; this argument is independent of KE analytic estimates. ABW Corollary 2.13/Remark 2.14, the general semistable comparison (7.1) in KLSV, and Morrison Sections 1, 3 and 5 were checked in primary sources. The same-labelled O(1/R) comparison for the B projection was checked against the existing construction; the corollary inherits the internally reviewed proof-draft status of that construction. Integral saturation, integral monodromy and extension data are not settled. No formal verification, external review or comprehensive novelty certification was performed. A56/B98-page builds completed. Unchanged other papers and computational certificates were not rebuilt or rerun.",
+  "scope": "Scoped internal proof review of the surface integral comparison for each fixed d>=5: the exceptional curves split the support Gysin map and the vertical-divisor evaluation; integral Mayer-Vietoris, Thom and Wang give a primitive image equal to L intersect W_0. The Poincare adjoint and the general semistable Picard-Lefschetz pairing identify (T-1)^2 with the triangle cycle Gram map, yielding cokernel (Z/d)^(binom(d-2,2)) and the exact denominator 2 of log T. Two separate agents and the root checked the new arguments; no integral E2 degeneration is assumed. Berkovich Theorem 4.1 proof Step 3, Stewart-Vologodsky v4 Section 2.2 (2.13)/Remark 4.3, Saito trace compatibility and Duval-Klivans-Martin critical/flow lattice results were consulted. The B integer corollary inherits its global-construction draft status. The A source xy=tz obstruction and Ruan/Zhang/TWWY hypotheses were checked, and a B proof guide was added. This is not a full renewed audit of the KE analytics or global Lagrangian construction. No formal verification, external review or comprehensive novelty certification was performed. A65/B101-page builds completed. The new finite integral check was run; unchanged older computational certificates and other papers were not rebuilt or rerun.",
   "certificate_runs": [
     {
       "script": "cubical_diameter_exact_gallery_certificate_definitive_v1.py",
@@ -328,24 +334,26 @@
     "current_papers": {
       "papers/kaehler-einstein-degeneration.tex": {
         "pages": [
-          2,
-          53,
-          55
+          7,
+          57,
+          63
         ],
         "dpi": 82.8,
         "actual_display": true,
         "full_page_review": false,
-        "result": "Selected new SNC main statement, actual-map Hodge theorem and quintic/Tate proof pages (A), and the same-projection corollary with its proof and bibliography start (B), actually displayed. No visible omission, clipping, overlap or equation overflow."
+        "result": "Selected analytic-input, primitive lattice, monodromy square and log-denominator pages (A), proof-guide and integer same-projection pages (B), actually displayed. No visible omission, clipping, overlap or equation overflow."
       },
       "papers/ke-lagrangian-realization.tex": {
         "pages": [
-          96,
-          97
+          6,
+          7,
+          8,
+          100
         ],
         "dpi": 82.8,
         "actual_display": true,
         "full_page_review": false,
-        "result": "Selected new SNC main statement, actual-map Hodge theorem and quintic/Tate proof pages (A), and the same-projection corollary with its proof and bibliography start (B), actually displayed. No visible omission, clipping, overlap or equation overflow."
+        "result": "Selected analytic-input, primitive lattice, monodromy square and log-denominator pages (A), proof-guide and integer same-projection pages (B), actually displayed. No visible omission, clipping, overlap or equation overflow."
       }
     },
     "retained_part_IV_review": {
@@ -364,31 +372,31 @@
     "unchanged_other_papers": "Their explicitly dated earlier records remain scoped; not repeated."
   },
   "vscode": "Settings parsed and root search limited to papers/*.tex. UI not tested.",
-  "version": "1.54",
+  "version": "1.55",
   "certificate_runs_date": "2026-11-20",
   "certificate_runs_repeated_current_revision": false,
   "build_environment": "LuaHBTeX 1.18.0, existing TeX Live 2025/dev LaTeX 2024-11-01, TeX Live 2024 final LuaTeX-ja/luaotfload/Harano Aji, and CM/AMS/RSFS/Latin Modern vector fonts. Scratch search-path, format and font-map repairs were needed; English hyphenation fallback was used. The tracked ordinary LuaLaTeX/latexmk/SyncTeX recipe is unchanged. No GitHub Actions used.",
   "current_static_source_checks": {
     "date": "2026-12-14",
-    "version": "Materials1.54; A0.11/B0.17",
+    "version": "Materials1.55; A0.12/B0.18",
     "manuscripts": {
       "papers/kaehler-einstein-degeneration.tex": {
-        "source_files": 16,
-        "distinct_tex_labels": 102,
-        "distinct_referenced_labels": 81,
-        "reference_occurrences": 318,
-        "citation_occurrences": 30,
+        "source_files": 19,
+        "distinct_tex_labels": 132,
+        "distinct_referenced_labels": 98,
+        "reference_occurrences": 371,
+        "citation_occurrences": 45,
         "missing_inputs": 0,
         "unresolved_tex_references": 0,
         "unresolved_citations": 0,
         "duplicate_labels": 0
       },
       "papers/ke-lagrangian-realization.tex": {
-        "source_files": 29,
-        "distinct_tex_labels": 177,
-        "distinct_referenced_labels": 136,
-        "reference_occurrences": 466,
-        "citation_occurrences": 70,
+        "source_files": 30,
+        "distinct_tex_labels": 181,
+        "distinct_referenced_labels": 143,
+        "reference_occurrences": 548,
+        "citation_occurrences": 74,
         "missing_inputs": 0,
         "unresolved_tex_references": 0,
         "unresolved_citations": 0,
@@ -450,13 +458,13 @@
   },
   "higher_dimensional_draft": {
     "verified_date": "2026-12-14",
-    "version": "0.11",
+    "version": "0.12",
     "command": "latexmk papers/kaehler-einstein-degeneration.tex",
     "engine": "LuaHBTeX 1.18.0 with matching TeX Live 2024 final LuaTeX-ja and Harano Aji packages",
     "pages_visually_reviewed": [
-      2,
-      53,
-      55
+      7,
+      57,
+      63
     ],
     "synctex": true,
     "log_free_of": [
@@ -472,8 +480,9 @@
     ],
     "warnings": "Japanese font configuration and size substitutions",
     "sha256": {
-      "papers/kaehler-einstein-degeneration.tex": "fb78f90a0e8549152904b7358f0f9fa5e34ac22b339076891668f2ca013085d1",
-      "papers/sections/hd_publication_intro.tex": "dd03f5ab4938119177f24a17bd606b81a343b64f7b57f2006af9d5dd003498e0",
+      "papers/kaehler-einstein-degeneration.tex": "e86516f4cd394e778b163a11c4bbe657175110a7a3e6c219d104bffc8f1f1db3",
+      "papers/sections/hd_publication_intro.tex": "3c1daee40872506cc71860ea356fba6ed3dc12fb38de0122cbfb89ad362c7d3e",
+      "papers/sections/hd_analytic_inputs.tex": "80d94c2ef9193e6f35b58442e704d7ae75b0b83f5a2ee31f9baa64b411dc2628",
       "papers/sections/hd_volume_heat.tex": "6c993b76547515a7c0382f4f8bc8f5248c4c13d993419bcc7b43932bf228cc13",
       "papers/sections/hd_pure_limit.tex": "1de02125d2799717eba2251c69a187f7a209c1f92017c39401b3648801bd0e03",
       "papers/sections/hd_mixed.tex": "f1c83ff86f93fed7332b746bb049bbe9e24264ac4952a77697665aae2edca168",
@@ -485,30 +494,32 @@
       "papers/sections/hd_additive.tex": "eb9eabf9697aec90a55f47ef551059a403c08c433f4251842a96093eecfd1f2a",
       "papers/sections/hd_ball.tex": "3d61c1bc181a8c219cfb8f049f51ccbf88ef6991a52431b47077ece12b0b9ac6",
       "papers/sections/hd_tangent.tex": "cae2ace7fa719d624432e45d535bd5405a6e83957d89796b803239eeaa6d2cfd",
-      "papers/sections/hd_snc.tex": "e5ef211bbbbfeec27cedc5fd0e19525bfb573db5a2f1e4c44184a7b114d9f95a",
+      "papers/sections/hd_snc.tex": "5ed7ef15f56bde6f0808260f0b193b752a3e8779803fe08287614889b659af60",
       "papers/sections/hd_snc_rates.tex": "65c9ca462c0fae3cfc18b76c992db17f48d5d5e1ff0eec1c623008f940e92f5b",
       "papers/sections/hd_hodge.tex": "1c61415949075c3ea703893f5eb361982693e62810fcf41640fd2107d8d6077e",
-      "build/kaehler-einstein-degeneration.pdf": "e4223bc555fc0a62cfac00dd45acb07ca4e02fdb15d8e24953722a4ba2924b61"
+      "papers/sections/hd_hodge_integral.tex": "6f45ae756359a45c6b2909c10927f193d0c9006ea9d0aa59a72ee5000a47d2a8",
+      "papers/sections/hd_hodge_monodromy.tex": "15264c68b2978b3a6941f8cb10dd4ad1aece2e32fb244253d933fd49d10e5b8b",
+      "build/kaehler-einstein-degeneration.pdf": "c9a55e3c5dec7ea4ca8beaa727571dac6d2a26a0d8b0785f0171f67f907450a9"
     },
-    "scope": "Scoped internal review of the transverse reduced SNC extension: nonpositive component curvature is absorbed by the positive metric on K_M+D; connected intersection labels, connector paths, positive-dimensional residual strata, noninjective local inverse branches and global Hermitian depth barriers are kept explicit. This is not a new complete review of shared volume/coarse/exit/Calabi/mixed analytic inputs. The new surface Hodge section and a separate internal cross-review identify the actual clipped depth map with specialization onto rational W_0 for every fixed d>=5, using an explicit semistable small resolution and a common-simplex homotopy; this argument is independent of KE analytic estimates. ABW Corollary 2.13/Remark 2.14, the general semistable comparison (7.1) in KLSV, and Morrison Sections 1, 3 and 5 were checked in primary sources. The same-labelled O(1/R) comparison for the B projection was checked against the existing construction; the corollary inherits the internally reviewed proof-draft status of that construction. Integral saturation, integral monodromy and extension data are not settled. No formal verification, external review or comprehensive novelty certification was performed.",
+    "scope": "Scoped internal proof review of the surface integral comparison for each fixed d>=5: the exceptional curves split the support Gysin map and the vertical-divisor evaluation; integral Mayer-Vietoris, Thom and Wang give a primitive image equal to L intersect W_0. The Poincare adjoint and the general semistable Picard-Lefschetz pairing identify (T-1)^2 with the triangle cycle Gram map, yielding cokernel (Z/d)^(binom(d-2,2)) and the exact denominator 2 of log T. Two separate agents and the root checked the new arguments; no integral E2 degeneration is assumed. Berkovich Theorem 4.1 proof Step 3, Stewart-Vologodsky v4 Section 2.2 (2.13)/Remark 4.3, Saito trace compatibility and Duval-Klivans-Martin critical/flow lattice results were consulted. The B integer corollary inherits its global-construction draft status. The A source xy=tz obstruction and Ruan/Zhang/TWWY hypotheses were checked, and a B proof guide was added. This is not a full renewed audit of the KE analytics or global Lagrangian construction. No formal verification, external review or comprehensive novelty certification was performed.",
     "final_checks": {
-      "source_files": 16,
-      "distinct_tex_labels": 102,
-      "distinct_referenced_labels": 81,
-      "reference_occurrences": 318,
-      "citation_occurrences": 30,
+      "source_files": 19,
+      "distinct_tex_labels": 132,
+      "distinct_referenced_labels": 98,
+      "reference_occurrences": 371,
+      "citation_occurrences": 45,
       "missing_inputs": 0,
       "unresolved_tex_references": 0,
       "unresolved_citations": 0,
       "duplicate_labels": 0,
-      "pdf_link_annotations": 369,
+      "pdf_link_annotations": 445,
       "unresolved_internal_pdf_targets": 0,
       "editor_configuration": "Existing LuaLaTeX/latexmk/SyncTeX configuration retained. Ordinary recipe used with the repaired scratch TeX environment. No VS Code GUI run."
     },
-    "current_source_version": "0.11",
+    "current_source_version": "0.12",
     "current_revision_rebuilt": true,
     "current_revision_status": "Current source compiled successfully; static source checks, final logs and selected displayed new pages checked.",
-    "pages": 56,
+    "pages": 65,
     "retained_finite_checks": {
       "verified_date": "2026-12-12",
       "repeated_current_revision": false,
@@ -521,12 +532,14 @@
   },
   "lagrangian_draft": {
     "verified_date": "2026-12-14",
-    "version": "0.17",
+    "version": "0.18",
     "command": "latexmk papers/ke-lagrangian-realization.tex",
     "engine": "LuaHBTeX 1.18.0 with matching TeX Live 2024 final LuaTeX-ja and Harano Aji packages",
     "pages_visually_reviewed": [
-      96,
-      97
+      6,
+      7,
+      8,
+      100
     ],
     "synctex": true,
     "log_free_of": [
@@ -542,8 +555,9 @@
     ],
     "warnings": "Japanese font configuration and size substitutions",
     "sha256": {
-      "papers/ke-lagrangian-realization.tex": "dc372a743c980712a1efdb3709ed60b16444e7c2492931b4e6c96ddec4a12379",
-      "papers/sections/lg_publication_intro.tex": "2071eb224308d7027260d84a212736413597da1f905dee8035bfac3596cc8ba8",
+      "papers/ke-lagrangian-realization.tex": "37107efd293d66456f1edfe0159041bf673edb4d8808434ad03bad2552085904",
+      "papers/sections/lg_publication_intro.tex": "9cd8ce0605e88eefab2d7016300adcc1f6f9172553a459fe4809bcfe4a7af50a",
+      "papers/sections/lg_proof_guide.tex": "b5b3812455a640ea43d544dbd6a09794f00b77ec1c9ea840ec736918637552c6",
       "papers/sections/lg_transfer.tex": "b7e0be96a9a6e874f66e9cfc6a687f21558520e0d52b3f0b2a3df4980c46e302",
       "papers/sections/lg_rank.tex": "d73d9be64963832af6fdebb3efdde0075a1de2d6152e19a0558f7263e490e17f",
       "papers/sections/lg_transport.tex": "695ae61adcf0189260c5df7a63bc1f9fea7429e1be22c9293db4ab3a0e43fab8",
@@ -570,28 +584,28 @@
       "papers/sections/lg_weinstein.tex": "0cb8ec0eb24983683b3490679468cc2c3ab7f42783ed5f3268d2158c8019d023",
       "papers/sections/lg_filling.tex": "69a080141fbd185739d88a8f9277a1925da9232646f01f58dd6c583551bace51",
       "papers/sections/lg_direct.tex": "995e6d91b64201361cd2c537bc89c42a8b45ac45831c3493df5d22f130f78c2c",
-      "papers/sections/lg_hodge.tex": "cab3c4c2cba039cb558b08b53503b7c204af5c125d6beca3998fa15af2bec164",
-      "build/ke-lagrangian-realization.pdf": "bc7a1ee9903bacf8c097add96ba2ef3b3bd7ddd8bc22202bf439294c132c822e"
+      "papers/sections/lg_hodge.tex": "3e98a81f01cc87d5d0926daa0fba41ea2d95c35cbf7be49f6792f01f1f78ecf7",
+      "build/ke-lagrangian-realization.pdf": "778f088de8e28f9f0bcd142fc6e3ef24f3478cba3dde3a37c18e529760a28d5d"
     },
-    "scope": "Scoped internal review of the transverse reduced SNC extension: nonpositive component curvature is absorbed by the positive metric on K_M+D; connected intersection labels, connector paths, positive-dimensional residual strata, noninjective local inverse branches and global Hermitian depth barriers are kept explicit. This is not a new complete review of shared volume/coarse/exit/Calabi/mixed analytic inputs. The new surface Hodge section and a separate internal cross-review identify the actual clipped depth map with specialization onto rational W_0 for every fixed d>=5, using an explicit semistable small resolution and a common-simplex homotopy; this argument is independent of KE analytic estimates. ABW Corollary 2.13/Remark 2.14, the general semistable comparison (7.1) in KLSV, and Morrison Sections 1, 3 and 5 were checked in primary sources. The same-labelled O(1/R) comparison for the B projection was checked against the existing construction; the corollary inherits the internally reviewed proof-draft status of that construction. Integral saturation, integral monodromy and extension data are not settled. No formal verification, external review or comprehensive novelty certification was performed.",
+    "scope": "Scoped internal proof review of the surface integral comparison for each fixed d>=5: the exceptional curves split the support Gysin map and the vertical-divisor evaluation; integral Mayer-Vietoris, Thom and Wang give a primitive image equal to L intersect W_0. The Poincare adjoint and the general semistable Picard-Lefschetz pairing identify (T-1)^2 with the triangle cycle Gram map, yielding cokernel (Z/d)^(binom(d-2,2)) and the exact denominator 2 of log T. Two separate agents and the root checked the new arguments; no integral E2 degeneration is assumed. Berkovich Theorem 4.1 proof Step 3, Stewart-Vologodsky v4 Section 2.2 (2.13)/Remark 4.3, Saito trace compatibility and Duval-Klivans-Martin critical/flow lattice results were consulted. The B integer corollary inherits its global-construction draft status. The A source xy=tz obstruction and Ruan/Zhang/TWWY hypotheses were checked, and a B proof guide was added. This is not a full renewed audit of the KE analytics or global Lagrangian construction. No formal verification, external review or comprehensive novelty certification was performed.",
     "final_checks": {
-      "source_files": 29,
-      "distinct_tex_labels": 177,
-      "distinct_referenced_labels": 136,
-      "reference_occurrences": 466,
-      "citation_occurrences": 70,
+      "source_files": 30,
+      "distinct_tex_labels": 181,
+      "distinct_referenced_labels": 143,
+      "reference_occurrences": 548,
+      "citation_occurrences": 74,
       "missing_inputs": 0,
       "unresolved_tex_references": 0,
       "unresolved_citations": 0,
       "duplicate_labels": 0,
-      "pdf_link_annotations": 560,
+      "pdf_link_annotations": 649,
       "unresolved_internal_pdf_targets": 0,
       "editor_configuration": "Existing LuaLaTeX/latexmk/SyncTeX configuration retained. Ordinary recipe used with the repaired scratch TeX environment. No VS Code GUI run."
     },
-    "current_source_version": "0.17",
+    "current_source_version": "0.18",
     "current_revision_rebuilt": true,
     "current_revision_status": "Current source compiled successfully; static source checks, final logs and selected displayed new pages checked.",
-    "pages": 98,
+    "pages": 101,
     "retained_finite_checks": {
       "verified_date": "2026-12-12",
       "repeated_current_revision": false,
@@ -602,21 +616,21 @@
   },
   "current_publication_preparation": {
     "date": "2026-12-14",
-    "research_version": "1.54",
+    "research_version": "1.55",
     "paper_A": "papers/kaehler-einstein-degeneration.tex",
     "paper_B": "papers/ke-lagrangian-realization.tex",
     "part_IV": "papers/ke-local-stability.tex",
-    "status": "General transverse SNC theorem promoted to the main statement after bounded scope review; actual-map rational W_0 comparison for all fixed surface degrees d>=5 and its same-Lagrangian-projection corollary integrated. A56/B98-page builds, static references and selected visual review completed.",
-    "proof_review": "Scoped internal review of the transverse reduced SNC extension: nonpositive component curvature is absorbed by the positive metric on K_M+D; connected intersection labels, connector paths, positive-dimensional residual strata, noninjective local inverse branches and global Hermitian depth barriers are kept explicit. This is not a new complete review of shared volume/coarse/exit/Calabi/mixed analytic inputs. The new surface Hodge section and a separate internal cross-review identify the actual clipped depth map with specialization onto rational W_0 for every fixed d>=5, using an explicit semistable small resolution and a common-simplex homotopy; this argument is independent of KE analytic estimates. ABW Corollary 2.13/Remark 2.14, the general semistable comparison (7.1) in KLSV, and Morrison Sections 1, 3 and 5 were checked in primary sources. The same-labelled O(1/R) comparison for the B projection was checked against the existing construction; the corollary inherits the internally reviewed proof-draft status of that construction. Integral saturation, integral monodromy and extension data are not settled. No formal verification, external review or comprehensive novelty certification was performed.",
+    "status": "Integral surface comparison, monodromy square cokernel and denominator of log T proved and internally cross-reviewed; A analytic-input comparison and B proof guide integrated. A65/B101-page builds and selected page review succeeded.",
+    "proof_review": "Scoped internal proof review of the surface integral comparison for each fixed d>=5: the exceptional curves split the support Gysin map and the vertical-divisor evaluation; integral Mayer-Vietoris, Thom and Wang give a primitive image equal to L intersect W_0. The Poincare adjoint and the general semistable Picard-Lefschetz pairing identify (T-1)^2 with the triangle cycle Gram map, yielding cokernel (Z/d)^(binom(d-2,2)) and the exact denominator 2 of log T. Two separate agents and the root checked the new arguments; no integral E2 degeneration is assumed. Berkovich Theorem 4.1 proof Step 3, Stewart-Vologodsky v4 Section 2.2 (2.13)/Remark 4.3, Saito trace compatibility and Duval-Klivans-Martin critical/flow lattice results were consulted. The B integer corollary inherits its global-construction draft status. The A source xy=tz obstruction and Ruan/Zhang/TWWY hypotheses were checked, and a B proof guide was added. This is not a full renewed audit of the KE analytics or global Lagrangian construction. No formal verification, external review or comprehensive novelty certification was performed.",
     "computational_certificates_repeated": false,
     "formal_verification": false,
     "external_review": false,
     "lualatex_succeeded": true,
     "selected_visual_review_completed": true,
     "next_priorities": [
-      "Complete the primary-source comparison and reader-facing dependency account for the shared analytic inputs; assess novelty with the precise transverse pencil and double-logarithmic global scale.",
-      "Make the B direct-projection proof readable while preserving all valid construction and quantitative results.",
-      "Run a bounded quintic pilot for the integral image, its saturation and integral monodromy; keep extension/period and higher-dimensional Hodge questions separate."
+      "Complete precise primary-source and novelty comparisons for shared analytic estimates, especially quantitative Calabi/mixed inputs.",
+      "Refine the B direct proof using the new map and dependency guide while preserving valid auxiliary results.",
+      "Determine further integral monodromy and LMHS extension/period data beyond the primitive W_0 lattice, square-image quotient and logarithm denominator."
     ]
   },
   "local_analytic_and_related_audits": {
@@ -1407,8 +1421,8 @@
   },
   "current_documentation_update": {
     "date": "2026-12-14",
-    "version": "1.54",
-    "scope": "Current general-SNC audit, surface same-map Hodge theorem, Hodge-Tate/monodromy calculation and B same-projection comparison integrated into policy, README, notes, source audit and restart instructions. Shared analytic proof status and unresolved novelty/integral/extension questions remain explicit.",
+    "version": "1.55",
+    "scope": "Materials1.55, A0.12/B0.18: primitive integral W_0 map, monodromy-square cokernel, log T denominator 2, external analytic inputs, B proof guide and current unresolved questions integrated.",
     "lualatex_repeated_for": [
       "A",
       "B"
@@ -1416,6 +1430,88 @@
     "computational_certificates_repeated": false,
     "formal_verification": false,
     "external_review": false,
-    "validation": "A56/B98 pages; undefined references/citations, duplicate labels, missing characters, LaTeX errors, overfull and underfull boxes all zero in final logs. A2,53,55 and B96,97 actually displayed. Font warnings remain; no full-page visual review or VS Code GUI run."
+    "validation": "A65/B101 pages; final log and static reference checks pass. Selected A7,57,63 and B6,7,8,100 displayed. Font warnings remain; no full-page visual review or VS Code GUI run."
+  },
+  "integral_hodge_finite_check": {
+    "date": "2026-12-14",
+    "command": "python3 research/check_hodge_integral.py",
+    "source_sha256": "ee964c8cb1c64990d55264c41b60a978605cadb378218fb3e4bdf7d6bd80ae31",
+    "exit_code": 0,
+    "result": {
+      "check": "triangle_cycle_lattice",
+      "sympy_version": "1.14.0",
+      "scope": "finite exact checks; not a general or analytic proof",
+      "cases": [
+        {
+          "d": 5,
+          "triangles": 10,
+          "boundary_rank": 6,
+          "cycle_rank": 4,
+          "boundary_zero": true,
+          "projection_identity": true,
+          "primitive_cycle_basis": true,
+          "smith_diagonal": [
+            1,
+            5,
+            5,
+            5
+          ],
+          "quintic_gram_5I_minus_J": true
+        },
+        {
+          "d": 6,
+          "triangles": 20,
+          "boundary_rank": 10,
+          "cycle_rank": 10,
+          "boundary_zero": true,
+          "projection_identity": true,
+          "primitive_cycle_basis": true,
+          "smith_diagonal": [
+            1,
+            1,
+            1,
+            1,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ]
+        },
+        {
+          "d": 7,
+          "triangles": 35,
+          "boundary_rank": 15,
+          "cycle_rank": 20,
+          "boundary_zero": true,
+          "projection_identity": true,
+          "primitive_cycle_basis": true,
+          "smith_diagonal": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ]
+        }
+      ]
+    },
+    "scope": "Signed triangle boundary matrices and vertex-1 tetrahedron boundaries; ranks, primitive cycle basis, Gram Smith forms for d=5,6,7 and quintic 5I-J. Not a proof of geometric specialization, Picard-Lefschetz inputs or analytic theorems."
   }
 }

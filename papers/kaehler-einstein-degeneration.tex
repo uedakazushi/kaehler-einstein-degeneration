@@ -62,7 +62,7 @@
 \hypersetup{pdftitle={Cubical limits of negative KE metrics for transverse SNC pencils},pdfauthor={}}
 \title{\bfseries 単純正規交叉因子の横断的平滑化における\\負 Kähler--Einstein 計量の距離極限}
 \author{}
-\date{2026年12月14日\quad 公表準備稿 v0.11（証明検証中）}
+\date{2026年12月14日\quad 公表準備稿 v0.12（証明検証中）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -79,12 +79,14 @@ Kähler--Einstein 距離を $R_t=\log(-\log|t|^2)$ で割ると，
 固定切断による拡大前の一様加法誤差，規格化した GH 距離の $R_t^{-1}$ の両側評価，
 動く基点の中間尺度も扱い，定性的距離定理と定量的強化の依存関係を分ける．
 全超平面退化では極限の位相と距離を明示し，曲面の場合には，
-同じ深度射影の引き戻しが極限混合 Hodge 構造の重み $0$ を実現することを示す．
-この最後の比較は KE 距離評価から独立である．
+同じ深度射影の整数引き戻しが極限混合 Hodge 構造の重み $0$ の飽和格子 $U$ を実現することを示す．
+さらに $U/(T-1)^2H^2(X_t,\ZZ)\simeq(\ZZ/d\ZZ)^{\binom{d-2}{2}}$ を計算する．
+これらの比較は KE 距離評価から独立である．
 主要な解析的主張は独立検証中であり，確定した結果としての公表前に検証を要する．
 \end{abstract}
 
 \input{sections/hd_publication_intro}
+\input{sections/hd_analytic_inputs}
 
 \input{sections/hd_volume_heat}
 \input{sections/hd_pure_limit}
@@ -100,6 +102,8 @@ Kähler--Einstein 距離を $R_t=\log(-\log|t|^2)$ で割ると，
 \input{sections/hd_snc}
 \input{sections/hd_snc_rates}
 \input{sections/hd_hodge}
+\input{sections/hd_hodge_integral}
+\input{sections/hd_hodge_monodromy}
 \clearpage
 \begin{thebibliography}{99}
 \bibitem{aubin} T.~Aubin, Équations du type Monge--Ampère sur les variétés kählériennes compactes,
@@ -150,5 +154,25 @@ The Clemens--Schmid exact sequence and applications,
 in \emph{Topics in Transcendental Algebraic Geometry} (P.~Griffiths, ed.),
 Annals of Math. Studies \textbf{106}, Princeton University Press, 1984, 101--119,
 \href{https://web.math.ucsb.edu/~drm/papers/clemens-schmid.pdf}{\S\S1--3, 5}.
+\bibitem{berkovich-weight} V.~G.~Berkovich,
+A non-Archimedean interpretation of the weight zero subspaces of limit mixed Hodge structures,
+in \emph{Algebra, Arithmetic, and Geometry}, Vol.~I,
+Progress in Mathematics \textbf{269}, Birkh\"auser, 2009, 49--67,
+\href{https://doi.org/10.1007/978-0-8176-4745-2_2}{doi:10.1007/978-0-8176-4745-2\_2};
+\href{https://math.nyu.edu/~tschinke/.manin/final/berkovich/berkovich.pdf}{Theorem~4.1, proof, Step~3}.
+\bibitem{sv} A.~J.~Stewart and V.~Vologodsky,
+Motivic integral of K3 surfaces over a non-archimedean field,
+\emph{Adv. Math.} \textbf{228} (2011), 2688--2730,
+\href{https://doi.org/10.1016/j.aim.2011.07.015}{doi:10.1016/j.aim.2011.07.015};
+\href{https://arxiv.org/abs/1101.0874v4}{arXiv:1101.0874v4} (erratum included),
+\S2.2, (2.13), and Remark~4.3.
+\bibitem{dkm-critical} A.~M.~Duval, C.~J.~Klivans and J.~L.~Martin,
+Critical groups of simplicial complexes,
+\href{https://arxiv.org/abs/1101.3981v2}{arXiv:1101.3981v2}, Remark~4.7.
+\bibitem{dkm-flow} A.~M.~Duval, C.~J.~Klivans and J.~L.~Martin,
+Cuts and flows of cell complexes,
+\emph{J. Algebraic Combin.} \textbf{41} (2015), 969--999,
+\href{https://doi.org/10.1007/s10801-014-0561-2}{doi:10.1007/s10801-014-0561-2};
+\href{https://www.dam.brown.edu/people/cklivans/cutflow.pdf}{author version (June 26, 2012)}, Theorems~7.6--7.7.
 \end{thebibliography}
 \end{document}

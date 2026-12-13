@@ -1,0 +1,245 @@
+% !TeX root = ../kaehler-einstein-degeneration.tex
+\section{深度射影の整数像と飽和性}\label{hd:hodge-integral}
+
+\Cref{hd:hodge-family} の曲面族を考え，$d\ge5$ を固定する．本節では特記しない限り
+特異コホモロジーの係数を $\ZZ$ とする．$L=H^2(X_t,\ZZ)$ とし，
+\[
+ W_0^{\ZZ}L=L\cap W_0H^2_{\lim}(\mathbf Q)\subset L\otimes\mathbf Q
+\]
+を整数の重み零格子と呼ぶ．Lefschetz 定理から $X_t$ は単連結で，$L$ は自由群である．
+部分群が\emph{飽和している}とは，その商が torsion-free であることをいう．
+
+\begin{theorem}[深度射影の整数重み零格子]\label{hd:hodge-integral-map}
+十分小さい $t\ne0$ に対して，実際の深度射影の引き戻し
+$A_t^*:H^2(K,\ZZ)\to L$ は単射で，像は飽和しており，
+\begin{equation}\label{hd:hodge-integral-image}
+ U:=\operatorname{im}A_t^*=W_0^{\ZZ}L\simeq\ZZ^{\binom{d-1}{3}}
+\end{equation}
+である．この部分格子上の交叉形式は零である．同じ結論は $\Theta_t$，
+および \Cref{hd:hodge-close} の条件を満たす連続射影 $f_t:X_t\to K$ にも成り立つ．
+\end{theorem}
+
+証明では，明示的な小解消の例外曲線と，整数係数の位相的完全列を用いる．
+有理重みスペクトル系列の整数係数での退化は仮定しない．
+
+\subsection{例外曲線と中心の整数コホモロジー}
+
+\Cref{hd:hodge-semistable} の半安定モデルを $f:\mathcal Y\to\Delta$，
+中心を $Y=\bigcup_iY_i$，二重曲線を $C_{ij}=Y_i\cap Y_j$ と書く．
+任意の $i<j$ に対して，$H_i\cap H_j\cap(F=0)$ の一点の小解消の
+例外曲線 $E_{ij}\subset Y_i$ を選ぶ．同命題のチャートから
+\begin{equation}\label{hd:hodge-integral-exceptional}
+ E_{ij}\simeq\PP^1,\qquad E_{ij}^2=-1\text{ in }Y_i,\qquad
+ E_{ij}\cdot C_{ik}=\delta_{jk}\quad(k\ne i)
+\end{equation}
+である．選んだ点は三重交点を避けるので，例外曲線は $C_{ij}$ の狭義変換と
+一度横断的に交わり，他の二重曲線を避ける．
+
+\begin{lemma}\label{hd:hodge-integral-central}
+標準写像 $\iota_\Sigma^{\ZZ}:H^2(\Sigma,\ZZ)\to H^2(Y,\ZZ)$ は単射である．
+その像を $C_\Sigma$ とすると，次は完全である．
+\begin{equation}\label{hd:hodge-integral-central-sequence}
+ 0\longrightarrow C_\Sigma\longrightarrow H^2(Y,\ZZ)
+ \xrightarrow{\mathrm{res}}\bigoplus_iH^2(Y_i,\ZZ)
+ \xrightarrow{\delta}\bigoplus_{i<j}H^2(C_{ij},\ZZ)\longrightarrow0.
+\end{equation}
+$H^2(Y,\ZZ)$ と $H^2(Y,\ZZ)/C_\Sigma$ は自由群であり，
+$H^1(Y,\ZZ)=H^3(Y,\ZZ)=0$ である．
+\end{lemma}
+
+\begin{proof}
+成分交叉の半単体的実現 $a:|Y_\bullet|\to Y$ はホモトピー同値である
+\cite[Examples~2.1--2.2]{abw}．その骨格濾過による整数 Mayer--Vietoris 系列は
+\[
+ E_1^{p,q}=\bigoplus_{|J|=p+1}H^q(Y_J,\ZZ)\Longrightarrow H^{p+q}(Y,\ZZ)
+\]
+である．全ての交叉の奇数コホモロジーが零であり，$p\le2$ なので，
+総次数二の $E_2^{2,0}=H^2(\Sigma,\ZZ)$ と $E_2^{0,2}=\ker\delta$ は
+高次微分で変わらない．前者からの写像は，\Cref{hd:hodge-carrier} の
+$r:|Y_\bullet|\to\Sigma$ を用いた $(a^*)^{-1}r^*$ である．
+よって \eqref{hd:hodge-integral-central-sequence} の左側三項が得られる．
+
+$\delta$ は成分からの制限の差である．$Y_i$ 上の例外因子類 $[E_{ij}]$ を
+他成分上では零とした元の像は，\eqref{hd:hodge-integral-exceptional} により，
+符号を除いて値域の $(i,j)$ 番目の標準基底である．従って $\delta$ は全射である．
+全ての成分のコホモロジーが自由なので $\ker\delta$ も自由であり，
+$H^2(\Sigma,\ZZ)$ も自由なので完全列の中央も自由となる．
+総次数一では $H^1(Y,\ZZ)=H^1(\Sigma,\ZZ)=0$ であり，
+総次数三で残り得る項 $E_2^{1,2}=\operatorname{coker}\delta$ も零である．
+\end{proof}
+
+\subsection{支持コホモロジーと整数不変サイクル}
+
+$\epsilon>0$ を十分小さく取り，$\mathcal M=f^{-1}(\{|t|<\epsilon\})$，
+$\mathcal M^*=\mathcal M\setminus Y$ と置く．半安定族の中心は $\mathcal M$ の
+強変形 retract である．この位相的形での Clemens の結果は
+\cite[Theorem~4.1 の証明，Step~3]{berkovich-weight} にも明記されている．
+従って制限 $H^k(\mathcal M,\ZZ)\to H^k(Y,\ZZ)$ は整数係数で同型である．
+以下この同型で両者を同定し，成分因子の類を
+\[
+ D_i=c_1\bigl(\mathcal O_{\mathcal M}(Y_i)\bigr)|_Y\in H^2(Y,\ZZ)
+\]
+と書く．$Y=\operatorname{div}(t)$ なので $\sum_iD_i=0$ である．
+
+\begin{lemma}\label{hd:hodge-integral-support}
+中心に台を持つコホモロジーについて
+\[
+ H_Y^2(\mathcal M,\ZZ)\simeq\ZZ^d,\qquad H_Y^3(\mathcal M,\ZZ)=0
+\]
+である．最初の群から $H^2(\mathcal M,\ZZ)\simeq H^2(Y,\ZZ)$ への写像は，
+第 $i$ 標準基底を $D_i$ に送る．
+\end{lemma}
+
+\begin{proof}
+有限個の閉支持 $Y_i$ に対する Mayer--Vietoris の複体から
+\begin{equation}\label{hd:hodge-integral-support-ss}
+ {}_YE_1^{-p,q}=\bigoplus_{|J|=p+1}H^q_{Y_J}(\mathcal M,\ZZ)
+ \Longrightarrow H_Y^{q-p}(\mathcal M,\ZZ),\qquad 0\le p\le2
+\end{equation}
+を得る．$Y_J$ は複素余次元 $p+1$ の滑らかな閉部分多様体なので，
+複素法線束の向きによる Thom 同型は
+\[
+ H^q_{Y_J}(\mathcal M,\ZZ)\simeq H^{q-2(p+1)}(Y_J,\ZZ)
+\]
+である．総次数二には $p=0,q=2$ の $\ZZ^d$ だけが寄与する．
+Thom 類の絶対コホモロジーへの像は各因子の Chern 類である．
+
+総次数三では $p=0,q=3$ は $H^1(Y_i,\ZZ)=0$ により消え，
+$p=1,q=4$ だけが残り得る．三重交叉の支持は実余次元六なので，
+\eqref{hd:hodge-integral-support-ss} の総次数四以上にしか現れない．従って
+\begin{equation}\label{hd:hodge-integral-gysin}
+ H_Y^3(\mathcal M,\ZZ)\simeq
+ \ker\left(\Gamma:\bigoplus_{i<j}\ZZ[C_{ij}]
+              \longrightarrow\bigoplus_iH^2(Y_i,\ZZ)\right),
+\end{equation}
+ただし $\Gamma$ は二つの成分への Gysin 写像の符号付き和である．
+各列の符号を選べば，$\Gamma([C_{ij}])$ は第 $i$ 成分に $[C_{ij}]$，
+第 $j$ 成分に $-[C_{ij}]$ を持つ．
+この写像には整数係数の左逆がある．実際，
+$\alpha=(\alpha_i)_i\in\bigoplus_iH^2(Y_i,\ZZ)$ に対し
+\[
+ P(\alpha)_{ij}=\langle\alpha_i,[E_{ij}]\rangle\quad(i<j)
+\]
+と置くと，\eqref{hd:hodge-integral-exceptional} から $P\Gamma=\id$ である．
+よって \eqref{hd:hodge-integral-gysin} の核は零となる．
+\end{proof}
+
+\begin{proposition}[この半安定モデルの整数不変サイクル]
+\label{hd:hodge-integral-specialization}
+$T$ を $L=H^2(X_t,\ZZ)$ 上のモノドロミーとすると，次は完全である．
+\begin{equation}\label{hd:hodge-integral-invariant-sequence}
+ 0\longrightarrow\ZZ\xrightarrow{a\mapsto(a,\ldots,a)}\ZZ^d
+ \xrightarrow{(a_i)\mapsto\sum_i a_iD_i}H^2(Y,\ZZ)
+ \xrightarrow{\operatorname{sp}_t}L^T\longrightarrow0.
+\end{equation}
+特に $\ker\operatorname{sp}_t$ は $D_2,\ldots,D_d$ を基底とする自由群である．
+\end{proposition}
+
+\begin{proof}
+\Cref{hd:hodge-integral-support} と組 $(\mathcal M,\mathcal M^*)$ の完全列から
+\[
+ \ZZ^d\longrightarrow H^2(Y,\ZZ)\longrightarrow H^2(\mathcal M^*,\ZZ)
+ \longrightarrow0
+\]
+を得る．$\mathcal M^*\to\Delta^*$ は滑らかな proper 束であり，
+$\mathcal M^*$ は一周のモノドロミーの写像トーラスとホモトピー同値である．
+その整数 Wang 列の該当部分は
+\[
+ H^1(X_t,\ZZ)\xrightarrow{T-1}H^1(X_t,\ZZ)
+ \longrightarrow H^2(\mathcal M^*,\ZZ)\longrightarrow H^2(X_t,\ZZ)
+ \xrightarrow{T-1}H^2(X_t,\ZZ).
+\]
+$H^1(X_t,\ZZ)=0$ により，$H^2(\mathcal M^*,\ZZ)\to H^2(X_t,\ZZ)$ は単射で，
+像は $L^T$ に等しい．全空間から近傍ファイバーへの制限は特殊化である．
+
+左側の核は例外曲線 $E_{1k}$ で評価して求める．$j,k\ge2$ に対して
+\begin{equation}\label{hd:hodge-integral-star}
+ \langle D_j,[E_{1k}]\rangle=\delta_{jk},\qquad
+ \langle D_1,[E_{1k}]\rangle=-1
+\end{equation}
+である．第一式は $Y_j$ が $E_{1k}$ に $j=k$ のときだけ一度横断的に交わること，
+第二式は $\sum_iD_i=0$ による．従って $\sum_i a_iD_i=0$ なら
+$a_k=a_1$ が全ての $k\ge2$ で成り立つ．逆に定数係数の和は零である．
+\end{proof}
+
+\begin{proof}[\Cref{hd:hodge-integral-map} の証明]
+写像の同定は整数係数でも保たれる．\Cref{hd:hodge-carrier} の二つの
+単体内ホモトピーは係数環によらず，中心側の写像は
+\Cref{hd:hodge-integral-central} の $\iota_\Sigma^{\ZZ}$ である．
+また $Y\hookrightarrow\mathcal M$ は整数コホモロジーの同型を誘導するので，
+全空間への $q$ の延長から
+\begin{equation}\label{hd:hodge-integral-map-identity}
+ (h\circ A_t)^*=\operatorname{sp}_t\circ\iota_\Sigma^{\ZZ}
+\end{equation}
+を得る．ここまでは有理係数の重み濾過を用いない．
+
+$H=H^2(Y,\ZZ)$，$D=\langle D_2,\ldots,D_d\rangle$ と置き，評価写像
+\[
+ e:H\longrightarrow\ZZ^{d-1},\qquad
+ e(\alpha)=\bigl(\langle\alpha,[E_{12}]\rangle,\ldots,
+                    \langle\alpha,[E_{1d}]\rangle\bigr)
+\]
+を考える．\eqref{hd:hodge-integral-star} により $e|_D$ は同型なので，
+$H=D\oplus\ker e$ である．$C_\Sigma$ は全成分への制限が零であり，
+$C_\Sigma\subset\ker e$ である．\Cref{hd:hodge-integral-central} から
+$H/C_\Sigma$ は自由であり，その部分群 $\ker e/C_\Sigma$ も自由である．従って
+\[
+ H/(D+C_\Sigma)\simeq\ker e/C_\Sigma
+\]
+は torsion-free となる．これは $C_\Sigma$ が $H/D\simeq L^T$ の
+飽和部分群へ単射で写ることを意味する．さらに $L^T=\ker(T-1)$ 自身が
+自由群 $L$ の飽和部分群なので，$\operatorname{sp}_t(C_\Sigma)$ は $L$ でも飽和する．
+
+\Cref{hd:hodge-map} を有理化へ適用すると，この飽和部分群の有理包は
+$W_0H^2_{\lim}(\mathbf Q)$ である．従ってそれは $W_0^{\ZZ}L$ と一致する．
+単射と階数は \eqref{hd:hodge-integral-map-identity} と
+$H^2(\Sigma,\ZZ)\simeq\ZZ^{\binom{d-1}{3}}$ から従う．
+また $H^4(K,\ZZ)=0$ なので，引き戻した二つの次数二の類の cup 積は零である．
+$\Theta_t$ と $f_t$ への移行は既存のホモトピーの整数コホモロジーへの作用を取ればよい．
+\end{proof}
+
+\begin{corollary}\label{hd:hodge-integral-modp}
+任意の素数 $p$ に対して $A_t^*:H^2(K,\mathbf F_p)\to H^2(X_t,\mathbf F_p)$
+も単射である．交叉形式による写像は同型
+\[
+ L/U^\perp\xrightarrow{\ \sim\ }\operatorname{Hom}(U,\ZZ)
+\]
+を与える．
+\end{corollary}
+
+\begin{proof}
+整数像の飽和性により $\mathbf F_p$ とのテンソル後も単射である．
+$H^3(K,\ZZ)=0$ と，単連結性および Poincaré 双対性による
+$H^3(X_t,\ZZ)=0$ から，これは表示した係数変更後の写像に一致する．
+第二の主張は，$L$ の整数交叉形式が unimodular であることと，
+飽和部分群上の任意の整数線形汎関数が $L$ へ延長することによる．
+\end{proof}
+
+\begin{corollary}[五次曲面の整数格子]\label{hd:hodge-integral-quintic}
+$d=5$ の場合，$A_t^*H^2(K,\ZZ)$ は $L\simeq\ZZ^{53}$ の階数四の
+飽和等方部分格子であり，$W_0^{\ZZ}L$ と一致する．また
+\[
+ H^2(Y,\ZZ)\simeq\ZZ^{49},\qquad L^T\simeq\ZZ^{45},\qquad
+ 0\longrightarrow\langle D_2,D_3,D_4,D_5\rangle
+ \longrightarrow H^2(Y,\ZZ)\xrightarrow{\operatorname{sp}_t}L^T\longrightarrow0
+\]
+である．
+\end{corollary}
+
+\begin{proof}
+中心成分の二次 Betti 数の和は
+$(1+20)+(1+15)+(1+10)+(1+5)+1=55$ である．
+\Cref{hd:hodge-integral-central} の全射 $\delta$ の値域は階数十，
+$C_\Sigma$ は階数四なので，$H^2(Y,\ZZ)$ の階数は $55-10+4=49$ である．
+\Cref{hd:hodge-integral-specialization} の核の階数は四であり，残りが従う．
+\end{proof}
+
+\begin{remark}\label{hd:hodge-integral-scope}
+本節の整数結論を支える追加の幾何は，各二重曲線に対して交叉数一の
+例外曲線を持つという \eqref{hd:hodge-integral-exceptional} である．
+この単位交叉数が支持 Gysin 写像と成分因子類の評価を整数係数で分裂させる．
+従って，同じ有理双対複体を持つ任意の半安定退化に本節の結論を
+無条件に移すことはできない．また，飽和格子 $W_0^{\ZZ}L$ の同定と，
+$(T-1)^2L$ がその中で持つ有限指数の計算は異なる問題である．
+本節の証明は後者や極限混合 Hodge 構造の拡大類を決定しない．
+\end{remark}
