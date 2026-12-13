@@ -1,12 +1,12 @@
 # 現行原稿の証明状態と監査範囲
 
-2026-12-13 / v1.25。研究資料v1.52、Part IV v1.17・Part V v1.10。
+2026-12-13 / v1.26。研究資料v1.53、Part IV v1.17・Part V v1.10。
 
 本書は現在有効な主張と、実際に確認した範囲をまとめる。原資料の回収元・版・hashは `source-manifest.json` と `migration.md`、組版・計算・表示の実行記録は `validation.json` が正本である。原稿に証明があること、今回その証明を読んだこと、計算・形式証明による確認を区別する。
 
 ## 公表準備稿の確認範囲（2026-12-13）
 
-A v0.9ではsource近傍の一様質量上界と成分のcompact exhaustionを加え、測度と定量誤差を読解した。B v0.15では角を保つ規格化Moser、source法線の反発、相対Morse–Smale・骨格frontier・境界商・錐の連続性を詳述した。下記の今回の読解と以前から保持する限定点検を区別する。各定理の上流入力を含む全文の形式検証・外部査読ではない。
+A v0.10では固定球体積と対数的正則場を読解し、任意の係数和を持つ場の評価へ統合した。B v0.16では局所円平均と全域エネルギーの依存を分離し、tame移送・共通管系の帰納・最終射影と全底での質量積分を読解した。下表は累積して保持する現在の内部点検範囲であり、各上流定理や外部文献の全証明を含む形式検証・外部査読ではない。
 
 | 対象 | 実際の点検 | 適用限界・別途の入力 |
 | --- | --- | --- |
@@ -14,15 +14,20 @@ A v0.9ではsource近傍の一様質量上界と成分のcompact exhaustionを�
 | Aのpureと二段階比較 | `hd:two-stage-comparison`・`hd:pure-sharp` を執筆担当と主担当が読解。全域volume ratio、残余compact K_εを先に固定するδ→0→ε→0、凹な実作用素への正則性適用、co-Gramのoperator normを確認。 | balanced領域や定量誤差へ自動的に延ばさない。 |
 | Aのmixed障壁と退出 | `hd:window-barrier`・`hd:gram`・`hd:exit` 全文を執筆担当・独立担当・主担当が読解。小行列式二場合、δ独立定数、ΔU=2|∇ξ|²−U、cut locusでの支持方向を照合。退出と固定窓接続はvolume/coarseから閉じ、pure-sharpはco-Gramの固定source境界だけに使う。 | 定量版のδ・深度に関する有効率の点検は別。 |
 | Bの正確な鉛筆座標 | `lg:coordinate-exactness` の二係数の共通単元、分母を払ったsource上の恒等式、三段の射影・単元の合成、法線引数だけを切る相対補間を、執筆担当・独立担当・主担当が読解。 | この局所補題だけでは全管系の帰納・共通形式定理全体を証明しない。 |
-| Bの座標微分と保護域 | `lg:system` の計量Gでの全微分ブロック、深度切断の微分、radial primitive、接続更新の交差項を限定点検。零軸と非均衡深度を含む。保護域を各法線縮小に安定なpolydisc束と明記。 | 全共通形式定理の帰納・全ての外部入力の包括確認は未了。 |
+| Bの共通形式と有限帰納 | `lg_system.tex` 全文を主担当と別担当が読解。正確な鉛筆座標に加え、未被覆K_Jのcompactness、比較不能管の分離、保護した積領域上のradial primitive、全微分ブロック、各変更の明示primitiveと角ノルム・零軸の滑らかさを確認。有限和からtame移送へ接続した。 | 元の複素構造へのtamenessを証明する入力・定数を明記した内部点検。形式証明・外部の独立検証ではない。 |
 | Bの固定残余商 | `lg:faces-model` の追加証明を執筆担当と主担当が読解。閉被覆、閾値帯から全不等式の保存、非Kähler接続での核流、停止時刻の一意性、最小値壁を含む順逆連続性、J⊂Iでの核流・停止方程式・全軌道の一致を確認。 | `lg:system` の全結論を入力とした指定定理の確認であり、相対Moser・Liouville充填の確認ではない。 |
 | Aの測度 | `hd_measure.tex` 全文を執筆担当と主担当が読解。全軸体積からの第二深度の尾・source質量上界、滑らかなX_t上のStokesとO(R/L)の成分重み、fixed a,δ→小さいtのexhaustion、Θ_tのW_p上下界を確認。 | `hd:volume`を入力とする。source質量上界を成分上のKE密度の全局所収束と同一視しない。 |
-| Aの定量距離と最適率 | `hd_quantitative.tex`・`hd_additive.tex` 全文を主担当と別担当が読解。finite-gapの物理深度、Calabiのλ・Λ・r_0損失、平均からの逆行列評価、mixedのδ・κ・σ、勾配補正と対数迂回の可積分誤差、packing下界・二帯の輸送下界を確認。 | 文献のCalabi/Schauder理論全体の再証明・形式検証ではない。局所場・球体積のBへの適用は別に追う。 |
+| Aの定量距離と最適率 | `hd_quantitative.tex`・`hd_additive.tex` 全文を主担当と別担当が読解。finite-gapの物理深度、Calabiのλ・Λ・r_0損失、平均からの逆行列評価、mixedのδ・κ・σ、勾配補正と対数迂回の可積分誤差、packing下界・二帯の輸送下界を確認。 | 文献のCalabi/Schauder理論全体の再証明・形式検証ではない。局所場・球体積とBへの適用は下の項目で別に点検。 |
 | Bの規格化 | `lg_normalize.tex` 全文を主担当と別担当が読解。円板面積と子午線周期、∂_s(σ/D_s)、source法線の上位への同型、角での積によるfirst jet延長、全ての面を保つMoser方程式を確認。 | `lg:system`・`lg:faces-model`の全結論は入力。これら全域構成を同時に証明した意味ではない。 |
-| Bの相対Liouville | `lg_weinstein.tex` 全文を主担当が読解。端の定数とM・εの順序、局所critical split、法線+1/2 Id、接性補正での凸結合の正性、切断誤差と相対Moserを確認。 | 共通管系・tame形式の大域入力の包括点検は未了。今回の全節読解は主担当によるもので、独立した全上流監査ではない。 |
-| Bの骨格と充填 | `lg_filling.tex` 全文を主担当と別担当が読解。接触流れ箱の全方向変分、source内からambientへの横断性、安定多様体の等方性、有限折れ軌道と逆流写像度のfrontier、飽和した面の閉商、退出時刻と錐、零測度例外集合を確認。 | `lg:relative-liouville`と共通管系の結論を入力とした点検。`lg:direct-mass`の全円板積分・全域移送までの総合点検とは区別する。 |
+| Bの相対Liouville | `lg_weinstein.tex` 全文を主担当が読解。端の定数とM・εの順序、局所critical split、法線+1/2 Id、接性補正での凸結合の正性、切断誤差と相対Moserを確認。 | 相対Liouville節の全読解は主担当によるもの。共通管系は別項目で確認し、全外部入力の独立監査と区別する。 |
+| Bの骨格と充填 | `lg_filling.tex` 全文を主担当と別担当が読解。接触流れ箱の全方向変分、source内からambientへの横断性、安定多様体の等方性、有限折れ軌道と逆流写像度のfrontier、飽和した面の閉商、退出時刻と錐、零測度例外集合を確認。 | `lg:relative-liouville`と共通管系の結論を入力とした点検。最終射影・全円板積分は下の項目で別に点検。 |
+| Aの局所場・固定球体積 | `hd_ball.tex`・`hd_tangent.tex` のうちball・cell-mass・primal-coarse・field-energyを主担当と別担当が追った。a=Σc_jの発散、複素係数の平方完成、滑らかなcutoff、全位相の箱、Bishop–Gromov比、崩壊体積の相殺を確認。 | BDS4.1のλ>0に合わせλ=1を使用。sharp primal以降の全強化を今回の読解で新たに検証した意味ではない。 |
+| Bの局所・全域移送 | `lg_energy.tex`・`lg_tubes.tex`・`lg_transport.tex` を主担当と別担当が読解。前後半の計量、任意区間と逆流、初期時間のB独立性、終端ごとの固定回転、全位相と有限深度帯による退出排除を確認。 | global-energyはconnector・heat・widthを使用。primal-coarse・ballを使う局所円平均との入力の違いを明記。 |
+| Bのtame移送 | `lg_simultaneous.tex` を主担当と別担当が読解。零切断の指定、capの下界、J不変な二次形式、可積分な速度、固定tでの全時間存在、P_t=F_t∘H_1^{-1}の向きを確認。 | 共通系による有界primitiveを別に確認。微分dH_1^{-1}の一様上界は仮定しない。 |
+| Bの直接射影・体積 | `lg_direct.tex` 全文を主担当と別担当が読解。閾値上の全表示とKの同定、位相トーラスへの次数と全葉のn次元層、全交叉の法線円板束、曲率込みの体積差分・包除、配置の対称性を使わない1/dとW_p上下界を確認。 | 共通管系・固定残余・規格化・充填の指定結論を入力とする。全上流を一度に形式検証した証明書ではない。 |
 
-上の実読範囲に新たな反例・結論の撤回を要する箇所は見いだしていない。弱収束と定量距離、規格化と相対充填について、本文の入力・量化・角での挙動を具体化した。主定理全体の正しさの証明書ではない。形式証明器・外部査読は未実施。
+
+上の実読範囲で新たな結論撤回の要因は見いだしていない。中心経路の局所場、全域移送、共通管系、最終積分について入力と量化を明示した。各主要ブロックを指定入力の下で内部読解した状態であり、外部依存まで含む独立した正しさの証明書ではない。形式証明器・外部査読は未実施。
 
 一次資料は、Ruan I math/0303112v2 Theorem 4.2（全域coarse比較）、Zhang 1505.04728v2 Theorem 2.4（simple toroidal・Q-factorial・選択基点）、Song–Sturm–Wang 2003.04709v1 Theorem 6.1（無拡大多基点）、Pille-Schneider 1911.03357v3 Theorem A（半安定還元のhybrid測度）を原文で再確認してAの序論へ反映した。BではMikhalkin math/0205011v3 Theorem 1（各最大cellの選ばれたLagrangian fiber）、Evans–Mauri 1905.09229v3 Definition 2.5・Lemmas 2.16,2.22（Liouville充填・曲率条件）、Fernández de Bobadilla–Pełka 2312.13248v4 Example 5.1・Theorem 6.14（部分射影とproperな全fiberのGH）を確認した。原典URLと書誌は各論文の文献表に置く。Odaka・Sunの指定定理、RuanのH-minimal論文・AAKの全原文を今回再点検したとは扱わない。新規性の網羅的確認は未了。
 
@@ -32,15 +37,15 @@ Tosatti–Wang–Weinkove–Yang, *C²α estimates for nonlinear elliptic equati
 
 Abbondandolo–Majer [arXiv:2003.07134](https://arxiv.org/pdf/2003.07134) §2 Proposition 2.1(ii)–(iv)（印刷頁13–14）と§3 (MS-1)（閉多様体）、Weber [公開刊行版](https://arxiv.org/pdf/math/0411465) §3.3 Theorem 3.9の証明Step 2（pp.141–142）、Evans–Mauri [刊行版](https://ahl.centre-mersenne.org/item/10.5802/ahl.80.pdf) Lemma 2.16（pp.543–544）を再照合した。Abbondandolo–Majerの局所graph transformとWeberの正逆の傾斜補題は背景であり、閉多様体の全結論を角付き領域へ直接適用しない。Evans–MauriのLiouville錐充填を先行構成として明示し、本稿はsource・全交叉面との相対整合とactual距離を個別に扱う。原典全証明の独立監査やPalis–de Melo書籍原典の照合はしていない。Weberの刊行書誌を文献表に補った。
 
-次はAの `hd:primal-coarse`・`hd:ball` とBの `lg:global-energy`・`lg:tame`・`lg:system` の全域入力、続いて `lg:direct`・`lg:direct-mass` の最終組立てを重点にする。組版、参照検査、表示、有限計算の実行範囲は `validation.json` に記す。過去の成功記録を今回の成功としない。
+次は中心証明を主線とする本文配置、読者用の依存表、先行研究との最終比較を進める。具体的な外部入力・未確認の引用・反例の可能性を対象にし、既読の中心ブロック全体を再び未確認とは記さない。組版、参照検査、表示、有限計算の実行範囲は `validation.json` に記す。
 
-## 同時実現稿B v0.15：保持する限定点検
+## 同時実現稿B v0.16：保持する限定点検
 
 [証明案](../papers/ke-lagrangian-realization.tex) の局所 Thom 類と留数、正則値の選択、重み付き移送、pure の周期と原始形式、mixed の軸・moment・局所還元を内部点検。全域同時実現の証明案は内部検証中。曲面稿 df3fcaa の `ke:circle-exact-transport`、`ke:relative-fiber-preserving` と比較。Ruan math/0309177v2 §3・定理4.2、Fernández de Bobadilla–Pełka 2312.13248v4 例5.1・定理6.14、Abouzaid–Auroux–Katzarkov 1205.0053v4 §4、Evans–Mauri 1905.09229v3 定義2.5・補題2.16, 2.22 で適用領域と形式を確認。新規性の網羅調査・外部査読は未了。
 
 第8節では端の単元の巻き数、深度比と被覆微分、座標と平均順序の切断補正、移動中の moment、全葉切断、固定近傍の逆被覆を内部点検。第9節の零軸での割算と第10節の Mayer–Vietoris による階数条件は証明案。包含グラフ28例は有限検算。第5節の接続補題だけで合併径 O(1) に届くこと、混合点の生成場上界に必要な熱平均と固定半径球の依存関係を照合した。
 
-第11–13節で距離稿の発散零の仮定、発散1での部分積分、無限遠の枠変換、軸での水平形式、moment を固定した共形性、境界の横断を点検。模型の一変数係数は対数変数での二分法と差分120例で照合した。有限検算に用いる q は係数式を試す数値であり、実際の共通領域の定数を決定するものではない。これらの局所評価だけでは内部と境界の束の存在は従わない。
+第11–13節で距離稿の一般発散を含む場の評価、発散1の特殊化、無限遠の枠変換、軸での水平形式、moment を固定した共形性、境界の横断を点検。模型の一変数係数は対数変数での二分法と差分120例で照合した。有限検算に用いる q は係数式を試す数値であり、実際の共通領域の定数を決定するものではない。これらの局所評価だけでは内部と境界の束の存在は従わない。
 
 第14–15節で半径方向の面積座標と同点での延長、Hamilton 変形のジェット条件、非自由軌道と端の周期を点検。半径微分80例を検算。曲面稿 df3fcaa の relative_compactification.tex の snc:main、comp:finite、snc:time と ke_component_core_geometry.tex の ke:compact-relative-morse-smale で適用条件と端の扱いを照合。引用先全証明の独立監査は未了。AAK 1205.0053v4 の補題4.1と台の外の比較を扱う命題4.5を区別した。距離稿 hd:primal-coarse で発散項の符号、切断、BDS 定理4.1の球体積因子を点検し、lg:log-gradient と lg:residues の段階選択に照合した。
 
@@ -62,7 +67,7 @@ Abbondandolo–Majer [arXiv:2003.07134](https://arxiv.org/pdf/2003.07134) §2 Pr
 
 距離稿 v0.5 第2–5節では混合小行列式、熱平均、拡大被覆と正則性、密度の二段極限、余接の任意線形結合、退出・接続の量化を再点検。cap の切替域では補助形式の係数が L の逆数の次数となり得るため、actual の逆二乗評価への直接の微分転用を避ける。balanced 深度に `hd:pure-top` の o(L) 仮定を適用せず、同時実現稿では粗い比較から始める。
 
-## 距離稿A v0.9：保持する限定点検
+## 距離稿A v0.10：保持する限定点検
 
 [独立稿](../papers/kaehler-einstein-degeneration.tex) の全域距離・確率体積・直径は原稿内の無条件証明案。混合点の小行列式、熱平均、純交叉の拡大と二段階最大値原理、混合管の境界と障壁、線分の接続、第二深度の尾と成分重み、直径の偶奇と等号点対を内部点検した。純交叉行列式の係数、座標枠の誤差、実 Hessian の楕円定数の記述を補った。形式証明・外部査読は未了。
 
@@ -72,7 +77,7 @@ Abbondandolo–Majer [arXiv:2003.07134](https://arxiv.org/pdf/2003.07134) §2 Pr
 
 第13–14節は主定理から独立に仮定を広げた証明案。交叉成分の制限と退出時の保存、正規化した対数座標の重なり、残余のある立方体の持上げ、管状射影による重み、補助座標の逆枝と共通周期、物理深度による障壁を内部点検した。横断的な鉛筆に限定する。Fermat 型の例では交叉成分を忘れた空間が異なることを Hausdorff 測度で検出する。この一般性での既存結果との網羅的比較は未了。
 
-- [Berger–Dall’Ara–Son](https://arxiv.org/pdf/1804.07540v2#page=13) PDF p.13、Theorem 4.1、(4.1)–(4.2) と符号規約を確認。半径 2ρ の球上で K=−1, q=1, λ=0, δ=1/4 として、半径 ρ の球の体積で正規化した平均を使う。Li–Schoen 1984 原著の本文は未確認。
+- [Berger–Dall’Ara–Son](https://arxiv.org/pdf/1804.07540v2#page=13) PDF p.13、Theorem 4.1、(4.1)–(4.2) と符号規約を確認。半径 2ρ の球上で K=−1, q=1, λ=1, δ=1/4 として、半径 ρ の球の体積で正規化した平均を使う。原典はλ>0を仮定し、Δ_gU≥0≥−Uから適用できる。Proposition 4.2のKähler時のΔ_g=2Δ_ωも照合。Li–Schoen 1984 原著の本文は未確認。
 - [Tosatti–Wang–Weinkove–Yang](https://arxiv.org/pdf/1402.0554v2) PDF pp.15–18、Definition 3.2 と Theorem 3.4。全実対称行列への凹拡張で半正定値増分を作用素ノルムの 1/(4Λ) 倍と n/(2λ) 倍で挟み、右辺 u の Hölder 評価を Poisson 評価から先に得る。
 - [Zhang](https://arxiv.org/pdf/1505.04728v2) Theorem 2.4, pp.7–9 の基点・単体内部・全空間の仮定と、[Song–Sturm–Wang](https://arxiv.org/pdf/2003.04709v1) Theorem 6.1, pp.23–24 の尺度を確認。[Sun](https://arxiv.org/pdf/2609.03845v1) Theorems 1.1–1.2 は Bergman 像を扱う。
 - [Odaka](https://arxiv.org/pdf/1705.05545v1) pp.30–31、Proposition 3.10, Lemma 3.12, Corollary 3.13 は直径1の曲線。[Pille-Schneider](https://arxiv.org/pdf/1911.03357v3) Theorem A は hybrid 空間上の体積の極限。二重対数深度での質量評価は別に示した。

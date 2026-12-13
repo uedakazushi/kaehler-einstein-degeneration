@@ -11,6 +11,7 @@ $J_1(w)=\sum_i w_i-1$ とする．
  \nu_t(B_{g_t}(p,\rho))\asymp_\rho
  \exp(-J_R(\Lambda_t p))\asymp V(p)=\frac{L}{\prod_i\alpha_i(p)} .
 \]
+定数は固定した族と $b_0,\rho$ にのみ依存し，$\arg t$ と各点の位相にも一様である．
 \end{theorem}
 \begin{proof}
 最後の比較は \cref{hd:width} による．まず任意の固定 $M>0$ に対し，
@@ -20,6 +21,7 @@ $v\in K_R$ について
  \le C_M\exp(-J_R(v))
 \end{equation}
 を示す．\Cref{hd:second} と同じ固定座標域で最大深度 $s_k$ を消去する．
+この変数変換では体積零の座標軸を除いてよい．
 集合が空でなければ $v_k=R+O_M(1)$，局所因子の外では $v_i=O_M(1)$ である．
 残る独立な各因子で $s_i\ge c_M e^{v_i}$ なので，
 $Q=-\log|z|^2$（pure では $Q=0$）として
@@ -38,15 +40,27 @@ $v=\Lambda_t p$ としたこの集合に入る．
  u_i=\exp\big(b_0+(1-2b_0/R)v_i\big),\qquad u_i\le s_i\le 2u_i
        \quad (i\in J\setminus\{k\})
 \]
-とする．$b_0$ は十分大きく取ってあり，任意の位相で $s_k\ge L/2$ が成立する．
+とする．$u_i\le Le^{-b_0}$ であり，$2ne^{-b_0}\le1/2$ となるように
+$b_0$ を固定すれば $s_k=L-\sum_{i\ne k}s_i\ge L/2$ である．
+独立変数の位相は全て自由に取り，従属変数を
+$x_k=t/\prod_{i\ne k}x_i$ で定めるので，この構成は $\arg t$ にも依らない．
 この箱で $\Lambda_t$ と $v$ の座標差は有界である．従って
-\cref{hd:connector} により箱は $p$ の一様な固定半径 $T$ の球内にある．
+\cref{hd:window-connector} により箱は $p$ の一様な固定半径 $T$ の球内にある．
 \Cref{hd:volume} の下界を \eqref{hd:res} の枠で積分すると箱の質量は
 \[
  c\prod_{i\in J\setminus\{k\}}u_i^{-1}\ge c'\exp(-J_R(v))
 \]
-以上である．$\rho<T$ なら $\Ric(g_t)=-g_t$ と Bishop--Gromov 比較により
-半径 $\rho$ の球の質量は半径 $T$ の球の質量の固定正定数倍以上である．
+以上である．$\rho<T$ なら $\Ric(g_t)=-g_t$ と実次元 $2n$ の
+Bishop--Gromov 比較により
+\[
+ \nu_t(B_{g_t}(p,\rho))\ge
+ \frac{V_{2n,-1/(2n-1)}(\rho)}{V_{2n,-1/(2n-1)}(T)}
+ \nu_t(B_{g_t}(p,T)),
+\]
+ここで $V_{d,k}(r)$ は定曲率 $k$ の $d$ 次元単連結空間の半径 $r$ の
+球の体積である．$\rho\ge T$ では包含関係を使う．体積の確率規格化は
+比較式で相殺され，非崩壊の仮定は使わない．この証明が用いる接続は
+固定幅の \cref{hd:window-connector} だけであり，後の接方向評価には依存しない．
 \end{proof}
 
 \begin{corollary}\label{hd:ldp}

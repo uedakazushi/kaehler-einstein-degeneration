@@ -97,6 +97,43 @@ $C_J$ の外では全ての $q_J$ で $T_J$ が自由だから，
 \end{proof}
 
 \subsection{同じ射影で成分ごとの質量を直接求める}
+
+\begin{lemma}[全交叉上の法線円板束]\label{lg:full-normal-disks}
+\Cref{lg:faces-model} の共通閾値 $\epsilon$ は，次も満たすように取れる．
+空でない $J$ と $E\subset J^c$ に対し，$I=J\sqcup E$，$|I|\le N$ とする．
+十分小さい $T>0$ について
+\[
+ U_{J,E}=\{b\in D_J:m_T(V_e(b))<\epsilon\ (e\in E)\}
+\]
+は，$D_I$ 全体上の複素法線直線束の直和における多重円板束である．
+各円作用の周期は一で，半径方向の座標は $s_e=m_T(V_e)\in[0,\epsilon)$ である．
+この表示は全ての包含鎖と個々の法線縮小に整合する．
+\end{lemma}
+\begin{proof}
+$D_I$ に沿っては，\cref{lg:system} の管を $S\supset I$ のものに限れる．
+その管の $D_J$ への制限で $u_E^S$ を零にし，
+$(u_{S\setminus I}^S,b_S)$ を保つ．重なり $S\supset K\supset I$ の変換は
+$u_e^K=c_e^{KS}(b_K)u_e^S$ であり，$b_K$ は $u_K^S$ に依存しない．
+従って $u_E$ の零代入，個別の円作用および半径の縮小は貼り合う．
+法線微分で各 $u_e$ を法線ベクトルと同定すれば，遷移はその直線束の遷移である．
+零切断での微分の可逆性と $D_I$ のコンパクト性から，
+一様に小さい多重円板束を $D_J$ の近傍へ微分同相に写せる．
+また $V_e$ は各ベクトルの二乗ノルムとなる．
+
+小さい $V_e$ の共通部分は $D_I$ に近づくので，
+$\{V_e<\lambda\ (e\in E)\}$ の全体がこの像に入る $\lambda>0$ を選べる．
+有限個の $(J,E)$ で共通の $\lambda$ を取り，
+$v_\epsilon=\exp(A-4\pi/\epsilon)<\lambda$ となる $\epsilon$ を選ぶ．
+最後に $2\sqrt T<v_\epsilon$ とすれば，\eqref{lg:splice} と単調性により
+\[
+ m_T(V_e)<\epsilon
+ \quad\Longleftrightarrow\quad m_0(V_e)<\epsilon
+ \quad\Longleftrightarrow\quad V_e<v_\epsilon .
+\]
+これで束の像は正確に $U_{J,E}$ となる．
+接続はこれらの座標では角成分と底からの一形式の和であり，
+$V_e$ と同様に重なりで一致する．束の自明性は必要ない．
+\end{proof}
 \begin{proposition}\label{lg:direct-mass}
 \Cref{lg:direct} の $\pi_t$ に対し，
 $K^{(j)}=\{w\in K:w_j=1,\ w_l<1\ (l\ne j)\}$ とすると
@@ -116,7 +153,7 @@ $\sigma_{J,q}$ の式を一つの十分小さい $T>0$ で $D_J$ 全体に用い
 $E\subset J^c$，$l=|E|\le a$ とし，全ての $e\in E$ で
 $m_T(V_e)<\epsilon$ とした部分の体積を求める．
 この不等式は $m_0(V_e)<\epsilon$ と同値である．
-\Cref{lg:faces-model} の多重円板束の表示は $D_{J\cup E}$ 全体で使える．
+\Cref{lg:full-normal-disks} により，この集合は $D_{J\cup E}$ 全体上の多重円板束である．
 その上の形式は，$s_e=m_T(V_e)$ とすると
 \[
  \left.\left(\Omega_T+\sum_{j\in J}q_j F_j+
@@ -125,6 +162,8 @@ $m_T(V_e)<\epsilon$ とした部分の体積を求める．
 \]
 となる．最初の括弧は底での式であり，$s_e$ を係数として引き戻す．
 これは上位座標で他の全法線を残余に含めた \cref{lg:system} の式である．
+曲率は $[F_i]=-H$ であり，非自明な円束の効果もこの項に含まれる．
+特に固定 $s_E$ での底の類は $(c-\sum_Es_e)H$ となる．
 円の周期が一なので，角と半径の積分により体積は
 \[
  \int_{[0,\epsilon]^E}
@@ -152,7 +191,9 @@ $j$ を逆回転するものを取れる．
 moment の微分と固定 moment での還元体積の積を得る．
 角積分は一であり，還元の同定には \cref{lg:faces-model} を使った．
 $|J|=1$ では積分変数はない．境界と同点は零測度なので，
+密度は $J$ の大きさと $\sum_Jq_j$ だけに依存する．
 各 $j$ に対し $J\ni j$ の全ての寄与を足すと，これは $j$ によらない．
+ここで配置や補助形式の置換対称性は使っていない．
 $P_t$ は体積を保ち，$q_j=0$ は \eqref{lg:direct-coordinates} の
 $w_j=1$ と同値なので最初の等式を得る．
 

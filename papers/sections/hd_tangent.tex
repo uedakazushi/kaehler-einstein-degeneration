@@ -14,33 +14,40 @@ $\partial_{x_j}$ はこの座標での微分なので，周囲の空間で見る
 $z$ 方向の成分を含み得る．
 
 \begin{lemma}\label{hd:primal-coarse}
-$c_j,\ d_l$ は複素定数で $\sum_{j=1}^r c_j=0$ とする．
+$c_j,\ d_l$ は任意の複素定数とし，$a=\sum_{j=1}^r c_j$ と置く．
 \[
  Z=\sum_{j=1}^r c_j x_j\partial_{x_j}+\sum_{l=1}^{n-r}d_l\partial_{y_l}
 \]
 について，内側の任意の点 $p$ で
 \[
  |Z|_{\omega_t}^2(p)\le
- C\left(\sum_{j=1}^r\frac{|c_j|^2}{\alpha_j(p)^2}+\sum_l|d_l|^2\right).
+ C\left(\sum_{j=1}^r\frac{|c_j|^2}{\alpha_j(p)^2}
+          +|a|^2+\sum_l|d_l|^2\right).
 \]
-$x_j=0$ の点も含む．
+特に $\sum_jc_j=0$ なら $|a|^2$ の項を除ける．
+$x_j=0$ の点も含み，定数は固定した座標域について点・係数・
+十分小さい複素数 $t\ne0$ に一様である．
 \end{lemma}
 \begin{proof}
-右辺の括弧内を $1$ に規格化する．$Zz=0$ であり，
-$x,y$ に関する Euclid 発散は零である．
+右辺の括弧内を $1$ に規格化する．$Zz=az$ であり，
+$x,y$ に関する Euclid 発散は定数 $a$ である．
 $u=\log\det G$ とすると $\ddc u=\omega_t$ なので，
-$\operatorname{div}_{\nu_t} Z=Zu$，
-$\overline Z(Zu)=|Z|_{\omega_t}^2$ である．
+$\operatorname{div}_{\nu_t} Z=Zu+a$，
+$\overline Z(Zu+a)=|Z|_{\omega_t}^2$ である．
+ここで $\nu_t$ の座標密度は $\det G$ の定数倍であり，$Z$ の係数が
+正則で $a$ が定数であることを使った．
 任意の実数値コンパクト台 cutoff $\chi$ について，部分積分して実部を取ると
 \begin{equation}\label{hd:field-energy}
  \begin{aligned}
  \int\chi^2|Z|_{\omega_t}^2\,d\nu_t
-  &= -\int\left(\chi^2|Zu|^2+
-        2\chi\Re\big((\overline Z\chi)Zu\big)\right)d\nu_t\\
+  &= -\int\left(\chi^2|Zu+a|^2+
+        2\chi\Re\big((\overline Z\chi)(Zu+a)\big)\right)d\nu_t\\
   &\le \int |Z\chi|^2\,d\nu_t .
  \end{aligned}
 \end{equation}
 この式では $u$ そのものの大きさも微分の先行上界も使っていない．
+各 $t\ne0$ の滑らかな $x,y$ 座標域でコンパクト台を取るので，
+座標軸を除去する必要も境界項もない．
 
 小さい固定 $\rho>0$ で $B_{g_t}(p,2\rho)$ が中間の座標域に入るようにする．
 これは \cref{hd:volume} の射影計量下界による．
@@ -56,13 +63,14 @@ $\overline Z(Zu)=|Z|_{\omega_t}^2$ である．
 台上で $A_j\asymp \alpha_j(p)$ である．
 $|ZA_j|\le|c_j|\le\alpha_j(p)$ と $A_j|x_j|\le C$ より
 $|Z\chi_j|$ と周囲の cutoff の $Z$ 微分はともに有界である．
-後者には $Zz=0$ を使う．
+後者では $|a|\le1$ と $Zz=az$ および $|d_l|\le1$ を使う．
+$A_j$ とこの cutoff は座標軸上でも滑らかである．
 
 非負関数 $U=|Z|_{\omega_t}^2$ は Bochner 公式により
 $\Delta_{\omega_t} U=|\nabla Z|_{\omega_t}^2+U\ge0$ を満たす．
 完備多様体上の局所平均値不等式
 \cite[Theorem 4.1, (4.1)--(4.2)]{bds} を
-$K=-1$，$q=1$，$\lambda=0$，$\delta=1/4$，半径 $\rho$ で用い，
+$K=-1$，$q=1$，$\lambda=1$，$\delta=1/4$，半径 $\rho$ で用い，
 \eqref{hd:field-energy} を適用すると
 \[
  U(p)\le
@@ -70,11 +78,22 @@ $K=-1$，$q=1$，$\lambda=0$，$\delta=1/4$，半径 $\rho$ で用い，
       \int_{B_{g_t}(p,\rho)} U\,d\nu_t
  \le C'\frac{\nu_t(\supp\chi)}{\nu_t(B_{g_t}(p,\rho))}.
 \]
+同文献の実 Laplacian は $\Delta_{g_t}=2\Delta_{\omega_t}$ であり，
+$\Delta_{g_t}U\ge0\ge-U$ なので上記の $\lambda$ で適用できる．
+平均値不等式の積分域と分母の球はともに半径 $\rho$ である．
+Riemann 体積から $\nu_t$ への定数倍による規格化はこの比で相殺される．
 $\supp\chi$ では $\Lambda_t$ の全座標が中心値と有界な差しか持たない．
 局所因子には \cref{hd:width} を，それ以外には台が固定外側座標域の
 相対コンパクト部分に入ることを使う．従って \cref{hd:cell-mass,hd:ball}
 から最後の比は一様有界である．非崩壊仮定は不要である．
 \end{proof}
+
+この評価は各点で係数を固定して適用できるので，滑らかな係数を持つ
+同じ形の場にも点ごとの長さの評価として使える．特に
+$E_i=x_i\partial_{x_i}$ は $|E_i|_{\omega_t}\le C$ を満たし，
+$E_i-E_j$ は
+$|E_i-E_j|_{\omega_t}\le C(\alpha_i^{-1}+\alpha_j^{-1})$ を満たす．
+前者では $|a|^2$ の項が残り，後者では零和条件によりこの項が消える．
 
 \subsection{係数の決定}
 

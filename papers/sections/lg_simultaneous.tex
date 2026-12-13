@@ -105,7 +105,11 @@ actual 形式へ移す全域微分同相で，\eqref{lg:sim-transfer} と同じ
 変位評価と $\Lambda_t$ の変化の上界を満たすものがある．
 \end{lemma}
 \begin{proof}
-凸結合 $\omega^u$ も tame で非退化である．
+ここで $|v|_1^2$ は対称化した双線形形式
+$\frac12(\omega^1(v,\mathcal J w)+\omega^1(w,\mathcal J v))$ の二次形式であり，
+正定値かつ $|\mathcal J v|_1=|v|_1$ である．
+$\omega^1$ 自身の $(1,1)$ 性は使わない．
+凸結合 $\omega^u=(1-u)\omega^0+u\omega^1$ も tame で非退化である．
 $\iota_{X_u}\omega^u=-\beta$ に対して
 \[
  (1-u)|X_u|_0^2+u|X_u|_1^2
@@ -114,9 +118,18 @@ $\iota_{X_u}\omega^u=-\beta$ に対して
 \]
 最後は $Cz-uz^2\le C^2/(4u)$ による．従って順逆とも
 $\omega^0$ の計量による軌跡長は $\pi C/2$ 以下である．
+固定した各 $t\ne0$ では，コンパクトな $X_t$ 上の $\omega^u$ は
+$0\le u\le1$ で滑らかかつ非退化なので，Moser 流 $H_u$ は全区間に存在する．
+表示した速度上界の端での発散は一様評価のもので，
+$\int_0^1du/\sqrt{u(1-u)}=\pi$ は $t$ に依存しない．
+$H_1^*\omega^1=\omega^0$ だから，必要な移送は
+$P_t=F_t\circ H_1^{-1}$ である．逆向きの軌跡は同じ曲線を逆に辿るため，
+その長さ評価にも流の微分の上界は要らない．
 \Cref{lg:sim} の深度微分の上界から $\Lambda_t$ の変化が抑えられ，
 \cite[\texttt{hd:connector}]{hd} から actual 変位が抑えられる．
-逆流に $F_t$ を後合成すればよい．
+この議論は，\cref{lg:cap-transfer} の最初の cap を $\omega^0$ とする場合にも使える．
+必要なのは同じ深度微分の上界と actual への移送であり，
+互いに素な積模型を指定したこと自体は用いない．
 \end{proof}
 
 例えば周囲の固定形式の完全な変更を制限する場合，

@@ -140,9 +140,10 @@ $X_t$ 全体の計量 $d_{g_t}$ によって測る．
 \begin{remark}[主定理案の検証状態]\label{lg:publication-status}
 \Cref{lg:publication-main} とその参照先には証明案を記したが，
 全証明鎖の独立検証，外部査読および先行研究との網羅的比較は未了である．
-特に，全交叉の共通形式と距離変位，面上で整合する相対原始形式，
-source を保つ Liouville 場の構成，Morse--Smale 摂動と有限層の閉包条件は，
-公表までに重点的に検証する箇所である．
+全交叉の共通形式と距離変位，面上で整合する相対原始形式，
+source を保つ Liouville 場，有限層の閉包条件，および最終の写像と体積積分は，
+指定した上流入力の下で内部点検を行った．
+これは全ての外部入力を含む独立した検証や外部査読を意味しない．
 この注意は未知の仮定を追加して定理を成立させるためのものではなく，
 記載された証明とその検証済み範囲を区別するためのものである．
 \end{remark}
@@ -205,19 +206,25 @@ source 上の臨界点では二つの実法線方向が不安定となるため�
 局所の逆流・写像度で示し，角での退出時刻は各面への到達時刻の最小値として扱う．
 \item \Cref{lg:direct-section} で全ての残余錐を座標表示し，商を $K$ と同定する．
 法線 moment の対数から \eqref{lg:publication-depth} を得る．
-切断した残余体積を積分して，各 $K^{(j)}$ の有限 $t$ の質量を計算する．
+全交叉上の法線円板束（\cref{lg:full-normal-disks}）で切断した残余体積を積分し，
+配置の置換対称性を仮定せずに各 $K^{(j)}$ の有限 $t$ の質量を計算する．
 \end{enumerate}
 
-この経路で使う距離稿の入力は，固定切断の距離比較
-\cite[\texttt{hd:main}, \texttt{hd:connector}]{hd}，
-全域体積評価 \cite[\texttt{hd:volume}]{hd}，および必要な局所場の評価である．
-混合点を含む \cref{lg:tube-flow} は
-\cite[\texttt{hd:primal-coarse}]{hd} を使い，その平均値評価は
-固定半径の球の体積 \cite[\texttt{hd:ball}]{hd} に依存する．
-定性的な距離主定理だけが存在すれば全てのシンプレクティック構成が従う，
-という依存関係ではない．これらの解析入力は距離稿で検証する．
+この経路の解析入力は二つに分かれる．全域エネルギー移送
+\cref{lg:global-energy} は，初期形式での深度微分の上界と
+\cite[\texttt{hd:connector}, \texttt{hd:heat}, \texttt{hd:width}]{hd} を使う．
+前半の時間には初期計量での長さ，後半には actual 計量での長さを抑えるため，
+二つの計量の全域二側比較を仮定しない．
+一方，局所の円平均移送 \cref{lg:tube-flow} は
+\cite[\texttt{hd:primal-coarse}]{hd} の零和の場を使い，
+その平均値評価は固定半径球の体積 \cite[\texttt{hd:ball}]{hd} に依存する．
+同じ場の補題の一般係数の場合から \cref{lg:log-gradient} の軸を含む
+座標方向の長さ評価も得る．
+全域体積評価 \cite[\texttt{hd:volume}]{hd} は cap と還元ポテンシャルの比較に用いる．
+従って定性的な距離主定理だけを本稿の唯一の解析入力とするわけではない．
+これらの入力は距離稿で証明する．
 確率測度の収束には距離稿の測度定理も利用できるが，
-\cref{lg:direct-mass} は構成した射影に対して直接計算する別の経路を与える．
+\cref{lg:direct-mass} は構成した射影に対する直接の積分による証明である．
 
 \subsection{先行研究との比較}
 

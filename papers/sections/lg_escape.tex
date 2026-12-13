@@ -29,23 +29,14 @@ $D_{ij}$ の長さは pure では \cite[\texttt{hd:pure}]{hd}，mixed では
 \cite[\texttt{hd:primal-coarse}]{hd} により $C/m_{ij}$ 以下である．
 残余方向も同じ補題で長さが有界である．
 
-mixed の $Z=E_i$ については，$\sum c_i=0$ という後者の補題の仮定を
-外す代わりに発散項を残す．$Zz=z$，局所の正則体積枠に関する発散は $1$，
-従って体積測度に関する発散は $ZU_0+1$ である．
-$\bar Z(ZU_0+1)=|Z|_{\omega_t}^2$ を実関数 $\chi^2$ に対して積分すれば
+mixed の $E_i$ には，同じ \cite[\texttt{hd:primal-coarse}]{hd} の
+一般係数の場合を使う．$c_i=1$，他の係数を零とすると，
+$a=\sum_jc_j=1$ なので
 \[
- \int\chi^2|Z|_{\omega_t}^2\,d\nu_t
- =-\int\{\chi^2|ZU_0+1|^2+
-       2\chi\Re((\bar Z\chi)(ZU_0+1))\}\,d\nu_t
- \le\int|Z\chi|^2\,d\nu_t .
+ |E_i|_{\omega_t}^2\le C(\alpha_i^{-2}+1)\le C'.
 \]
-\cite[\texttt{hd:field-energy} の直後]{hd} と同じく，
-固定座標域の切断に各 $\log(A_0-\log(|u_j|^2+|t|))$ の
-中心値の周りの固定幅切断を掛ける．$Zz=z$ は有界で，
-各 $A_0-\log(|u_j|^2+|t|)$ の $Z$ 微分も有界なので $|Z\chi|\le C$．
-\cite[\texttt{hd:heat}]{hd} により中心の小さい固定半径球で $\chi=1$ とでき，
-台と球の体積比は \cite[\texttt{hd:cell-mass}, \texttt{hd:ball}]{hd} から有界である．
-$|Z|^2$ の劣調和性と同じ平均値不等式から長さの上界を得る．
+同補題では $E_i z=z$ に対応する発散項を
+\cite[\texttt{hd:field-energy}]{hd} に含めており，この評価は零軸でも成立する．
 
 最後に $D_{ij}$ の複素時間 $v$ の流は $u_i,u_j$ を $e^v,e^{-v}$ 倍する．
 $|v|<c m_{ij}$ なら少し広い座標域に留まり，各 $\min(b_l,L)$ は

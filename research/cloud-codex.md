@@ -1,18 +1,18 @@
 # 二本の公表用原稿：実行と再開
 
-2026-12-13 / v1.20
+2026-12-13 / v1.21
 
 研究の目標は [研究方針](../00_research_plan.md)、保存・一般規則は [AGENTS.md](../AGENTS.md)、数学的な再開先は [ノート](notes.md) と [証明の確認範囲](source-audit.md)。新しい一般化より、主結果の検証・補修と執筆を優先する。
 
 ## 現在の着手先
 
-- A：`papers/kaehler-einstein-degeneration.tex`。定性GH経路、成分質量とsource近傍・exhaustion、定量誤差と加法比較を指定範囲で内部点検済み。Θ_tと固定切断A_tではW_pの次数が異なる。次は `hd:primal-coarse`・`hd:ball` のBへの適用領域を、`lg:tube-flow`・`lg:global-energy` と対照する。定性・測度の公表用整理と一次比較も進める。
-- B：`papers/ke-lagrangian-realization.tex`。正確な鉛筆座標・固定残余商に続き、角を保つ規格化、source法線の反発、相対骨格と充填を指定入力の下で読解した。次は `lg:global-energy` → `lg:tame`・`lg:system` の全域移送と共通管系の帰納を優先する。その後 `lg:direct`・`lg:direct-mass` のKとの同定・全葉の深度・正確な体積式を組み立てる。
+- A：`papers/kaehler-einstein-degeneration.tex`。定性GH、測度、定量誤差に続き、固定球体積と一般対数場の評価を指定範囲で読解した。零和の場→Bの局所円平均、一般係数→Bの対数密度微分を区別する。定性・測度の公表構成と一次比較を仕上げる。
+- B：`papers/ke-lagrangian-realization.tex`。全域エネルギーとtame移送、共通管系、固定残余、規格化、相対骨格・充填、Kへの同定と全底での体積積分を指定入力の下で読解。次は直接経路を主線とする本文配置を整え、補助構成を読み分けられるようにする。外部入力を含む独立検証・外部査読は未了。
 - Part IV：`papers/ke-local-stability.tex`。既存の局所解析の正本。Part Vは `papers/cubical-gh-limit.tex`。Aの直接証明とCP/PBE/TC package自体の検証を混同しない。
 
 ## 継続時の指示
 
-> research-hubの該当項目、対象repoのmain、00_research_plan.md、AGENTS.mdを読み、距離論文Aとactual KE–Lagrangian–GH同時実現論文Bの公表準備を進めて下さい。Aの定性・測度・定量誤差と、Bの規格化・相対骨格・充填についての指定範囲の点検を踏まえ、Aの局所場・球体積を使うBの全域エネルギーと共通管系の帰納を先に確認し、正確な射影と成分体積の最終組立てへ進んで下さい。新しい一般化より中心証明の補修を優先し、各補題の上流入力を追って下さい。定性結果と定量強化、有限等方的層状化、原稿の証明と独立検証を区別して下さい。有効な証明・反例を保持し、数学的区切りで通常コミットしてmainに保存し、その後最新のresearch-hubを必要範囲だけ更新して下さい。
+> research-hubと対象repoの最新main、00_research_plan.md、AGENTS.md、source-audit.mdを読み、公表用の二稿を仕上げて下さい。Aの定性・測度・定量誤差・局所場と、Bの全域移送・共通管系・固定残余・相対充填・最終射影について現在記録された内部点検を踏まえ、直接証明の構成と読者用の依存表を整えて下さい。既に読んだ中心経路を未確認として繰り返し列挙せず、具体的な未検証の外部入力・引用・反例の可能性を対象にして下さい。新規性比較は対象、形式、尺度、全域性を一次資料で照合して下さい。現行の有効な証明を保持し、本文を移す場合は全input・TeX root・参照・設定を整合させて下さい。主張の確実性、内部点検、計算、組版、公表を区別し、通常コミットでmainへ保存した後、最新research-hubを必要範囲だけ更新して下さい。
 
 ## 環境と再生成
 
