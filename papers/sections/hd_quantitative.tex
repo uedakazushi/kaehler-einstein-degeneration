@@ -7,7 +7,8 @@
 
 \subsection{有限領域での体積の比較と微分評価}
 \begin{proposition}\label{hd:quant-pure}
-ある $\gamma_0,\gamma>0$ が存在し，$m$ が十分大きく，
+固定族と有限個の座標域に依存する $m_*,\gamma_0,\gamma>0$ が存在する．
+十分小さい全ての非零複素 $t$ と，全ての $m_*\le m\le\sqrt L$ について，
 $p\in X_t$ と空でない $I$ が
 \[
  \|F(p)\|\ge m^{-\gamma_0},\qquad
@@ -26,6 +27,7 @@ $\theta_i=\arg x_i$ として
                        \frac{ds_i^2+4d\theta_i^2}{s_i^2}
 \end{equation}
 が実二次形式の意味で成立する．
+誤差定数と $t$ の閾値は $m,p,I,b$ に依存しない．
 \end{proposition}
 
 \begin{proof}
@@ -251,6 +253,9 @@ $|\partial S|_G\le\sqrt S(|\nabla B|_G+|\bar\nabla B|_G)$ と Young の不等式
 \]
 従って $A=C\lambda^{-1}(1+1/(\lambda r_0^2))$ を十分大きく取ると
 $\chi^2 S+A T_0$ は劣調和で，内球では $S\le nA\Lambda$ となる．
+ここで \eqref{hd:qp-ell} と $r_0\asymp\eta$ を代入すると，
+$A\le C\eta^{-6}$，$S\le C\eta^{-2n-4}$ である．
+$S$ は $DG$ の三つの共変添字を $G^{-1}$ で縮約した二乗ノルムなので，
 特に Euclid 係数で
 \begin{equation}\label{hd:qp-C3}
  |DG|\le C\Lambda^{3/2}\sqrt S\le C\eta^{-4n}.
@@ -279,6 +284,8 @@ $\ddc(-2\sum_i\log\Re w_i)$ の行列を引いたものの $i,\bar\lambda$ 成�
 \]
 $\gamma_0=\theta/(100(n+1))$，$h_1=m^{-\theta/4}$ とし，
 ここで $\eta\ge m^{-\gamma_0}$ を課す．右辺は $O(m^{-\theta/5})$ である．
+実際，二つの項はそれぞれ $m^{-\theta/2}$ と
+$m^{-\theta/4+4n\gamma_0}$ 以下であり，また $h_1=o(\eta)$ なので内点での平均を取れる．
 この行の評価に $G^{-1}$ を掛け，\eqref{hd:qp-ell} を用いると，
 逆行列の $I$ ブロックは $2\,{\mathrm{Id}}+O(m^{-\theta/6})$ である．
 中心では $\partial\log S_i=dw_i/2$ で，

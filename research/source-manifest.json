@@ -257,5 +257,5 @@
   ],
   "current_content_verified_date": "2026-12-13",
   "hash_scope": "Current destination hashes and sizes recalculated from the present worktree. Original source and bundle hashes are retained separately; no historical source content is required to resume current research.",
-  "current_materials_version": "1.51"
+  "current_materials_version": "1.52"
 }

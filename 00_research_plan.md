@@ -1,6 +1,6 @@
 # 現行研究方針：一般型超曲面の負 Kähler–Einstein 退化
 
-更新：2026-12-13 / v1.51。主稿A v0.8、同時実現稿B v0.14。局所解析稿 Part IV v1.17、条件付き距離稿 Part V v1.10。
+更新：2026-12-13 / v1.52。主稿A v0.9、同時実現稿B v0.15。局所解析稿 Part IV v1.17、条件付き距離稿 Part V v1.10。
 
 ## 1. 現在の目標と公表の順序
 
@@ -31,17 +31,17 @@ Bの証明案は基底K、全葉の径O(1)、各葉のn次元Lagrangian層、唯
 
 ### 論文A
 
-1. 第2–5節（体積・熱平均・pure・mixed・全点対距離）の定性経路を主担当が通読し、pure・mixedの指定部分を別担当と独立照合した。`hd:two-stage-comparison` の二段階最大値原理、`hd:window-barrier` の全軸の小行列式、co-Gramの係数、cut locusの支持方向を明記した。`hd:exit`・固定窓接続に鋭いpure比較を使う循環は見いだしていない。全文の形式検証・外部確認という意味ではない。
-2. 次は `hd_measure.tex` の `hd:weights` を中心に、成分体積の規格化・exhaustion・同じGH近似写像への押し出しを確認する。既知のhybrid測度結果との仮定と位相の違いを序論へ接続する。
-3. `hd_quantitative.tex`・`hd_additive.tex` の `hd:quant-pure`・`hd:quant-mixed`・`hd:additive` を、固定切断→小さいtの量化と積分誤差から確認する。Bの全葉径・歪みが使う定量入力は優先する。体積比較をtensor比較へ、固定コンパクトを任意速度のmoving領域へ読み替えない。
-4. 定性主定理の最終整理・一次文献比較を進める。最適率・中間尺度・SNC拡張は独立した強化として保持し、これら全ての点検を定性論文の準備条件にしない。
+1. 第2–5節の定性経路に続き、`hd_measure.tex`・`hd_quantitative.tex`・`hd_additive.tex` を主担当と別担当が読解した。成分重みのStokes計算、全ての小さいtに一様なsource質量上界、成分内部のcompact exhaustion、W_pの上下界、有限領域の冪誤差と加法誤差O(1)への積分を確認した。これは本文と指定入力の内部点検であり、外部査読・形式証明ではない。
+2. 可変切断Θ_tのW_p≍R^(−1−1/p)と固定切断A_t=Λ_t/RのW_p≍R^(−1)を区別する。source質量上界と成分重みだけから弱収束を導く経路を、定量距離の証明に依存させない。
+3. 次はBが実際に使う `hd:primal-coarse`・`hd:ball` の領域と定数を、Bの `lg:tube-flow`・`lg:global-energy` と対照し、距離変位を保つ全域移送の入力を閉じる。既存の限定点検は保持し、必要な鎖に範囲を絞る。
+4. 定性主定理と測度の公表用の構成・一次文献比較を整える。最適率・中間尺度・SNC拡張の有効な証明は独立の強化として保持する。全ての拡張の点検をAの公表準備の条件にしない。
 
 ### 論文B
 
-1. `lg:coordinate-exactness` の積恒等式・三段合成・相対補間と `lg:system` の重み付き評価に続き、`lg:faces-model` の閉被覆・閾値帯の不変性・sourceでの順逆連続性・核流の面可換性・全軌道一致を詳述し、執筆担当と主担当が読解した。個々のV_iと円作用が共通という入力を明示する。この確認から全共通形式定理の帰納や相対充填の正しさを自動的に結論しない。
-2. `lg:coherent-primitive` → `lg:normalized`：円周期、面への降下、sourceと角を保つMoserのfirst jet、全ての面での可換性。
-3. `lg:relative-liouville` → `lg:relative-skeleton` → `lg:fill`：source法線の反発、相対Morse–Smale摂動、安定多様体の等方性とfrontier条件、錐商のHausdorff性と全葉接着。
-4. `lg:direct`・`lg:direct-mass`：Kとの面ごとの同定、全葉の深度比較、Aの定量定理への依存、Duistermaat–Heckman体積と輸送費。穴があれば該当結論と帰結を明示的に保留する。
+1. 正確な鉛筆座標、重み付き微分、固定残余商に続き、`lg_normalize.tex` 全文を主担当と別担当が読解した。法線円板の面積と周期、規格化した形式の微分、角でのsource法線の一階微分の延長、面上のMoser場の合成を明示した。共通管系の全結論は入力として区別する。
+2. `lg_weinstein.tex` を主担当が読解し、source法線の線形化が+1/2 Idである計算と接性補正の正性を補った。`lg_filling.tex` は相対Liouville定理の結論を入力として主担当と別担当が読解した。相対Morse–Smale、骨格のfrontier条件、閉境界商、退出時刻と錐の連続性に、指定入力の下で撤回を要する箇所は見いだしていない。
+3. 次は `lg:global-energy` → `lg:tame`・`lg:system` の全域移送と共通管系の帰納を優先する。actual距離での順逆変位、元の複素構造へのtameness、個々の法線ノルム・円作用と鉛筆の同時保存を確認し、局所補題だけから全域存在を結論しない。
+4. その入力を確定した上で `lg:direct`・`lg:direct-mass` の最終組立てを追う。Kとの全域同定、各葉の深度比較、Duistermaat–Heckmanによる各tでの質量1/dと同じ射影のW_p≍1/Rを対象とする。穴があれば該当結論と帰結を保留する。
 
 点検では仮定・入力・実際に読んだ証明・不足を [source-audit.md](research/source-audit.md) に統合する。六次三様体は一般機構の試験例。有限計算・組版の成功は解析や接着の証明検証を代替しない。
 

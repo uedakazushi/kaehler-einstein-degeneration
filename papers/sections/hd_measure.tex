@@ -10,6 +10,10 @@ $e_i$ を第 $i$ 標準基底ベクトルとする．体積を確率化して
  \nu_0=\frac1d\sum_{i=1}^d\delta_{e_i}
 \]
 と置く．$W_p$ は $d_\square$ に関する Wasserstein 距離である．
+ここでは $\omega_t^n$ を用いるが，Riemann 体積 $\omega_t^n/n!$ を
+確率化しても同じ $\nu_t$ となる．この節で使う解析入力は
+\cref{hd:volume} の二側体積比較である．極限成分上の KE 計量の収束や，
+特異な中心ファイバー上での current の積は用いない．
 
 \begin{theorem}\label{hd:measure}
 \eqref{hd:map} の写像で，固定した $1\le p<\infty$ に対して
@@ -42,7 +46,33 @@ Pure では $z$ を除けば同じである．$q=-\log|z|^2$（pure では $q=0$
 全 $s_i$ は $[1,L+q]$ に入る．$B\ge a$ なら $k$ 以外の少なくとも一つで
 $s_i\ge a-C\ge a/2$ である．この一変数の積分は $2/a+q/L^2$ 以下，
 他の各積分は $1+q/L^2$ 以下である．$z$ の面積測度で $q$ の全ての固定次数の
-モーメントが有限なので，有限被覆で足せばよい．
+モーメントが有限なので，積分は $C(1/a+L^{-2})\le C'/a$ となる．
+最大添字 $k$ と大きい第二深度の添字の有限個の選択，および固定被覆について足す．
+\end{proof}
+
+\begin{lemma}[Source 近傍の質量]\label{hd:source-mass}
+ある $\delta_0,t_0,C>0$ が存在し，全ての $0<|t|<t_0$，
+$0<\delta<\delta_0$ に対して
+\[
+ \nu_t\{\|F\|\le\delta\}
+ \le C\delta^2(1+|\log\delta|)^{n-1}
+\]
+が成り立つ．特に $\delta\downarrow0$ で左辺は $t$ に一様に零へ収束する．
+\end{lemma}
+\begin{proof}
+小さい $t,\delta$ に対し，対象は中心ファイバーの $F=0$ を中心とする
+有限個の mixed 座標域で覆える．そこで $\|F\|\asymp|z|$ である．
+\Cref{hd:second} の証明と同じ最大添字ごとの積分を行うが，
+今度はどの独立深度にも下側の切断を課さない．固定 $z$ に対してその積分は
+$C(1+q/L^2)^{r-1}$ 以下である．従って $q_\delta=-\log(C_0\delta)^2$ とすると
+\[
+ \int_{|z|\le C_0\delta}(1+q/L^2)^{r-1}\,dV_{\mathrm E}(z)
+ \le C\int_{q_\delta}^{\infty}e^{-q}(1+q)^{r-1}\,dq
+ \le C'\delta^2(1+|\log\delta|)^{r-1}.
+\]
+ここで $L\ge1$，$r\le n$ を用い，$\delta_0$ を小さくして
+$q_\delta\ge0$ とした．零軸は各滑らかな $X_t$ の体積について零測度であり，
+その近傍を除く極限操作はこの積分上界で制御される．
 \end{proof}
 
 \begin{lemma}[成分の重み]\label{hd:weights}
@@ -52,6 +82,8 @@ $\ell_i$ が最大である点を，等号時には最小番号で振り分け�
 \begin{proof}
 $u=\log(\omega_t^n/\Omega_{0,t})$ とすれば
 $\omega_t=h_0+\ddc u$，\cref{hd:volume} から $\sup|u|\le CR$ である．
+実際，$u=\log(\omega_t^n/\Om)+2\log L-2\sum_j\log\alpha_j$ と
+$1\le\alpha_j\le A_0+L/2$ を使う．
 切断した深度そのものを試験関数に用いる．
 $\ddc\alpha_i\le\omega_{\FS}$ は \eqref{hd:cap} の計算，すなわち
 $\ddc\log(\|L_i\|^2+\epsilon)\ge-\omega_{\FS}$ から従う．
@@ -62,6 +94,11 @@ $2\int_{X_t}\omega_{\FS}\wedge T_t=O(1)$ 以下である．よって
  \left|\int_{X_t}\alpha_i(\omega_t^n-h_0^n)\right|
  =\left|\int_{X_t}u\,\ddc\alpha_i\wedge T_t\right|\le CR.
 \end{equation}
+ここで $[\omega_t]=[h_0]$ なので
+$\int\omega_{\FS}\wedge T_t=n\int\omega_{\FS}\wedge h_0^{n-1}$ は $t$ に依存しない．
+$\alpha_i$ と $u$ は各固定 $t\ne0$ のコンパクトな $X_t$ 上で滑らかであり，
+\eqref{hd:weights-ibp} はそこでの通常の積分部分である．
+従って $t$ に依存する試験関数と弱収束の交換を必要としない．
 
 射影計量での積分は直接求められる．$H_j$ 上で他の全ての
 $\|L_k\|\ge L^{-1}$ を満たす部分を $K_j$ とする．除いた部分の
@@ -88,6 +125,32 @@ $\int\min(B,L)\,d\nu_t\le C R$ なので
 $\int|2\alpha_i/L-\mathbf 1_{E_i}|\,d\nu_t\le CR/L$ が従う．
 \end{proof}
 
+\begin{corollary}[成分内部による一様な近似]\label{hd:component-exhaustion}
+固定した十分大きい $a$ と十分小さい $\delta>0$ について
+\[
+ E_i(a,\delta)=E_i\cap\{B<a,\ \|F\|>\delta\}
+\]
+と置く．十分小さい $t$ に対し
+\[
+ \left|\nu_t(E_i(a,\delta))-\frac1d\right|
+ \le C\left(\frac1a+\delta^2(1+|\log\delta|)^{n-1}+\frac RL\right).
+\]
+この集合は $H_i\setminus(\{F=0\}\cup\bigcup_{j\ne i}H_j)$ の
+固定コンパクト部分の近くにあり，その上で $\Theta_t\to e_i$ は一様である．
+\end{corollary}
+\begin{proof}
+質量評価は \cref{hd:second,hd:source-mass,hd:weights} による．
+$E_i(a,\delta)$ 上では $j\ne i$ の深度が $a$ 未満であり，
+積方程式から $\ell_i\ge L-C-(d-1)a$ となる．
+従って任意の極限点は $H_i$ 上にあり，
+$\|L_j\|\ge e^{-a/2}$ $(j\ne i)$ と $\|F\|\ge\delta$ を満たす．
+この条件は成分内部のコンパクト集合を与える．
+固定 $a$ の後に $t$ を小さくすれば，\eqref{hd:map} により
+$\Theta_t=e_i$ がこの集合上で厳密に成り立つ．
+先に $t\to0$，次に $a\to\infty$，$\delta\downarrow0$ とすれば，
+任意の連続関数に対する積分から同じ写像による弱収束が従う．
+\end{proof}
+
 \begin{proof}[\Cref{hd:measure} の証明]
 $E_i$ 上で $\Theta_t$ と $e_i$ は同じ閉立方体に入る．
 $S=R-2\log R$，$Z=\min\{S,(\log(B/R))_+\}$ とすると
@@ -97,7 +160,10 @@ $S=R-2\log R$，$Z=\min\{S,(\log(B/R))_+\}$ とすると
 \]
 実際 $0<u<S$ で $Re^u\le L/R$ なので \cref{hd:second} を使える．
 まず全 $E_i$ を $e_i$ へ運ぶ．その後 \cref{hd:weights} により
-$O(R/L)$ の質量を有界距離だけ再配分すればよい．
+$O(R/L)$ の質量を有界距離だけ再配分すればよい．具体的には
+$\widehat\nu_t=\sum_i\nu_t(E_i)\delta_{e_i}$ と置くと
+$W_p(\widehat\nu_t,\nu_0)^p\le(\operatorname{diam}K)^p
+\sum_i|\nu_t(E_i)-1/d|/2=O(R/L)$ である．
 $R/L=o(R^{-p-1})$ と三角不等式で上界を得る．
 
 下界には $D_{\{i,j\}}^*$ の一点で $x_i x_j=t$ の座標を使う．
@@ -105,6 +171,7 @@ $R/L=o(R^{-p-1})$ と三角不等式で上界を得る．
 $s_i=L-s_j$，$\alpha_i\asymp L$ であり，\cref{hd:volume} の下界を
 \eqref{hd:res} の対数枠で積分して少なくとも $c/R$ の質量がある．
 その像は第 $i$ 座標が $1$，第 $j$ 座標が $c'/R$ 以上であり，
+他の全座標は零である．内在距離は ambient Euclid 距離以上なので，
 どの成分頂点からも少なくとも $c'/R$ 離れる．従って任意の輸送で
 $p$ 乗費用は $c_p R^{-p-1}$ 以上となる．
 \end{proof}

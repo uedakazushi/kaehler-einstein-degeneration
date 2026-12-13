@@ -4,28 +4,28 @@
   "manuscripts": [
     {
       "source": "papers/kaehler-einstein-degeneration.tex",
-      "version": "0.8",
+      "version": "0.9",
       "verified_date": "2026-12-13",
-      "source_sha256": "879c11f006035bc3fd3239420f37aa4f7c19a6fb63849743e8ff655d659c0d02",
+      "source_sha256": "bfbfb969eeb06965ddc0d5b9dc51a842171a92bcb8bb5effe8804e29ac35b711",
       "source_includes_sha256": {
-        "papers/sections/hd_publication_intro.tex": "3bfb4569cc84bc679328bd74896d747daee7c426a4c686bdd6ed7d2e17c39ece",
+        "papers/sections/hd_publication_intro.tex": "c776a337a6f67ac8e76436bb4f66cfa9ceaf327ee0c1546e41b00620857273eb",
         "papers/sections/hd_volume_heat.tex": "6c993b76547515a7c0382f4f8bc8f5248c4c13d993419bcc7b43932bf228cc13",
         "papers/sections/hd_pure_limit.tex": "1de02125d2799717eba2251c69a187f7a209c1f92017c39401b3648801bd0e03",
         "papers/sections/hd_mixed.tex": "f1c83ff86f93fed7332b746bb049bbe9e24264ac4952a77697665aae2edca168",
         "papers/sections/hd_distances.tex": "a9ff4c9b50de72cdf7076e1e949701b2c3fc439f2f23a2088f3ed3f98864e3b4",
-        "papers/sections/hd_measure.tex": "3b40c7dc06c42e864974864ebc2777fcb26908d71cde39c19f28ae2426f5f5fe",
+        "papers/sections/hd_measure.tex": "2b184d1fe1c244b0eb72e20b61641999125e52dac8ee4fa63370eb35c36a71d9",
         "papers/sections/hd_diameter.tex": "61494a7d0b4ef3be911470bc73701003b4465e372897c7f5a7d653ff56b7c989",
         "papers/sections/hd_intermediate.tex": "fdd1300abd8a5e621084b0d5e3910163d9827a38dc19ab9fe525570e5be07dbc",
-        "papers/sections/hd_quantitative.tex": "8ec08572a6f773247c67ebd62cfad908495d432293ebf33dcbb6c962058dc637",
-        "papers/sections/hd_additive.tex": "57aad6a97f7f61b566957b08e145c1c3b7fde66fa8561d423ec964c61fbadf67",
+        "papers/sections/hd_quantitative.tex": "2ce56eb11135dc1c571fdd8cc89a704a7fe1d3123d47384bf08222c38fbf30c2",
+        "papers/sections/hd_additive.tex": "eb9eabf9697aec90a55f47ef551059a403c08c433f4251842a96093eecfd1f2a",
         "papers/sections/hd_ball.tex": "7fe97aaff8495d283d5e878130c8f6d45b1403304860de94d7788b61c9c273fd",
         "papers/sections/hd_tangent.tex": "e30748fa87f2da55e29877a3f786e44db9cb0cb4d96b848f8bc207a7e69929c4",
         "papers/sections/hd_snc.tex": "7c75d62ec1c2ee128b905187652a2f0de1d40cdf1062609cd4c09df060244b58",
         "papers/sections/hd_snc_rates.tex": "8fb5cc67e80ad87ec9aa90f149e2736b5f262efa1a4e5af9abd1a9dcfa3e5f52"
       },
-      "pages": 47,
-      "pdf_sha256": "72a345c0844a9b692e13b30756e6cf465c67904dce41f65cdfdc93e0d87cde42",
-      "pdf_bytes": 781867,
+      "pages": 48,
+      "pdf_sha256": "b252cdae9e35861da5aa34877042b20576ff8cd8e4643209564f25b30523c84a",
+      "pdf_bytes": 793214,
       "engine": "LuaHBTeX 1.18.0 with matching TeX Live 2024 final LuaTeX-ja and Harano Aji packages",
       "build_command": "latexmk papers/kaehler-einstein-degeneration.tex",
       "runtime_note": "The ordinary repository recipe ran in a prepared user-local TeX environment; no environment-specific paths were written to the repository.",
@@ -44,31 +44,29 @@
       "other_warnings": "Japanese font configuration/features and small font-size substitutions remain.",
       "visual_review_current_pdf": {
         "pages": [
-          5,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15,
-          47
+          1,
+          4,
+          21,
+          22,
+          29,
+          31,
+          48
         ],
         "dpi": 110,
         "actual_display": true,
         "full_page_review": false,
-        "result": "Selected introduction/literature, new pure comparison and mixed barrier/co-Gram/exit proof, or fixed residual quotient proof pages actually displayed. No visible omission, clipping, overlap or equation overflow."
+        "result": "Selected current titles/introduction, source mass/exhaustion and quantitative proof pages, or normalization/source-normal/Morse-Smale/frontier/cone pages, plus bibliography actually displayed. No visible omission, clipping, overlap or equation overflow."
       },
-      "pdf_link_annotations": 305,
+      "pdf_link_annotations": 314,
       "unresolved_internal_pdf_targets": 0
     },
     {
       "source": "papers/ke-lagrangian-realization.tex",
-      "version": "0.14",
+      "version": "0.15",
       "verified_date": "2026-12-13",
-      "source_sha256": "e36642b1bd8e9f3476fed84b020de741223b1626b6e60840b5d92829cfeb2dc3",
+      "source_sha256": "299a4de412b6b98777136a75c639959c861a71d09885edea67468066421a81b0",
       "source_includes_sha256": {
-        "papers/sections/lg_publication_intro.tex": "f373dd51182b39abd3398d8d1e662f5a3769adf660401afa83b69d8de9154054",
+        "papers/sections/lg_publication_intro.tex": "504c717a638a91a463f5afec06666f4d129a92511ce6543cd73a1abbf2c8b0b4",
         "papers/sections/lg_transfer.tex": "b7e0be96a9a6e874f66e9cfc6a687f21558520e0d52b3f0b2a3df4980c46e302",
         "papers/sections/lg_rank.tex": "d73d9be64963832af6fdebb3efdde0075a1de2d6152e19a0558f7263e490e17f",
         "papers/sections/lg_transport.tex": "695ae61adcf0189260c5df7a63bc1f9fea7429e1be22c9293db4ab3a0e43fab8",
@@ -91,14 +89,14 @@
         "papers/sections/lg_twisted.tex": "c3d078ec64f63b247340e388dc6a6e882f17f1d37db55e91c7470a675308a58a",
         "papers/sections/lg_system.tex": "66352eaf2a0e7eabac8d854019294d2a2a9109aaef2f3ed5841387aba6254ae3",
         "papers/sections/lg_faces.tex": "de9f2ab42d031f5bfb8456600b0fd8cab63b48b69e5d5e6c6955fff663409729",
-        "papers/sections/lg_normalize.tex": "ebee9b19a26d8af47c9ba6529af5d2e80fee6d5dde0b7116adfef482fadb4db6",
-        "papers/sections/lg_weinstein.tex": "86cf48e50adfea5c8c06a2585e741cea58d9ae0a8f89bde99eaf81c5387cd51c",
-        "papers/sections/lg_filling.tex": "5add372019458846948d421e2f193cf1c8cbeaa81e46af24d763c5d9fb17eaa6",
+        "papers/sections/lg_normalize.tex": "3a141efe344c11ea02323b4510d9b355dfeca7b0fafecc171d07e3c1ce706508",
+        "papers/sections/lg_weinstein.tex": "0cb8ec0eb24983683b3490679468cc2c3ab7f42783ed5f3268d2158c8019d023",
+        "papers/sections/lg_filling.tex": "69a080141fbd185739d88a8f9277a1925da9232646f01f58dd6c583551bace51",
         "papers/sections/lg_direct.tex": "b0ef7094c4820a9e6bbe3e1888b83e3269daeacd7eb4adb9dd8bd5ca78b93e90"
       },
-      "pages": 94,
-      "pdf_sha256": "3ff5e821f5daedc08eea1b69611ca28db0391bab50a0316b7843dc6da4169ccb",
-      "pdf_bytes": 1131077,
+      "pages": 95,
+      "pdf_sha256": "31e69d3ab96e4575bd3db952245fd70553b25fa32134de7876fd1c4cf136344a",
+      "pdf_bytes": 1139162,
       "engine": "LuaHBTeX 1.18.0 with matching TeX Live 2024 final LuaTeX-ja and Harano Aji packages",
       "build_command": "latexmk papers/ke-lagrangian-realization.tex",
       "runtime_note": "The ordinary repository recipe ran in a prepared user-local TeX environment; no environment-specific paths were written to the repository.",
@@ -117,19 +115,24 @@
       "other_warnings": "Japanese font configuration/features and small font-size substitutions remain.",
       "visual_review_current_pdf": {
         "pages": [
-          5,
-          77,
-          78,
-          79,
-          80,
-          81
+          1,
+          4,
+          84,
+          85,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          95
         ],
         "dpi": 110,
         "actual_display": true,
         "full_page_review": false,
-        "result": "Selected introduction/literature, new pure comparison and mixed barrier/co-Gram/exit proof, or fixed residual quotient proof pages actually displayed. No visible omission, clipping, overlap or equation overflow."
+        "result": "Selected current titles/introduction, source mass/exhaustion and quantitative proof pages, or normalization/source-normal/Morse-Smale/frontier/cone pages, plus bibliography actually displayed. No visible omission, clipping, overlap or equation overflow."
       },
-      "pdf_link_annotations": 534,
+      "pdf_link_annotations": 536,
       "unresolved_internal_pdf_targets": 0
     },
     {
@@ -154,7 +157,7 @@
       "runtime_note": "The ordinary repository recipe ran in a prepared user-local TeX environment; no environment-specific paths were written to the repository.",
       "build_exit_code": 0,
       "current_revision_rebuilt": false,
-      "current_revision_status": "Unchanged Part IV source; earlier 2026-12-13 build and selected visual review retained, not repeated for materials v1.50.",
+      "current_revision_status": "Unchanged Part IV source; earlier 2026-12-13 build and selected visual review retained, not repeated for materials v1.52.",
       "synctex": true,
       "log_check_counts": {
         "undefined_references_or_citations": 0,
@@ -224,7 +227,7 @@
       "current_revision_rebuilt": false
     }
   ],
-  "scope": "A v0.8 adds a two-stage noncompact comparison lemma and separates the coarse mixed barrier/exit from the sharp co-Gram estimate; B v0.14 expands fixed residual quotients, all threshold inequalities, source continuity and full-orbit compatibility. The root read A sections 2–5, with independent scoped pure/mixed reviews, and the new B fixed-quotient proof. Current A/B builds, static and selected visual checks are recorded. Measure/quantitative dependencies and the full global symplectic/filling chain remain under validation; comprehensive novelty, external and formal verification are unfinished. Unchanged Part IV/V and finite certificates were not rebuilt/rerun.",
+  "scope": "A source-neighborhood mass and component exhaustion, smooth-fiber Stokes, quantitative ellipticity losses and depth-integrated additive error were read by root and separate scoped readers. B normalization with corners was read by root and a separate reader; root read the relative Liouville proof, and root and a separate reader read the full filling section conditional on its stated relative Liouville/common-system inputs. New proofs and primary-source comparisons are recorded in source-audit.md. No full global symplectic construction certificate, comprehensive novelty, external review or formal verification is claimed. Current A/B sources built and selected pages displayed. Unchanged Part IV/V and finite certificates were not rebuilt/rerun.",
   "certificate_runs": [
     {
       "script": "cubical_diameter_exact_gallery_certificate_definitive_v1.py",
@@ -336,34 +339,37 @@
     "current_papers": {
       "papers/kaehler-einstein-degeneration.tex": {
         "pages": [
-          5,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15,
-          47
+          1,
+          4,
+          21,
+          22,
+          29,
+          31,
+          48
         ],
         "dpi": 110,
         "actual_display": true,
         "full_page_review": false,
-        "result": "Selected introduction/literature, new pure comparison and mixed barrier/co-Gram/exit proof, or fixed residual quotient proof pages actually displayed. No visible omission, clipping, overlap or equation overflow."
+        "result": "Selected current titles/introduction, source mass/exhaustion and quantitative proof pages, or normalization/source-normal/Morse-Smale/frontier/cone pages, plus bibliography actually displayed. No visible omission, clipping, overlap or equation overflow."
       },
       "papers/ke-lagrangian-realization.tex": {
         "pages": [
-          5,
-          77,
-          78,
-          79,
-          80,
-          81
+          1,
+          4,
+          84,
+          85,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          95
         ],
         "dpi": 110,
         "actual_display": true,
         "full_page_review": false,
-        "result": "Selected introduction/literature, new pure comparison and mixed barrier/co-Gram/exit proof, or fixed residual quotient proof pages actually displayed. No visible omission, clipping, overlap or equation overflow."
+        "result": "Selected current titles/introduction, source mass/exhaustion and quantitative proof pages, or normalization/source-normal/Morse-Smale/frontier/cone pages, plus bibliography actually displayed. No visible omission, clipping, overlap or equation overflow."
       }
     },
     "retained_part_IV_review": {
@@ -382,19 +388,19 @@
     "unchanged_other_papers": "Their explicitly dated earlier records remain scoped; not repeated."
   },
   "vscode": "Settings parsed and root search limited to papers/*.tex. UI not tested.",
-  "version": "1.51",
+  "version": "1.52",
   "certificate_runs_date": "2026-11-20",
   "certificate_runs_repeated_current_revision": false,
   "build_environment": "LuaHBTeX 1.18.0 with LuaTeX-ja/Harano Aji and CM, AMS, RSFS vector fonts. The workspace used a user-local TeX setup; the repository retains the ordinary latexmk/LuaLaTeX/SyncTeX configuration. PDFs and caches stay under ignored build/cache directories. No GitHub Actions used.",
   "current_static_source_checks": {
     "date": "2026-12-13",
-    "version": "Materials1.51; A0.8/B0.14",
+    "version": "Materials1.52; A0.9/B0.15",
     "manuscripts": {
       "papers/kaehler-einstein-degeneration.tex": {
         "source_files": 15,
-        "distinct_tex_labels": 84,
-        "distinct_referenced_labels": 68,
-        "reference_occurrences": 272,
+        "distinct_tex_labels": 86,
+        "distinct_referenced_labels": 70,
+        "reference_occurrences": 282,
         "citation_occurrences": 17,
         "missing_inputs": 0,
         "unresolved_tex_references": 0,
@@ -405,7 +411,7 @@
         "source_files": 28,
         "distinct_tex_labels": 174,
         "distinct_referenced_labels": 134,
-        "reference_occurrences": 446,
+        "reference_occurrences": 447,
         "citation_occurrences": 67,
         "missing_inputs": 0,
         "unresolved_tex_references": 0,
@@ -468,19 +474,17 @@
   },
   "higher_dimensional_draft": {
     "verified_date": "2026-12-13",
-    "version": "0.8",
+    "version": "0.9",
     "command": "latexmk papers/kaehler-einstein-degeneration.tex",
     "engine": "LuaHBTeX 1.18.0 with matching TeX Live 2024 final LuaTeX-ja and Harano Aji packages",
     "pages_visually_reviewed": [
-      5,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14,
-      15,
-      47
+      1,
+      4,
+      21,
+      22,
+      29,
+      31,
+      48
     ],
     "synctex": true,
     "log_free_of": [
@@ -496,42 +500,42 @@
     ],
     "warnings": "Japanese font configuration and size substitutions",
     "sha256": {
-      "papers/kaehler-einstein-degeneration.tex": "879c11f006035bc3fd3239420f37aa4f7c19a6fb63849743e8ff655d659c0d02",
-      "papers/sections/hd_publication_intro.tex": "3bfb4569cc84bc679328bd74896d747daee7c426a4c686bdd6ed7d2e17c39ece",
+      "papers/kaehler-einstein-degeneration.tex": "bfbfb969eeb06965ddc0d5b9dc51a842171a92bcb8bb5effe8804e29ac35b711",
+      "papers/sections/hd_publication_intro.tex": "c776a337a6f67ac8e76436bb4f66cfa9ceaf327ee0c1546e41b00620857273eb",
       "papers/sections/hd_volume_heat.tex": "6c993b76547515a7c0382f4f8bc8f5248c4c13d993419bcc7b43932bf228cc13",
       "papers/sections/hd_pure_limit.tex": "1de02125d2799717eba2251c69a187f7a209c1f92017c39401b3648801bd0e03",
       "papers/sections/hd_mixed.tex": "f1c83ff86f93fed7332b746bb049bbe9e24264ac4952a77697665aae2edca168",
       "papers/sections/hd_distances.tex": "a9ff4c9b50de72cdf7076e1e949701b2c3fc439f2f23a2088f3ed3f98864e3b4",
-      "papers/sections/hd_measure.tex": "3b40c7dc06c42e864974864ebc2777fcb26908d71cde39c19f28ae2426f5f5fe",
+      "papers/sections/hd_measure.tex": "2b184d1fe1c244b0eb72e20b61641999125e52dac8ee4fa63370eb35c36a71d9",
       "papers/sections/hd_diameter.tex": "61494a7d0b4ef3be911470bc73701003b4465e372897c7f5a7d653ff56b7c989",
       "papers/sections/hd_intermediate.tex": "fdd1300abd8a5e621084b0d5e3910163d9827a38dc19ab9fe525570e5be07dbc",
-      "papers/sections/hd_quantitative.tex": "8ec08572a6f773247c67ebd62cfad908495d432293ebf33dcbb6c962058dc637",
-      "papers/sections/hd_additive.tex": "57aad6a97f7f61b566957b08e145c1c3b7fde66fa8561d423ec964c61fbadf67",
+      "papers/sections/hd_quantitative.tex": "2ce56eb11135dc1c571fdd8cc89a704a7fe1d3123d47384bf08222c38fbf30c2",
+      "papers/sections/hd_additive.tex": "eb9eabf9697aec90a55f47ef551059a403c08c433f4251842a96093eecfd1f2a",
       "papers/sections/hd_ball.tex": "7fe97aaff8495d283d5e878130c8f6d45b1403304860de94d7788b61c9c273fd",
       "papers/sections/hd_tangent.tex": "e30748fa87f2da55e29877a3f786e44db9cb0cb4d96b848f8bc207a7e69929c4",
       "papers/sections/hd_snc.tex": "7c75d62ec1c2ee128b905187652a2f0de1d40cdf1062609cd4c09df060244b58",
       "papers/sections/hd_snc_rates.tex": "8fb5cc67e80ad87ec9aa90f149e2736b5f262efa1a4e5af9abd1a9dcfa3e5f52",
-      "build/kaehler-einstein-degeneration.pdf": "72a345c0844a9b692e13b30756e6cf465c67904dce41f65cdfdc93e0d87cde42"
+      "build/kaehler-einstein-degeneration.pdf": "b252cdae9e35861da5aa34877042b20576ff8cd8e4643209564f25b30523c84a"
     },
-    "scope": "Proof proposal under internal validation. A qualitative sections 2–5 were read by the root, with independent specified pure/mixed reviews; B fixed-quotient additions were read by their author and root. These are scoped mathematical readings, not a full-proof, external or formal certificate; see source-audit.md.",
+    "scope": "A source-neighborhood mass and component exhaustion, smooth-fiber Stokes, quantitative ellipticity losses and depth-integrated additive error were read by root and separate scoped readers. B normalization with corners was read by root and a separate reader; root read the relative Liouville proof, and root and a separate reader read the full filling section conditional on its stated relative Liouville/common-system inputs. New proofs and primary-source comparisons are recorded in source-audit.md. No full global symplectic construction certificate, comprehensive novelty, external review or formal verification is claimed.",
     "final_checks": {
       "source_files": 15,
-      "distinct_tex_labels": 84,
-      "distinct_referenced_labels": 68,
-      "reference_occurrences": 272,
+      "distinct_tex_labels": 86,
+      "distinct_referenced_labels": 70,
+      "reference_occurrences": 282,
       "citation_occurrences": 17,
       "missing_inputs": 0,
       "unresolved_tex_references": 0,
       "unresolved_citations": 0,
       "duplicate_labels": 0,
-      "pdf_link_annotations": 305,
+      "pdf_link_annotations": 314,
       "unresolved_internal_pdf_targets": 0,
       "editor_configuration": "Existing LuaLaTeX/latexmk/SyncTeX configuration retained; ordinary latexmk recipe used. No VS Code GUI run."
     },
-    "current_source_version": "0.8",
+    "current_source_version": "0.9",
     "current_revision_rebuilt": true,
     "current_revision_status": "Current final source built; scoped references/logs and selected displayed pages checked.",
-    "pages": 47,
+    "pages": 48,
     "retained_finite_checks": {
       "verified_date": "2026-12-12",
       "repeated_current_revision": false,
@@ -544,16 +548,21 @@
   },
   "lagrangian_draft": {
     "verified_date": "2026-12-13",
-    "version": "0.14",
+    "version": "0.15",
     "command": "latexmk papers/ke-lagrangian-realization.tex",
     "engine": "LuaHBTeX 1.18.0 with matching TeX Live 2024 final LuaTeX-ja and Harano Aji packages",
     "pages_visually_reviewed": [
-      5,
-      77,
-      78,
-      79,
-      80,
-      81
+      1,
+      4,
+      84,
+      85,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      95
     ],
     "synctex": true,
     "log_free_of": [
@@ -569,8 +578,8 @@
     ],
     "warnings": "Japanese font configuration and size substitutions",
     "sha256": {
-      "papers/ke-lagrangian-realization.tex": "e36642b1bd8e9f3476fed84b020de741223b1626b6e60840b5d92829cfeb2dc3",
-      "papers/sections/lg_publication_intro.tex": "f373dd51182b39abd3398d8d1e662f5a3769adf660401afa83b69d8de9154054",
+      "papers/ke-lagrangian-realization.tex": "299a4de412b6b98777136a75c639959c861a71d09885edea67468066421a81b0",
+      "papers/sections/lg_publication_intro.tex": "504c717a638a91a463f5afec06666f4d129a92511ce6543cd73a1abbf2c8b0b4",
       "papers/sections/lg_transfer.tex": "b7e0be96a9a6e874f66e9cfc6a687f21558520e0d52b3f0b2a3df4980c46e302",
       "papers/sections/lg_rank.tex": "d73d9be64963832af6fdebb3efdde0075a1de2d6152e19a0558f7263e490e17f",
       "papers/sections/lg_transport.tex": "695ae61adcf0189260c5df7a63bc1f9fea7429e1be22c9293db4ab3a0e43fab8",
@@ -593,31 +602,31 @@
       "papers/sections/lg_twisted.tex": "c3d078ec64f63b247340e388dc6a6e882f17f1d37db55e91c7470a675308a58a",
       "papers/sections/lg_system.tex": "66352eaf2a0e7eabac8d854019294d2a2a9109aaef2f3ed5841387aba6254ae3",
       "papers/sections/lg_faces.tex": "de9f2ab42d031f5bfb8456600b0fd8cab63b48b69e5d5e6c6955fff663409729",
-      "papers/sections/lg_normalize.tex": "ebee9b19a26d8af47c9ba6529af5d2e80fee6d5dde0b7116adfef482fadb4db6",
-      "papers/sections/lg_weinstein.tex": "86cf48e50adfea5c8c06a2585e741cea58d9ae0a8f89bde99eaf81c5387cd51c",
-      "papers/sections/lg_filling.tex": "5add372019458846948d421e2f193cf1c8cbeaa81e46af24d763c5d9fb17eaa6",
+      "papers/sections/lg_normalize.tex": "3a141efe344c11ea02323b4510d9b355dfeca7b0fafecc171d07e3c1ce706508",
+      "papers/sections/lg_weinstein.tex": "0cb8ec0eb24983683b3490679468cc2c3ab7f42783ed5f3268d2158c8019d023",
+      "papers/sections/lg_filling.tex": "69a080141fbd185739d88a8f9277a1925da9232646f01f58dd6c583551bace51",
       "papers/sections/lg_direct.tex": "b0ef7094c4820a9e6bbe3e1888b83e3269daeacd7eb4adb9dd8bd5ca78b93e90",
-      "build/ke-lagrangian-realization.pdf": "3ff5e821f5daedc08eea1b69611ca28db0391bab50a0316b7843dc6da4169ccb"
+      "build/ke-lagrangian-realization.pdf": "31e69d3ab96e4575bd3db952245fd70553b25fa32134de7876fd1c4cf136344a"
     },
-    "scope": "Proof proposal under internal validation. A qualitative sections 2–5 were read by the root, with independent specified pure/mixed reviews; B fixed-quotient additions were read by their author and root. These are scoped mathematical readings, not a full-proof, external or formal certificate; see source-audit.md.",
+    "scope": "A source-neighborhood mass and component exhaustion, smooth-fiber Stokes, quantitative ellipticity losses and depth-integrated additive error were read by root and separate scoped readers. B normalization with corners was read by root and a separate reader; root read the relative Liouville proof, and root and a separate reader read the full filling section conditional on its stated relative Liouville/common-system inputs. New proofs and primary-source comparisons are recorded in source-audit.md. No full global symplectic construction certificate, comprehensive novelty, external review or formal verification is claimed.",
     "final_checks": {
       "source_files": 28,
       "distinct_tex_labels": 174,
       "distinct_referenced_labels": 134,
-      "reference_occurrences": 446,
+      "reference_occurrences": 447,
       "citation_occurrences": 67,
       "missing_inputs": 0,
       "unresolved_tex_references": 0,
       "unresolved_citations": 0,
       "duplicate_labels": 0,
-      "pdf_link_annotations": 534,
+      "pdf_link_annotations": 536,
       "unresolved_internal_pdf_targets": 0,
       "editor_configuration": "Existing LuaLaTeX/latexmk/SyncTeX configuration retained; ordinary latexmk recipe used. No VS Code GUI run."
     },
-    "current_source_version": "0.14",
+    "current_source_version": "0.15",
     "current_revision_rebuilt": true,
     "current_revision_status": "Current final source built; scoped references/logs and selected displayed pages checked.",
-    "pages": 94,
+    "pages": 95,
     "retained_finite_checks": {
       "verified_date": "2026-12-12",
       "repeated_current_revision": false,
@@ -628,21 +637,21 @@
   },
   "current_publication_preparation": {
     "date": "2026-12-13",
-    "research_version": "1.51",
+    "research_version": "1.52",
     "paper_A": "papers/kaehler-einstein-degeneration.tex",
     "paper_B": "papers/ke-lagrangian-realization.tex",
     "part_IV": "papers/ke-local-stability.tex",
-    "status": "Two-stage comparison, coarse mixed barrier/exit and fixed residual quotient proofs strengthened; A47/B94-page builds, static references and selected visual review completed.",
-    "proof_review": "Root read A sections 2–5; independent pure and mixed review checked volume-ratio boundedness, ordered cutoffs, regularity, determinant coverage, Bochner normalization and cut-locus support. B lg:faces-model additions read by author and root: threshold saturation, kernel flows, source continuity across minimum walls, face stopping equations and complete orbits. Full measure/quantitative and global symplectic/filling dependencies remain under validation; see source-audit.md.",
+    "status": "Uniform source mass and component exhaustion; explicit quantitative losses; corner-compatible normalization and relative skeleton/cone proof strengthened. A48/B95-page builds, static references and selected visual review completed.",
+    "proof_review": "A source-neighborhood mass and component exhaustion, smooth-fiber Stokes, quantitative ellipticity losses and depth-integrated additive error were read by root and separate scoped readers. B normalization with corners was read by root and a separate reader; root read the relative Liouville proof, and root and a separate reader read the full filling section conditional on its stated relative Liouville/common-system inputs. New proofs and primary-source comparisons are recorded in source-audit.md. No full global symplectic construction certificate, comprehensive novelty, external review or formal verification is claimed.",
     "computational_certificates_repeated": false,
     "formal_verification": false,
     "external_review": false,
     "lualatex_succeeded": true,
     "selected_visual_review_completed": true,
     "next_priorities": [
-      "hd:weights, component mass and exhaustion for the same distance map",
-      "hd:quant-pure, hd:quant-mixed and hd:additive, including B dependencies",
-      "lg:coherent-primitive to lg:normalized and relative Liouville/Morse–Smale/frontier/filling"
+      "hd:primal-coarse and hd:ball as inputs to lg:tube-flow and lg:global-energy",
+      "lg:global-energy, lg:tame and lg:system: global displacement and coherent-tube induction",
+      "lg:direct and lg:direct-mass: final map, all-fiber depth comparison and finite-parameter component masses"
     ]
   },
   "local_analytic_and_related_audits": {
@@ -1433,8 +1442,8 @@
   },
   "current_documentation_update": {
     "date": "2026-12-13",
-    "version": "1.51",
-    "scope": "Two-stage noncompact comparison; separate coarse mixed barrier and exit; fixed residual quotient threshold/source/full-orbit proof; TWWY Definition 3.2/Theorem 3.4 and Yau §1 equation (16) checked in primary sources. Current policy, notes, restart instructions and proof-audit scope updated.",
+    "version": "1.52",
+    "scope": "Current source-mass/exhaustion, quantitative-error, normalization and relative-filling proof scope integrated into policy, README, notes, audit and restart instructions. Abbondandolo-Majer Proposition 2.1 and closed-manifold MS-1, Weber Theorem 3.9 proof Step 2, and Evans-Mauri Lemma 2.16 primary sources compared; Weber published bibliography added.",
     "lualatex_repeated_for": [
       "A",
       "B"
@@ -1442,6 +1451,6 @@
     "computational_certificates_repeated": false,
     "formal_verification": false,
     "external_review": false,
-    "validation": "A47/B94 pages; undefined references/citations, duplicate labels, missing characters, LaTeX errors and overfull/underfull boxes all zero in final logs; selected changed pages actually displayed. Font configuration/size warnings remain. No VS Code GUI run."
+    "validation": "A48/B95 pages; undefined references/citations, duplicate labels, missing characters, LaTeX errors and overfull/underfull boxes all zero in final logs; selected changed pages actually displayed. Font configuration/size warnings remain. No VS Code GUI run."
   }
 }
