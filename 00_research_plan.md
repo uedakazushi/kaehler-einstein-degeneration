@@ -1,6 +1,6 @@
 # 現行研究方針：一般型超曲面の負 Kähler–Einstein 退化
 
-更新：2026-12-13 / v1.50。主稿A v0.7、同時実現稿B v0.13。局所解析稿 Part IV v1.17、条件付き距離稿 Part V v1.10。
+更新：2026-12-13 / v1.51。主稿A v0.8、同時実現稿B v0.14。局所解析稿 Part IV v1.17、条件付き距離稿 Part V v1.10。
 
 ## 1. 現在の目標と公表の順序
 
@@ -31,14 +31,14 @@ Bの証明案は基底K、全葉の径O(1)、各葉のn次元Lagrangian層、唯
 
 ### 論文A
 
-1. `hd:volume`・`hd:heat`：mixed source x_1⋯x_r=tz の全軸での随伴体積、切断小行列式、熱平均のactual球への適用。体積比較をtensor比較へ読み替えない。
-2. `hd:pure-top`：深度ごとの拡大被覆、半平面自己同型への不変性、二段階最大値原理。o(L)の範囲とbalanced深度を区別する。
-3. `hd_mixed.tex`・`hd_distances.tex`：固定深度窓 `hd:window-connector` と `hd:connector` は、`hd:exit`・`hd:heat`・`hd:pure` の明示された結論から全位相・全残余に一様に導く論証を確認した。次は任意線形結合の係数1を与える `hd:pure-sharp`・`hd:gram` と、接続への入力である退出・粗比較を含む解析全鎖を独立に点検する。固定コンパクトからmoving領域の一様性を推論しない。
-4. `hd_quantitative.tex`・`hd_additive.tex`：定量主張を別に検証する。定性主定理の公表準備を最適率・SNC拡張の全点検に従属させない。
+1. 第2–5節（体積・熱平均・pure・mixed・全点対距離）の定性経路を主担当が通読し、pure・mixedの指定部分を別担当と独立照合した。`hd:two-stage-comparison` の二段階最大値原理、`hd:window-barrier` の全軸の小行列式、co-Gramの係数、cut locusの支持方向を明記した。`hd:exit`・固定窓接続に鋭いpure比較を使う循環は見いだしていない。全文の形式検証・外部確認という意味ではない。
+2. 次は `hd_measure.tex` の `hd:weights` を中心に、成分体積の規格化・exhaustion・同じGH近似写像への押し出しを確認する。既知のhybrid測度結果との仮定と位相の違いを序論へ接続する。
+3. `hd_quantitative.tex`・`hd_additive.tex` の `hd:quant-pure`・`hd:quant-mixed`・`hd:additive` を、固定切断→小さいtの量化と積分誤差から確認する。Bの全葉径・歪みが使う定量入力は優先する。体積比較をtensor比較へ、固定コンパクトを任意速度のmoving領域へ読み替えない。
+4. 定性主定理の最終整理・一次文献比較を進める。最適率・中間尺度・SNC拡張は独立した強化として保持し、これら全ての点検を定性論文の準備条件にしない。
 
 ### 論文B
 
-1. `lg:coordinate-exactness` で、元の鉛筆の二係数に共通の単元が掛かることから積恒等式・三段包含の合成・相対補間を導いた。`lg:system` の異方的微分評価と法線縮小に安定な保護域も限定的に点検した。次は全域被覆、`lg:faces-model` の閾値面とsourceでの還元、固定残余商を通して読む。共通momentだけから全軌道・全葉の一致を推論せず、actual変位O(1)への距離入力も追う。
+1. `lg:coordinate-exactness` の積恒等式・三段合成・相対補間と `lg:system` の重み付き評価に続き、`lg:faces-model` の閉被覆・閾値帯の不変性・sourceでの順逆連続性・核流の面可換性・全軌道一致を詳述し、執筆担当と主担当が読解した。個々のV_iと円作用が共通という入力を明示する。この確認から全共通形式定理の帰納や相対充填の正しさを自動的に結論しない。
 2. `lg:coherent-primitive` → `lg:normalized`：円周期、面への降下、sourceと角を保つMoserのfirst jet、全ての面での可換性。
 3. `lg:relative-liouville` → `lg:relative-skeleton` → `lg:fill`：source法線の反発、相対Morse–Smale摂動、安定多様体の等方性とfrontier条件、錐商のHausdorff性と全葉接着。
 4. `lg:direct`・`lg:direct-mass`：Kとの面ごとの同定、全葉の深度比較、Aの定量定理への依存、Duistermaat–Heckman体積と輸送費。穴があれば該当結論と帰結を明示的に保留する。

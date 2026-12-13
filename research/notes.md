@@ -1,25 +1,28 @@
 # 研究ノート：一般型超曲面のKE退化
 
-更新：2026-12-13 / v1.50（Part IV本文はv1.17、Part V本文はv1.10）
+更新：2026-12-13 / v1.51（Part IV本文はv1.17、Part V本文はv1.10）
 
 ## 公表用二稿の読み順と次の証明点検
 
 現在は [方針](../00_research_plan.md) に従い、距離稿Aと同時実現稿Bの中心証明の検証・補修と執筆を優先する。Aは `../papers/kaehler-einstein-degeneration.tex`、Bは `../papers/ke-lagrangian-realization.tex`。各序論に正確な主結果案・規格化・一次比較・証明の依存順を置いた。以下の技術的知識と有効な補助結果は保持する。
 
-Aでは `hd:volume` → `hd:heat` → `hd:pure-sharp` → `hd:gram`・`hd:exit` → `hd:connector`・`hd:large` を先に確認する。Bでは `lg:global-energy` → `lg:system` → `lg:faces-model` → `lg:normalized` → `lg:relative-liouville` → `lg:relative-skeleton`・`lg:fill` → `lg:direct` が直接の経路。定性的距離結果だけではBの全入力は揃わず、混合点の場と球体積の入力も明示して使う。
+Aでは `hd:volume`・`hd:heat`・`hd:coarse` から二つの経路が分かれる。`hd:window-barrier` → `hd:exit` → `hd:window-connector` は粗比較だけを使い、`hd:pure-sharp` → `hd:gram` が係数1を供給する。両者を `hd:large` で合わせて定性GH収束に至る。第2–5節を通読し、pure・mixedの指定部分を独立照合した。Bでは `lg:global-energy` → `lg:system` → `lg:faces-model` → `lg:normalized` → `lg:relative-liouville` → `lg:relative-skeleton`・`lg:fill` → `lg:direct` が直接の経路。定性的距離結果だけではBの全入力は揃わず、混合点の場・球体積・定量歪みを明示して使う。
 
-### 接続と座標の現在の論証
+### 比較原理・接続・固定残余商の現在の論証
 
 - Aの `hd:window-connector` は、任意の固定Aについて、全ての小さい非零複素tと全点p,qに対する ‖Λ_t(p)−Λ_t(q)‖∞≤A ⇒ d_t(p,q)≤C_A を述べる。`hd:exit`・`hd:heat` でsourceから離し、同じ交叉層内の残余経路を有限個のpure管で持ち上げる。単元による深度誤差はO(1)、最後の位相調整は消える。大域的な法線自明化やarg(t)の固定は不要であり、`hd:pure-sharp`・`hd:gram` の係数1をこの接続段階の入力にしない。入力の結論から補題への論証を独立に確認した。
+- `hd:two-stage-comparison` はZ=P×Y上の負KE形式μ,νについて、log(μⁿ/νⁿ)が有界、非負のproperなρ_Y,ρ_Pがdd^cρ_Y≤Cνを全域で、dd^cρ_P≤C_KνをP×Kごとに満たせばμ=νとする。±f−ερ_Y−δρ_Pの最大点の残余はδによらないK_εに入り、δ→0を先に、ε→0を後に取る。C_Kの成長率や計量の完備性を仮定しない。pure極限への適用では全域体積比較がfの有界性を与え、残余density自体の端での挙動を仮定しない。正則性の段階では実Hessian全体の事前上界を使わず、先に得たuのHölder評価と凹な一様楕円拡張を用いる。
+- `hd:window-barrier` はmixed chartの全軸を二種類の小行列式で覆い、|Ψ|≤C、ΔΨ≥cδ^(−2/n)を体積・粗比較だけから与える。σ,κ,B→δ→小さいtの順で定数を選ぶ。退出はRicci下界とこの障壁だけを使う。sharp co-Gramでは固定中心の分母を持つ正則一形式ξに対しU=2|ξ|²、ΔU=2|∇ξ|²−Uを使い、pure-sharpは固定した|z|=δの境界にだけ使う。cut locusでは上側支持距離を代入した下側支持の障壁が同じ点で最大になることを明記する。これらの指定範囲は主担当と別担当が読解した。
 - Bの `lg:coordinate-exactness` は、正規形が元の鉛筆の二係数に共通単元を掛けたものであることを用いる。J⊂I、E=I∖Jで、(∏_J c_j)f_I=(∏_E u_e)f_J が全管で成立し、三段包含では射影と単元が合成する。法線引数をχ(b)xへ置く補間も鉛筆とsourceを厳密に保つ。零切断上の任意の恒等式を無条件に近傍へ延ばす議論ではない。詳細は本文の同補題。
 - `lg:system` の計量G=|db|²+ΣQ_T(v_j)|dx_j|²では、Q_T(v_j)^(-1/2)≤CM exp(−M/2)、√(v_jQ_T(v_j))≤CM^(-1/2) が滑らかな座標変更の全混合ブロックを抑える。残余には実際の複素構造J_Bを使い、深度比を制限しない。深度切断の微分は通常の座標ノルムでなくGで評価する。保護域は各法線座標の縮小に安定なpolydisc束とし、相対radial primitiveがそこで零となる条件を確保する。
+- `lg:faces-model` は全共通管系を入力とし、m₀(V_e)∈[ε/2,2ε]での不変性から全閾値不等式の保存を導く。sourceへ向かう核流はdρ²(W)が負の定数の間にあり、長さは停止時間の平方根で抑えられる。積方程式からη≤m_T(T^(2/r)ρ^(2/r))を得るので、固定T>0でqに一様にη→0となり、最小値が重複する壁を含む逆移送の連続性が従う。J⊂Iでは核流の水平持上げと積停止条件が一致し、全E位相と全T_J軌道が全T_I軌道を与える。sourceの安定化群もT_Jに含まれる。証明全文は本文に一度だけ置き、この点検を共通形式定理全体や相対充填の確認としない。
 - Farajzadeh Tehrani–McLean–Zinger, *Normal crossings singularities for symplectic topology*, Adv. Math. 339 (2018), 672–748, DOI: [10.1016/j.aim.2018.09.035](https://doi.org/10.1016/j.aim.2018.09.035), [arXiv:1410.0609v3](https://arxiv.org/abs/1410.0609v3), Definition 2.12・Theorem 2.13を一次資料で確認した。SC-compatible形式を変形して相対regularizationを得る結果であり、指定鉛筆、元の複素構造への一様tameness、KE距離変位の全条件をそのまま与える引用ではない。
 
-次の重点はAの `hd:pure-sharp`・`hd:gram` と解析入力全鎖、Bの全管系から `lg:faces-model` の閾値面・sourceでの還元・固定残余商への移行である。規格化Moser、source法線、流れ箱、錐の連続性、体積の有限差分について保持する限定点検と今回の追加部分の点検を [source-audit.md](source-audit.md) に区別した。全依存鎖の独立証明・外部査読・形式検証の完了は主張しない。
+次の重点はAの `hd:weights` と `hd:quant-pure`・`hd:quant-mixed`・`hd:additive`、Bの `lg:normalized` から相対Liouville・Morse–Smale・frontier・充填への依存である。規格化Moser、source法線、流れ箱、錐の連続性、体積の有限差分について保持する限定点検と今回の追加部分の点検を [source-audit.md](source-audit.md) に区別した。全依存鎖の独立証明・外部査読・形式検証の完了は主張しない。
 
 ## 任意次元 actual KE–Lagrangian–GH 同時実現：全域の証明案と要検証箇所
 
-[同時実現稿 v0.13](../papers/ke-lagrangian-realization.tex) の `lg:result`（定理26.3）に `lg:goal` の無条件証明案がある。内部検証中。第17–18節および第21–27節が直接の経路。定理27.1では B_t=K、p_t=id。距離稿の定性版を並行して検証する。
+[同時実現稿 v0.14](../papers/ke-lagrangian-realization.tex) の `lg:result`（定理26.3）に `lg:goal` の無条件証明案がある。内部検証中。第17–18節および第21–27節が直接の経路。定理27.1では B_t=K、p_t=id。距離稿の定性版を並行して検証する。
 
 | 論点 | 結果と制限 |
 | --- | --- |
@@ -140,7 +143,7 @@ Zhang, arXiv:1505.04728v2, pp.4–6では、σ=R_{≥0}³とu_σ=(1,1,1)に対�
 
 Part IV–Vが使う曲面の数学入力は、[改訂37・commit 32c67ae](https://github.com/uedakazushi/surface-lagrangian-torus-fibration/tree/32c67aefe6beb47c2955923e2b6eb2471d48af31)に固定する。局所actual K4、全moment・五次同時実現と同じ射影の測度系の正本は曲面稿であり、指定箇所の内部点検と現行版の保存確認は科学引用pinとは別に管理する。
 
-現行Part IV v1.15は、固定end・normal winding・Schwarz半径依存、complete simplexの最小存在入力と直接証明に、固定比較模型での局所安定性率の最適性と先行結果との具体的比較を統合する。曲面の五次と標準等重み六次の同時実現・測度系は曲面repoに証明を置く。既存の科学引用pinと今回の確認範囲を分け、Part V本文は不変である。
+現行Part IV v1.17は、固定end・normal winding・Schwarz半径依存、complete simplexの最小存在入力と直接証明に、固定比較模型での局所安定性率の最適性と先行結果との具体的比較を統合する。曲面の五次と標準等重み六次の同時実現・測度系は曲面repoに証明を置く。既存の科学引用pinと今回の確認範囲を分け、Part V本文は不変である。
 
 固定補空間側は[Part I v1.10・総説v1.14・研究資料v1.19](https://github.com/uedakazushi/multiscale-kaehler-einstein/tree/2926300c2425c7e68550ac08ee81a2afa639a0c6)を確認版とする。尖点付き有限面積双曲曲線Sと境界のないコンパクト連結Riemann因子Yの積で、距離Laplace変換をRe s<3の切断半平面上でW/(1−s)−H(s)Log(1−s)+G(s)と表示する。Hはentire、GはRe s<3で正則であり、WとmonodromyからYの正規化基点距離分布を回収する。通常volume-IRFA一般への解析接続・等長型・族一様性は主張しない。総説はこの積の結果、Part IV v1.12の固定end/winding、曲面改訂44の同じ射影による確率体積極限を統合する。これらは固定補空間側の成果・共同編集であり、Part IV/Vへの新しい解析仮定やCP/PBE/TCの検証ではない。 既存の裾係数・compact基点一様性・非可積分cusp・gauge・K5 linkの指定点検は保持するが、新しい積の命題・系は別に作成担当・統合担当・独立担当が実本文を読んで照合した。 新しい `cor:CW-fixed-cutoff-budget` は固定SNC cutoffの脱落質量とStokes defectをCe^{-A}で抑える。統合担当がこの追加証明を実読し、固定対の予算とtの有効収束率を区別している。
 
@@ -618,7 +621,7 @@ $\mathcal C_6$ は全 $S_6$ の座標置換で不変だが、六つの同時Pete
 
 保持する局所解析には、独立した局所安定性定理、全平面への適用、公表入口の四入力表と大域volume入力の証明がある。Capped positivityからpair/triple比較、六つの局所型のdeterminant、compact最小値原理、固定次数系までをPart IV v1.11の改訂時に実読した。追加したChern恒等式、曲率とframe errorの吸収予算、pair/tripleの定数、sourceのcapとresidue、有限coverから定数を選ぶ順序、大域potentialの範囲は別の読み手も独立に確認した。この第二点検が既存の全capped証明や全原著を再監査したことは意味しない。局所安定性核の既存内部点検も保持する。Part IV v1.12の固定end移送とframe windingについては、式・符号・半径差・固定段階の量化を作成担当と統合担当が点検した。曲面・固定補空間の既存理論はその正本へ参照を保ち、全てを再検証したとはしない。全原稿・全外部入力の包括的監査、新規性の網羅的確認、外部査読、形式証明は未了である。
 
-現行の距離稿A v0.7（45頁）と同時実現稿B v0.13（92頁）をLuaLaTeX・latexmkで組版した。最終ログの未定義参照・引用、重複label、欠字、LaTeX error、overfull/underfullは0。フォント設定・サイズに関する警告は残る。Aの5・15–17頁、Bの5・72–76・92頁を実表示し、追加証明・文献の欠落や数式のはみ出しがないことを確認した。全頁の逐頁表示ではない。本文不変のPart IV v1.17（128頁）の同日の組版記録は保持し、今回繰り返していない。Part V v1.10と有限計算も再実行していない。現行source/PDF hash、表示頁、実行環境は `validation.json` に集約する。
+現行の距離稿A v0.8（47頁）と同時実現稿B v0.14（94頁）をLuaLaTeX・latexmkで組版した。最終ログの未定義参照・引用、重複label、欠字、LaTeX error、overfull/underfullは0。フォント設定・サイズに関する警告は残る。Aの5・9–15・47頁、Bの5・77–81頁を実表示し、比較原理・mixed障壁・固定残余商の追加証明と文献の欠落や数式のはみ出しがないことを確認した。全頁の逐頁表示ではない。本文不変のPart IV v1.17（128頁）の同日の組版記録は保持し、今回繰り返していない。Part V v1.10と有限計算も再実行していない。現行source/PDF hash、表示頁、実行環境は `validation.json` に集約する。
 
 関連入力として、曲面改訂44の等重みPetersen同時実現と測度系の適用範囲を記録している。確認版は曲面 `d39270ec79ad973551f67c740682dbb06bac48e5`、固定側 `2926300c2425c7e68550ac08ee81a2afa639a0c6`（Part I v1.10・総説v1.14・資料v1.19）である。曲面側の既存の組版・表示記録と、本repoで今回行った確認を区別する。IV/Vの既存の科学引用pin（曲面改訂37・`32c67aefe6beb47c2955923e2b6eb2471d48af31`）は維持し、新しい六次の証明は曲面側を正本とする。保存・hub更新は別に確認する。
 

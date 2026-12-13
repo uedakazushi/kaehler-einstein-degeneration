@@ -63,7 +63,9 @@
       "source_sha256": "b2ce5b1481b9484abcecb8b506a4e8f90f59cbc7872972eab7138a6872fe9367",
       "sha256": "03a3008fe4953ccdfde6409588c9f4b7dfa7ca81949d446d014d1be0f6e234c6",
       "original_manifest_match": true,
-      "changes": "Converted upLaTeX-specific class/font/hyperref setup to LuaLaTeX; added scope/status preface; complete mathematical body retained."
+      "changes": "Converted upLaTeX-specific class/font/hyperref setup to LuaLaTeX; added scope/status preface; complete mathematical body retained.",
+      "bytes": 248430,
+      "current_blob_sha": "f31ceb8c959065bad4309b963edeab0702bf938c"
     }
   ],
   "neck_certificates": {
@@ -74,97 +76,129 @@
         "destination": "scripts/neck/balanced_punctured_neck_certificate.py",
         "sha256": "b996903ccb00d02c287ec699b75d27e8bf3b491f4a56853a4830d719951694d6",
         "v12_sha256": "b996903ccb00d02c287ec699b75d27e8bf3b491f4a56853a4830d719951694d6",
-        "v12_match": true
+        "v12_match": true,
+        "bytes": 7861,
+        "current_blob_sha": "dcad1b3a5513dd20700702f30da984373a5cf2b9"
       },
       {
         "destination": "scripts/neck/calderon_network_coercivity_certificate.py",
         "sha256": "220d58dbc7f9e00df231c7415ce4e272a2fafb85b55d9e312ef5f78147261d5f",
         "v12_sha256": "220d58dbc7f9e00df231c7415ce4e272a2fafb85b55d9e312ef5f78147261d5f",
-        "v12_match": true
+        "v12_match": true,
+        "bytes": 5260,
+        "current_blob_sha": "de33c384c220b142845938891d3fc4fab492b30f"
       },
       {
         "destination": "scripts/neck/complex_phase_orientation_certificate.py",
         "sha256": "9385ec35cc51859cfd2328f828cabb1617a335c59f41dc6b0b15e98696dc7661",
         "v12_sha256": "9385ec35cc51859cfd2328f828cabb1617a335c59f41dc6b0b15e98696dc7661",
-        "v12_match": true
+        "v12_match": true,
+        "bytes": 5658,
+        "current_blob_sha": "35df46d5aa2276fc1f29e652c666ff41ecec2db9"
       },
       {
         "destination": "scripts/neck/cubical_diameter_exact_gallery_certificate.py",
         "sha256": "01ee42bc0babfa0a095c8e32770d75476d8f41942575a6cf3c396eca4b7b98cc",
         "v12_sha256": "01ee42bc0babfa0a095c8e32770d75476d8f41942575a6cf3c396eca4b7b98cc",
-        "v12_match": true
+        "v12_match": true,
+        "bytes": 12418,
+        "current_blob_sha": "d115b05dcb7fb65b8780772579dd97ec18dd5a1e"
       },
       {
         "destination": "scripts/neck/cubical_diameter_orbit_certificate.py",
         "sha256": "ac41b2d1209e0df6ef7c3a99e57706097ce0bba212409b292cbbf99147e27a04",
         "v12_sha256": "ac41b2d1209e0df6ef7c3a99e57706097ce0bba212409b292cbbf99147e27a04",
-        "v12_match": true
+        "v12_match": true,
+        "bytes": 9293,
+        "current_blob_sha": "21b979642b2a3d7c564b5430c2ae87d83ec4b789"
       },
       {
         "destination": "scripts/neck/cusp_indicial_parametrix_certificate.py",
         "sha256": "59388a9e2534321ba5864a28aa9b6399f8d562a70b1be2ee7abeb5ccaba64345",
         "v12_sha256": "59388a9e2534321ba5864a28aa9b6399f8d562a70b1be2ee7abeb5ccaba64345",
-        "v12_match": true
+        "v12_match": true,
+        "bytes": 4374,
+        "current_blob_sha": "0723ea3c16f39104f0029846f8a436de29b30034"
       },
       {
         "destination": "scripts/neck/defect_cohomology_certificate.py",
         "sha256": "4a7d3d53747b039f69b614110e4d1147aa3398e62a71bc24b146b58f76afcdab",
         "v12_sha256": "4a7d3d53747b039f69b614110e4d1147aa3398e62a71bc24b146b58f76afcdab",
-        "v12_match": true
+        "v12_match": true,
+        "bytes": 2436,
+        "current_blob_sha": "7e03b2fdb73941dd03cc794f3b6dda8c459d0bf6"
       },
       {
         "destination": "scripts/neck/filtered_scattering_tower_certificate.py",
         "sha256": "c441afe964c46d8b0b91de46f94ad4594853870118e1e936094cf5b2faebbb01",
         "v12_sha256": "c441afe964c46d8b0b91de46f94ad4594853870118e1e936094cf5b2faebbb01",
-        "v12_match": true
+        "v12_match": true,
+        "bytes": 5102,
+        "current_blob_sha": "f3fd22a039878f893f3371df4ec4e99f879506fb"
       },
       {
         "destination": "scripts/neck/gamma2_scattering_jordan_certificate.py",
         "sha256": "abcb5a2dad6aaf40a60ae2c52a75bb9abec105e32194fb10ab58fce9cbae2287",
         "v12_sha256": "abcb5a2dad6aaf40a60ae2c52a75bb9abec105e32194fb10ab58fce9cbae2287",
-        "v12_match": true
+        "v12_match": true,
+        "bytes": 7294,
+        "current_blob_sha": "365aa2ef7bc81ae9543d017faa9a384518860182"
       },
       {
         "destination": "scripts/neck/node_weight_identity_certificate.py",
         "sha256": "db1e9cc46bafca251c69b22cebaca67f34d3d0d2ab9ee19d88601a3a22d548dd",
         "v12_sha256": "db1e9cc46bafca251c69b22cebaca67f34d3d0d2ab9ee19d88601a3a22d548dd",
-        "v12_match": true
+        "v12_match": true,
+        "bytes": 2558,
+        "current_blob_sha": "77fe756bcb0294d15c6a854e9f8e75a2f2cdb849"
       },
       {
         "destination": "scripts/neck/ordered_resolution_chamber_certificate.py",
         "sha256": "2ea98cbf47e3f748a85e3bc3809cd62f1fb4cd6775407b2e2e6b588f13dca838",
         "v12_sha256": "2ea98cbf47e3f748a85e3bc3809cd62f1fb4cd6775407b2e2e6b588f13dca838",
-        "v12_match": true
+        "v12_match": true,
+        "bytes": 5148,
+        "current_blob_sha": "3280fdadb939e082de809248d80de60c97ea7a58"
       },
       {
         "destination": "scripts/neck/punctured_mandel_factorization_certificate.py",
         "sha256": "1e2c771b370e0e188297e7284f299e76cdb4d40a2b782171a5f3c243e9e99d14",
         "v12_sha256": "1e2c771b370e0e188297e7284f299e76cdb4d40a2b782171a5f3c243e9e99d14",
-        "v12_match": true
+        "v12_match": true,
+        "bytes": 5217,
+        "current_blob_sha": "f5a926cf4a474c7c717f4363db0927e065838a15"
       },
       {
         "destination": "scripts/neck/punctured_neck_charge_certificate.py",
         "sha256": "6fcdca104aa92a9f12cf7ced93654e3f77601770597010498b6e8cc1020d9b28",
         "v12_sha256": "6fcdca104aa92a9f12cf7ced93654e3f77601770597010498b6e8cc1020d9b28",
-        "v12_match": true
+        "v12_match": true,
+        "bytes": 3021,
+        "current_blob_sha": "4a1c8242811926407e76e406eb92eb7e468548ab"
       },
       {
         "destination": "scripts/neck/scale_degree_plumbing_certificate.py",
         "sha256": "d93171362f10885bd2a8837c61ced275918e12cea7c2c02f010968c1ed05bc47",
         "v12_sha256": "d93171362f10885bd2a8837c61ced275918e12cea7c2c02f010968c1ed05bc47",
-        "v12_match": true
+        "v12_match": true,
+        "bytes": 5665,
+        "current_blob_sha": "53a6c453c3fa433b047d8079cd7c66b0de7c4da3"
       },
       {
         "destination": "scripts/neck/semistable_resolution_certificate.py",
         "sha256": "c03e00c9f47eb48decf2140770e331911b083dc180ab5780562cd7b97d9e584e",
         "v12_sha256": "c03e00c9f47eb48decf2140770e331911b083dc180ab5780562cd7b97d9e584e",
-        "v12_match": true
+        "v12_match": true,
+        "bytes": 9579,
+        "current_blob_sha": "1db45650ea9c53f6264a1d401bb536710f92deda"
       },
       {
         "destination": "scripts/neck/vertical_twist_tradeoff_certificate.py",
         "sha256": "07d873f6223ecceb6993de126f321848552250e3d8e89c3d927fc8550aee61c5",
         "v12_sha256": "07d873f6223ecceb6993de126f321848552250e3d8e89c3d927fc8550aee61c5",
-        "v12_match": true
+        "v12_match": true,
+        "bytes": 4301,
+        "current_blob_sha": "4258af8ec84b9d9b9a7e00a17261cc1d174ee10e"
       }
     ],
     "missing": [],
@@ -223,5 +257,5 @@
   ],
   "current_content_verified_date": "2026-12-13",
   "hash_scope": "Current destination hashes and sizes recalculated from the present worktree. Original source and bundle hashes are retained separately; no historical source content is required to resume current research.",
-  "current_materials_version": "1.50"
+  "current_materials_version": "1.51"
 }

@@ -86,12 +86,31 @@ $X_t$ 上で $\prod_i V_i\le C T^2$ より $\min m_i\le C/L$ である．
 従って $q_i\le 3\epsilon$ なら $V_i$ は上記の小さい範囲にある．
 ここで $\epsilon$ は $\lambda$ の後に取り，$m_T$ の単調性と
 正の固定半径での $m_T=m_0$ を使う．これで閉被覆を得る．
+具体的には，各点で $q_i<\epsilon$ の添字を全て取り，
+$q_i=\epsilon$ の添字は任意に加える．得られる集合は空でなく，
+小さい $V_i$ の共通部分に属するのでその大きさは $N$ 以下である．
+
+ここで閾値による切断の飽和性を明示する．法線 $u_J$ の縮小または回転に沿い，
+ある $e\notin J$ の $m_0(V_e)$ が $[\epsilon/2,2\epsilon]$ に入る点では，
+$J\cup\{e\}$ を含む共通座標が使え，その操作で $V_e$ は変わらない．
+従って道に沿う $m_0(V_e)$ の微分はこの帯内で零である．
+連続な関数が帯の内点を横切るには，その値を変えながら帯内を通らなければ
+ならないので，任意の $a\in(\epsilon/2,2\epsilon)$ に対する
+$m_0(V_e)\ge a$ は操作の前後で同値である．
+これは全ての $V_e$ が管全体で不変であるという主張ではない．
+$m_T=m_0$ となるこの帯を使えば，$Z_{J,t}$ は $T_J$ の全軌道の合併になる．
+実際，$j\in J$ の $m_j$ は不変であり，$\eta=\min_Jm_j\le C/L$，
+$e\notin J$ に必要な閾値は $\epsilon+\eta$ である．
+この近傍では最小添字は $J$ 内にあるから，moment の表示も $[q_J]$ となる．
+
 $B_J$ の境界の近くでは同時に小さい $V_e$ の法線ベクトルの長さが
 独立に動き，$B_J$ は角付き多様体である．
 $S_{JI}$ から $r_I$ により $B_I$ へ写すと，固定した正の長さの
-全ての位相が使える．他の不等式については閾値に近い座標は不変であり，
-それ以外は閾値を横切れない．このことは，法線を零まで縮める途中で
-閾値に達したとすれば，その座標の長さは同じ操作の全区間で一定となることから従う．
+全ての位相が使える．他の不等式は上の帯の議論によって保たれる．
+逆に $B_I$ の任意の点で，$E$ の法線の $m_0$ を全て $\epsilon$ と指定すれば
+一意な正の長さが決まり，その全位相は $S_{JI}$ に属する．
+法線束の円作用はこの正半径で自由だから，局所自明化を持つ
+主 $(S^1)^E$ 束となる．
 従って主束と $C_I$ の逆像の主張を得る．
 
 \emph{非正則な接続と還元の同定．}
@@ -119,28 +138,83 @@ $q_J$ の最小値を与える添字は $b'\in C_J$ で消える座標の集合�
 自由な場合は非零の $|J|-1$ 個の位相を固定すれば大域切片がある．
 
 還元形式は $\sigma_{J,q}+d(\eta\theta_J)$ である．
-\Cref{lg:twisted} の時間 $v$ で
-$\omega_v=\sigma_{J,q}+v\sum_J F_j$，$\iota_{W_v}\omega_v=-\theta_J$ とする．
-勾配の等式は使えないが，$\theta_J=d^c\log\rho_J^2/(2\pi)+\lambda$
-で $\lambda$ は滑らかである．$\mathcal J$ を $D_J$ の元の複素構造とすると，
-$C_J$ の近くで $|W_v|\asymp1/\rho_J$ であり，
+この同定を非正則な接続でも使うため，核の流を明示する．
+$a_t=C_\epsilon/L$ として，$0\le v\le a_t$ 上で
 \[
- d\rho_J^2(W_v)=-4\pi\rho_J^2\omega_v(W_v,\mathcal JW_v)+O(\rho_J^2|W_v|).
+ \omega_v=\sigma_{J,q}+v\sum_J F_j,\qquad
+ \iota_{W_v}\omega_v=-\theta_J,\qquad
+ \mathcal D=\sigma_{J,q}+d(v\theta_J)
 \]
-従ってこの微分は負の二定数の間にある．
-一方，軸から離れた所では $W_v$ は有界で，積の微分より
+と置く．$\omega_v$ は固定残余計量に関して一様に tame で，係数も有界である．
+$\theta_J(W_v)=0$ なので，閉形式 $\mathcal D$ の核は
+$\partial_v+W_v$ である．勾配の等式は使えないが，
+$\theta_J=d^c\log\rho_J^2/(2\pi)+\lambda$ で $\lambda$ は滑らかである．
+実際，$f_J$ は $D_J$ の元の複素構造に関して正則であり，
+$\lambda=\sum_J\gamma_j-d^c\sum_J\psi_j/(2\pi)$ である．
+$\mathcal J$ をその複素構造とすると，$C_J$ の近くでは
+$|W_v|\asymp1/\rho_J$ であり，
+\[
+ d\rho_J^2(W_v)
+ =-4\pi\rho_J^2\omega_v(W_v,\mathcal JW_v)
+       +O(\rho_J^2|W_v|).
+\]
+横断性と tame 性により，十分小さい固定 source 近傍では
+$-C\le d\rho_J^2(W_v)\le-c<0$ となる．
+この近傍での軌跡長は $\rho_J$ の減少量の定数倍以下であり，
+時間差 $\Delta v$ に対して $C\sqrt{\Delta v}$ 以下である．
+外では $W_v$ が有界である．近傍内での単調性により出入りを繰り返すことはなく，
+両方を合わせた順逆の軌跡長は $C_\epsilon\sqrt{a_t}$ 以下となる．
+
+積の微分より
 \[
  \partial_{\log\rho_J^2}\eta
- =\left(\sum_j (V_j m_T'(V_j))^{-1}\right)^{-1}\le C\eta .
+ =\left(\sum_j (V_jm_T'(V_j))^{-1}\right)^{-1}\le C\eta .
 \]
-最後は最小の $m_T(V_j)$ の項だけで抑えた．
-従って $v-s\eta(\rho_J(b'(v)))$ は全範囲で狭義増加し，導関数は
-$1/2$ 以上である．グラフは核に横断的なので誘導形式は非退化である．
-軸上では一重最小値の場合に $\eta=\rho_J^2 E(\rho_J^2)$ で
-$E(0)>0$ だから $d(\eta\theta_J)$ は軸上で法線の半正項となる．
-\Cref{lg:twisted} の移送 $G^J_q:b\mapsto b'$ と逆写像を
-同じ証明で得る．軸での連続性，層ごとの滑らかさ，軌跡長
-$O_\epsilon(L^{-1/2})$，$C_J$ 上の制限形式も同様である．
+最後の評価は最小の $m_T(V_j)=\eta$ の項と
+$V_jm_T'(V_j)\le C m_T(V_j)$ を使う．後者は
+\eqref{lg:splice} の cap と $m_0$ を直接微分すれば従う．
+切断の遷移帯 $\sqrt T\le v\le2\sqrt T$ では
+$m_T^c\asymp m_0$ と $v|\partial_v\chi(v/\sqrt T)|\le C$ を用いる．
+時刻零からの核軌跡を $b'(v)$ とし，$0\le s\le1$ に対して
+\[
+ H_s(v)=v-s\eta\big(\rho_J^2(b'(v))\big)
+\]
+を考える．source 近傍では $H_s'\ge1$，その外では
+$|d\eta(W_v)|\le C_\epsilon\eta$ なので，$t$ を小さくすれば
+$H_s'\ge1/2$ である．$H_s(0)\le0$ で，軌跡が source に達すれば
+そこで $H_s=v>0$，達しなければ $H_s(a_t)\ge0$ である．
+従って source に達する前に一意な停止時刻が存在する．
+固定領域を $\epsilon/2$ まで広げてあるので，軌跡長の評価から
+その外への退出も起こらない．逆写像は，終点 $b'$ から
+$v=s\eta(b')$ を始点として時刻零まで核を逆に辿ればよい．
+逆流は source 近傍で $\rho_J$ を増加させるため source に到達しない．
+
+グラフ $v=s\eta(b')$ は核に横断的で，その制限形式は
+$\sigma_{J,q}+s\,d(\eta\theta_J)$ である．閉形式 $\mathcal D$ は核の流で
+保たれるため，停止写像はこの形式を $\sigma_{J,q}$ へ引き戻す．
+$s=1$ の写像を $G^J_q$ とする．source 上は恒等写像と定める．
+順写像は，source 近傍で停止時間が到達時間以下，従って
+$C\rho_J(b)^2$ 以下であることから，変位 $C\rho_J(b)$ で連続に延びる．
+逆写像については，$r=|J|$ と $q_j\ge0$ より
+\[
+ [m_T^{-1}(\eta)]^r
+ \le\prod_jm_T^{-1}(q_j+\eta)=T^2\rho_J^2,
+ \qquad
+ \eta\le m_T\big(T^{2/r}\rho_J^{2/r}\big).
+\]
+固定 $T>0$ で右辺は $q$ に一様に零へ行く．逆軌跡長が
+$C\sqrt{\eta}$ 以下なので，逆写像も最小添字集合が変わる壁を含め
+$(q,b')$ に連続である．source の外では積の陰関数定理と流の
+パラメータ依存から連続性が従う．
+
+最小値が一重のときは $\eta=\rho_J^2 E(q,b',\rho_J^2)$ と書け，
+$E$ は滑らかで正である．従って $\eta\theta_J$ は source を越えて
+滑らかで零となる．$d(\eta\theta_J)$ の source 上の値は法線の半正項で，
+グラフの形式はそこで非退化である．この形式に関して
+$-\eta\theta_J$ を縮約値とする Moser 場は滑らかで source 上で零となり，
+source の外では停止写像の変分と一致する．従って停止写像もそこで滑らかである．
+最小値が重複するときは source 内外の各層で滑らかであり，
+source 上での形式は $\sigma_{J,q}|_{C_J}$ である．
 
 \emph{境界を正確に合わせること．}
 上位 $I=J\sqcup E$ の小さい法線の領域で
@@ -151,21 +225,60 @@ $\gamma_j^J=\gamma_j^I-d\arg c_j^{JI}/(2\pi)$ より
  \theta_J=\theta_I-\sum_{e\in E}\alpha_e,\qquad F_j^J=F_j^I .
 \]
 さらに $\omega_{b,T}^J=\omega_{b,T}^I+\sum_E d(m_e\alpha_e)$ である．
-よって \cref{lg:twisted-chain} の縮約の計算がそのまま使える．
-実際，$e$ の周期一の回転場 $X_e$ で
-$\iota_{X_e}\omega_v=-dm_e$，$\theta_J(X_e)=-1$ だから
-$dm_e(W_v)=1$ である．従って $m_e(b)$ が $\epsilon$ の近くなら
+ここで $\pi:D_J\to D_I$ はこの管内で $E$ の法線を零にする射影とする．
+下位の時間依存形式は
+\[
+ \begin{aligned}
+ \omega_v^J
+ &=\pi^*\omega_{b,T}^I+
+       \sum_{j\in J}(q_j+v)\pi^*F_j\\
+ &\quad+\sum_{e\in E}\big(m_e\pi^*F_e+dm_e\wedge\alpha_e\big).
+ \end{aligned}
+\]
+$e$ の周期一の回転場 $X_e$ で
+$\iota_{X_e}\omega_v^J=-dm_e$，$\theta_J(X_e)=-1$ だから
+$dm_e(W_v^J)=1$ である．また $m_e$ だけを動かす径方向のベクトルに
+核方程式を適用すると $\alpha_e(W_v^J)=0$ となる．
+従って $m_e(b)$ が $\epsilon$ の近くなら
 \[
  m_e(b'(v))=m_e(b)+v,\qquad
  q_e(x)=m_e(b')-\eta=m_e(b).
 \]
 ここで $m_e$ は $x$ と $b'$ で等しく，上式の近傍は移送の変位に比べ
-固定の余裕を持つ．閾値から離れていれば不等号は変わらない．
+固定の余裕を持つ．閾値から離れていれば，固定残余計量での
+$O_\epsilon(L^{-1/2})$ の変位と $\eta=O_\epsilon(L^{-1})$ により
+不等号は変わらない．
 逆に $x\in Z_{J,t}$ から始めると $m_e(b')\ge\epsilon$ であり，
-逆移送に同じ等式を適用できる．
+逆移送に同じ等式を適用できる．これにより $b\in B_J$ と
+$x\in Z_{J,t}$ の外側添字の全不等式が同値となる．
 これで \eqref{lg:fixed-quotient} の連続全単射を得る．
 コンパクト性により同相である．
-上位残余への投影は水平持上げの計算により上位の $G^I$ と可換である．
+
+面上での移送と全軌道の一致も確認する．$q_e=m_e(b)$ と置くと，
+核軌跡に沿って $m_e=q_e+v$ であるから，前の式の底の二形式は
+$\omega_v^I=\omega_{b,T}^I+\sum_{i\in I}(q_i+v)F_i$ になる．
+$\alpha_e(W_v^J)=0$ と残余方向への核方程式から
+$\pi_*W_v^J=W_v^I$ である．従って下位の流は上位の流の接続に関する
+水平持上げであり，停止条件は
+\[
+ \prod_{j\in J}m_T^{-1}(q_j+v)
+ =\frac{T^2\rho_I^2}{\prod_{e\in E}m_T^{-1}(q_e+v)}
+\]
+となって，上位の積方程式と一致する．$C_I$ 上では両方の停止時刻が零である．
+よって上位残余への投影は $G^J$ と $G^I$ に関して可換である．
+
+さらに，$E$ 成分への射影による完全列
+\[
+ 1\longrightarrow T_J\longrightarrow T_I
+   \longrightarrow(S^1)^E\longrightarrow1
+\]
+を用いる．下位で $S_{JI}$ の全位相と各 $T_J$ 軌道を取ることは，
+上位で一つの $T_I$ 軌道を取ることに等しい．ここでは共通の $V_i$ と
+\cref{lg:system} の円作用の一致を用いており，moment の値だけから
+軌道の一致を結論していない．source で消える座標は $q_i=0$ のもの，
+従って全て $J$ 内にある．安定化群も $T_J$ に含まれるため，
+同じ議論は非自由軌道にも適用できる．
+
 面で $m_e(b)=\epsilon$ を固定すると $d(m_e\alpha_e)$ は
 $\epsilon F_e$ になり，還元形式の制限の式を得る．
 全ての面写像は法線ベクトルを零にする射影から来るため合成が一致する．

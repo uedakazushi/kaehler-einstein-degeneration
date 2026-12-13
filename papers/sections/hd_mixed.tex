@@ -2,39 +2,22 @@
 \section{混合 source を通る複数深度の同時評価}
 \label{hd:tiny-section}
 
-\begin{theorem}[全域の co-Gram 上界]\label{hd:gram}
-$m=m(t)\to\infty$, $m\le M=M(t)=o(L)$ とする．任意の $p\in X_t$ と
-$I\subset\{i:m\le\ell_i(p)\le M\}$ に対し，$b\in\CC^I$ について一様に
-\begin{equation}\label{hd:gram-est}
- 2\left|\sum_{i\in I} b_i\frac{\partial\ell_i}{\ell_i}\right|_{\omega_t}^2(p)
- \le (1+o(1))\sum_{i\in I}|b_i|^2
- \qquad(t\to0)
-\end{equation}
-が成立する．
-\end{theorem}
-
-\begin{proof}
-$|b|=1$ とする．反例列を取り，部分列で $I$ と射影空間内の極限点を固定する．
-$\|F\|$ が零から離れていれば \cref{hd:pure-sharp} に反する．
-そこで極限点上で $F=0$ とする．この点を通る超平面に $1,\ldots,r$ と番号を付け，
-固定座標 $x_1\cdots x_r=tz$，$y\in\CC^{n-r}$ を用いる．
-ここで $x_i$ は超平面の局所方程式で，$\|F\|\asymp|z|$ である．
-$s_i=-\log|x_i|^2$ とし，$x_i=0$ では $s_i=+\infty$ と約束する．
-$\ell_i-s_i$ は滑らかな関数に延び，その微分の actual ノルムも
-$g_t\ge c g_{\FS}$ により有界である．
-
-全ての $s_i(p)$ は発散する．更に部分列を取り，
+\subsection{深度窓における有界障壁}
+以下の障壁の構成には \cref{hd:volume,hd:coarse} のみを使う．
+鋭い pure 比較は後の co-Gram 評価の境界条件に用い，短い退出には用いない．
+固定 mixed 座標 $x_1\cdots x_r=tz$，$y\in\CC^{n-r}$ で，
+$t\to0$ とともに $p=p_t$ が $x_1=\cdots=x_r=z=0$ へ収束するとする．
+$s_i=-\log|x_i|^2$，$x_i=0$ では $s_i=+\infty$ と置く．
+必要なら部分列を取り，
 $J=\{i:s_i(p)/L\to0\}$，$H=\{1,\ldots,r\}\setminus J$ として，
 $h\in H$ では $\liminf s_h(p)/L>0$ とする．
-$I\subset J$ であり，積の式から $H\ne\varnothing$ である．
+積の式 $\sum_i s_i=L-\log|z|^2$ から $H\ne\varnothing$ である．
 $j\in J$ について $a_j=s_j(p)$，$h\in H$ について $a_h=L$ と置く．
 $0<\sigma<1/4$ を固定し，$\kappa>0$ を
 $\kappa<1/8$，$s_h(p)>3\kappa L$ $(h\in H)$，
 かつ $s_i\le 2\kappa L$ の十分深い範囲で \cref{hd:coarse} が使えるように選ぶ．
-反例列の有限個の項は随時除く．
+点列の有限個の項は随時除く．
 
-\medskip\noindent
-\textbf{局所化．}
 $B>0$ を小さく固定し，固定した十分小さい $0<\delta<1$ について
 \[
  D=\left\{
@@ -43,18 +26,30 @@ $B>0$ を小さく固定し，固定した十分小さい $0<\delta<1$ につい
  |y-y(p)|\le B,\quad |z|\le\delta
  \right\}
 \]
-を取る．$t$ が十分小さければ $D$ は固定座標近傍の内部に相対コンパクトで，
-$p$ を内点に持つ．$y$ の次元が零なら対応する条件と項は省く．
-$\Delta=\tr_{\omega_t}\ddc$ とし，分母を中心値に固定した正則 $1$-形式とその二乗ノルムを
-\[
- \xi=\sum_{i\in I}b_i\frac{\partial s_i}{a_i},
- \qquad U=2|\xi|_{\omega_t}^2
-\]
-と置く．$x_i\ne0$ $(i\in I)$ より $\xi$ は $D$ の近傍で正則である．
-Bochner 公式と $\Ric(\omega_t)=-\omega_t$ から $\Delta U\ge -U$ であり，
-\cref{hd:coarse} により $D$ 全体で $U\le C_0$ である．
-特に $p$ では，\eqref{hd:gram-est} の左辺との差は
-$O(\max_{i\in I}a_i^{-1})$ である．
+を取る．$y$ の次元が零なら対応する条件と項は省く．
+
+\begin{lemma}[mixed 窓の障壁]\label{hd:window-barrier}
+上の $\sigma,\kappa,B$ と固定座標域に依存する $\delta_0>0$ および
+正定数 $C_1,C_2,c_2$ が存在する．任意に $0<\delta<\delta_0$ を固定した後，
+十分小さい $t$ では $D$ は座標域の内部に相対コンパクトで $p$ を内点に持ち，
+その近傍に滑らかな実関数 $P,\Psi$ が存在して $D$ 上で
+\begin{gather}
+ P\ge0,\qquad P(p)=0,\qquad |\Delta P|\le C_1,
+ \label{hd:window-penalty}\\
+ |\Psi|\le C_2,\qquad \ddc\Psi>0,\qquad
+ \Delta\Psi\ge c_2\delta^{-2/n},\qquad
+ \Delta=\tr_{\omega_t}\ddc
+ \label{hd:window-trace}
+\end{gather}
+を満たす．$D$ の $|z|=\delta$ 以外の各境界面では $P\ge1$ である．
+定数 $C_1,C_2,c_2$ は $\delta,t$ に依存しないが，$t$ の小ささは
+$\delta$ と点列に依存してよい．零軸を除くことは要求しない．
+\end{lemma}
+\begin{proof}
+法線は $t\to0$ で零へ行き，残余と $z$ の切断は固定座標域の内側で選べる．
+$|z(p)|\to0$ と中心での深度条件から，固定した $\delta$ に対して
+十分小さい $t$ では $p$ は $D$ の内点である．
+$J$ の条件は閉環帯，$H$ の条件は閉円板なので，零軸を含めて $D$ はコンパクトである．
 
 $0\le\chi\le1$ を $[0,1]$ で $1$，$[2,\infty)$ で $0$ の滑らかな関数とし，
 \[
@@ -66,11 +61,12 @@ $0\le\chi\le1$ を $[0,1]$ で $1$，$[2,\infty)$ で $0$ の滑らかな関数�
 $\chi$ の項は $x_h=0$ の近傍で恒等的に零であり，微分が現れる範囲は
 $\kappa L\le s_h\le 2\kappa L$ に限られる．
 $s_i$ は有限な所で多重調和であり，\cref{hd:coarse} および射影計量の下界から
-$|\Delta P|\le C_1$ を得る．$C_0,C_1$ は $\sigma,\kappa,B$ に依存してよいが，
+$|\Delta P|\le C_1$ を得る．$C_1$ は $\sigma,\kappa,B$ に依存してよいが，
 $\delta,t$ に依存しない．
 
+
 \medskip\noindent
-\textbf{小さい source 管での障壁．}
+\textbf{全軸での体積増幅．}
 $e=\delta|t|$ とし，固定した $A>1$ を用いて
 \[
  u_i=|x_i|^2,\qquad A_i=A-\log(u_i+e),\qquad
@@ -121,6 +117,58 @@ $|\Omega|^2$ に対する係数が固定正定数倍を除き
 最初の小行列式で扱っている．相加相乗平均から
 $\Delta\Psi\ge c_2\delta^{-2/n}$ となる．
 
+
+ここでは，まず $\sigma,\kappa,B$ を固定してから $\delta$ を選び，
+最後に $t$ を小さくした．$L\ge2|\log\delta|$ および
+$u_j\gg|t|$ $(j\in J)$ はこの順序で満たせる．
+従って $\delta$ を小さくする際に $C_1,C_2,c_2$ を取り直す必要はない．
+\end{proof}
+
+\subsection{任意の複素線形結合の評価}
+\begin{theorem}[全域の co-Gram 上界]\label{hd:gram}
+$m=m(t)\to\infty$, $m\le M=M(t)=o(L)$ とする．任意の $p\in X_t$ と
+$I\subset\{i:m\le\ell_i(p)\le M\}$ に対し，$b\in\CC^I$ について一様に
+\begin{equation}\label{hd:gram-est}
+ 2\left|\sum_{i\in I} b_i\frac{\partial\ell_i}{\ell_i}\right|_{\omega_t}^2(p)
+ \le (1+o(1))\sum_{i\in I}|b_i|^2
+ \qquad(t\to0)
+\end{equation}
+が成立する．
+\end{theorem}
+
+\begin{proof}
+$|b|=1$ とする．反例列を取り，部分列で $I$ と射影空間内の極限点を固定する．
+$\|F\|$ が零から離れていれば \cref{hd:pure-sharp} に反する．
+そこで極限点上で $F=0$ とする．この点を通る超平面に $1,\ldots,r$ と番号を付け，
+固定座標 $x_1\cdots x_r=tz$，$y\in\CC^{n-r}$ を用いる．
+ここで $x_i$ は超平面の局所方程式で，$\|F\|\asymp|z|$ である．
+$s_i=-\log|x_i|^2$ とし，$x_i=0$ では $s_i=+\infty$ と約束する．
+$\ell_i-s_i$ は滑らかな関数に延び，その微分の actual ノルムも
+$g_t\ge c g_{\FS}$ により有界である．
+
+
+この点列に対して上の $J,H,a_i,\sigma,\kappa,B$ を選び，
+\cref{hd:window-barrier} の $D,P,\Psi$ を使う．$I\subset J$ である．
+分母を中心値に固定した正則 $1$-形式とその二乗ノルムを
+\[
+ \xi=\sum_{i\in I}b_i\frac{\partial s_i}{a_i},
+ \qquad U=2|\xi|_{\omega_t}^2
+\]
+と置く．$x_i\ne0$ $(i\in I)$ より $\xi$ は $D$ の近傍で正則である．
+また局所的には正則関数の微分である．
+Bochner 公式の本稿の規格化では
+\[
+ \Delta U=2|\nabla^{1,0}\xi|_{\omega_t}^2-U\ge-U .
+\]
+実際，正規な正則座標で $\xi$ の係数を微分し，逆計量の二階微分を縮約すると
+$\Ric(\omega_t)=-\omega_t$ の項 $-U$ となる．
+これは \cite[\S1, (16)]{schwarz} の Chern--Lu 計算の平坦な一変数標的の場合でもある．
+各 $i\in I$ では $s_i/a_i\in[1-\sigma,1+\sigma]$ なので，
+\cref{hd:coarse} と $|b|=1$ から $D$ 全体で $U\le C_0$ である．
+ここでも $C_0$ は $\delta,t,b$ に依存しない．
+特に $p$ では，\eqref{hd:gram-est} の左辺との差は
+$O(\max_{i\in I}a_i^{-1})$ である．
+
 \medskip\noindent
 \textbf{最大値の移動．}
 $D$ 上で
@@ -147,6 +195,8 @@ $|\partial\ell_i/\ell_i-\partial s_i/s_i|_{\omega_t}=O(1/s_i)$ である．
 反例列に矛盾する．
 \end{proof}
 
+
+\subsection{鋭い比較を用いない退出}
 \begin{proposition}[短い退出]\label{hd:exit}
 任意の固定 $0<\rho\le1$ に対して $\delta_\rho>0$ と $t_\rho>0$ が存在し，
 $0<|t|<t_\rho$ のとき，全ての $p\in X_t$ について
@@ -157,12 +207,10 @@ $0<|t|<t_\rho$ のとき，全ての $p\in X_t$ について
 \begin{proof}
 そうでなければ $t\to0$ と $p=p_t$ を選んで
 $\sup_{B_{g_t}(p,\rho)}\|F\|\to0$ とできる．射影空間での極限点を固定すると
-そこは $F=0$ である．\Cref{hd:gram} の証明で $I$ を使わない部分，
-すなわち $J,H$ の分割，固定 $\sigma=1/8$ と $\kappa,B$ の選択，
-$D,P,\Psi$ および \eqref{hd:tiny-minors} を用いる．
-$J$ が空でも $P$ の第一和を除くだけでよい．
-特に $P(p)=0$，$|\Delta P|\le C_1$，$|\Psi|\le C_2$，
-$\Delta\Psi\ge c_2\delta^{-2/n}$ で，定数は $\delta$ に依存しない．
+そこは $F=0$ である．固定 mixed 座標で全ての $s_i(p)$ が発散するので，
+$J,H$ の分割を行い，$\sigma=1/8$ と $\kappa,B$ を固定して
+\cref{hd:window-barrier} を適用する．$J$ が空でも $P$ の第一和を除くだけでよい．
+この段階では \cref{hd:pure-sharp,hd:gram} の結論を使わない．
 $a=d_{g_t}(p,\cdot)$ として
 \[
  W_*=\Psi-(2C_2+1)(P+4a^2/\rho^2)
@@ -170,8 +218,11 @@ $a=d_{g_t}(p,\cdot)$ として
 を $D\cap\{a\le\rho/2\}$ で考える．Laplacian 比較により $\Delta a^2\le C_n$
 なので，$\delta$ を十分小さく固定すると $\Delta W_*>0$ となる．
 その後 $t$ を小さくすればこの球に $|z|=\delta$ の点は存在しない．
-他の全ての境界では $W_*\le-C_2-1<W_*(p)$ である．内点での最大は
-\cref{hd:coarse} と同じ上側支持関数を $a$ に使っても排除される．
-すなわち最大点で $W_*$ に下から接する滑らかな関数もそこで最大となり，
-その Laplacian が正となることに矛盾する．
+他の全ての境界では $W_*\le-C_2-1<W_*(p)$ である．内点での最大も排除される．$a^2$ は $p$ の近くで滑らかであり，
+それ以外の cut locus では最短線上で始点を微小に進めた $p_\eta$ により
+$a_\eta(q)=d(p,p_\eta)+d(p_\eta,q)$ と置く．これは $a$ の上側支持関数である．
+$\Ric(g_t)=-g_t$ の距離 Laplacian 比較は $a\le1$ で一様な上界を与え，
+$\eta\downarrow0$ とすれば $\Delta a_\eta^2\le C_n+o(1)$ とできる．
+従って $a$ を $a_\eta$ に替えた滑らかな関数は $W_*$ に下から接し，
+同じ点で局所最大となる一方，Laplacian は正である．これは矛盾する．
 \end{proof}

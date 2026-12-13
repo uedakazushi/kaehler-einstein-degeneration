@@ -22,7 +22,49 @@ $k\in J$ 以外の全ての $s_i=-\log|x_i|^2$ が発散し，かつ $s_i/L\to0$
 である．いずれも位相やこれらの深度相互の比に制限を置かない．
 \end{proposition}
 
+証明の非コンパクトな比較に使う原理を先に分ける．
+
+\begin{lemma}[二つの因子を順に切る比較]\label{hd:two-stage-comparison}
+複素 $n$ 次元の $Z=P\times Y$ 上の K\"ahler 形式 $\mu,\nu$ が
+$\Ric(\mu)=-\mu$，$\Ric(\nu)=-\nu$ を満たし，
+$f=\log(\mu^n/\nu^n)$ が有界であるとする．
+$P,Y$ に非負の滑らかな proper 関数 $\rho_P,\rho_Y$ があり，
+引戻しの記号を省略して
+\[
+ \ddc\rho_Y\le C\nu\quad\text{on }Z,\qquad
+ \ddc\rho_P\le C_K\nu\quad\text{on }P\times K
+ \quad(K\Subset Y)
+\]
+と仮定する．このとき $\mu=\nu$ である．因子が一点なら対応する関数は零でよい．
+計量の完備性，$C_K$ の増大率，あるいは両関数を同じ係数で切ることは要しない．
+\end{lemma}
 \begin{proof}
+$M=\|f\|_\infty$，$z_0\in Z$ を固定する．$0<\eps,\delta<1$ に対し，
+$f-\eps\rho_Y-\delta\rho_P$ は最大点 $z_+$ を，
+$f+\eps\rho_Y+\delta\rho_P$ は最小点 $z_-$ を持つ．
+実際，$\eps\rho_Y+\delta\rho_P$ は proper で $f$ は有界である．
+$z_0$ と値を比較すると，両点で
+\[
+ \eps\rho_Y(z_\pm)
+ \le 2M+\eps\rho_Y(z_0)+\rho_P(z_0).
+\]
+従って残余座標は $\delta$ によらない一つの $K_\eps\Subset Y$ に入る．
+$\ddc f=\mu-\nu$ と仮定の Hessian 上界から，
+$\eta=C\eps+C_{K_\eps}\delta<1$ として
+\[
+ \mu(z_+)\le(1+\eta)\nu(z_+),\qquad
+ \mu(z_-)\ge(1-\eta)\nu(z_-).
+\]
+行列式を取り，再び極値の定義を使うと，全ての固定点 $z\in Z$ で
+\begin{align*}
+ f(z)&\le n\log(1+\eta)+\eps\rho_Y(z)+\delta\rho_P(z),\\
+ f(z)&\ge n\log(1-\eta)-\eps\rho_Y(z)-\delta\rho_P(z).
+\end{align*}
+先に $\delta\downarrow0$，次に $\eps\downarrow0$ とすれば $f(z)=0$．
+ゆえに $\mu-\nu=\ddc f=0$ である．
+\end{proof}
+
+\begin{proof}[\cref{hd:pure-sharp} の証明]
 \emph{極限を取る積領域．}
 任意の列から部分列を取り，$p_t$ の射影空間内の極限を $p$，
 $p$ を通る超平面の添字集合を $J$，$r=|J|$ とする．
@@ -102,6 +144,8 @@ $\log\det$ の接平面表示から $\mathscr F(D^2u)=u$ であり，
 を適用できる．実際，作用素は位置に依存せず，
 $\mathscr F(0)=n\log\lambda-n$，右辺 $u$ は既に一様 Hölder であり，
 固定小球を単位球に直せば $C^{2,\gamma'}$ 評価が従う．
+この適用では右辺の $u$ を既に得た $C^\gamma$ 有界関数として扱い，
+実 Hessian 全体の事前上界を入力にしない．
 以後は元の $\log\det$ の方程式の微分と Schauder 評価を用いる．
 可算なコンパクト exhaustion で対角列を取り，
 $\mu_t\to\mu$ が $Z$ 上 $C^\infty_{\mathrm{loc}}$ で成立し，$\Ric(\mu)=-\mu$ となる．
@@ -146,8 +190,14 @@ $H(0,y)$ などを含む正の関数 $H_0(y)$ によって
 \]
 に点ごとに収束する．ここでは分子の $L^2$ と対数微分の Jacobian を合わせて
 $L^{2|B|}\prod_{i\in A}a_i^2$ の因子が相殺される．
-この極限密度は $\Psi$ で不変である．$\mu^n$ との二側比較定数が全点で共通なので
-$f$ は有界となる．
+この極限密度を $\Omega_\infty$ と書くと，$\Psi^*\Omega_\infty=\Omega_\infty$
+である．\Cref{hd:volume} の全域定数 $c,C$ を各点での極限に渡すと
+\[
+ c\Omega_\infty\le\mu^n\le C\Omega_\infty,
+ \qquad c\Omega_\infty\le(\Psi^*\mu)^n\le C\Omega_\infty
+\]
+が $Z$ 全体で成立する．従って $\|f\|_\infty\le\log(C/c)$ である．
+$H_0$ 自身が残余の端で発散又は零に近づいても，この比の評価には影響しない．
 
 \emph{二段階の最大値原理．}
 残余と法線で別々の発散関数を用いる．定数を加えて非負にした
@@ -167,25 +217,12 @@ $\ddc\rho_N\le C(h_A+h_B)$ である．
 $\Psi$ は $h_A,h_B$ と残余射影を保つから，
 \cref{hd:limit-protection} は $\nu=\Psi^*\mu$ に対しても同じ定数で成立する．
 
-$0<\eps,\delta<1$ を取り，
-$f-\eps\rho_Y-\delta\rho_N$ の最大点と
-$f+\eps\rho_Y+\delta\rho_N$ の最小点を取る．
-一つの固定内点の値と比較すると，$f$ の有界性により両点の残余座標は
-$\delta$ によらない $K_\eps\Subset Y$ に入る．
-$\ddc f=\mu-\nu$ なので最大点では
-\[
- \mu\le (1+C\eps+C_{K_\eps}\delta)\nu ,
-\]
-最小点では対応する下界
-$\mu\ge(1-C\eps-C_{K_\eps}\delta)\nu$ を得る．
-右辺の係数を正とし，両点で行列式を取る．任意の固定点 $z\in Z$ で
-\begin{align*}
- f(z)&\ge n\log(1-C\eps-C_{K_\eps}\delta)-\eps\rho_Y(z)-\delta\rho_N(z),\\
- f(z)&\le n\log(1+C\eps+C_{K_\eps}\delta)+\eps\rho_Y(z)+\delta\rho_N(z).
-\end{align*}
-まず $\delta\downarrow0$，次に $\eps\downarrow0$ とすれば $f=0$，
-従って $\mu=\nu$ である．$F=0$ を横切る滑らかな延長や
-$C_{K_\eps}$ の増大率は使っていない．
+以上で $P=\HH^A\times T_B$，$\rho_P=\rho_N$ とした
+\cref{hd:two-stage-comparison} の全仮定が揃う．
+したがって $\mu=\Psi^*\mu$ である．ここで全 $Y$ 上の射影下界は
+$\rho_Y$ の Hessian を一つの定数で抑えるために使い，
+$K_\eps$ ごとの法線比較はその後で使う．
+$F=0$ を横切る滑らかな延長や $C_{K_\eps}$ の増大率は使っていない．
 
 \emph{係数の決定．}
 各半平面の等方群が当該接平面を独立に回転させるので，
@@ -202,5 +239,14 @@ $\ell_i-s_i$ とその微分は持ち上げた点の固定近傍で有界なの�
 この場合には最初から指定された局所 pure 座標で同じ引戻しを行える．
 実際，$Y$ は一点で，局所座標だけで全コンパクト集合を尽くし，
 同じ残余表示が成り立つ．これで \eqref{hd:pure-top} を得る．
-全ての反例列に同じ部分列議論を適用できるので，一様性も従う．
+最後に係数 $b$ についての一様性を確認する．引き戻した共変ベクトル
+$\partial\ell_i/\ell_i$ は，持ち上げた点を含む固定近傍で
+$\partial\log\Re w_i$ に収束する．計量の滑らかな収束と正値性から，
+規格化した co-Gram 行列
+$\big(2\langle\partial\ell_i/\ell_i,\partial\ell_j/\ell_j\rangle_{\mu_t}\big)_{i,j\in I}$
+は恒等行列へ作用素ノルムで収束する．
+したがって単に一つの $b$ を固定するのではなく，$t$ に依存する全ての
+$\sum|b_i|^2=1$ に同じ $o(1)$ が使える．
+一様性に反する列があれば同じ部分列議論と矛盾するため，
+位相・各 $a_i$ の相互の比・任意の $b\in\CC^I$ に一様な結論を得る．
 \end{proof}

@@ -1,6 +1,6 @@
 # Kähler–Einstein degeneration
 
-更新：2026-12-13 / v1.50。**最初に [現行研究方針](00_research_plan.md) を読む。**
+更新：2026-12-13 / v1.51。**最初に [現行研究方針](00_research_plan.md) を読む。**
 
 一般型超曲面の全超平面退化について、負Kähler–Einstein計量の距離極限と、それを同じ写像で実現する全域Lagrangianトーラス射影を研究する。現在の優先課題は、**二本の中心証明の検証・補修と公表用の執筆**である。両主結果は原稿内の証明案を内部検証中であり、外部査読・形式検証・新規性の網羅確認は未了。
 
@@ -10,8 +10,8 @@
 
 | 論文 | 正本 | 現在の中心 |
 | --- | --- | --- |
-| **A：一般型超曲面の全超平面退化における負Kähler–Einstein計量の距離極限** | [papers/kaehler-einstein-degeneration.tex](papers/kaehler-einstein-degeneration.tex)、v0.7 | 径尺度の立方体極限、全点対の距離比較、確率体積の極限。定量的強化は定性結果と別に検証する。 |
-| **B：負Kähler–Einstein退化の距離極限を実現するLagrangian射影** | [papers/ke-lagrangian-realization.tex](papers/ke-lagrangian-realization.tex)、v0.13 | actual KE形式での全域射影、連結な全葉、全体積の正則トーラス束、特異葉の有限等方的層状化、同じ写像の距離・測度極限。 |
+| **A：一般型超曲面の全超平面退化における負Kähler–Einstein計量の距離極限** | [papers/kaehler-einstein-degeneration.tex](papers/kaehler-einstein-degeneration.tex)、v0.8 | 径尺度の立方体極限、全点対の距離比較、確率体積の極限。定量的強化は定性結果と別に検証する。 |
+| **B：負Kähler–Einstein退化の距離極限を実現するLagrangian射影** | [papers/ke-lagrangian-realization.tex](papers/ke-lagrangian-realization.tex)、v0.14 | actual KE形式での全域射影、連結な全葉、全体積の正則トーラス束、特異葉の有限等方的層状化、同じ写像の距離・測度極限。 |
 
 両稿の日本語序論に、対象・規格化・主結果案・依存関係・先行研究との差分をまとめた。既存の証明は保持している。Aの公表準備はBの完成を待たず進める。Bでは錐の充填そのものを新規性とせず、全交叉での整合、sourceを保つ相対構成、actual KE距離への適合性を検証する。
 
@@ -28,9 +28,9 @@ Kの位相・胞体数の命題は解析とは独立に証明した。五次曲�
 
 ## 検証の重点と次の一手
 
-Aでは固定深度窓の `hd:window-connector` を独立の補題とし、退出・熱平均・pureの粗い上界から、全位相・全残余に一様な接続を導く証明を確認した。この段階は係数1の鋭い比較を使わない。次は `hd:pure-sharp`・`hd:gram` と、その入力まで含む解析全鎖を点検する。定量版・中間尺度・SNC拡張は独立した強化として保持する。
+Aでは第2–5節の定性GH収束の経路を通読し、pure・mixedの中心部分を別担当とも照合した。`hd:two-stage-comparison` は残余と法線の切断を順に外す比較原理、`hd:window-barrier` は体積・粗比較だけを用いるmixed障壁である。これにより `hd:exit` と固定窓接続が鋭い係数1を前提としない依存関係を明確にした。指定範囲に新たな反例・撤回箇所は見いだしていない。次は測度極限 `hd:weights` と、Bも使う定量版 `hd:quant-pure`・`hd:quant-mixed`・`hd:additive` を点検する。
 
-Bでは `lg:coordinate-exactness` に、元の鉛筆を保つ座標の積恒等式、三段包含の合成則、sourceを保つ相対補間をまとめた。`lg:system` には任意の深度比と零軸を含む重み付き微分評価、法線縮小に安定な保護域を明記した。追加部分を独立に読み直し、重大な不整合は見いだしていない。次は全管系から `lg:faces-model` の閾値面・sourceでの還元・固定残余商への移行を点検する。**全共通形式定理・相対充填・両主結果の包括的検証は未了。**
+Bでは正確な鉛筆座標と重み付き微分評価に続き、`lg:faces-model` の閉被覆・全閾値不等式の保存、sourceへの順逆移送の連続性、面での核流と全軌道の一致を詳述した。個々の法線長と円作用の整合性を入力とし、momentの値の一致だけから軌道一致を推論しない。追加証明を執筆担当と主担当が読解した。次は規格化Moserと、sourceを保つ相対Liouville・Morse–Smale・frontier・充填へ進む。**全共通形式定理・相対充填・両主結果の包括的検証は未了。**
 
 有限等方的層状化は滑らかな等方層とfrontier条件を意味し、Whitney条件は主張しない。全葉の次元上界だけの弱い構成は強い主結果の代用にしない。作用atlas、special Lagrangian性、Hessian極限、任意の先指定保持集合、parameterに滑らかな族は後続課題。
 
