@@ -5,8 +5,9 @@
 シンプレクティック幾何でどのように実現できるかを考える．
 距離空間の極限を記述する写像と，Lagrangian トーラスをファイバーとする写像を
 同時に構成できれば，極限の組合せ構造を実際のシンプレクティック分解へ結び付けられる．
-ここでは超平面配置への退化を対象とし，距離極限の立方体複体そのものを
-全域射影の基底に取ることを目指す．
+ここでは同じ偏極の因子への退化を対象とし，距離極限の立方体複体そのものを
+全域射影の基底に取る．まず超平面配置で構成を詳しく展開し，
+\cref{lg:polarized-main,lg:polarized-section} で射影空間以外にも拡張する．
 問題は最大交叉の近くのトーラスの存在に加えて，
 下位交叉の残余部分，補助超曲面との交点，成分の内部を含む
 全ファイバーを一つの写像で扱うことである．
@@ -170,7 +171,58 @@ $t$ に滑らかに依存する射影族，任意に先指定した保持集合�
 解析入力とは区別する．また，射影の歪みの上界だけから
 GH 距離そのものの下界を推論しない．
 
-曲面 $n=2$ には，これと異なる位相的な帰結もある．距離稿
+\subsection{同じ偏極の因子を用いる一般化}
+
+非常に豊富な直線束 $\mathcal H$ を持つ滑らかな射影多様体 $M^{n+1}$ で，
+$c_1(K_M)=\kappa c_1(\mathcal H)$ in $H^2(M,\RR)$ を仮定する．
+$d\ge n+2$ 個の同じ線形系 $|\mathcal H|$ の因子を SNC に配置し，
+$k=\kappa+d>0$ とする．鉛筆の横断性を含む正確な条件は
+\cref{lg:polarized-data} に置く．この仮定は Picard 数一を要求しない．
+一般の切断を取れば交叉・横断性条件を満たす
+（\cref{lg:polarized-bertini}）．
+
+$K(D)$ は交叉の\emph{連結成分を記録する}立方体複体である．
+最大交叉が複数点の場合にそれらを同一視しない．各立方体には単位 Euclid 計量を入れ，
+成分 $D_i$ の頂点を $e_i$ とする．
+
+\begin{theorem}[同じ偏極の因子に対する同時実現]\label{lg:polarized-main}
+\Cref{lg:polarized-data} の下で，十分小さい全ての非零複素 $t$ に対し，
+actual 負 KE 形式 $\omega_t$ について \cref{lg:strong-fibration} の射影
+\[
+                     \pi_t:X_t\longrightarrow K(D)
+\]
+を構成できる．全ての葉に $n$ 次元の Lagrangian 層があり，
+交叉成分を記録した固定切断写像 $A_t$ に対して
+\[
+ \sup_x d_\square(\pi_t(x),A_t(x))\le C/R,
+ \qquad \sup_b\diam_{g_t}\pi_t^{-1}(b)\le C
+\]
+が成り立つ．同じ写像は GH 極限を実現する．距離稿の一般 SNC 定量評価を用いれば
+\[
+ \sup_{x,y}\left|d_{g_t}(x,y)-R\,d_\square(\pi_t(x),\pi_t(y))\right|\le C
+\]
+も得る．さらに $K^{(j)}$ を $j$ 座標だけが $1$ となる領域とすると，各 $t$ で
+\[
+ \nu_t(\pi_t^{-1}(K^{(j)}))=1/d,
+ \qquad W_p((\pi_t)_*\nu_t,d^{-1}\textstyle\sum_j\delta_{e_j})\asymp_p R^{-1}
+ \quad(1\le p<\infty).
+\]
+定数は固定した偏極・配置・鉛筆に依存してよく，その族全体に一様とは主張しない．
+\end{theorem}
+\begin{proof}[証明の所在]
+\Cref{lg:polarized-section} で，滑らかな正確積座標，共通管系，
+相対規格化と充填，成分を保つ直接射影，および還元体積を順に証明する．
+既存の解析・相対充填については \cref{lg:publication-status} の検証状態を引き継ぐ．
+\end{proof}
+
+例として，射影空間の同次数の高次因子，滑らかな二次超曲面・完全交叉上の
+超平面切断，反標準偏極を用いる Fano 多様体，Abel 多様体が含まれる．
+具体的な数値と基底の位相は \cref{lg:polarized-examples} に示す．
+一般 SNC の任意の配置への主張ではなく，曲率類の比例と十分な成分数を保つ拡張である．
+
+\subsection{超平面退化の曲面における Hodge の帰結}
+
+元の超平面族での曲面 $n=2$ には，これと異なる位相的な帰結もある．距離稿
 \cite[\texttt{hd:hodge-integral-map}, \texttt{hd:hodge-close}]{hd} と
 \eqref{lg:publication-depth} により，同じ射影は
 \[

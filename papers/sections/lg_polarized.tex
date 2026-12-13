@@ -1,0 +1,1049 @@
+% !TeX root = ../ke-lagrangian-realization.tex
+\section{同じ偏極の因子への拡張}\label{lg:polarized-section}
+
+ここでは成分を同じ非常に豊富な直線束の切断で定める．
+成分の類と標準類を一つの正の類にそろえることにより，
+\cref{lg:system} から \cref{lg:direct} への構成を保つ．
+距離稿の一般 SNC 定理より仮定は強いが，残余を射影空間に限定しない．
+本節で確認するのは拡張に必要な入力と貼合せであり，
+共通の解析・相対充填の検証状態は \cref{lg:publication-status} を引き継ぐ．
+
+\begin{assumption}\label{lg:polarized-data}
+$M$ を複素次元 $N=n+1$，$n\ge2$ の滑らかな連結射影多様体とし，
+$\mathcal H$ を非常に豊富な直線束，$h=c_1(\mathcal H)$ とする．
+実数 $\kappa$ に対して $c_1(K_M)=\kappa h$ in $H^2(M,\RR)$ と仮定する．
+整数 $d\ge N+1$ を取り，$k=\kappa+d>0$ とする．
+$\sigma_i\in H^0(M,\mathcal H)$ の相異なる滑らかな既約零因子
+$D_i$ $(1\le i\le d)$ は，和 $D=\sum_iD_i$ が被約 SNC となるように選ぶ．
+$F\in H^0(M,\mathcal H^{\otimes d})$ は全ての正次元交叉の各成分上で
+横断的に零となり，零次元交叉では非零とする．
+\[
+ X_t=\{\sigma_1\cdots\sigma_d+tF=0\}\subset M,
+ \qquad m=\int_M h^N
+\]
+と置く．本節の $d$ は成分数であり，周囲の射影空間での次数とは限らない．
+\end{assumption}
+
+Picard 数一も $K_M$ と $\mathcal H$ の同型も要求しない．
+正の形式 $\omega_H$ を $[\omega_H]=2\pi h$ として固定すると，
+$k\omega_H$ は $2\pi c_1(K_M+D)$ を表す．
+$\partial\bar\partial$ 補題によりこの曲率を持つ計量を $K_M+D$ 上に取れるので，
+同束は ample である．随伴公式と距離稿 \cite[\texttt{hd:main-snc}]{hd} より，
+小さい非零 $t$ の $X_t$ は滑らか連結で，所定の負 KE 形式を持つ．
+
+\subsection{共通偏極を持つ配置の具体例}
+\label{lg:polarized-examples}
+
+$N=n+1\ge3$ とし，$M$ を滑らかな連結射影多様体，
+$\mathcal H$ を ample な線束，$h=c_1(\mathcal H)$ とする．
+本小節では
+\[
+ c_1(K_M)=\kappa h\quad\text{in }H^2(M,\RR),\qquad
+ k=\kappa+d>0,\qquad d\ge N+1
+\]
+を満たす具体的な配置を与える．数値条件の最小整数は
+\begin{equation}\label{lg:polarized-number-threshold}
+ d\ge d_{\min}:=\max\{N+1,\lfloor-\kappa\rfloor+1\}
+\end{equation}
+である．一般の切断を選ぶだけで横断性を確保するため，以下の例では
+$\mathcal H$ を very ample に取る．既に SNC 配置が与えられている場合，
+交叉の連結性と個数の議論には ample であることだけで足りる．
+
+\begin{lemma}[SNC 配置の交叉と一般切断による存在]
+\label{lg:polarized-bertini}
+$\mathcal H$ を very ample とし，$D_i=(\sigma_i=0)\in|\mathcal H|$
+$(1\le i\le d)$ を一般に選ぶ．次が成り立つ．第一・第二項の交叉の記述は，
+一般性を仮定せず，仮定\ref{lg:polarized-data}の任意の SNC 配置でも成立する．
+\begin{enumerate}
+\item $D=\sum_iD_i$ は被約 SNC 因子であり，
+$1\le |J|\le N-1$ なら $D_J=\bigcap_{j\in J}D_j$ は
+滑らかで連結な $N-|J|$ 次元多様体である．
+\item $|J|=N$ なら $D_J$ は
+$m:=\int_Mh^N$ 個の相異なる点からなり，$|J|>N$ なら空である．
+\item 一般の $F\in H^0(M,\mathcal H^{\otimes d})$ は，全ての
+正次元交叉上で横断的な零点を持ち，全ての零次元交叉上で非零である．
+\end{enumerate}
+従って $k>0$ なら，$X_t=(\prod_i\sigma_i+tF=0)$ は距離稿の
+一般 SNC 鉛筆の仮定を満たす．その極限成分重みは全て $1/d$ である．
+\end{lemma}
+
+\begin{proof}
+既に選んだ成分の有限個の滑らかな交叉へ Bertini の滑らかさ定理を同時に適用し，
+次の切断を選ぶ．零次元交叉では切断の非消滅を要求する．
+Very ample な線束は各部分多様体上でも埋込みを定め，
+有限個の点での非消滅条件も開条件なので，各段階の許容集合は空でない．
+これにより SNC 性と期待次元を得る
+\cite[Tag~0FD6]{stacks-project}．
+
+連結性は交叉に一枚ずつ成分を追加して示す．
+切断前の次元が二以上なら，滑らかな連結射影多様体上の
+effective ample divisor は連結である
+\cite[Tag~0FD9]{stacks-project}．
+従って $|J|\le N-1$ の全ての交叉は連結であり，
+滑らかさから既約でもある．最深交叉は横断的なので，各点の交叉重複度は一で，
+その点数は $D_{j_1}\cdots D_{j_N}=\int_Mh^N=m>0$ である．
+同じ有限個の交叉に $\mathcal H^{\otimes d}$ の Bertini 定理を適用し，
+有限個の最深点を避けて $F$ を選べば，第三項も従う．
+
+$K_M+D$ は $kh$ を第一 Chern 類に持ち，$k>0$ なので ample である．
+$D$ は連結で，以上が距離稿の横断性の仮定を全て与える．
+同稿の交点数による成分重みは
+\[
+ \frac{(K_M+D)^n\cdot D_i}{(K_M+D)^n\cdot D}
+ =\frac{k^n m}{d k^n m}=\frac1d
+\]
+である．
+\end{proof}
+
+\begin{proposition}[最深交叉の標識と基底の位相]
+\label{lg:polarized-base-topology}
+\Cref{lg:polarized-data} の SNC 配置では，成分を記録する $K(D)$ は純 $n=N-1$ 次元である．
+その双対複体は，$d$ 頂点の単体の $(N-2)$ 次骨格に，
+各 $N$ 元部分集合に対して $m$ 枚の $(N-1)$ 単体を，
+共通の境界に沿って貼ったものである．特に
+\begin{equation}\label{lg:polarized-base-wedge}
+ \begin{aligned}
+ K(D)&\simeq\bigvee^{\beta}S^n,\\
+ \beta&=m\binom dN-\binom{d-1}{N-1}
+       =\binom{d-1}N+(m-1)\binom dN.
+ \end{aligned}
+\end{equation}
+最大 $n$ 次元立方体の数は $Nm\binom dN$ である．
+これらの純次元性と位相の結論には $d\ge N$ で足りる．
+\end{proposition}
+
+\begin{proof}
+正次元交叉が連結なので，低次元の面は添字集合だけで定まり，
+最深交叉の $m$ 点だけが同じ添字集合に対する異なる最上次元の面を与える．
+任意の添字集合 $J$，$|J|\le N$ は $N$ 元部分集合へ延長でき，
+対応する交叉は空でない．従って全ての面が $n$ 次元の面に含まれる．
+各局所セル上の $v\mapsto v/(\sum_i v_i)$ は標識と面の制限に整合し，
+$K(D)$ と述べた双対複体との同相を与える．
+
+頂点 $1$ を固定し，それを含む各 $N$ 元部分集合について
+$m$ 枚の最上次元単体の一枚を選ぶ．これらの単体と全ての低次元の面が作る
+部分複体は，残る $d-1$ 頂点の $(N-2)$ 次骨格の錐であり，縮約可能である．
+この部分複体を一点に潰すと，残る最上次元単体は境界全体が一点になり，
+その個数だけ $S^n$ の一点和を得る．縮約可能な CW 部分複体の縮約は
+ホモトピー同値なので \eqref{lg:polarized-base-wedge} が従う．
+各最上次元単体は $K(D)$ の $N$ 個の最大立方体に対応する．
+\end{proof}
+
+$m>1$ の場合，最深交叉の点の標識は必要である．
+座標だけを読むと同じ単体の異なる内部が同一視されるので，
+基底を無標識の $\mathcal C_{d,N}$ に置き換えることはできない．
+\eqref{lg:polarized-base-wedge} は基底の位相計算であり，
+極限 Hodge 構造への整数写像の飽和性には別の証明が必要である．
+
+\paragraph{射影空間と高次の成分．}
+$M=\PP^N$，$\mathcal H=\mathcal O_{\PP^N}(a)$，$a\ge1$ なら
+\[
+ \kappa=-\frac{N+1}{a},\qquad m=a^N,
+ \qquad
+ d\ge\max\left\{N+1,\left\lfloor\frac{N+1}{a}\right\rfloor+1\right\}.
+\]
+成分は一般の $a$ 次超曲面で，$X_t$ は $ad$ 次超曲面である．
+$a=1$ の閾値は従来の $d\ge N+2$ であり，
+$a\ge2$ なら $d\ge N+1$ でよい．
+これは成分の次数を変えた例であり，$m=a^N$ 個の最深点をそれぞれ記録する．
+
+\paragraph{二次超曲面と完全交叉．}
+$M=Q^N\subset\PP^{N+1}$ を滑らかな二次超曲面とし，
+$\mathcal H=\mathcal O_Q(a)$，$a\ge1$ とすると
+\[
+ \kappa=-\frac{N}{a},\qquad m=2a^N.
+\]
+従って $d\ge N+1$ が数値条件の正確な閾値であり，
+$X_t$ は型 $(2,ad)$ の滑らかな完全交叉である．
+より一般に，$M\subset\PP^{N+c}$ を型 $(b_1,\ldots,b_c)$ の
+滑らかな完全交叉，$\mathcal H=\mathcal O_M(a)$ とすれば，随伴公式より
+\begin{equation}\label{lg:polarized-complete-intersection}
+ \begin{aligned}
+ \kappa&=\frac{\sum_{\alpha=1}^c b_\alpha-N-c-1}{a},
+ &m&=a^N\prod_{\alpha=1}^c b_\alpha,\\
+ d&\ge\max\left\{N+1,
+       \left\lfloor\frac{N+c+1-\sum_\alpha b_\alpha}{a}\right\rfloor+1\right\}.
+ \end{aligned}
+\end{equation}
+線形な定義方程式を消去した後，$c\ge1$ かつ全て $b_\alpha\ge2$ なら
+$N+c+1-\sum b_\alpha\le N$ なので，常に $d\ge N+1$ で足りる．
+
+\begin{example}[四つの二次曲面への退化]
+\label{lg:polarized-quadric-four}
+$N=3$，$M=Q^3\subset\PP^4$，$\mathcal H=\mathcal O_Q(1)$，$d=4$ とする．
+$\kappa=-3$，$k=1$，$m=2$ であり，$X_t$ は型 $(2,4)$ の曲面，
+$K_{X_t}=\mathcal O_{X_t}(1)$ である．中心成分 $D_i$ は滑らかな二次曲面，
+二重曲線は滑らかな平面二次曲線，各三重交叉は二点である．
+従って双対複体は四面体の各面を二枚にしたもので，
+\[
+ K(D)\simeq\bigvee^5 S^2,
+ \qquad \#\{\text{最大正方形}\}=24,
+ \qquad \nu_0=\frac14\sum_{i=1}^4\delta_{e_i}.
+\]
+特に，四つの頂点という情報だけから四面体の境界と同一視してはならない．
+\end{example}
+
+\paragraph{射影空間の積と反標準偏極．}
+$M=\prod_{\alpha=1}^r\PP^{b_\alpha}$，$\sum_\alpha b_\alpha=N$ とし，
+\[
+ \mathcal H=-K_M
+   =\boxtimes_{\alpha=1}^r\mathcal O_{\PP^{b_\alpha}}(b_\alpha+1)
+\]
+を取る．これは very ample で，
+\[
+ \kappa=-1,\qquad
+ m=\frac{N!}{\prod_\alpha b_\alpha!}
+           \prod_\alpha(b_\alpha+1)^{b_\alpha}.
+\]
+$d\ge N+1$ で全条件を満たす．例えば $\PP^1\times\PP^2$ では
+$\mathcal H=\mathcal O(2,3)$，$m=54$ であり，$d\ge4$ を取れる．
+一方 $\mathcal O(1,1)$ を選ぶと $K_M$ はその実数倍ではないので，
+同じ仮定には入らない．一般の Fano 多様体でも，very ample となる
+反標準束のべき $\mathcal H=(-K_M)^{\otimes a}$ を選べば
+$\kappa=-1/a$ となり，$d\ge N+1$ で数値条件を満たす．
+
+\paragraph{第一 Chern 類が零の場合と標準偏極．}
+$c_1(K_M)=0$ なら，任意の very ample な $\mathcal H$ に対して
+$\kappa=0$ であり，$d\ge N+1$ を取れる．
+これは Abel 多様体やこの条件を満たす Calabi--Yau 多様体を含む．
+例えば $M=E_1\times\cdots\times E_N$ を楕円曲線の積，
+$\mathcal H=\boxtimes_\alpha\mathcal A_\alpha$，
+$\deg\mathcal A_\alpha=e_\alpha\ge3$ とすれば very ample で，
+$m=N!\prod_\alpha e_\alpha$ である．
+
+$K_M$ が ample の場合は，very ample となるべき
+$\mathcal H=K_M^{\otimes a}$ を取れば $\kappa=1/a$ であり，
+やはり $d\ge N+1$ でよい．例えば種数 $g_\alpha\ge2$ の曲線の積
+$M=\prod_{\alpha=1}^N C_\alpha$ では $a\ge3$ なら very ample で，
+\[
+ m=a^N N!\prod_{\alpha=1}^N(2g_\alpha-2).
+\]
+ここで各曲線上の $K_{C_\alpha}^{\otimes a}$ は次数が
+$2g_\alpha+1$ 以上なので点と接ベクトルを分離し，
+積では Segre 埋込みを用いる．一般の Fano 多様体や標準偏極多様体について，
+最小の very ample 指数を一様に指定する主張ではない．
+
+\begin{remark}[仮定の境界]
+\label{lg:polarized-hypothesis-boundary}
+Ample な線束だけから，一般切断による滑らかな相異なる成分の存在は従わない．
+例えば楕円曲線の積上で
+$\mathcal H=\boxtimes_{\alpha=1}^N\mathcal O_{E_\alpha}(p_\alpha)$ とすると，
+$\mathcal H$ は ample かつ $\kappa=0$ だが $h^0(M,\mathcal H)=1$ であり，
+唯一の因子は座標因子の和である．上ではこの問題を very ample 性で避けている．
+
+また，$K_M+D$ の豊富性だけでは基底の次元は保証されない．
+$M=\PP^3$ で滑らかな二次曲面 $Q_2$ と三次曲面 $S_3$ を横断的に取り，
+$D=Q_2\cup S_3$，$F$ を一般の五次式とする．
+$K_M+D=\mathcal O(1)$ なので距離稿の仮定は満たすが，
+$Q_2\cap S_3$ は連結で，$K(D)$ は一次元の区間である．
+実四次元の $X_t$ に対する \cref{lg:strong-fibration} の基底は
+二次元の開稠密な正則部を持つため，この $K(D)$ そのものには取れない．
+本小節では共通の ample 偏極と十分な成分数により，この次元障害を除いている．
+\end{remark}
+
+\subsection{正確な鉛筆座標を滑らかな残余上に作る}
+
+$D_J=\bigcap_{j\in J}D_j$，$Y_J=D_J\setminus\bigcup_{e\notin J}D_e$ とする．
+source $F=0$ は除かない．$h_J\notin J$ を選ぶと，$\sigma_{h_J}$ は
+$Y_J$ 上で $\mathcal H$ の非零枠であり，各法線直線束を自明化する．
+
+\begin{lemma}[滑らかな正確積座標]\label{lg:polarized-normal}
+$Y_J$ の任意の固定コンパクト集合に沿って，法線一次項が
+$X_j=\sigma_j/\sigma_{h_J}$ である滑らかな積座標 $(u_j,y)$ を取れる．
+$y$ は $Y_J$ の実際の点を表し，零切断上では恒等である．
+座標は $t$ に依存せず，鉛筆の二係数に同じ非消滅単元を掛けて
+\[
+ \prod_{j\in J}u_j=t f_J(y),\qquad
+ f_J=\left.\frac{-F/\sigma_{h_J}^{d}}
+ {\prod_{e\notin J}(\sigma_e/\sigma_{h_J})}\right|_{Y_J}
+\]
+を与える．全ての $u_j/X_j$ は零切断で一となり，
+その零切断での微分は接・法線方向を含め複素線形である．
+\end{lemma}
+\begin{proof}
+$\sigma_{h_J}\ne0$ の開集合で $X_j$ を正則関数とする．
+Hermitian 直交法線の指数写像で，零切断上の微分が複素線形な
+滑らかな管状射影 $b$ を取ると，$(X,b)$ は固定コンパクト集合近くの積座標である．
+$b$ を正則とする必要はない．この座標で
+\[
+ G=-F/\sigma_{h_J}^{d},\quad
+ P=\prod_{e\notin J}(\sigma_e/\sigma_{h_J}),\quad g=G|_{Y_J}
+\]
+と書く．$P$ は非零で，元の方程式は $\prod X_j\,P=tG$ である．
+$g$ の零点は滑らかな複素超曲面なので，滑らかな複素関数 $a$ と実接ベクトル場 $V$ を
+$ag+dg(V)=1$ となるように取れる．$g\ne0$ では $a=1/g,V=0$，
+$dg\ne0$ では $a=0,dg(V)=1$ として実単位分割で貼ればよい．
+複素構造を $\mathcal J$ と書くと，$g$ は正則なので
+$dg(\mathcal JV)=\ii\,dg(V)$ である．
+固定コンパクト集合を一段広い残余領域に入れて
+\[
+ \Psi_\tau(b)=\exp_b((\Re\tau)V_b+(\Im\tau)\mathcal JV_b)
+\]
+を一様に小さい $\tau$ について定める．$\tau=0$ における
+$(1+a(b)\tau)g(\Psi_\tau(b))$ の実微分は $\RR^2$ の恒等写像である．
+実陰関数定理により
+\[
+ G(X,b)=(1+a(b)\tau(X,b))g(\Psi_{\tau(X,b)}(b))
+\]
+を満たす小さい解が一意に存在し，$\tau(0,b)=0$ である．
+コンパクト集合上の一意性により解は貼り合う．
+$j_*\in J$ を選び，$y=\Psi_\tau(b)$，$u_j=X_j$ $(j\ne j_*)$，
+\[
+ u_{j_*}=\frac{X_{j_*}P(X,b)}{(1+a(b)\tau)P(0,y)}
+\]
+と置く．元の方程式を $(1+a\tau)P(0,y)$ で割れば所要の式となる．
+零切断上で $y=b$ なので全法線一次項は $X_j$ である．
+微分は可逆で，少し広いコンパクト集合から始めて管を縮めれば全体で単射となる．
+そこで $d\tau=dG-dg\circ db$ は複素線形であり，$dy$ も複素線形である．
+零次元残余では $g\ne0$ なので $V=0,a=1/g$ とすればよい．
+\end{proof}
+
+この補題は actual 円平均用の正則座標を主張していない．
+最終構成の経路は \cref{lg:global-energy} の全域移送と
+\cref{lg:system} の滑らかな共通管系であり，二係数の一致と法線一次項で足りる．
+
+\subsection{全域移送と共通管系の入力を移す}
+
+\begin{proposition}\label{lg:polarized-system}
+\Cref{lg:polarized-data} の下で，\cref{lg:system,lg:faces-model} の結論は，
+$H_i,L_i,\omega_{\FS}$ をそれぞれ $D_i,\sigma_i,\omega_H$ に替え，
+$k=\kappa+d$ として成立する．零次元の残余は各点を別に扱う．
+法線ノルムと円接続を固定して得る形式は
+\[
+ \Omega_T=\eta+\sum_i d\big(m_T(V_i)\alpha_i\big),
+ \quad [\eta]=2\pi k h,\quad [F_i]=[d\alpha_i]=-h
+\]
+であり，actual 形式への移送 $P_t$ の深度変位と ambient 距離変位は $O(1)$ である．
+深度写像は交叉成分を記録した距離稿のものを使う．
+\end{proposition}
+\begin{proof}
+\emph{初期形式と解析入力．}
+$\eta_0=k\omega_H$ とし，$\mathcal H$ の正曲率計量による
+$V_i^0=\|\sigma_i\|^2$ を固定する．初期 cap は
+\[
+ \Omega_T^0=k\omega_H-2\sum_i dd^c\log(A-\log(V_i^0+T)) .
+\]
+固定有限被覆で各曲率と枠の微分は有界なので，大きい $A$ により
+背景の正の固定割合と各法線の半正項が残る．
+\Cref{lg:cap-transfer} の深度微分の計算は定義関数ごとの計算であり，
+同じ一様 Lipschitz 評価を与える．距離稿
+\cite[\texttt{hd:snc}, \texttt{hd:snc-rate}]{hd} の証明による
+一般 SNC での volume・cap・connector・heat・width の各評価を用いると，
+actual ポテンシャルとの差の振幅は $O(1)$ である．
+\Cref{lg:global-energy} の前後半のエネルギー評価から，
+初期 cap と actual 形式の間の変位は $O(1)$ となる．
+
+ここで成分標識を落とした座標差だけから接続を結論しない．
+$\Lambda_t=RA_t$ による流の像は $K_R(D)$ 内の連続曲線である．
+各閉立方体での座標速度の上界と，距離稿 \cite[\texttt{hd:snc}]{hd} の
+有限折れ線への置換を使えば，前半の流の像の両端の内在距離は
+初期計量での軌跡長の固定倍以下である．これに成分付き connector を適用する．
+後半は actual 軌跡長が有界であり，一般 SNC の発散距離比較から
+像の内在距離も有界である．従って全時間で成分を記録した変位が抑えられる．
+以下の tame 移送でも初期計量での軌跡長の上界を同様に用いる．
+
+\emph{鉛筆を保つ有限帰納．}
+各残余のコンパクト部分に \cref{lg:polarized-normal} を使う．
+上位の管の処理後に残る $D_J$ の部分は $Y_J$ 内のコンパクト集合である．
+比較不能な管を避け，保護した上位管に余裕を残す \cref{lg:system} の帰納は，
+交叉の包含関係とコンパクト性だけを用いる．
+二係数を同じ単元で変える規約により，\cref{lg:coordinate-exactness} の
+分母を払った恒等式，三段の合成則，法線引数の相対切断を適用できる．
+同補題の記述では元の座標を正則としていたが，その証明で使うのは
+この共通単元と零切断上の法線一次項だけであり，今回の滑らかな積座標にも適用される．
+零切断では $u_j/X_j=1$ が保たれる．
+
+固定管で形式の更新に使うホモトピーは法線の縮小である．
+\Cref{lg:system} の $-d(\xi\beta)$ と接続・ノルムの更新を行う．
+曲率・接続の滑らかな係数の定数を，$M$ の有限被覆での定数に替える．
+深度閾値をここだけ $B$ と書くと，既存の法線重み評価は
+\[
+ Q_T(v)^{-1/2}\le CBe^{-B/2},\qquad
+ |u|Q_T(|u|^2)^{1/2}\le CB^{-1/2}
+\]
+である．接・法線方向を混ぜる有界係数にはこれらの小さい因子が付き，
+複素構造と二形式の変更は比較計量で $o(1)$ となる．
+よって tame 下界・上界と変更の有界な原始形式が保たれる．
+全段階の後，\cref{lg:tame} を最初の cap から適用する．
+同補題の二次形式と時間積分は任意の固定背景計量について同じなので，
+射影空間に固有の操作はない．こうして $P_t^*\omega_t=\Omega_T|_{X_t}$ を得る．
+
+\emph{固定残余と面．}
+各管での積方程式，$V_j=e^{\psi_j(b)}|u_j|^2$，
+$\alpha_j=d\arg u_j/(2\pi)+\gamma_j(b)$ は固定残余計算の全入力である．
+\Cref{lg:faces-model} の moment の核流・停止時間・全軌道の一致はこの式から従う．
+法線主束の自明化には $\sigma_{h_J}$ を使う．
+最大交叉が複数点なら互いに素な管を取り，各停止流は同じ点の標識を保つ．
+有限個の点で同じ操作を行えば，全ての残余・source・面の還元形式を得る．
+\end{proof}
+
+\subsection{残余形式の同時規格化}
+\label{lg:polarized-normalization-section}
+
+$r=|J|$，$a=N-r$ とし，共通管系の固定領域を $B_J$，source を $C_J$ とする．
+正次元の $D_J$ は連結であり，零次元では各点を別々に扱う．
+$[\Omega_T]=2\pi kh$，$[F_j]=-h$ なので，$0<\epsilon<\pi k/d$ に対し
+\[
+ D_*=2\pi k-d\epsilon>\pi k,\quad
+ D_J(q)=D_*+\sum_{j\in J}(\epsilon-q_j),\quad
+ \sigma_J^*=\sigma_{J,(\epsilon)_J}
+\]
+と置く．$I=J\sqcup E$，$q^I=(q_J,(\epsilon)_E)$ なら面還元の計算は
+\begin{equation}\label{lg:polarized-normalized-face}
+ \sigma_{J,q}|_{S_{JI}}=r_{JI}^*\sigma_{I,q^I},\qquad
+ D_J(q)=D_I(q^I)
+\end{equation}
+を与える．この計算は共通形式の表示と source の横断性だけを用いる．
+
+\begin{lemma}\label{lg:polarized-coherent-primitive}
+一形式 $\lambda_j^J$ を全ての残余で同時に選び，
+\[
+ d\lambda_j^J=F_j|_{B_J}+\sigma_J^*/D_*,
+ \qquad\lambda_j^J|_{S_{JI}}=r_{JI}^*\lambda_j^I
+\]
+とできる．Picard 数や $H^1(M,\RR)$ に追加仮定は要らない．
+\end{lemma}
+\begin{proof}
+$\epsilon$ の後に，全ての $B_J$ 上で各外側 cap が $m_0$ と一致するように
+十分小さい $T_*>0$ を固定する．従って固定残余上の形式は $\sigma_J^*$ と一致する．
+$F_j+(\Omega_{T_*}+\epsilon\sum_iF_i)/D_*$ の de Rham 類は零なので，
+$M$ 上の滑らかな実原始形式 $\zeta_j$ がある．$B_j$ 上で
+\[
+ \lambda=\zeta_j|_{B_j}
+       -\frac{\epsilon}{D_*}\sum_{i\ne j}\alpha_i|_{B_j}
+\]
+とすれば微分は所要のものになる．$e$ 面の正向きの法線円の周期は零である．
+実際，円を張る全法線円板で $F_j,F_e$ は上位の底からの引戻しなので零，
+他の $\alpha_i$ の境界積分は $F_i$ の面積分に等しい．残りは
+$\int\Omega_{T_*}=m_{T_*}(V_e)=\epsilon$ と $\int\alpha_e=1$ で相殺する．
+
+周期一の回転場 $X_e$ と流 $R_e^s$ に対し
+$g_e=\int_0^1(s-1/2)(R_e^s)^*(\lambda(X_e))\,ds$ と置く．
+半径だけの切断 $\xi_e$ を面近くで一として $d(\xi_eg_e)$ を引くと，
+面上で $\lambda(X_e)=0$ となる．既に処理した $l$ 面では，円作用の可換性と
+\eqref{lg:polarized-normalized-face} から $d\lambda(X_l,X_e)=0$，
+従って $X_l(\lambda(X_e))=X_l(\xi_eg_e)=0$ であり，先の条件を壊さない．
+有限個の面に順に行う．補正後は $\lambda$ と $d\lambda$ が円方向を消すので，
+Cartan の公式から不変であり，面の底へ降りる．
+$S_{jJ}$ から降ろしたものを $\lambda_j^J$ とすれば，射影の合成則で主張を得る．
+\end{proof}
+
+\begin{proposition}\label{lg:polarized-normalized}
+全ての $J$ と $q\in[0,\epsilon]^J$ に対し，$q$ に滑らかな微分同相 $U_{J,q}$ を選び，
+\[
+ U_{J,(\epsilon)_J}=\id,\qquad
+ U_{J,q}^*\sigma_{J,q}=\frac{D_J(q)}{D_*}\sigma_J^*,\qquad
+ U_{J,q}(C_J)=C_J
+\]
+とできる．各面を保ち，$r_{JI}U_{J,q}=U_{I,q^I}r_{JI}$ が面上で成り立つ．
+\end{proposition}
+\begin{proof}
+$b_j=q_j-\epsilon$，$q(s)=(\epsilon)_J+sb$，$D_s=D_J(q(s))$ とし，
+\[
+ \tau_{J,s}=\sigma_{J,q(s)}/D_s,\qquad
+ \beta_{J,s}=\frac{D_*}{D_s^2}\sum_jb_j\lambda_j^J
+\]
+と置く．直接微分により
+\[
+ \partial_s\tau_{J,s}
+ =\frac{D_*\sum_jb_jF_j+(\sum_jb_j)\sigma_J^*}{D_s^2}
+ =d\beta_{J,s}.
+\]
+追加する添字では $b_e=0$ なので，両形式は面で上位からの引戻しである．
+source は tame な $\tau_J$ に関してシンプレクティックで，各面に横断的である．
+$K_J|_{C_J}=0$，$K_J|_{S_{JI}}=r_{JI}^*K_I$，
+$(\beta_J+dK_J)|_{(TC_J)^{\perp_{\tau_J}}}=0$ となる関数を降順に作る．
+面の特性方向が $TC_J$ に含まれるため，この法線は面に接し，
+$dr_{JI}$ で上位の法線へ同型に写る．従って上位の指定は整合する．
+面の値を包除で延長した後，追加する法線微分は全ての面で零となる．
+角の座標を $x_i\ge0$，$C_J=\{u=v=0\}$ とすると，その微分は
+$(x_1\cdots x_l)(a\,du+b\,dv)$ と書けるので，
+$(x_1\cdots x_l)(ua+vb)$ を足して延長する．単位分割の微分項は
+source 上の値が零なので消える．全パラメータについて滑らかに行え，$b=0$ では零とできる．
+$\iota_{Y_J}\tau_J=-(\beta_J+dK_J)$ の場は source と全ての面に接し，
+面への射影は上位の場に等しい．コンパクト性から全時間の流が存在し，
+$\frac d{ds}U_{J,q,s}^*\tau_{J,s}=0$ なので終点が所要の写像である．
+\end{proof}
+
+\subsection{正値余裕を持つ相対 Liouville 場}
+
+\begin{proposition}\label{lg:polarized-relative-liouville}
+共通管系の固定パラメータと $\epsilon$ を順に選ぶと，各正次元残余に
+全境界面で厳密に外向きで source に接する Liouville 場が存在する．
+内点にだけ臨界点を持つ Morse 関数に対して臨界点以外で狭義に増加し，
+臨界値は相異なる．臨界点近くではある計量の勾配であり，
+source 上の臨界点の二つの法線固有値は正である．
+\end{proposition}
+\begin{proof}
+\emph{初期の正値性．}
+$\mathcal H$ に曲率 $\omega_H$ の計量を取り，初期ノルムを定数倍して
+$s_e=-\log V_e^0>1$ とする．$\alpha_e^0=d^c\log V_e^0/(2\pi)$ なら
+$F_e^0=-\omega_H/(2\pi)$，$\ddc s_e=\omega_H$ である．
+$A>8d/k$ を固定し，$0<\epsilon\le\epsilon_0:=\pi k/d$ の範囲で
+\[
+ w_{J,\epsilon}=\frac{k-r\epsilon/(2\pi)}{d-r},\qquad
+ \phi_{J,\epsilon}=\sum_{e\notin J}
+       \bigl(w_{J,\epsilon}s_e-2\log(A+s_e)\bigr)
+\]
+と置く．$d\ge N+1$ より分母は正で，$k/(2d)\le w_{J,\epsilon}\le k$ である．
+\[
+ \ddc\phi_{J,\epsilon}
+ =\left(k-\frac{r\epsilon}{2\pi}-2\sum_{e\notin J}\frac1{A+s_e}\right)\omega_H
+ +2\sum_{e\notin J}\frac{\ii\partial s_e\wedge\bar\partial s_e}{(A+s_e)^2}.
+\]
+$G_J=\omega_H+\sum_{e\notin J}\ii\partial s_e\wedge\bar\partial s_e/(A+s_e)^2$ とすると
+\begin{equation}\label{lg:polarized-levi-margin}
+ \min\{k/4,2\}G_J\le\ddc\phi_{J,\epsilon}\le\max\{k,2\}G_J.
+\end{equation}
+これは全 $J$ と $0<\epsilon\le\epsilon_0$ に一様である．
+初期共通形式に $\epsilon\sum_{j\in J}F_j^0$ を足した制限は，
+$m_T=m_0$ の範囲でこの $\ddc\phi$ に等しい．
+
+SNC と source の横断性から，消える因子の定義関数を $D_J$ 上でも
+$C_J$ 上でも正則座標の一部に取れる．他の小さい座標を固定した対数半径方向は
+$G_J$ で長さ $O(1/s_e)$，$d\phi$ の値は $w_{J,\epsilon}$ の正の下界により零から離れる．
+枠の滑らかな項の微分は $O(|z_e|)$ なので影響しない．
+従って $|d\phi|_{G_J}\to\infty$ は全残余と正次元 source の端で一様である．
+
+\emph{管の変更と定数の順序．}
+背景二形式を実数 $\kappa$ と区別して $\eta=k\omega_H+d\Theta$ と書く．
+共通管系で $I$ の変更が $D_J$ に寄与するのは $I\supsetneq J$ の場合だけである．
+$J\not\subset I$ では台が離れ，$I=J$ ではホモトピー原始形式と法線原始形式の
+零切断への制限が零である．従って台は各 $Y_J$ の任意に遠い端に置ける．
+一段の原始形式は，ホモトピー項 $O(|x|)$，角係数の差 $O(M^{-1/2})$，
+接続差の係数 $O(M^{-1})$ によって任意に小さくできる．
+形式差も共通管系の $Q_T$ の対数微分の上界から $o(1)$ である．
+
+まず \eqref{lg:polarized-levi-margin} と一様な勾配発散から端を固定する．
+有限個の変更を順に選び，各形式差を初期下界を段数の四倍で割った量以下に，
+原始形式のノルムの総和を $1/2$ 以下にし，その端に台を置く．
+各段の座標比較定数はその段の $M$ を増す前に固定する．
+全管の選択後に $\epsilon$ を小さくし，
+$\epsilon\sum_J(F_j-F_j^0)$ と $\epsilon\sum_J(\alpha_j-\alpha_j^0)$ を吸収する．
+これらの差はこの時点では滑らかな固定形式である．
+全切断面を上の端に置いた後，最後に $T$ を小さくし，各 $B_J$ 上で
+初期・中間・最終の全ノルムに対し $V_e\ge2\sqrt T$ を確保する．
+この順序により最終形式の一様な上界と tame 下界を保ち，
+\[
+ \lambda_J=d^c\phi_{J,\epsilon}+\beta_J,\quad
+ d\lambda_J=\sigma_J^*,\quad |\beta_J|_{G_J}\le1
+\]
+とできる．$\beta_J$ は指定した端にだけ台を持つ．具体的な原始形式は
+\[
+ \Theta+\sum_{e\notin J}
+       \bigl(m_T(V_e)\alpha_e-2\pi w_{J,\epsilon}\alpha_e^0\bigr)
+       +\epsilon\sum_{j\in J}(\alpha_j-\alpha_j^0)
+\]
+の制限である．$(d-r)w_{J,\epsilon}=k-r\epsilon/(2\pi)$ により微分が一致する．
+
+\emph{端と面での退出．}
+$\iota_Z\sigma_J^*=\lambda_J$ とし，source への制限から $Z_C$ を定める．
+$Z_C$ は $Z$ のシンプレクティック接成分であり，
+\[
+ d\phi(Z)=2\sigma_J^*(Z,\mathcal JZ)-2\beta_J(\mathcal JZ).
+\]
+形式の上界から $|Z|\ge c(|d\phi|/2-1)$ である．
+従って十分遠い端では二次の正項が一次の誤差を支配し，$d\phi(Z)>0$ となる．
+source への制限でも同じ評価が成立する．
+各 $m_e=\epsilon$ 面の周期一の場 $X_e$ に対して
+\[
+ dm_e(Z)=\lambda_J(X_e)=-2\pi w_{J,\epsilon}+o(1)<0.
+\]
+実際，$\alpha_e^0(X_e)=1+O(\sqrt{V_e})$，他の偏角微分は同時法線座標で
+$O(\sqrt{V_e})$，$|X_e|_{G_J}=o(1)$ である．角でも他の小さい法線を固定して
+この計算をするので一様である．$B_J$ は $m_e\ge\epsilon$ の側にあり，場は外向きである．
+$X_e$ は source に接するので，$dm_e(Z_C)$ も同じ値となる．
+
+\emph{内部の相対変更．}
+$\beta_J=0$ の内部だけで $\phi|_{C_J}$ を Morse にし，その有限個の臨界点で
+\cref{lg:critical-split} を用いる．同補題は狭義多重劣調和性と滑らかな複素超曲面だけを
+仮定するのでここで適用できる．法線項 $b\log(1+|w|^2/b^{5/2})$ の Liouville 場は
+$\frac12(1+|w|^2/b^{5/2})(\Re w\partial_{\Re w}+\Im w\partial_{\Im w})$ で，
+線形化は $\frac12\mathrm{Id}$ である．source 近傍以外を小さく摂動して全関数を Morse にし，
+臨界値を分ける．source が空ならその条件を省く．零次元なら制限関数の Morse 摂動は不要で，
+各点の法線極小は上の補題で作る．
+
+変更後の形式を $\omega$，原始形式を $\lambda'$ とする．
+source 上で零，そのシンプレクティック法線微分が $-\lambda'$ となる関数 $H$ を作り，
+臨界点近傍では零とする．$\iota_Y\omega=dH$ なら $Z+Y=Z_C$ on $C_J$ である．
+$Z+uY$ に対する $d\Phi$ と各境界関数の値は，source 上で両端の凸結合なので，
+臨界点近傍を除くコンパクト部分で正の余裕を持つ．管状距離 $\rho$ の対数切断 $\chi$ で
+$\rho|d\chi|$ を小さくし，$d(\chi H)$ を足す．$H=O(\rho)$ だから誤差を吸収できる．
+最後に内部の Kähler 形式の線分で Moser を行う．
+$d^c(\Phi-\phi)$ の source 法線成分を完全微分で消せば，流は source を保ち境界近くで零である．
+元の $\sigma_J^*$ へ引き戻すと勾配表示と法線の正固有値も保たれる．
+\end{proof}
+
+\subsection{相対骨格と境界の全葉による充填}
+
+\begin{proposition}\label{lg:polarized-fill}
+各残余に，連結な葉を持つコンパクト Hausdorff 商 $\pi_J^*$ を同時に選べる．
+商の被覆次元は $a=N-|J|$ で，内部の全測度の飽和開集合上では滑らかな
+$\sigma_J^*$-Lagrangian $T^a$ 束となる．全葉は有限個の滑らかな等方的層に分かれ，
+frontier 条件を満たす．各葉と source との交わりは層の合併であり，
+各面の全葉は上位の全葉の全逆像である．
+\end{proposition}
+\begin{proof}
+最初に \cref{lg:relative-skeleton} の内在的な流れ箱の議論が適用できることを確認する．
+source 上の臨界点の安定多様体は source に含まれ，不安定多様体は横断的である．
+これは source の不変性と法線の正固有値から従う．source 外の臨界点の両多様体は
+source を避ける．臨界値の昇順に，安定円板の切片の直下で
+$\omega=d(e^s\alpha)$，$Z=\partial_s$ と書き，原始形式に
+$d(b(s)h(y))$ を加える．通過写像の一次変分 $V_h$ は
+\[
+ \alpha(V_h)=-c_bh,\qquad
+ \iota_{V_h}d\alpha|_{\ker\alpha}=c_bdh|_{\ker\alpha},\qquad
+ c_b=\int e^{-s}b(s)\,ds\ne0
+\]
+なので，全ての横断方向を生成する．source 内ではその接触レベルで変分を選び，
+法線微分が零となるよう延長する．法線の不安定な二方向が残る横断方向を補う．
+source 外では箱を source から離す．有限回のパラメータ横断性で Morse--Smale にでき，
+境界・臨界点・Lyapunov 関数の増加性は保たれる．
+
+$Y_J$ は連結である．小さい法線半径だけを $m_0=\epsilon$ まで増すと
+$Y_J$ は $B_J$ へ変形収縮する．同時に小さい座標は共通積管内で可換であり，
+有限被覆の閾値を小さく取れば，他の境界へ新たに入ることはない．
+従って $B_J$ も連結である．負時間流は全時間存在し，
+$\Sigma_J=\bigcap_{l\ge1}\varphi_{-l}(B_J)$ は連結コンパクトである．
+Lyapunov 関数と有限個の臨界値により，各非退出軌道は一つの臨界点へ収束する．
+従って骨格は有限個の安定多様体の非交和であり，接ベクトルの正時間の収縮と
+$\varphi_s^*\omega=e^s\omega$ によって各々は等方的である．
+その埋込み性，閉包の折れ軌道による記述，および逆流の写像度による逆包含は
+\cref{lg:relative-skeleton} の局所安定円板の議論を適用する．
+そこでは有限臨界点，局所勾配表示，Morse--Smale 横断性，compact な $B_J$ だけを使う．
+これらを今全て確認したので frontier 条件と source との両立が従う．
+
+次に残余次元の昇順に充填する．零次元の交叉では各点を独立の一点へ送る．
+正次元の各面に上位の全葉を全円束 $r_{JI}$ で引き戻す．
+上位の葉が連結なので境界葉も連結である．角では上位の面の飽和性と合成則から
+二つの処方が同じ全逆像となり，有限個の閉関係の和は既に同値関係である．
+境界の商 $L_J$ はコンパクト Hausdorff で，各面の像は上位の商に同相な閉集合となる．
+従って被覆次元は $a-1$ である．
+\eqref{lg:polarized-normalized-face} より，境界層は上位の等方的層上の円束として等方的である．
+source との交わりと frontier 条件は局所自明性で保たれる．
+
+正則葉を持ち上げた円束の自明性は次のように得る．
+$d\ge N+1$ だから $h_I\notin I$ を取れ，$\sigma_{h_I}$ が
+$Y_I$ 上で $\mathcal H$ の非零枠となる．よって法線束 $\mathcal H|_{B_I}$ は自明で，
+正則な上位の $T^{a-1}$ 葉の全逆像は $T^a$ である．
+この枠が，射影空間で用いたアフィン枠を置き換える．
+
+$h:\partial B_J\to L_J$ を境界商とする．閉錐を底とし，
+\[
+ \pi_J^*(\varphi_{-s}(x))=(e^{-s},h(x))\quad(s\ge0),\qquad
+ \pi_J^*(\Sigma_J)=\text{頂点}
+\]
+と定める．各境界面の厳密な退出により，骨格の外では退出点と退出時刻が一意かつ連続である．
+角での退出時刻は各境界関数の横断的な零点時刻の最小値である．
+従って $\partial B_J\times[0,\infty)\to B_J\setminus\Sigma_J$ は同相で，
+開いた境界面と有限時間区間では微分同相となる．骨格へ近づく列の退出時刻は発散するから，
+頂点でも連続である．非頂点の葉は境界葉の固定時間の逆流像であり，
+頂点の葉は上の連結な骨格である．流は形式を定数倍し source を保つ．
+正則な境界開集合と $0<e^{-s}<1$ の積は滑らかな Lagrangian 束となる．
+骨格は有限個の次元高々 $a$ の層の和で，境界の例外集合の逆流像は
+各有界時間区間で零測度である．正則部は全測度を持ち，錐の被覆次元は厳密に $a$ である．
+面での全葉を保つので帰納が閉じる．最後に \cref{lg:polarized-normalized} で全ての $q$ へ移す．
+\end{proof}
+
+\Cref{lg:polarized-system,lg:polarized-normalized,lg:polarized-fill} のデータを用い，
+交叉成分を保って直接射影を組み立てる．次の記号を固定する．
+
+$Y_J=D_J\setminus\bigcup_{i\notin J}D_i$ とする．共通閾値
+$\epsilon>0$ を固定した後で $T=|t|$ を小さくし，
+\[
+ \begin{gathered}
+ q_i=m_T(V_i)-\min_lm_T(V_l),\qquad
+ P_J=\{q_J\in[0,\epsilon]^J:\min_Jq_j=0\},\\
+ B_J=\{b\in D_J:m_0(V_e(b))\ge\epsilon\ (e\notin J)\},\qquad
+ C_J=B_J\cap\{F=0\},\\
+ \sigma_{J,q}=\Omega_T|_{D_J}+\sum_{j\in J}q_jF_j|_{D_J},\qquad
+ D_*=2\pi k-d\epsilon>0,\\
+ D_J(q)=D_*+\sum_{j\in J}(\epsilon-q_j)
+ \end{gathered}
+\]
+と書く．数 $D_J(q)$ と交叉 $D_J$ は引数で区別する．
+$D_J$ の連結成分 $C$ に対し $B_{J,C}=B_J\cap C$ とし，
+$Z_{J,C,t}$ も固定商の底が $B_{J,C}$ となる部分とする．
+
+\subsection{残余の錐に交叉成分を記録する}
+
+\begin{definition}\label{lg:polarized-residual-cone}
+$C\in\pi_0(D_J)$，$a=N-|J|$ とする．各 $E\subset J^c$，$|E|\le a$ と，
+$D_{J\cup E}$ の $C$ に含まれる連結成分 $C'$ ごとに，
+立方体 $[0,1]^E$ を一つ用意する．$E=\varnothing$ では $C'=C$ とする．
+いくつかの座標を零にした面は，残った添字集合 $E'$ と，
+$C'$ を含む一意な $D_{J\cup E'}$ の成分に対応する立方体へ貼る．
+得られる有限複体を $\mathcal M_{J,C}$ と書く．その点は座標 $z$ と，
+$D_{J\cup\operatorname{supp}z}$ の $C$ に含まれる成分の組で表される．
+零ベクトルに対応する点は一つである．
+\end{definition}
+
+$a=0$ なら $\mathcal M_{J,C}$ は一点である．$a>0$ のとき
+\[
+ \mathcal L_{J,C}=\{z\in\mathcal M_{J,C}:\max_i z_i=1\}
+\]
+と置く．$z\mapsto(\max z,z/\max z)$ により，
+$\mathcal M_{J,C}$ は $\mathcal L_{J,C}$ の閉錐と同相である．
+ここで座標を読む写像は一般には単射ではない．例えば $|J\cup E|=N$ で
+$m>1$ なら，同じ正の座標を持つ点にも相異なる最大交叉点の標識がある．
+
+\begin{lemma}\label{lg:polarized-cone-identification}
+相対 Liouville 充填による $B_{J,C}$ の残余商は
+$\mathcal M_{J,C}$ と同定できる．この同定で，$e\notin J$ に対応する
+境界面の商は，$C'\subset C$ なる $C'\in\pi_0(D_{J\cup\{e\}})$ ごとの
+$\mathcal M_{J\cup\{e\},C'}$ の和を $z_e=1$ に置いたものである．
+全ての多重面で同定は整合する．
+\end{lemma}
+\begin{proof}
+$a$ の昇順に示す．$a=0$ では最大交叉の各点を別々の一点へ送る．
+上位残余で主張が成立していれば，$B_{J,C}$ の $e$ 面は上位残余上の
+全円束であり，その全葉を引き戻した商は表示した $z_e=1$ の部分である．
+二つ以上の面の交わりでは，全ての対応する円を忘れた先の
+同じ上位葉を引き戻している．従って交叉成分の制限写像も含め，
+ちょうど定義の貼合せとなる．異なる最大交叉点を同一視する操作はない．
+これで境界商は $\mathcal L_{J,C}$ と同相である．
+充填ではこの境界商に Liouville の時間の錐座標 $e^{-s}$ を加え，
+連結な骨格だけを頂点へ送る．全座標へ $e^{-s}$ を掛ければ
+$\mathcal M_{J,C}$ を得る．有限複体は Hausdorff であり，
+各表示はコンパクト空間からの連続全単射なので同相である．
+\end{proof}
+
+\begin{theorem}[標識付き直接射影]\label{lg:polarized-glued-map}
+上記の入力のもとで，actual 形式に対する連続全射
+$\pi_t:X_t\to K(D)$ を構成できる．全ファイバーは連結で，有限個の滑らかな
+等方的層に分かれ，frontier 条件を満たす．正則開部分の逆像は全体積を持つ
+滑らかな Lagrangian $T^n$ 束であり，正則値は $K(D)$ の最高次立方体の
+内部に取れる．
+\end{theorem}
+\begin{proof}
+移送前の局所商を
+\[
+ y\longmapsto(q,\pi_{J,C}^*(U_{J,q}^{-1}b))
+       \in P_J\times\mathcal M_{J,C}
+ \qquad(y\in Z_{J,C,t})
+\]
+とする．各面で上位葉の全逆像が一致するので，
+\cref{lg:fixed-suffices} の閉同値関係の議論がそのまま使える．
+比較不能な添字の面も，その和集合と対応する交叉成分を経由して一致する．
+従って全域でコンパクト Hausdorff 商を得る．
+
+$\delta=R^{-1}$ とし，この局所商の点 $(q,z)$ に
+\begin{equation}\label{lg:polarized-direct-coordinates}
+ w_j=\delta+(1-\delta)
+ \frac{\log((\epsilon+L^{-1})/(q_j+L^{-1}))}{\log(1+\epsilon L)}
+ \quad(j\in J),\qquad
+ w_e=\delta z_e\quad(e\notin J)
+\end{equation}
+を対応させる．$J\cup\operatorname{supp}z$ の交叉成分は
+$z$ の標識から取る．$\min_Jq_j=0$ は $\max_Jw_j=1$ に対応する．
+境界では，下位表示の $z_e=1$ と上位表示の $q_e=\epsilon$ がともに
+$w_e=\delta$ となり，標識の制限も一致する．
+任意の $w\in K(D)$ の表示に可能な $J$ は
+\[
+ \{i:w_i>\delta\}\subseteq J\subseteq\{i:w_i\ge\delta\}
+\]
+である．その底の成分は $w$ の標識を $J$ へ制限した成分であり，
+全ての表示は $\{i:w_i\ge\delta\}$ による表示へ同一視される．
+従って商から $K(D)$ への連続全単射を得る．コンパクト性により同相である．
+
+相異なる錐半径の積を用いる \cref{lg:direct} の正則座標の議論は，
+各交叉成分の上で成立する．法線の直線束は $Y_I$ 上で
+$\sigma_{h_I}$ $(h_I\notin I)$ によって自明化できるため，
+正則な残余トーラスを持ち上げる主束も自明であり，葉は $T^n$ である．
+$d\ge N+1$ によりこの外側の添字は全ての $I$ で選べる．
+有限等方的層，source との両立，零測度集合の持上げは
+固定残余の入力と同じである．得られた補助形式側の写像を
+$\widehat\pi_t$ とし，$\pi_t=\widehat\pi_t\circ P_t^{-1}$ と置く．
+形式の等式 $P_t^*\omega_t=\Omega_T|_{X_t}$ により全ての主張を移せる．
+\end{proof}
+
+\subsection{交叉成分を保つ深度比較}
+
+論文 A の標識付き深度射影を $A_t=R^{-1}\Lambda_t:X_t\to K(D)$ とする．
+共通形式の構成で最後に選んだノルム $V_i$ を用いてよく，
+異なる固定ノルムからの変更は
+\cite[\texttt{hd:snc-choice}]{hd} で扱える．
+最大交叉点の管は $A_t$ の成分標識に用いる互いに素な近傍の中へ取り，
+$\epsilon$ はこの選択の後に十分小さくする．
+以下の補題は，座標差だけでは異なる最大交叉点を区別できない点を補う．
+
+\begin{lemma}\label{lg:polarized-bounded-displacement}
+任意の固定 $B<\infty$ に対し，$d_t(x,y)\le B$ なら
+\[
+ d_R(\Lambda_t(x),\Lambda_t(y))\le C_B
+\]
+となる．ここで $d_R=R d_\square$ は辺長 $R$ の標識付き複体の距離である．
+\end{lemma}
+\begin{proof}
+長さ $B+1$ 以下の道 $\gamma$ を取り，その始点を $x$ とする．
+一般 SNC 版の熱方程式の粗評価と切断幅の比較
+\cite[\texttt{hd:heat}, \texttt{hd:width}, \texttt{hd:snc}]{hd} により，
+道上の任意の点で
+$|\Lambda_{t,i}(\gamma(s))-\Lambda_{t,i}(x)|\le A_B$ となる．
+$I=\{i:\Lambda_{t,i}(x)>2A_B\}$ と置く．十分小さい $t$ では
+$R>3A_B$ であり，$I$ は空でなく，両端の最大座標の添字を含む．
+道全体で $I$ の座標は正なので，連続な標識付き写像
+$\Lambda_t\circ\gamma$ の $I$ への成分標識は一定である．
+これは $K(D)$ の貼合せの定義から従う．
+
+両端の $I$ 外の座標を零にする．元の点と縮約点は各々同じ閉立方体に入り，
+その距離は $C_NA_B$ 以下である．縮約点は同じ $D_I$ 成分の表示を持ち，
+座標差は $A_B$ 以下である．その座標ごとの最大値を経由する二線分は
+各々一つの閉立方体に入るので，長さは高々 $2\sqrt N A_B$ である．
+これらの道を合わせれば結論を得る．
+\end{proof}
+
+\begin{remark}[全域エネルギー移送での標識]\label{lg:polarized-energy-labels}
+\Cref{lg:global-energy} の一般化では，初期計量 $g^0$ に関する
+各深度座標の一様 Lipschitz 評価を，標識付きの内在距離へ移す必要がある．
+絶対連続な道 $\gamma$ に沿って
+\[
+ |(\Lambda_t\circ\gamma)'|_{\mathbb R^d}
+       \le C|\gamma'|_{g^0}
+\]
+なら，有限立方体複体の最終訪問時刻による折れ線への置換
+\cite[\texttt{hd:snc} の証明，成分を記録する立方体複体]{hd} により
+\[
+ d_R(\Lambda_t(\gamma(0)),\Lambda_t(\gamma(1)))
+       \le C\operatorname{Length}_{g^0}(\gamma)
+\]
+である．ここで用いているのは標識付きの連続な像の道であり，
+単に両端の座標差が小さいことではない．セルを通過する回数を制限する必要もない．
+エネルギー移送の前半ではこの評価と一般 SNC の接続評価を使い，
+後半では actual 軌跡長の上界と \cref{lg:polarized-bounded-displacement} を使う．
+これにより，逆向きの移送も含め，元の証明の有界変位を成分標識と両立させられる．
+この二つの道の評価は共通形式の存在より前に論文 A と初期 cap の評価から得られるので，
+後の直接射影による近接性を移送の証明へ逆用してはいない．
+\end{remark}
+
+\begin{proposition}\label{lg:polarized-depth-closeness}
+\Cref{lg:polarized-glued-map} の同じ写像は
+\[
+ \sup_{x\in X_t}d_\square(\pi_t(x),A_t(x))\le C/R
+\]
+を満たす．従って同じ写像で全点対の GH 比較と確率測度の弱収束を得る．
+各ファイバーの actual ambient 直径は $O(1)$ である．
+\end{proposition}
+\begin{proof}
+まず移送前の $y\in Z_{J,C,t}$ を考える．既存の moment と深度の比較は
+局所単元の上下界だけを使い，一般化された共通管上でも
+\[
+ q_i+L^{-1}\asymp m_T(V_i)+L^{-1}
+       \asymp\min(\ell_i,L)^{-1},\qquad \ell_i=-\log V_i
+\]
+となる．従って \eqref{lg:polarized-direct-coordinates} の座標について
+\[
+ \|R\widehat\pi_t(y)-\Lambda_t(y)\|_\infty\le C_0,\qquad
+ Rw_i\le1\quad(i\notin J)
+\]
+である．この式では標識を忘れて座標だけを読んでいる．
+
+両像の $J$ 外の座標を零にする．十分小さい $t$ では両像の最大座標は
+$J$ 内にあるので，この操作はそれぞれの閉立方体内で行え，長さは有界である．
+残った点の標識が同じ交叉成分から来ることを確認する．
+$|J|<N$ なら $D_J$ は連結であり，全ての下位交叉も連結なので自動的である．
+$|J|=N$ なら $C=\{p\}$ である．固定商の構成から
+$Z_{J,C,t}$ は $p$ の法線管の中にあり，この管は深度射影が
+$p$ を標識とする近傍の中に取ってある．従って $\Lambda_t(y)$ の台が
+$J$ 全体ならその標識も $p$ である．台が真に小さければ，
+下位交叉の連結性により $p$ の制限標識と一致する．
+いずれも同じ標識付き $J$ 面の中で，座標ごとの最大値を経由する二線分により
+長さ $2\sqrt N C_0$ 以下で結べる．以上で
+$d_R(R\widehat\pi_t(y),\Lambda_t(y))\le C$ を得る．
+
+$x=P_ty$ とすると $d_t(x,y)\le C$ なので，
+\cref{lg:polarized-bounded-displacement} により
+$d_R(\Lambda_t(x),\Lambda_t(y))\le C'$ である．これで表示した近接性が従う．
+特に，移送の前後で深い最大交叉成分を異なる点へ無断に置き換えてはいない．
+
+全点対の歪みは $A_t$ の歪みに $2C/R$ を加えたもの以下である．
+同じファイバーの二点では深度像の $d_R$ 距離が $2C$ 以下なので，
+\cite[\texttt{hd:snc-connector}]{hd} により actual 直径も一様有界となる．
+確率測度の弱収束は $A_t$ の測度収束から従い，次項では同じ写像について
+その成分質量を直接計算する．
+\end{proof}
+
+\subsection{全ファイバーに最大次元の層があること}
+
+\begin{corollary}\label{lg:polarized-fibre-dimension}
+$\pi_t$ の各ファイバーは $n$ 次元の滑らかな Lagrangian 層を含み，
+その Hausdorff 次元は厳密に $n$ である．
+\end{corollary}
+\begin{proof}
+残余次元 $a=N-|J|$ の各葉に，$C_J$ の外の $a$ 次元層があることを示す．
+$a=0$ は明らかである．$a>0$ とし，まず骨格 $\Sigma_J$ を考える．
+$h_J\notin J$ を一つ選び，$E\subset J^c\setminus\{h_J\}$，$|E|=a$ を選ぶ．
+これは $d\ge N+1$ により可能である．$D_{J\cup E}$ の一点 $p$ は
+他の全因子を避ける．$D_J$ 上で $\sigma_e/\sigma_{h_J}$ $(e\in E)$ は
+$p$ の近くの正則座標である．従って全域写像
+\[
+ \theta_E:Y_J\longrightarrow(S^1)^a,\qquad
+ b\longmapsto
+ \left(\frac{\sigma_e/\sigma_{h_J}}{|\sigma_e/\sigma_{h_J}|}(b)\right)_{e\in E}
+\]
+は，$p$ を囲む小さい位相トーラス上で次数一を持つ．
+
+$Y_J$ から $B_J$ への法線半径による変形収縮を適用し，さらに
+Liouville の流の時刻 $-l$ を適用しても，この次数は変わらない．
+ゆえに各 $\varphi_{-l}(B_J)$ から $(S^1)^a$ への $\theta_E$ は全射である．
+これらは減少するコンパクト集合であるから，各値の逆像について
+有限交叉性を用いると，その共通部分 $\Sigma_J$ 上でも全射となる．
+全ての滑らかな層の次元が $a$ 未満なら，Sard の定理を各層の
+可算座標被覆に適用して像は零測度となり，この全射性に反する．
+したがって $a$ 次元の層がある．$C_J$ は実次元 $2a-2$ の
+シンプレクティック部分多様体なので，そこに含まれる等方的層の次元は
+高々 $a-1$ であり，得られた層は $C_J$ の外にある．
+
+境界葉では，上位の $(a-|E|)$ 次元層の上の全 $(S^1)^E$ 束を用いる．
+source の逆像の条件からこの層は $C_J$ の外にある．
+内側の非頂点の葉は境界葉の固定時間の逆流像であり，流は $C_J$ を保つ．
+規格化 $U_{J,q}$ も $C_J$ を保つので，全ての残余葉について主張が従う．
+この層の上で $T_J$ は自由であり，持上げの次元は
+$a+|J|-1=n$ となる．還元形式の記述からその層は Lagrangian である．
+全葉が有限個の滑らかな等方的層からなるため，上からの次元評価も従う．
+\end{proof}
+
+\subsection{交点数を含む直接体積公式}
+
+\begin{lemma}\label{lg:polarized-normal-disks}
+$J\ne\varnothing$，$E\subset J^c$，$|J|+|E|\le N$ とする．
+共通閾値 $\epsilon$ を十分小さく取れば
+\[
+ U_{J,E}=\{b\in D_J:m_T(V_e(b))<\epsilon\ (e\in E)\}
+\]
+は，$D_{J\cup E}$ 全体上の法線直線束の直和における多重円板束である．
+底が有限個の点ならその全点の上の円板束の和を意味する．
+円の周期は一で，半径の moment は $s_e=m_T(V_e)\in[0,\epsilon)$ である．
+\end{lemma}
+\begin{proof}
+共通管の上位座標で $u_E=0$ とし，他の座標を保つ．
+重なりの単元は零にする法線に依存しないため，零代入，個々の回転，
+半径の縮小が一致する．零切断での法線微分を用いれば遷移は
+各法線直線束の遷移となる．$D_{J\cup E}$ のコンパクト性から
+一様に小さい多重円板束を取れる．
+小さい全 $V_e$ の共通部分は $D_{J\cup E}$ に近づくので，
+ある固定 $\lambda>0$ についてその全体がこの束の像に入る．
+有限個の $(J,E)$ について共通の $\lambda$ を取り，
+$v_\epsilon=\exp(A-4\pi/\epsilon)<\lambda$ とした後で
+$2\sqrt T<v_\epsilon$ とする．splice の定義と単調性から
+$m_T(V_e)<\epsilon$ は正確に $V_e<v_\epsilon$ と同値である．
+従って束は局所的な一部分でなく，表示した全領域を覆う．
+\end{proof}
+
+\begin{lemma}\label{lg:polarized-volume-polynomial}
+$a=N-|J|$ とする．残余の体積は全交叉成分を合算して
+\begin{equation}\label{lg:polarized-residual-volume}
+ \int_{B_J}\frac{\sigma_{J,q}^a}{a!}
+       =m\frac{D_J(q)^a}{a!}
+\end{equation}
+となる．$a=0$ では，各点の体積は一で，左辺は $m$ である．
+\end{lemma}
+\begin{proof}
+$c=2\pi k-\sum_{j\in J}q_j$，$P_a(c)=c^a/a!$ とする．
+一つの十分小さい $T>0$ を固定し，$\sigma_{J,q}$ の式を $D_J$ 全体で使う．
+$\epsilon$ が十分小さければこの形式は全底で tame であり，その類は $ch$ である．
+また $[D_J]=h^{|J|}$ なので，全底の体積は $mP_a(c)$ である．
+
+$E\subset J^c$，$l=|E|\le a$ とする．
+\Cref{lg:polarized-normal-disks} の全円板束において，形式は
+\[
+ \left.\left(\Omega_T+\sum_{j\in J}q_jF_j+
+                         \sum_{e\in E}s_eF_e\right)\right|_{D_{J\cup E}}
+          +\sum_{e\in E}ds_e\wedge\alpha_e
+\]
+と書ける．底への引戻しを省いた．固定 $s_E$ で底の類は
+$(c-\sum_Es_e)h$ であり，曲率項は非自明な円束の効果も含んでいる．
+角積分が一なので，この部分の体積は
+\[
+ m\int_{[0,\epsilon]^E}P_{a-l}\left(c-\sum_Es_e\right)\prod_Eds_e
+       =m\Delta_\epsilon^lP_a(c),\qquad
+ \Delta_\epsilon P(c)=P(c)-P(c-\epsilon)
+\]
+となる．$l>a$ では交叉は空で，差分も零である．包除公式により
+\[
+ \int_{B_J}\frac{\sigma_{J,q}^a}{a!}
+ =m(1-\Delta_\epsilon)^{d-|J|}P_a(c)
+ =mP_a(c-(d-|J|)\epsilon),
+\]
+これが所要の式である．
+\end{proof}
+
+\begin{theorem}[同じ射影の成分質量と輸送率]\label{lg:polarized-mass}
+$e_j$ を $D_j$ の成分頂点とし，
+\[
+ K^{(j)}=\{w\in K(D):w_j=1,\ w_i<1\ (i\ne j)\},\qquad
+ \nu_t=\frac{\omega_t^n}{\int_{X_t}\omega_t^n},\qquad
+ \nu_0=\frac1d\sum_{j=1}^d\delta_{e_j}
+\]
+と置く．十分小さい各 $t\ne0$ で厳密に
+\[
+ \nu_t(\pi_t^{-1}(K^{(j)}))=\frac1d
+ =\frac{(K_M+D)^n\cdot D_j}{(K_M+D)^n\cdot D}
+\]
+であり，同じ写像について
+\[
+ W_p((\pi_t)_*\nu_t,\nu_0)\asymp_p R^{-1}
+ \qquad(1\le p<\infty)
+\]
+が成立する．
+\end{theorem}
+\begin{proof}
+$Z_{J,t}$ で $q_j=0$ が唯一の最小値となる部分を考える．
+周期一の $T_J$ の格子基底として，$i\in J\setminus\{j\}$ を回し
+$j$ を逆回転するものを使う．最高次形式をこの基底で縮約し，角を積分すると，
+moment への密度は還元体積である．\Cref{lg:polarized-volume-polynomial} により，
+全交叉成分を合算した密度は
+\begin{equation}\label{lg:polarized-moment-density}
+ m\frac{D_J(q)^{N-|J|}}{(N-|J|)!}
+                   \prod_{i\in J\setminus\{j\}}dq_i .
+\end{equation}
+source，moment の同点壁，および分割の境界は零測度である．
+この密度と積分領域 $[0,\epsilon]^{J\setminus\{j\}}$ は，
+$J$ の大きさと $\sum_Jq_j$ だけに依存する．各 $j$ について
+$J\ni j$ の全てを足すと，同じ大きさの $J$ の個数は
+$\binom{d-1}{|J|-1}$ であり，得られる質量は $j$ によらない．
+最大交叉点の標識を捨てたのではなく，その $m$ 個の寄与を合算した計算である．
+配置や形式の置換対称性は用いていない．
+これらの一重最小値の領域は全測度を占め，$q_j=0$ は
+\eqref{lg:polarized-direct-coordinates} の $w_j=1$ と同値である．
+$P_t$ は体積を保つので確率質量は $1/d$ となる．
+交点数の表示は $c_1(K_M+D)=kh$，$[D_j]=h$ から従う．
+実際，階乗を含む全体積は $dm(2\pi k)^n/n!$ である．
+
+上界には，各 $K^{(j)}$ を $e_j$ へ送る結合を用いる．
+$w$ と $e_j$ は同じ標識付き閉立方体に入り，その距離は
+$\sum_{i\ne j}w_i$ 以下である．$J$ 外は $w_i\le R^{-1}$ で，
+$i\in J\setminus\{j\}$ では
+\[
+ w_i\le \frac{C_\epsilon(1+|\log q_i|)}{R}.
+\]
+\eqref{lg:polarized-moment-density} の密度は一様有界であり，
+$\int_0^\epsilon(1+|\log q|)^p\,dq<\infty$ なので，
+この結合の $p$ 次費用は $C_pR^{-p}$ 以下である．
+
+下界には一組の異なる $i,j$ を固定し，$J=\{i,j\}$，$q_j=0$，
+$\epsilon/3<q_i<2\epsilon/3$ の領域を使う．
+\eqref{lg:polarized-moment-density} と $D_*>0$ から，その確率質量は
+$t$ に依存しない正数である．その像では $w_j=1$，$w_i\ge R^{-1}$ である．
+各座標は立方体距離について $1$-Lipschitz なので，この像から
+どの成分頂点への距離も $R^{-1}$ 以上である．
+$\nu_0$ は成分頂点だけに支持されるため，任意の輸送結合の費用は
+$c_pR^{-p}$ 以上となる．
+\end{proof}
+
+\begin{remark}\label{lg:polarized-gluing-scope}
+本節では，最大交叉の多重点を区別しても同じ射影の結論が失われないことを示した．
+正次元残余が射影空間であること，最大交叉が一点であること，
+$H^1(M)$ が零であることは，この接着・次元・体積の議論では使っていない．
+一方，同じ直線束に属するという仮定は，法線束の残余上での自明化と
+体積多項式の共通係数に使っている．一般の相異なる因子類に対して，
+この証明だけから各 $t$ での厳密な交点数質量や同じ相対規格化を結論しない．
+共通管系と相対 Liouville 充填は\cref{lg:polarized-system,lg:polarized-relative-liouville,lg:polarized-fill}で示した入力である．
+\end{remark}
+
+\begin{proof}[\cref{lg:polarized-main} の証明の完了]
+\Cref{lg:polarized-glued-map,lg:polarized-fibre-dimension,lg:polarized-depth-closeness,lg:polarized-mass} を合わせる．
+全点対の加法誤差は距離稿 \cite[\texttt{hd:snc-rate}]{hd} と同じ射影の近接性から従う．
+構成の各段階は固定された有限個の交叉に対して行い，最後に $T=|t|$ を小さくするので，
+全ての十分小さい非零複素 $t$ を同じ閾値で扱う．
+\end{proof}

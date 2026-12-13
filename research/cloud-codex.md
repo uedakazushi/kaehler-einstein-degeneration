@@ -1,10 +1,12 @@
 # 二本の公表用原稿：実行と再開
 
-2026-12-14 / v1.23（研究資料v1.55、A v0.12、B v0.18）
+2026-12-14 / v1.24（研究資料v1.56、A v0.12、B v0.19）
 
-研究の目標は [研究方針](../00_research_plan.md)、保存・一般規則は [AGENTS.md](../AGENTS.md)、数学的な再開先は [ノート](notes.md) と [証明の確認範囲](source-audit.md)。新しい一般化より、主結果の検証・補修と執筆を優先する。
+研究の目標は [研究方針](../00_research_plan.md)、保存・一般規則は [AGENTS.md](../AGENTS.md)、数学的な再開先は [ノート](notes.md) と [証明の確認範囲](source-audit.md)。Bには同じ偏極の因子への限定拡張を組み込み、その追加入力を点検した上で、主結果の検証・補修と執筆を優先する。
 
 ## 現在の着手先
+
+- Bの一般化：`papers/sections/lg_polarized.tex`。c₁(K_M)=κc₁(H)、同じ非常に豊富なHのSNC成分、d≥n+2、κ+d>0。滑らかな正確積座標、比例曲率と相対Liouville、最深点を保持する残余錐、全葉次元、厳密な質量1/dとW_p≍1/Rを証明。Q³上の4成分による(2,4)曲面を明示例とする。一般SNC全体や整数Hodge比較へ拡張済みとは扱わない。
 
 - A：`papers/kaehler-einstein-degeneration.tex`。横断的SNC鉛筆を主対象とし、一般化に固有の入力を点検済み。次は共通解析の外部入力と一般主定理の引用・新規性比較を一次資料で詰める。曲面の `hd:hodge-map`・`hd:hodge-integral-map`・`hd:monodromy-integral-index` はKE解析から独立した証明を持ち、内部クロスレビュー済み。
 - B：`papers/ke-lagrangian-realization.tex`。全域エネルギーとtame移送、共通管系、固定残余、規格化、相対骨格・充填、Kへの同定と全底での体積積分を指定入力の下で読解。同じactual射影の整数重み0実現は `lg:hodge-same-projection` にAとのホモトピーから適用する。次は直接経路を主線とする本文配置と依存関係を整える。外部入力を含む独立検証・外部査読は未了。
