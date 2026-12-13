@@ -1,27 +1,29 @@
 # 現行原稿の証明状態と監査範囲
 
-2026-12-13 / v1.22。研究資料v1.49、Part IV v1.17・Part V v1.10。
+2026-12-13 / v1.23。研究資料v1.50、Part IV v1.17・Part V v1.10。
 
 本書は現在有効な主張と、実際に確認した範囲をまとめる。原資料の回収元・版・hashは `source-manifest.json` と `migration.md`、組版・計算・表示の実行記録は `validation.json` が正本である。原稿に証明があること、今回その証明を読んだこと、計算・形式証明による確認を区別する。
 
 ## 公表準備稿の確認範囲（2026-12-13）
 
-A v0.6、B v0.12の要約・序論・主結果案と依存関係を執筆した。既存の技術的証明節は本文を保持している。距離稿を主原稿へ置き、Part IVを `ke-local-stability.tex` へ移した。下記の限定読解と、以前から保持する内部点検を区別する。
+A v0.7では固定深度窓の接続を独立の補題にし、B v0.13では鉛筆を厳密に保つ座標と異方的な微分評価を補強した。両稿の序論には入力・結果・一次比較を置く。下記の追加部分の独立読解と、以前から保持する限定点検を区別する。局所解析稿Part IVと他の有効な証明は保持する。
 
-| 今回の対象 | 実際の点検 | 未了の入力 |
+| 対象 | 実際の点検 | 未了の入力 |
 | --- | --- | --- |
-| 距離稿A | 別担当が `hd_volume_heat`・`hd_pure_limit`・`hd_mixed` の全文と距離・測度の主要箇所を読解。新序論の `hd:topology` は明示的同相と可縮部分複体の縮約で証明。 | 全点対・全位相の一様性を含む解析全鎖、定量版の独立完全検証。 |
-| Bの相対規格化 | `lg:normalized` のD_sの微分、原始形式の係数、sourceの法線jetとcoisotropic faceの整合を別担当が確認。 | `lg:system` で全包含鎖の共通データが存在することの独立検証。 |
-| BのLiouville充填 | `lg:critical-split` のb^(1/4)の誤差、接触流れ箱の符号と積分、source法線の反発、骨格への退出時刻、錐写像の連続性を読解。 | relative Morse–Smaleの全構成・frontier証明の包括検証と一次文献の全照合。 |
-| Bの直接射影と質量 | q_e=εとz_e=1での面の座標一致、(1−Δ_ε)^(d−r)P_a(c)=P_a(c−(d−r)ε)を確認。 | 固定残余と全円板積分の大域幾何入力。有限差分だけでexact massの全証明としない。 |
+| Aの固定窓接続 | `hd:window-connector`・`hd:connector` の追加証明を別担当と主担当が読解。退出・熱平均・pure粗上界の明示された結論から、全位相・全残余に一様な接続を導く。残余経路は有限個の管で持ち上げ、単元の深度誤差と最後の位相調整を分ける。 | 退出・熱平均・粗上界まで含む解析全鎖の包括検証。係数1の `hd:pure-sharp`・`hd:gram` と定量版は別。 |
+| Bの正確な鉛筆座標 | `lg:coordinate-exactness` の二係数の共通単元、分母を払ったsource上の恒等式、三段の射影・単元の合成、法線引数だけを切る相対補間を、執筆担当・独立担当・主担当が読解。 | この局所補題だけでは全管系の帰納・共通形式定理全体を証明しない。 |
+| Bの座標微分と保護域 | `lg:system` の計量Gでの全微分ブロック、深度切断の微分、radial primitive、接続更新の交差項を限定点検。零軸と非均衡深度を含む。保護域を各法線縮小に安定なpolydisc束と明記。 | 全域被覆から `lg:faces-model` の閾値面・sourceでの還元・固定残余商へ至る幾何。 |
+| Bの規格化・充填・質量（保持する限定点検） | `lg:normalized` の微分とsource法線jet、`lg:critical-split` のb^(1/4)の誤差、接触流れ箱、骨格での錐の連続性、q_e=εとz_e=1の接着、有限差分体積式。今回これらの全文点検を繰り返していない。 | relative Morse–Smale・frontier・全円板積分までの大域入力。局所計算や有限差分を主結果全体の検証にしない。 |
 
-指定計算・論理接続には、今回断定できる誤りや反例は見いだしていない。これは主定理が正しいという証明書ではない。特に `lg:system` と `hd:connector` を残したまま全域同時実現を検証済みへ格上げしない。形式証明器・外部査読は未実施。
+追加した証明の指定範囲には重大な不整合や反例を見いだしていない。Bの零切断での恒等式は、鉛筆の二係数の共通単元を明示することで近傍での正確な式へ結び付く。通常の微分が一様有界という説明で済ませず、深度切断には重み付き評価を用いた。これらは局所的な論証の補強であり、主定理全体が正しいという証明書ではない。形式証明器・外部査読は未実施。
 
 一次資料は、Ruan I math/0303112v2 Theorem 4.2（全域coarse比較）、Zhang 1505.04728v2 Theorem 2.4（simple toroidal・Q-factorial・選択基点）、Song–Sturm–Wang 2003.04709v1 Theorem 6.1（無拡大多基点）、Pille-Schneider 1911.03357v3 Theorem A（半安定還元のhybrid測度）を原文で再確認してAの序論へ反映した。BではMikhalkin math/0205011v3 Theorem 1（各最大cellの選ばれたLagrangian fiber）、Evans–Mauri 1905.09229v3 Definition 2.5・Lemmas 2.16,2.22（Liouville充填・曲率条件）、Fernández de Bobadilla–Pełka 2312.13248v4 Example 5.1・Theorem 6.14（部分射影とproperな全fiberのGH）を確認した。原典URLと書誌は各論文の文献表に置く。Odaka・Sunの指定定理、RuanのH-minimal論文・AAKの全原文を今回再点検したとは扱わない。新規性の網羅的確認は未了。
 
-組版、参照検査、表示、有限計算の実行範囲は `validation.json` に記す。過去の成功記録を今回の成功としない。
+Farajzadeh Tehrani–McLean–Zinger, *Normal crossings singularities for symplectic topology*, Adv. Math. 339 (2018), 672–748, DOI: [10.1016/j.aim.2018.09.035](https://doi.org/10.1016/j.aim.2018.09.035), [arXiv:1410.0609v3](https://arxiv.org/abs/1410.0609v3)を追加確認した。[著者PDF](https://www.math.stonybrook.edu/~azinger/research/SympDivConf.pdf)のDefinition 2.12・Theorem 2.13（pp.16–17）を読解し、SC-compatible形式を変形する相対regularizationと、指定鉛筆・元の複素構造への一様tameness・KE距離変位を保持する本稿の条件をBの序論で区別した。これを本稿の全共通形式定理の直接の引用証明とはしない。
 
-## 同時実現稿B v0.12：保持する限定点検
+次はAの鋭いpure比較・mixed co-Gramと解析入力、Bの全管系から固定残余商への移行を重点にする。組版、参照検査、表示、有限計算の実行範囲は `validation.json` に記す。過去の成功記録を今回の成功としない。
+
+## 同時実現稿B v0.13：保持する限定点検
 
 [証明案](../papers/ke-lagrangian-realization.tex) の局所 Thom 類と留数、正則値の選択、重み付き移送、pure の周期と原始形式、mixed の軸・moment・局所還元を内部点検。全域同時実現の証明案は内部検証中。曲面稿 df3fcaa の `ke:circle-exact-transport`、`ke:relative-fiber-preserving` と比較。Ruan math/0309177v2 §3・定理4.2、Fernández de Bobadilla–Pełka 2312.13248v4 例5.1・定理6.14、Abouzaid–Auroux–Katzarkov 1205.0053v4 §4、Evans–Mauri 1905.09229v3 定義2.5・補題2.16, 2.22 で適用領域と形式を確認。新規性の網羅調査・外部査読は未了。
 
@@ -49,7 +51,7 @@ A v0.6、B v0.12の要約・序論・主結果案と依存関係を執筆した�
 
 距離稿 v0.5 第2–5節では混合小行列式、熱平均、拡大被覆と正則性、密度の二段極限、余接の任意線形結合、退出・接続の量化を再点検。cap の切替域では補助形式の係数が L の逆数の次数となり得るため、actual の逆二乗評価への直接の微分転用を避ける。balanced 深度に `hd:pure-top` の o(L) 仮定を適用せず、同時実現稿では粗い比較から始める。
 
-## 距離稿A v0.6：保持する限定点検
+## 距離稿A v0.7：保持する限定点検
 
 [独立稿](../papers/kaehler-einstein-degeneration.tex) の全域距離・確率体積・直径は原稿内の無条件証明案。混合点の小行列式、熱平均、純交叉の拡大と二段階最大値原理、混合管の境界と障壁、線分の接続、第二深度の尾と成分重み、直径の偶奇と等号点対を内部点検した。純交叉行列式の係数、座標枠の誤差、実 Hessian の楕円定数の記述を補った。形式証明・外部査読は未了。
 

@@ -176,9 +176,12 @@ $\sum b_i\partial\ell_i/\ell_i$ のノルムを係数 $1+o(1)$ で抑える
 （\cref{hd:gram}）．これが全方向の距離下界を与える．
 同じ障壁で source 管からの短い退出を得る（\cref{hd:exit}）．
 極限の順序は，管の幅を固定して $t\to0$，次にその幅を零へ，最後に深度窓の相対幅を零へ，である．
-\item 通常交叉領域内の線分の持上げと，残余を変える有界な接続を組み合わせる
-（\cref{hd:segment,hd:connector}）．これにより始点・終点を任意に選べる
-全域距離上界が得られる．下界と合わせた \cref{hd:large} から
+\item 固定深度窓の接続 \cref{hd:window-connector} を，短い退出，熱平均，
+pure 領域の粗比較から先に得る．source から退出した両点の極限は同じ交叉層にあり，
+その固定残余道を有限個の座標域で持ち上げる．法線束の大域的自明化や
+$\arg t$ の固定を用いず，全位相の端点を有界な費用で合わせる．
+これと通常交叉領域内の鋭い線分の持上げを組み合わせる
+（\cref{hd:connector,hd:segment}）．下界と合わせた \cref{hd:large} から
 \cref{hd:main} が従う．
 \end{enumerate}
 

@@ -4,15 +4,15 @@
   "manuscripts": [
     {
       "source": "papers/kaehler-einstein-degeneration.tex",
-      "version": "0.6",
+      "version": "0.7",
       "verified_date": "2026-12-13",
-      "source_sha256": "40040b51b8d66e8f2f073ae8851ebc5de4873fb89e724eeeefeaf80e0ccd48f9",
+      "source_sha256": "da4f50da5a37c1c551418584d0891eee2091030d8e4a985e60ccdcb393ecf0a4",
       "source_includes_sha256": {
-        "papers/sections/hd_publication_intro.tex": "1ee4e5aa0ffa221bbb246089ff54c56b6cb1d7c9606fb0c3a2cfc63dcd4f86c8",
+        "papers/sections/hd_publication_intro.tex": "0a8add4aeff32ef503e32b8071cbb39a0aa98d8074438f40d44798182484fea6",
         "papers/sections/hd_volume_heat.tex": "6c993b76547515a7c0382f4f8bc8f5248c4c13d993419bcc7b43932bf228cc13",
         "papers/sections/hd_pure_limit.tex": "43d270a35209c300ff374d168e6ee984a2ce58fa946ba4b43d069f9144769c03",
         "papers/sections/hd_mixed.tex": "10c73180c312f3ed977beef61149410cfd80624fc6ea2d8533bcac3b9ed23db9",
-        "papers/sections/hd_distances.tex": "e15e5c0de49de569cc0aefa55e2a6e6d4dad417e380be0e7ad017667b2b1566e",
+        "papers/sections/hd_distances.tex": "a9ff4c9b50de72cdf7076e1e949701b2c3fc439f2f23a2088f3ed3f98864e3b4",
         "papers/sections/hd_measure.tex": "3b40c7dc06c42e864974864ebc2777fcb26908d71cde39c19f28ae2426f5f5fe",
         "papers/sections/hd_diameter.tex": "61494a7d0b4ef3be911470bc73701003b4465e372897c7f5a7d653ff56b7c989",
         "papers/sections/hd_intermediate.tex": "fdd1300abd8a5e621084b0d5e3910163d9827a38dc19ab9fe525570e5be07dbc",
@@ -23,15 +23,15 @@
         "papers/sections/hd_snc.tex": "7c75d62ec1c2ee128b905187652a2f0de1d40cdf1062609cd4c09df060244b58",
         "papers/sections/hd_snc_rates.tex": "8fb5cc67e80ad87ec9aa90f149e2736b5f262efa1a4e5af9abd1a9dcfa3e5f52"
       },
-      "pages": 44,
-      "pdf_sha256": "0418870bcb49f7f76b0bedc432f0c29dccc3ebce366c451e86e1481ca9ac55be",
-      "pdf_bytes": 755649,
+      "pages": 45,
+      "pdf_sha256": "36b267d7e7148bc62c5dc7c2498333536aaf39386018357f08c5e0dbd4a7a7c2",
+      "pdf_bytes": 768362,
       "engine": "LuaHBTeX 1.18.0 with matching TeX Live 2024 final LuaTeX-ja and Harano Aji packages",
       "build_command": "latexmk papers/kaehler-einstein-degeneration.tex",
       "runtime_note": "The ordinary repository recipe ran in a prepared user-local TeX environment; no environment-specific paths were written to the repository.",
       "build_exit_code": 0,
       "current_revision_rebuilt": true,
-      "current_revision_status": "Current final sources compiled successfully; selected rendered pages actually displayed.",
+      "current_revision_status": "Current final A/B sources compiled successfully; scoped static checks and selected rendered pages actually displayed.",
       "synctex": true,
       "log_check_counts": {
         "undefined_references_or_citations": 0,
@@ -44,27 +44,26 @@
       "other_warnings": "Japanese font configuration/features and small font-size substitutions remain.",
       "visual_review_current_pdf": {
         "pages": [
-          1,
-          2,
-          3,
           5,
-          44
+          15,
+          16,
+          17
         ],
-        "dpi": 105,
+        "dpi": 110,
         "actual_display": true,
         "full_page_review": false,
-        "result": "Selected title, hypotheses/main statements and literature/bibliography pages for A/B, and Part IV title/abstract, displayed. No visible omission, overlap, clipping or equation overflow. B running header also inspected at 144 dpi."
+        "result": "Selected changed introduction, connector/coordinate proof, weighted-estimate and bibliography pages actually displayed. No visible omission, clipping, overlap or equation overflow."
       },
-      "pdf_link_annotations": 288,
+      "pdf_link_annotations": 295,
       "unresolved_internal_pdf_targets": 0
     },
     {
       "source": "papers/ke-lagrangian-realization.tex",
-      "version": "0.12",
+      "version": "0.13",
       "verified_date": "2026-12-13",
-      "source_sha256": "d14431d675dcba079b359d2eecb4de629226803aaff50a43c3c556b4e2344e91",
+      "source_sha256": "cb9c975419300f963149cc1657b8474deda072ef40b876ffd164a088fdf44f49",
       "source_includes_sha256": {
-        "papers/sections/lg_publication_intro.tex": "102859a7055a7d88118cca8d37c0bd1ae81c43b917dddde9ce871d26e9e10b7e",
+        "papers/sections/lg_publication_intro.tex": "f3fa049e52c85961a561bd31ccd84d1d2cfbad9cd51b930cd648b134ca0ca7da",
         "papers/sections/lg_transfer.tex": "b7e0be96a9a6e874f66e9cfc6a687f21558520e0d52b3f0b2a3df4980c46e302",
         "papers/sections/lg_rank.tex": "d73d9be64963832af6fdebb3efdde0075a1de2d6152e19a0558f7263e490e17f",
         "papers/sections/lg_transport.tex": "695ae61adcf0189260c5df7a63bc1f9fea7429e1be22c9293db4ab3a0e43fab8",
@@ -85,22 +84,22 @@
         "papers/sections/lg_incidence.tex": "f92990a291d770ed3a7b1c4996282fcad7d8cf9d3e2690f3d0cf63725a9c2466",
         "papers/sections/lg_thin.tex": "f08da1c8826052aa9dc77c1280e35a04d37a0379ba82b412db362fef74740035",
         "papers/sections/lg_twisted.tex": "c3d078ec64f63b247340e388dc6a6e882f17f1d37db55e91c7470a675308a58a",
-        "papers/sections/lg_system.tex": "a0e1cfdd703c1dc43a7d0c1d877246c9f6049fb936a48ad5e380837742c25a19",
+        "papers/sections/lg_system.tex": "66352eaf2a0e7eabac8d854019294d2a2a9109aaef2f3ed5841387aba6254ae3",
         "papers/sections/lg_faces.tex": "bf092caed9d61b0dd2eed830664028f961299d04260b1440d3429e04ba172064",
         "papers/sections/lg_normalize.tex": "ebee9b19a26d8af47c9ba6529af5d2e80fee6d5dde0b7116adfef482fadb4db6",
         "papers/sections/lg_weinstein.tex": "86cf48e50adfea5c8c06a2585e741cea58d9ae0a8f89bde99eaf81c5387cd51c",
         "papers/sections/lg_filling.tex": "5add372019458846948d421e2f193cf1c8cbeaa81e46af24d763c5d9fb17eaa6",
         "papers/sections/lg_direct.tex": "b0ef7094c4820a9e6bbe3e1888b83e3269daeacd7eb4adb9dd8bd5ca78b93e90"
       },
-      "pages": 89,
-      "pdf_sha256": "075962071062318894617c86a5ac2b695cdcbf41b71f842c631136bf8266a5bc",
-      "pdf_bytes": 1101854,
+      "pages": 92,
+      "pdf_sha256": "8c4f1670fb3cd6c6d240f82f090c67aa90fba69a9527e1f124b6d144935dbd9c",
+      "pdf_bytes": 1119374,
       "engine": "LuaHBTeX 1.18.0 with matching TeX Live 2024 final LuaTeX-ja and Harano Aji packages",
       "build_command": "latexmk papers/ke-lagrangian-realization.tex",
       "runtime_note": "The ordinary repository recipe ran in a prepared user-local TeX environment; no environment-specific paths were written to the repository.",
       "build_exit_code": 0,
       "current_revision_rebuilt": true,
-      "current_revision_status": "Current final sources compiled successfully; selected rendered pages actually displayed.",
+      "current_revision_status": "Current final A/B sources compiled successfully; scoped static checks and selected rendered pages actually displayed.",
       "synctex": true,
       "log_check_counts": {
         "undefined_references_or_citations": 0,
@@ -113,18 +112,20 @@
       "other_warnings": "Japanese font configuration/features and small font-size substitutions remain.",
       "visual_review_current_pdf": {
         "pages": [
-          1,
-          2,
-          3,
           5,
-          89
+          72,
+          73,
+          74,
+          75,
+          76,
+          92
         ],
-        "dpi": 105,
+        "dpi": 110,
         "actual_display": true,
         "full_page_review": false,
-        "result": "Selected title, hypotheses/main statements and literature/bibliography pages for A/B, and Part IV title/abstract, displayed. No visible omission, overlap, clipping or equation overflow. B running header also inspected at 144 dpi."
+        "result": "Selected changed introduction, connector/coordinate proof, weighted-estimate and bibliography pages actually displayed. No visible omission, clipping, overlap or equation overflow."
       },
-      "pdf_link_annotations": 530,
+      "pdf_link_annotations": 535,
       "unresolved_internal_pdf_targets": 0
     },
     {
@@ -148,8 +149,8 @@
       "build_command": "latexmk papers/ke-local-stability.tex",
       "runtime_note": "The ordinary repository recipe ran in a prepared user-local TeX environment; no environment-specific paths were written to the repository.",
       "build_exit_code": 0,
-      "current_revision_rebuilt": true,
-      "current_revision_status": "Current final sources compiled successfully; selected rendered pages actually displayed.",
+      "current_revision_rebuilt": false,
+      "current_revision_status": "Unchanged Part IV source; earlier 2026-12-13 build and selected visual review retained, not repeated for materials v1.50.",
       "synctex": true,
       "log_check_counts": {
         "undefined_references_or_citations": 0,
@@ -219,7 +220,7 @@
       "current_revision_rebuilt": false
     }
   ],
-  "scope": "Publication preparation of A v0.6 and B v0.12; retained Part IV v1.17 moved without changing its main-file bytes. Current build/static/selected visual results are recorded below. Mathematical reading is limited to the scope in source-audit.md; full analytic and global symplectic proofs, comprehensive novelty, external review and formal verification remain unfinished. Dated checks in the retained input records were not all repeated.",
+  "scope": "A v0.7 fixed-window connector and B v0.13 exact-pencil coordinate lemma, protected tubes and weighted derivative estimates strengthened. Current A/B build, static and selected visual checks are recorded. Mathematical review is limited to research/source-audit.md; the full analytic and global symplectic chains, comprehensive novelty, external review and formal verification remain unfinished. Unchanged Part IV/V and retained finite certificates were not rebuilt/rerun in this revision.",
   "certificate_runs": [
     {
       "script": "cubical_diameter_exact_gallery_certificate_definitive_v1.py",
@@ -331,31 +332,36 @@
     "current_papers": {
       "papers/kaehler-einstein-degeneration.tex": {
         "pages": [
-          1,
-          2,
-          3,
           5,
-          44
+          15,
+          16,
+          17
         ],
-        "dpi": 105,
+        "dpi": 110,
         "actual_display": true,
         "full_page_review": false,
-        "result": "Selected title, hypotheses/main statements and literature/bibliography pages for A/B, and Part IV title/abstract, displayed. No visible omission, overlap, clipping or equation overflow. B running header also inspected at 144 dpi."
+        "result": "Selected changed introduction, connector/coordinate proof, weighted-estimate and bibliography pages actually displayed. No visible omission, clipping, overlap or equation overflow."
       },
       "papers/ke-lagrangian-realization.tex": {
         "pages": [
-          1,
-          2,
-          3,
           5,
-          89
+          72,
+          73,
+          74,
+          75,
+          76,
+          92
         ],
-        "dpi": 105,
+        "dpi": 110,
         "actual_display": true,
         "full_page_review": false,
-        "result": "Selected title, hypotheses/main statements and literature/bibliography pages for A/B, and Part IV title/abstract, displayed. No visible omission, overlap, clipping or equation overflow. B running header also inspected at 144 dpi."
-      },
-      "papers/ke-local-stability.tex": {
+        "result": "Selected changed introduction, connector/coordinate proof, weighted-estimate and bibliography pages actually displayed. No visible omission, clipping, overlap or equation overflow."
+      }
+    },
+    "retained_part_IV_review": {
+      "verified_date": "2026-12-13",
+      "repeated_current_revision": false,
+      "review": {
         "pages": [
           1
         ],
@@ -368,18 +374,20 @@
     "unchanged_other_papers": "Their explicitly dated earlier records remain scoped; not repeated."
   },
   "vscode": "Settings parsed and root search limited to papers/*.tex. UI not tested.",
-  "version": "1.49",
+  "version": "1.50",
   "certificate_runs_date": "2026-11-20",
   "certificate_runs_repeated_current_revision": false,
   "build_environment": "LuaHBTeX 1.18.0 with LuaTeX-ja/Harano Aji and CM, AMS, RSFS vector fonts. The workspace used a user-local TeX setup; the repository retains the ordinary latexmk/LuaLaTeX/SyncTeX configuration. PDFs and caches stay under ignored build/cache directories. No GitHub Actions used.",
   "current_static_source_checks": {
     "date": "2026-12-13",
-    "version": "Materials1.49; A0.6/B0.12/IV1.17",
+    "version": "Materials1.50; A0.7/B0.13",
     "manuscripts": {
       "papers/kaehler-einstein-degeneration.tex": {
         "source_files": 15,
-        "distinct_tex_labels": 79,
-        "distinct_referenced_labels": 65,
+        "distinct_tex_labels": 80,
+        "distinct_referenced_labels": 66,
+        "reference_occurrences": 264,
+        "citation_occurrences": 16,
         "missing_inputs": 0,
         "unresolved_tex_references": 0,
         "unresolved_citations": 0,
@@ -387,24 +395,26 @@
       },
       "papers/ke-lagrangian-realization.tex": {
         "source_files": 28,
-        "distinct_tex_labels": 169,
-        "distinct_referenced_labels": 132,
-        "missing_inputs": 0,
-        "unresolved_tex_references": 0,
-        "unresolved_citations": 0,
-        "duplicate_labels": 0
-      },
-      "papers/ke-local-stability.tex": {
-        "source_files": 8,
-        "distinct_tex_labels": 471,
-        "distinct_referenced_labels": 247,
+        "distinct_tex_labels": 174,
+        "distinct_referenced_labels": 135,
+        "reference_occurrences": 447,
+        "citation_occurrences": 67,
         "missing_inputs": 0,
         "unresolved_tex_references": 0,
         "unresolved_citations": 0,
         "duplicate_labels": 0
       }
     },
-    "part_IV_main_bytes_preserved": true,
+    "retained_unchanged_part_IV": {
+      "source_files": 8,
+      "distinct_tex_labels": 471,
+      "distinct_referenced_labels": 247,
+      "missing_inputs": 0,
+      "unresolved_tex_references": 0,
+      "unresolved_citations": 0,
+      "duplicate_labels": 0
+    },
+    "part_IV_repeated_current_revision": false,
     "git_diff_check_exit_code": 0
   },
   "new_capped_prefactor": {
@@ -450,15 +460,14 @@
   },
   "higher_dimensional_draft": {
     "verified_date": "2026-12-13",
-    "version": "0.6",
+    "version": "0.7",
     "command": "latexmk papers/kaehler-einstein-degeneration.tex",
     "engine": "LuaHBTeX 1.18.0 with matching TeX Live 2024 final LuaTeX-ja and Harano Aji packages",
     "pages_visually_reviewed": [
-      1,
-      2,
-      3,
       5,
-      44
+      15,
+      16,
+      17
     ],
     "synctex": true,
     "log_free_of": [
@@ -474,12 +483,12 @@
     ],
     "warnings": "Japanese font configuration and size substitutions",
     "sha256": {
-      "papers/kaehler-einstein-degeneration.tex": "40040b51b8d66e8f2f073ae8851ebc5de4873fb89e724eeeefeaf80e0ccd48f9",
-      "papers/sections/hd_publication_intro.tex": "1ee4e5aa0ffa221bbb246089ff54c56b6cb1d7c9606fb0c3a2cfc63dcd4f86c8",
+      "papers/kaehler-einstein-degeneration.tex": "da4f50da5a37c1c551418584d0891eee2091030d8e4a985e60ccdcb393ecf0a4",
+      "papers/sections/hd_publication_intro.tex": "0a8add4aeff32ef503e32b8071cbb39a0aa98d8074438f40d44798182484fea6",
       "papers/sections/hd_volume_heat.tex": "6c993b76547515a7c0382f4f8bc8f5248c4c13d993419bcc7b43932bf228cc13",
       "papers/sections/hd_pure_limit.tex": "43d270a35209c300ff374d168e6ee984a2ce58fa946ba4b43d069f9144769c03",
       "papers/sections/hd_mixed.tex": "10c73180c312f3ed977beef61149410cfd80624fc6ea2d8533bcac3b9ed23db9",
-      "papers/sections/hd_distances.tex": "e15e5c0de49de569cc0aefa55e2a6e6d4dad417e380be0e7ad017667b2b1566e",
+      "papers/sections/hd_distances.tex": "a9ff4c9b50de72cdf7076e1e949701b2c3fc439f2f23a2088f3ed3f98864e3b4",
       "papers/sections/hd_measure.tex": "3b40c7dc06c42e864974864ebc2777fcb26908d71cde39c19f28ae2426f5f5fe",
       "papers/sections/hd_diameter.tex": "61494a7d0b4ef3be911470bc73701003b4465e372897c7f5a7d653ff56b7c989",
       "papers/sections/hd_intermediate.tex": "fdd1300abd8a5e621084b0d5e3910163d9827a38dc19ab9fe525570e5be07dbc",
@@ -489,25 +498,27 @@
       "papers/sections/hd_tangent.tex": "e30748fa87f2da55e29877a3f786e44db9cb0cb4d96b848f8bc207a7e69929c4",
       "papers/sections/hd_snc.tex": "7c75d62ec1c2ee128b905187652a2f0de1d40cdf1062609cd4c09df060244b58",
       "papers/sections/hd_snc_rates.tex": "8fb5cc67e80ad87ec9aa90f149e2736b5f262efa1a4e5af9abd1a9dcfa3e5f52",
-      "build/kaehler-einstein-degeneration.pdf": "0418870bcb49f7f76b0bedc432f0c29dccc3ebce366c451e86e1481ca9ac55be"
+      "build/kaehler-einstein-degeneration.pdf": "36b267d7e7148bc62c5dc7c2498333536aaf39386018357f08c5e0dbd4a7a7c2"
     },
     "scope": "Current manuscript is a proof proposal under internal validation; limited independent reading in research/source-audit.md. No full-proof, external or formal verification.",
     "final_checks": {
       "source_files": 15,
-      "distinct_tex_labels": 79,
-      "distinct_referenced_labels": 65,
+      "distinct_tex_labels": 80,
+      "distinct_referenced_labels": 66,
+      "reference_occurrences": 264,
+      "citation_occurrences": 16,
       "missing_inputs": 0,
       "unresolved_tex_references": 0,
       "unresolved_citations": 0,
       "duplicate_labels": 0,
-      "pdf_link_annotations": 288,
+      "pdf_link_annotations": 295,
       "unresolved_internal_pdf_targets": 0,
-      "editor_configuration": "Existing LuaLaTeX/latexmk/SyncTeX settings checked against the hub template. Ordinary latexmk recipe ran; no VS Code GUI execution."
+      "editor_configuration": "Existing LuaLaTeX/latexmk/SyncTeX configuration retained; ordinary latexmk recipe used. No VS Code GUI run."
     },
-    "current_source_version": "0.6",
+    "current_source_version": "0.7",
     "current_revision_rebuilt": true,
-    "current_revision_status": "Current final sources compiled successfully; selected rendered pages actually displayed.",
-    "pages": 44,
+    "current_revision_status": "Current final source built; scoped references/logs and selected displayed pages checked.",
+    "pages": 45,
     "retained_finite_checks": {
       "verified_date": "2026-12-12",
       "repeated_current_revision": false,
@@ -520,15 +531,17 @@
   },
   "lagrangian_draft": {
     "verified_date": "2026-12-13",
-    "version": "0.12",
+    "version": "0.13",
     "command": "latexmk papers/ke-lagrangian-realization.tex",
     "engine": "LuaHBTeX 1.18.0 with matching TeX Live 2024 final LuaTeX-ja and Harano Aji packages",
     "pages_visually_reviewed": [
-      1,
-      2,
-      3,
       5,
-      89
+      72,
+      73,
+      74,
+      75,
+      76,
+      92
     ],
     "synctex": true,
     "log_free_of": [
@@ -544,8 +557,8 @@
     ],
     "warnings": "Japanese font configuration and size substitutions",
     "sha256": {
-      "papers/ke-lagrangian-realization.tex": "d14431d675dcba079b359d2eecb4de629226803aaff50a43c3c556b4e2344e91",
-      "papers/sections/lg_publication_intro.tex": "102859a7055a7d88118cca8d37c0bd1ae81c43b917dddde9ce871d26e9e10b7e",
+      "papers/ke-lagrangian-realization.tex": "cb9c975419300f963149cc1657b8474deda072ef40b876ffd164a088fdf44f49",
+      "papers/sections/lg_publication_intro.tex": "f3fa049e52c85961a561bd31ccd84d1d2cfbad9cd51b930cd648b134ca0ca7da",
       "papers/sections/lg_transfer.tex": "b7e0be96a9a6e874f66e9cfc6a687f21558520e0d52b3f0b2a3df4980c46e302",
       "papers/sections/lg_rank.tex": "d73d9be64963832af6fdebb3efdde0075a1de2d6152e19a0558f7263e490e17f",
       "papers/sections/lg_transport.tex": "695ae61adcf0189260c5df7a63bc1f9fea7429e1be22c9293db4ab3a0e43fab8",
@@ -566,31 +579,33 @@
       "papers/sections/lg_incidence.tex": "f92990a291d770ed3a7b1c4996282fcad7d8cf9d3e2690f3d0cf63725a9c2466",
       "papers/sections/lg_thin.tex": "f08da1c8826052aa9dc77c1280e35a04d37a0379ba82b412db362fef74740035",
       "papers/sections/lg_twisted.tex": "c3d078ec64f63b247340e388dc6a6e882f17f1d37db55e91c7470a675308a58a",
-      "papers/sections/lg_system.tex": "a0e1cfdd703c1dc43a7d0c1d877246c9f6049fb936a48ad5e380837742c25a19",
+      "papers/sections/lg_system.tex": "66352eaf2a0e7eabac8d854019294d2a2a9109aaef2f3ed5841387aba6254ae3",
       "papers/sections/lg_faces.tex": "bf092caed9d61b0dd2eed830664028f961299d04260b1440d3429e04ba172064",
       "papers/sections/lg_normalize.tex": "ebee9b19a26d8af47c9ba6529af5d2e80fee6d5dde0b7116adfef482fadb4db6",
       "papers/sections/lg_weinstein.tex": "86cf48e50adfea5c8c06a2585e741cea58d9ae0a8f89bde99eaf81c5387cd51c",
       "papers/sections/lg_filling.tex": "5add372019458846948d421e2f193cf1c8cbeaa81e46af24d763c5d9fb17eaa6",
       "papers/sections/lg_direct.tex": "b0ef7094c4820a9e6bbe3e1888b83e3269daeacd7eb4adb9dd8bd5ca78b93e90",
-      "build/ke-lagrangian-realization.pdf": "075962071062318894617c86a5ac2b695cdcbf41b71f842c631136bf8266a5bc"
+      "build/ke-lagrangian-realization.pdf": "8c4f1670fb3cd6c6d240f82f090c67aa90fba69a9527e1f124b6d144935dbd9c"
     },
     "scope": "Current manuscript is a proof proposal under internal validation; limited independent reading in research/source-audit.md. No full-proof, external or formal verification.",
     "final_checks": {
       "source_files": 28,
-      "distinct_tex_labels": 169,
-      "distinct_referenced_labels": 132,
+      "distinct_tex_labels": 174,
+      "distinct_referenced_labels": 135,
+      "reference_occurrences": 447,
+      "citation_occurrences": 67,
       "missing_inputs": 0,
       "unresolved_tex_references": 0,
       "unresolved_citations": 0,
       "duplicate_labels": 0,
-      "pdf_link_annotations": 530,
+      "pdf_link_annotations": 535,
       "unresolved_internal_pdf_targets": 0,
-      "editor_configuration": "Existing LuaLaTeX/latexmk/SyncTeX settings checked against the hub template. Ordinary latexmk recipe ran; no VS Code GUI execution."
+      "editor_configuration": "Existing LuaLaTeX/latexmk/SyncTeX configuration retained; ordinary latexmk recipe used. No VS Code GUI run."
     },
-    "current_source_version": "0.12",
+    "current_source_version": "0.13",
     "current_revision_rebuilt": true,
-    "current_revision_status": "Current final sources compiled successfully; selected rendered pages actually displayed.",
-    "pages": 89,
+    "current_revision_status": "Current final source built; scoped references/logs and selected displayed pages checked.",
+    "pages": 92,
     "retained_finite_checks": {
       "verified_date": "2026-12-12",
       "repeated_current_revision": false,
@@ -601,18 +616,21 @@
   },
   "current_publication_preparation": {
     "date": "2026-12-13",
-    "research_version": "1.49",
+    "research_version": "1.50",
     "paper_A": "papers/kaehler-einstein-degeneration.tex",
     "paper_B": "papers/ke-lagrangian-realization.tex",
     "part_IV": "papers/ke-local-stability.tex",
-    "status": "Policy and both publication introductions written; existing proof text retained. A44/B89/PartIV128-page builds, static references and selected visual review completed.",
+    "status": "Connector and exact-pencil coordinate/weighted estimate proofs strengthened; A45/B92-page builds, static references and selected visual review completed.",
+    "proof_review": "Independent limited reading of hd:window-connector/hd:connector from stated coarse inputs and lg:coordinate-exactness plus lg:system local weighted estimates. Full sharp analytic chain, global tube-to-reduction geometry and relative filling remain under validation; see source-audit.md.",
     "computational_certificates_repeated": false,
     "formal_verification": false,
     "external_review": false,
-    "proof_review": "Limited independent reading as specified in research/source-audit.md; lg:system and hd:connector still need full independent validation.",
     "lualatex_succeeded": true,
     "selected_visual_review_completed": true,
-    "part_IV_main_bytes_preserved": true
+    "next_priorities": [
+      "hd:pure-sharp and hd:gram with their analytic inputs",
+      "Global tube cover to lg:faces-model, threshold/source reduction and fixed residual quotients"
+    ]
   },
   "local_analytic_and_related_audits": {
     "date": "2026-11-23",
@@ -1402,12 +1420,15 @@
   },
   "current_documentation_update": {
     "date": "2026-12-13",
-    "version": "1.49",
-    "scope": "Two-paper publication plan, new introductions/main statements/proof roadmaps/literature comparison, canonical manuscript path and section roots. Existing mathematical proof sections retained. Part IV main source byte-identical to previous HEAD main source.",
-    "lualatex_repeated": true,
+    "version": "1.50",
+    "scope": "Fixed-window connector; exact-pencil pair, source extension, triple cocycle and relative interpolation; weighted differential/tameness estimates and radially saturated protected tubes; verified FMZ comparison. Current policy, notes, restart instructions and proof-audit scope updated.",
+    "lualatex_repeated_for": [
+      "A",
+      "B"
+    ],
     "computational_certificates_repeated": false,
     "formal_verification": false,
     "external_review": false,
-    "validation": "Current A44/B89/PartIV128 pages; six log classes zero; selected rendered pages displayed. No VS Code GUI run."
+    "validation": "A45/B92 pages; undefined references/citations, duplicate labels, missing characters, LaTeX errors and overfull/underfull boxes all zero in final logs; selected changed pages actually displayed. Font configuration/size warnings remain. No VS Code GUI run."
   }
 }

@@ -62,8 +62,115 @@ $v\mapsto(d\log\ell_i(v))_i$ の作用素ノルムは一様に $1+o(1)$ 以下�
 
 \subsection{切断幅を固定したときの接続}
 
+最初に，固定された深度差から一様に有界な接続を作る．ここで必要な解析入力は
+\cref{hd:exit,hd:heat,hd:pure} の結論であり，鋭い係数を持つ
+\cref{hd:pure-sharp,hd:gram} の結論は使わない．
+
+\begin{lemma}[固定深度窓の接続]\label{hd:window-connector}
+任意の固定 $A\ge0$ に対し，$C_A>0$ と $t_A>0$ が存在する．
+$0<|t|<t_A$ と $p,q\in X_t$ が
+$\|\Lambda_t p-\Lambda_t q\|_\infty\le A$ を満たすなら
+$d_t(p,q)\le C_A$ である．$\arg t$，点の位相，残余座標に制限を置かない．
+\end{lemma}
+
+\begin{proof}
+\emph{反例列と同じ残余層への帰着．}
+ある $A$ について結論が偽なら，その否定の量化から
+$0<|t_\nu|<1/\nu$，$d_{t_\nu}(p_\nu,q_\nu)>\nu$ を満たす対を取れる．
+従って非零パラメータの環状領域での計量の連続性を別に使う必要はない．
+以下この列上で $t=t_\nu$ と書く．\Cref{hd:exit} を $\rho=1$ で用い，
+両点をそれぞれ距離 $1$ 未満で $\|F\|\ge\delta>0$ の点
+$\widetilde p_t,\widetilde q_t$ へ移す．\Cref{hd:heat} と
+\eqref{hd:width} から
+\[
+ \|\Lambda_t\widetilde p_t-\Lambda_t\widetilde q_t\|_\infty
+ \le A+C_0,
+\]
+ただし $C_0$ は列によらない．移動後も両点間の距離は発散する．
+
+射影空間のコンパクト性により，部分列で両点の極限を $p_\infty,q_\infty$ とする．
+$t\to0$ なので両点は中心ファイバーに属し，$\|F\|\ge\delta$ を満たす．
+$\alpha_i=\min(\ell_i,L/2)+O(1)$ と $L\to\infty$ により
+\[
+ p_\infty\in H_i
+ \quad\Longleftrightarrow\quad \ell_i(\widetilde p_t)\to\infty
+ \quad\Longleftrightarrow\quad \Lambda_{t,i}(\widetilde p_t)\to\infty .
+\]
+有界な深度差から $q_\infty$ でも同じ添字が発散する．従って
+非空の同じ添字集合 $I$ に対し，両極限点は
+\[
+ D_I^*=\left(\bigcap_{i\in I}H_i\right)
+  \setminus\left(\{F=0\}\cup\bigcup_{i\notin I}H_i\right)
+\]
+に属する．$D_I$ は射影空間である．$\dim D_I>0$ なら両点を通る
+射影直線上で除去集合との有限個の交点を避けられ，$\dim D_I=0$ なら一点なので，
+$D_I^*$ は弧状連結である．両極限を結ぶ固定された区分的滑らかな道 $\gamma$ を選ぶ．
+
+\emph{固定残余道の持上げ．}
+$\gamma$ のコンパクトな像を，添字集合が $I$ の pure 座標域の有限列で覆う．
+各域で $\prod_{i\in I}x_i=t$，残余座標を $y$ とし，
+$s_i=-\log|x_i|^2$，$\theta_i=\arg x_i$ と書く．
+分割点を隣接する内側座標域の重なりに取り，各小区間とその近傍を
+対応する外側座標域の内部に含めておく．この有限被覆を固定してから $t$ を小さくする．
+\Cref{hd:pure} より，各小区間の近傍で
+\begin{equation}\label{hd:coarse-path}
+ g_t\le C_\gamma\left(|dy|^2+
+    \sum_{i\in I}\frac{ds_i^2+4d\theta_i^2}{s_i^2}\right)
+\end{equation}
+となる．$C_\gamma$ はこの固定被覆に依存してよい．
+
+$\widetilde p_t$ から出発し，各座標域で全ての $x_i$ を固定して $y$ を動かす．
+まず始点の残余座標を $\gamma$ の対応する分割点の座標に短い線分で合わせ，
+次に $\gamma$ の残余座標をたどる．積の条件は保たれる．全 $s_i$ は発散するので，
+この道は十分小さい $t$ で指定した座標域内にあり，その終点は次の分割点に収束する．
+従って隣接する座標域へ切り替えて同じ操作を繰り返せる．
+
+二つの座標での同じ超平面の方程式の比は非零正則単元であるから，
+重なりの固定コンパクト部分上で
+\[
+ x_i^{\mathrm{new}}=a_i x_i^{\mathrm{old}},\qquad
+ s_i^{\mathrm{new}}-s_i^{\mathrm{old}}=-\log|a_i|^2=O(1).
+\]
+切替え自体は同じ点の表示変更であり，経路の長さを加えない．
+有限回の切替えの後も全深度は発散し，最初の深度との差は $O(1)$ である．
+\eqref{hd:coarse-path} により，残余道の持上げの総費用は $O(1)$ となる．
+位相の大域的な枝や自明な法線束は必要ない．
+
+\emph{最後の座標域での端点調整．}
+最後の域で得た点と $\widetilde q_t$ の残余座標を一致させる．
+この追加費用は有界である．両点の深度を $s_i,s_i'$ と書くと
+\[
+ \sum_{i\in I}s_i=\sum_{i\in I}s_i'=L,\qquad
+ \min_{i\in I}\{s_i,s_i'\}\longrightarrow\infty,\qquad
+ \left|\log(s_i'/s_i)\right|\le A+C_\gamma'.
+\]
+最後の評価は，最初と最後の域で
+$\log s_i=\Lambda_{t,i}+O(1)$ であることと，有限個の単元による加法誤差から従う．
+ここでは pure 領域の $s_i\le L$ と
+$\alpha_i=\min(s_i,L/2)+O(1)$ を用いている．
+
+位相を固定し，$s_i(u)=(1-u)s_i+us_i'$ $(0\le u\le1)$ とする．
+総和は $L$ に保たれ，各深度はその二つの端点値の間にあるから，
+この経路は同じ固定座標域内で積の条件を満たす．その長さは
+\[
+ C_\gamma\int_0^1\sum_{i\in I}
+       \frac{|s_i'-s_i|}{s_i(u)}\,du
+ =C_\gamma\sum_{i\in I}|\log(s_i'/s_i)|=O(1)
+\]
+以下である．最後に一つを除く位相を長さ $\pi$ 以下の弧で合わせ，
+残る位相は積の条件で決める．その費用は
+$C_\gamma''/\min_i s_i'$ 以下で，零に収束する．
+$|I|=1$ の場合，深度と位相は積の条件で初めから決まっており，この調整は不要である．
+各 $t$ でのみ角度の代表を選んでいるので，$\arg t$ を固定する必要もない．
+
+以上の経路と最初の二つの退出を合わせると，反例列の両点間の距離は有界となり矛盾する．
+$\gamma$ とその被覆を反例列の極限の後に固定したことは，一様性を損なわない．
+一様な $C_A,t_A$ の不存在から取った列に対して有限の上界を得れば十分だからである．
+\end{proof}
+
 \begin{lemma}\label{hd:connector}
-各 $P_b$ は全射である．一様な定数 $C$ で，全点対に対し
+各 $P_b$ は全射である．ある $C>0,t_0>0$ が存在し，
+$0<|t|<t_0$ の全点対について
 \[
  d_t(p,q)\le C\left(1+\|\Lambda_t p-\Lambda_t q\|_\infty\right)
 \]
@@ -71,64 +178,42 @@ $v\mapsto(d\log\ell_i(v))_i$ の作用素ノルムは一様に $1+o(1)$ 以下�
 \end{lemma}
 
 \begin{proof}
-まず $P_b$ の全射性を示す．最大立方体 $R Q_{J,k}$ とその任意の点 $v$ を取る．
-$D_J=\bigcap_{i\in J}H_i$ は一点で，その近傍で $\prod_{i\in J}x_i=t$ と書ける．
-$i\in J\setminus\{k\}$ の位相を固定し，$s_i=-\log|x_i|^2$ を独立変数にして
-$x_k=t/\prod_{i\ne k} x_i$ で補う（積は $J$ 内で取る）．目標深度を
+\emph{切断射影の全射性．}
+最大立方体 $R Q_{J,k}$ とその任意の点 $v$ を取る．
+$D_J=\bigcap_{i\in J}H_i$ は一点で，仮定により $F\ne0$ である．
+その近傍で $\prod_{i\in J}x_i=t$ と書き，
+$i\in J\setminus\{k\}$ の位相を固定する．$s_i=-\log|x_i|^2$ を独立変数にして
+$x_k=t/\prod_{i\ne k}x_i$ で補う（積は $J$ 内で取る）．目標深度を
 \[
  u_i=\exp\big(b+(1-2b/R)v_i\big)\in[e^b,L/e^b]
-       \qquad (i\in J\setminus\{k\})
+       \qquad(i\in J\setminus\{k\})
 \]
-とする．固定した閉座標域で $|\ell_i-s_i|\le A$ となる $A$ を取る．
-$b_0$ を十分大きくすると $|s_i-u_i|\le A$ の箱全体で
-$s_k=L-\sum_{i\ne k}s_i\ge L/2$ となり，対応点はこの座標域内にある．
-$\ell_k>L/e^b$ で，$J$ の外では $\ell_i<e^b$ である．
-箱から自身への連続写像 $s\mapsto(u_i-(\ell_i(s)-s_i))_{i\ne k}$ の
-Brouwer 不動点を取れば，$\ell_i=u_i$ となるので $P_b=v$ を得る．
-
-次に $\|\Lambda_t p-\Lambda_t q\|_\infty\le1$ なら $d_t(p,q)\le C_1$
-となることを示す．反例列 $t\to0$，$d_t(p_t,q_t)\to\infty$ を仮定する．
-\Cref{hd:exit} により各点を費用 $1$ 以下で $\|F\|\ge\delta>0$ の点へ移す．
-\Cref{hd:heat} と \cref{hd:width} より各座標の変化は $O(1)$ である．
-移した両点列が $\PP^N$ 内で収束するように部分列を取る．
-超平面 $H_i$ が極限点を通る条件は $\Lambda_{t,i}\to\infty$ と同値なので，
-両極限点は同じ集合
+とする．固定閉座標域で $|\ell_i-s_i|\le B$ となる $B$ を取る．
+$b_0$ を大きくし $(N-1)e^{-b_0}<1/4$ としておけば，十分小さい $t$ について
+$|s_i-u_i|\le B$ の箱全体で
 \[
- D_I^*=\left(\bigcap_{i\in I}H_i\right)
-  \setminus\left(\{F=0\}\cup\bigcup_{i\notin I}H_i\right)
+ s_k=L-\sum_{i\ne k}s_i
+ \ge L\bigl(1-(N-1)e^{-b_0}\bigr)-(N-1)B\ge L/2 .
 \]
-に属する．それぞれの近傍で pure 座標 $\prod_{i\in I}x_i=t$ と
-残余座標 $y$ を取り，$s_i=-\log|x_i|^2$，$\theta_i=\arg x_i$ とする．
-$\sum_{i\in I}s_i=L$，$s_i\to\infty$ かつ $s_i=\ell_i+O(1)$ なので
-$\log s_i=\Lambda_{t,i}+O(1)$ である．従って両点列の対応する深度の比は上下有界である．
-\Cref{hd:pure} により
-\begin{equation}\label{hd:coarse-path}
- g_t\le C\left(|dy|^2+
-    \sum_{i\in I}\frac{ds_i^2+4d\theta_i^2}{s_i^2}\right).
-\end{equation}
-$D_I^*$ は射影空間から有限個の真の代数的閉集合を
-除いたものであり，弧状連結である．実際，異なる二点を通る射影直線上で
-有限個の点を避ければよく，$|I|=N$ なら一点である．
-従って両極限を $D_I^*$ 内の固定された区分的滑らかな道で結べる．
-そのコンパクトな像を，添字集合が $I$ の pure NC 座標の有限列で覆い，
-各小区間を一つの座標の内部で扱う．最初の点列から出発し，
-各区間で深度と位相を固定して残余座標を次の重なりの指定点まで動かす．
-詳しくは，区間の始点に収束する点列の残余座標をまずその始点の残余座標に
-短い線分で合わせ，続いて道の残余座標をたどる．全 $i\in I$ の深度が発散するので，
-終点は指定した重なりの点に収束する．座標の切替えで $x_i$ は非零正則単元倍しか
-変わらず，$s_i$ の差は $O(1)$ である．従って
-対応する深度の比は上下有界のままで，\cref{hd:coarse-path} による総費用は $O(1)$ である．
-最後の共通座標で両点の深度 $s_i,s_i'$ を同時に線形補間する．総和は $L$ に保たれ，
-各深度は単調なので，その費用は $C\sum_{i\in I}|\log(s_i'/s_i)|=O(1)$ 以下である．
-残余座標と位相の調整も有界な費用で済む．実際，一つを除く位相を各々長さ $\pi$
-以下の弧で動かし，残る位相は積条件で決めればよい．これは反例列に矛盾する．
+さらに $e^{b_0}$ を大きくして，箱全体を固定座標域内に含める．
+すると $\ell_k>L/e^b$ で，$J$ の外では $\ell_i<e^b$ である．
+箱から自身への連続写像
+$s\mapsto(u_i-(\ell_i(s)-s_i))_{i\ne k}$ の Brouwer 不動点を取れば，
+$\ell_i=u_i$ となるので $P_b=v$ を得る．最大立方体の個数は有限であり，
+これらの選択は全 $b_0\le b\le R/3$ と全 $\arg t$ に共通にできる．
 
-最後に $v,w\in K_R$，$E=\|v-w\|_\infty$ に対し $d_R(v,w)\le C E$ である．
-$E=R$ なら $K$ の有限直径から従う．$E<R$ なら両点の値 $R$ の座標は全て
+\emph{固定窓の連鎖．}
+$v,w\in K_R$，$E=\|v-w\|_\infty$ に対し，$d_R(v,w)\le C_K E$ である．
+$E=R$ なら $K$ の有限直径から従う．$E<R$ なら，両点の値 $R$ の座標は全て
 共通の台にある．共通の台の外を零とし，その内側ではいずれかの値が $R$ なら $R$，
-他は $v$ の値とした点を経由すれば，各々長さ $\sqrt N E$ 以下の二線分で結べる．
-この道を長さ $1$ 以下の $O(1+E)$ 本の小弧に分け，$\Lambda_t$ の全射性により
-各分点の逆像を選ぶ．指定した始終点とこれらに直前の評価を使えば主張を得る．
+他は $v$ の値とした点を $z$ とする．$v$ と $z$，$w$ と $z$ はそれぞれ一つの
+最大立方体に入り，各座標差は $E$ 以下なので二線分の総長は $2\sqrt N E$ 以下である．
+
+この道を長さ $1$ 以下の $O(1+E)$ 本の小弧に分ける．
+$\Lambda_t$ の全射性により各分点の逆像を選び，始終点には指定された $p,q$ を使う．
+隣接する二点の像の $\ell^\infty$ 距離は $1$ 以下であるから，
+\cref{hd:window-connector} の $A=1$ の場合を全ての対に用いる．
+同じ $C_1,t_1$ が使えるので，長さを足して結論を得る．
 \end{proof}
 
 \subsection{任意の発散距離での比較}

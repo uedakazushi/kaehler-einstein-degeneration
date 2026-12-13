@@ -1,6 +1,6 @@
 # 研究ノート：一般型超曲面のKE退化
 
-更新：2026-12-13 / v1.49（Part IV本文はv1.17、Part V本文はv1.10）
+更新：2026-12-13 / v1.50（Part IV本文はv1.17、Part V本文はv1.10）
 
 ## 公表用二稿の読み順と次の証明点検
 
@@ -8,13 +8,18 @@
 
 Aでは `hd:volume` → `hd:heat` → `hd:pure-sharp` → `hd:gram`・`hd:exit` → `hd:connector`・`hd:large` を先に確認する。Bでは `lg:global-energy` → `lg:system` → `lg:faces-model` → `lg:normalized` → `lg:relative-liouville` → `lg:relative-skeleton`・`lg:fill` → `lg:direct` が直接の経路。定性的距離結果だけではBの全入力は揃わず、混合点の場と球体積の入力も明示して使う。
 
-公表前の最優先点検は、全ての包含鎖で鉛筆方程式・個々の法線半径・円作用を保つ同時座標と tame 形式（`lg:system`）および actual 距離の全域接続（`hd:connector`）。前者に不足があれば固定残余商、相対原始形式、残余体積の多重円板積分へ波及する。後者はMoser移送の深度変位から actual 変位O(1)を得る入力である。終端の充填と体積代数のみの確認を主定理全体の検証にしない。
+### 接続と座標の現在の論証
 
-指定範囲の別担当による点検では、規格化Moserの微分式、source法線の正値性、接触流れ箱の変分、骨格での錐写像の連続性、閾値面の座標接着、有限差分による体積式に明白な矛盾は見いだしていない。検証の詳細と不足は [source-audit.md](source-audit.md)。これは全依存鎖の独立証明・外部査読・形式検証ではない。
+- Aの `hd:window-connector` は、任意の固定Aについて、全ての小さい非零複素tと全点p,qに対する ‖Λ_t(p)−Λ_t(q)‖∞≤A ⇒ d_t(p,q)≤C_A を述べる。`hd:exit`・`hd:heat` でsourceから離し、同じ交叉層内の残余経路を有限個のpure管で持ち上げる。単元による深度誤差はO(1)、最後の位相調整は消える。大域的な法線自明化やarg(t)の固定は不要であり、`hd:pure-sharp`・`hd:gram` の係数1をこの接続段階の入力にしない。入力の結論から補題への論証を独立に確認した。
+- Bの `lg:coordinate-exactness` は、正規形が元の鉛筆の二係数に共通単元を掛けたものであることを用いる。J⊂I、E=I∖Jで、(∏_J c_j)f_I=(∏_E u_e)f_J が全管で成立し、三段包含では射影と単元が合成する。法線引数をχ(b)xへ置く補間も鉛筆とsourceを厳密に保つ。零切断上の任意の恒等式を無条件に近傍へ延ばす議論ではない。詳細は本文の同補題。
+- `lg:system` の計量G=|db|²+ΣQ_T(v_j)|dx_j|²では、Q_T(v_j)^(-1/2)≤CM exp(−M/2)、√(v_jQ_T(v_j))≤CM^(-1/2) が滑らかな座標変更の全混合ブロックを抑える。残余には実際の複素構造J_Bを使い、深度比を制限しない。深度切断の微分は通常の座標ノルムでなくGで評価する。保護域は各法線座標の縮小に安定なpolydisc束とし、相対radial primitiveがそこで零となる条件を確保する。
+- Farajzadeh Tehrani–McLean–Zinger, *Normal crossings singularities for symplectic topology*, Adv. Math. 339 (2018), 672–748, DOI: [10.1016/j.aim.2018.09.035](https://doi.org/10.1016/j.aim.2018.09.035), [arXiv:1410.0609v3](https://arxiv.org/abs/1410.0609v3), Definition 2.12・Theorem 2.13を一次資料で確認した。SC-compatible形式を変形して相対regularizationを得る結果であり、指定鉛筆、元の複素構造への一様tameness、KE距離変位の全条件をそのまま与える引用ではない。
+
+次の重点はAの `hd:pure-sharp`・`hd:gram` と解析入力全鎖、Bの全管系から `lg:faces-model` の閾値面・sourceでの還元・固定残余商への移行である。規格化Moser、source法線、流れ箱、錐の連続性、体積の有限差分について保持する限定点検と今回の追加部分の点検を [source-audit.md](source-audit.md) に区別した。全依存鎖の独立証明・外部査読・形式検証の完了は主張しない。
 
 ## 任意次元 actual KE–Lagrangian–GH 同時実現：全域の証明案と要検証箇所
 
-[同時実現稿 v0.12](../papers/ke-lagrangian-realization.tex) の `lg:result`（定理26.3）に `lg:goal` の無条件証明案がある。内部検証中。第17–18節および第21–27節が直接の経路。定理27.1では B_t=K、p_t=id。距離稿の定性版を並行して検証する。
+[同時実現稿 v0.13](../papers/ke-lagrangian-realization.tex) の `lg:result`（定理26.3）に `lg:goal` の無条件証明案がある。内部検証中。第17–18節および第21–27節が直接の経路。定理27.1では B_t=K、p_t=id。距離稿の定性版を並行して検証する。
 
 | 論点 | 結果と制限 |
 | --- | --- |
@@ -613,7 +618,7 @@ $\mathcal C_6$ は全 $S_6$ の座標置換で不変だが、六つの同時Pete
 
 保持する局所解析には、独立した局所安定性定理、全平面への適用、公表入口の四入力表と大域volume入力の証明がある。Capped positivityからpair/triple比較、六つの局所型のdeterminant、compact最小値原理、固定次数系までをPart IV v1.11の改訂時に実読した。追加したChern恒等式、曲率とframe errorの吸収予算、pair/tripleの定数、sourceのcapとresidue、有限coverから定数を選ぶ順序、大域potentialの範囲は別の読み手も独立に確認した。この第二点検が既存の全capped証明や全原著を再監査したことは意味しない。局所安定性核の既存内部点検も保持する。Part IV v1.12の固定end移送とframe windingについては、式・符号・半径差・固定段階の量化を作成担当と統合担当が点検した。曲面・固定補空間の既存理論はその正本へ参照を保ち、全てを再検証したとはしない。全原稿・全外部入力の包括的監査、新規性の網羅的確認、外部査読、形式証明は未了である。
 
-現行の距離稿A v0.6（44頁）、同時実現稿B v0.12（89頁）、局所解析稿Part IV v1.17（128頁）をLuaLaTeX・latexmkで組版した。未定義参照・引用、重複label、欠字、LaTeX error、overfull/underfullは0。A/Bの表題・仮定・主張・文献の指定頁とPart IVの表題頁を実表示した。全頁の逐頁表示ではない。本文不変のPart IV主ファイルは改名前とバイト単位で同一であり、Part V v1.10の組版は今回繰り返していない。現行source/PDF hash、表示頁、実行環境は `validation.json` に集約する。
+現行の距離稿A v0.7（45頁）と同時実現稿B v0.13（92頁）をLuaLaTeX・latexmkで組版した。最終ログの未定義参照・引用、重複label、欠字、LaTeX error、overfull/underfullは0。フォント設定・サイズに関する警告は残る。Aの5・15–17頁、Bの5・72–76・92頁を実表示し、追加証明・文献の欠落や数式のはみ出しがないことを確認した。全頁の逐頁表示ではない。本文不変のPart IV v1.17（128頁）の同日の組版記録は保持し、今回繰り返していない。Part V v1.10と有限計算も再実行していない。現行source/PDF hash、表示頁、実行環境は `validation.json` に集約する。
 
 関連入力として、曲面改訂44の等重みPetersen同時実現と測度系の適用範囲を記録している。確認版は曲面 `d39270ec79ad973551f67c740682dbb06bac48e5`、固定側 `2926300c2425c7e68550ac08ee81a2afa639a0c6`（Part I v1.10・総説v1.14・資料v1.19）である。曲面側の既存の組版・表示記録と、本repoで今回行った確認を区別する。IV/Vの既存の科学引用pin（曲面改訂37・`32c67aefe6beb47c2955923e2b6eb2471d48af31`）は維持し、新しい六次の証明は曲面側を正本とする。保存・hub更新は別に確認する。
 

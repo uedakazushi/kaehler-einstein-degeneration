@@ -1,6 +1,6 @@
 # 現行研究方針：一般型超曲面の負 Kähler–Einstein 退化
 
-更新：2026-12-13 / v1.49。主稿A v0.6、同時実現稿B v0.12。局所解析稿 Part IV v1.17、条件付き距離稿 Part V v1.10。
+更新：2026-12-13 / v1.50。主稿A v0.7、同時実現稿B v0.13。局所解析稿 Part IV v1.17、条件付き距離稿 Part V v1.10。
 
 ## 1. 現在の目標と公表の順序
 
@@ -33,12 +33,12 @@ Bの証明案は基底K、全葉の径O(1)、各葉のn次元Lagrangian層、唯
 
 1. `hd:volume`・`hd:heat`：mixed source x_1⋯x_r=tz の全軸での随伴体積、切断小行列式、熱平均のactual球への適用。体積比較をtensor比較へ読み替えない。
 2. `hd:pure-top`：深度ごとの拡大被覆、半平面自己同型への不変性、二段階最大値原理。o(L)の範囲とbalanced深度を区別する。
-3. `hd_mixed.tex`・`hd_distances.tex`：任意線形結合の係数1、sourceからの退出、残余を変える端点接続、全点対比較。固定コンパクトからmoving領域の一様性を推論しない。
+3. `hd_mixed.tex`・`hd_distances.tex`：固定深度窓 `hd:window-connector` と `hd:connector` は、`hd:exit`・`hd:heat`・`hd:pure` の明示された結論から全位相・全残余に一様に導く論証を確認した。次は任意線形結合の係数1を与える `hd:pure-sharp`・`hd:gram` と、接続への入力である退出・粗比較を含む解析全鎖を独立に点検する。固定コンパクトからmoving領域の一様性を推論しない。
 4. `hd_quantitative.tex`・`hd_additive.tex`：定量主張を別に検証する。定性主定理の公表準備を最適率・SNC拡張の全点検に従属させない。
 
 ### 論文B
 
-1. `lg:global-energy` → `lg:system` → `lg:faces-model`：全交叉の共通形式、包含鎖での法線半径と接続の整合、全域被覆、actual変位O(1)、固定残余商。共通momentだけから全軌道・全葉の一致を推論しない。
+1. `lg:coordinate-exactness` で、元の鉛筆の二係数に共通の単元が掛かることから積恒等式・三段包含の合成・相対補間を導いた。`lg:system` の異方的微分評価と法線縮小に安定な保護域も限定的に点検した。次は全域被覆、`lg:faces-model` の閾値面とsourceでの還元、固定残余商を通して読む。共通momentだけから全軌道・全葉の一致を推論せず、actual変位O(1)への距離入力も追う。
 2. `lg:coherent-primitive` → `lg:normalized`：円周期、面への降下、sourceと角を保つMoserのfirst jet、全ての面での可換性。
 3. `lg:relative-liouville` → `lg:relative-skeleton` → `lg:fill`：source法線の反発、相対Morse–Smale摂動、安定多様体の等方性とfrontier条件、錐商のHausdorff性と全葉接着。
 4. `lg:direct`・`lg:direct-mass`：Kとの面ごとの同定、全葉の深度比較、Aの定量定理への依存、Duistermaat–Heckman体積と輸送費。穴があれば該当結論と帰結を明示的に保留する。
@@ -49,7 +49,7 @@ Bの証明案は基底K、全葉の径O(1)、各葉のn次元Lagrangian層、唯
 
 対象・規格化・主結果・既存結果との差分をIntroductionに置き、証明の依存順に構成する。Aの定性結果と定量的強化、Bの強い構成と弱い存在・障害を区別する。研究経緯を主定理の証明にせず、独立した補助結果は適切な節・付録・研究ノートへ整理する。有効な証明は削らない。
 
-一次比較の中心はRuanの大域coarse比較、Zhangの無拡大pointed極限・semi-flat比較、Song–Sturm–Wangの無拡大多基点極限、Pille-Schneiderのhybrid測度、Mikhalkinの位相的分解、Fernández de Bobadilla–Pełkaの部分fibrationと構成計量、Evans–MauriのLiouville充填。形式・尺度・領域・特異葉の定義を比較し、torusの存在や原子測度そのものを新規性としない。未確認の書誌や定理内容を推測しない。
+一次比較の中心はRuanの大域coarse比較、Zhangの無拡大pointed極限・semi-flat比較、Song–Sturm–Wangの無拡大多基点極限、Pille-Schneiderのhybrid測度、Mikhalkinの位相的分解、Fernández de Bobadilla–Pełkaの部分fibrationと構成計量、Farajzadeh Tehrani–McLean–Zingerの相対regularization、Evans–MauriのLiouville充填。形式・尺度・領域・特異葉の定義を比較し、torusの存在や原子測度そのものを新規性としない。未確認の書誌や定理内容を推測しない。
 
 ## 4. 他研究と既存成果
 
